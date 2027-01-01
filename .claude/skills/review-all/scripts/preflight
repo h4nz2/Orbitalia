@@ -1,0 +1,216 @@
+#!/usr/bin/env bash
+#
+# preflight: start a /review-all run. Parses the arguments, resolves the base and the merge base,
+# and stops when there is nothing to review or when a full run would sweep uncommitted edits into
+# its fix commits.
+#
+# Usage: preflight [--base <branch>] [--review-only] [--ticket <url|id>] [--state-dir <dir>]
+#                  [spec-path ...]
+#
+#   --base <branch>    the branch to diff against: local or remote branch, tag or commit.
+#                      Default: main. When the local branch is strictly behind origin/<branch>,
+#                      origin/<branch> is used and a WARN line says so. Nothing is ever fetched.
+#   --review-only      skip the fix phases; the only mode that accepts a dirty tree. The bare
+#                      words "review only" and "review-only" mean the same.
+#   --ticket <url|id>  passed through as TICKET (default: none)
+#   --state-dir <dir>  the run's state directory, outside the work tree; created if missing.
+#                      Default: <git dir>/review-all. Recorded in <git dir>/review-all-state, where
+#                      the other scripts find it. Clears the previous run's files from it.
+#   spec-path ...      test files, directories or globs; each must name something
+#
+# Prints KEY=VALUE lines, each value verbatim to the end of its line, and saves them to
+# <STATE_DIR>/env: ROOT (the work tree's top, as the caller spelled it: every later command of the
+# run starts there) BRANCH SLUG BASE BASE_REF MERGE_BASE HEAD_SHA REMOTE (or none) REVIEW_ONLY
+# (0|1) TICKET SPECS (space-separated, a path with whitespace in single quotes; or none) CHANGED
+# STATE_DIR (as the caller spelled it, symlinks kept) REPORT (absolute path of the report file,
+# its name the slug with every shell-special character turned into "-"; its directory is created),
+# then one WARN line per warning.
+# CHANGED counts changed and untracked files outside agent-os/reviews/ and
+# agent-os/standards-violations/. agent-os/reviews/ never counts as dirt.
+#
+# Exit: 0 go on · 2 usage error, message on stderr · 3 stop: any WARN lines, then STOP=<reason>
+# as the last line, the message for the user on stderr. Reasons: no-repo, detached,
+# base-not-found, no-merge-base, no-changes, no-deps (a pnpm lockfile without node_modules: the
+# fix phases and the fixer could run no check), dirty.
+
+set -euo pipefail
+export LC_ALL=C
+
+REPORT_DIR=agent-os/reviews
+LEDGER_DIR=agent-os/standards-violations
+
+usage() { awk 'NR <= 2 { next } /^#/ { sub(/^# ?/, ""); print; next } { exit }' "$0"; }
+die_usage() {
+  printf 'preflight: %s\n' "$1" >&2
+  echo "usage: preflight [--base <branch>] [--review-only] [--ticket <url|id>] [--state-dir <dir>] [spec-path ...]" >&2
+  exit 2
+}
+lower() { printf '%s' "$1" | tr 'A-Z' 'a-z'; }
+
+WARNS=""
+warn() { WARNS="${WARNS}WARN=$1
+"; }
+stop() { # $1 reason, $2 message for the user
+  printf '%s' "$WARNS"
+  echo "STOP=$1"
+  printf '%s\n' "$2" >&2
+  exit 3
+}
+
+base_arg="" review_only=0 ticket=none state_arg=""
+specs=()
+while [ "$#" -gt 0 ]; do
+  case "$1" in
+    --base) [ "$#" -ge 2 ] && [ -n "$2" ] || die_usage "--base needs a branch"; base_arg=$2; shift 2 ;;
+    --base=?*) base_arg=${1#--base=}; shift ;;
+    --ticket) [ "$#" -ge 2 ] && [ -n "$2" ] || die_usage "--ticket needs a URL or id"; ticket=$2; shift 2 ;;
+    --ticket=?*) ticket=${1#--ticket=}; shift ;;
+    --state-dir) [ "$#" -ge 2 ] && [ -n "$2" ] || die_usage "--state-dir needs a directory"; state_arg=$2; shift 2 ;;
+    --state-dir=?*) state_arg=${1#--state-dir=}; shift ;;
+    --review-only) review_only=1; shift ;;
+    -h|--help) usage; exit 0 ;;
+    --) shift; while [ "$#" -gt 0 ]; do specs+=("$1"); shift; done ;;
+    -*) die_usage "unknown option $1" ;;
+    *)
+      case "$(lower "$1")" in
+        review-only|"review only") review_only=1; shift ;;
+        review)
+          if [ "$#" -ge 2 ] && [ "$(lower "$2")" = only ]; then review_only=1; shift 2
+          else specs+=("$1"); shift; fi ;;
+        *) specs+=("$1"); shift ;;
+      esac ;;
+  esac
+done
+
+orig=$PWD
+if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1 ||
+   [ "$(git rev-parse --is-inside-work-tree)" != true ]; then
+  stop no-repo "Not inside a git work tree. Run /review-all from the project's directory."
+fi
+prefix=$(git rev-parse --show-prefix)
+cd "$(git rev-parse --show-toplevel)"
+TOP=$(pwd -P)
+ROOT=$TOP; [ -n "$prefix" ] || ROOT=$orig   # the caller's spelling of the toplevel
+
+# A spec argument must name something, so stray words fail loudly instead of scoping to nothing.
+for p in ${specs[@]+"${specs[@]}"}; do
+  [ -e "$p" ] || [ -n "$(git ls-files -- "$p" | head -n 1)" ] || compgen -G "$p" >/dev/null 2>&1 ||
+    die_usage "spec path not found: '$p' (options are --base, --review-only, --ticket, --state-dir)"
+done
+
+# The state directory must lie outside the work tree (the git dir is fine): files written there
+# would otherwise show up as untracked files and trip the tamper check.
+if [ -n "$state_arg" ]; then
+  case "$state_arg" in /*) ;; *) state_arg=$orig/$state_arg ;; esac
+  GIT_DIR_ABS=$(cd "$(git rev-parse --git-dir)" && pwd -P)
+  probe=$state_arg   # check the deepest existing ancestor before creating anything
+  while [ ! -d "$probe" ]; do probe=$(dirname "$probe"); done
+  probe=$(cd "$probe" && pwd -P)
+  case "$probe/" in
+    "$GIT_DIR_ABS"/*) ;;
+    "$TOP"/*) die_usage "--state-dir must lie outside the work tree: $state_arg" ;;
+  esac
+  mkdir -p "$state_arg" || die_usage "cannot create --state-dir $state_arg"
+  STATE_DIR=$(cd "$state_arg" && pwd)   # logical, so agents read the path the session allows
+else
+  STATE_DIR=$(git rev-parse --git-path review-all)
+  mkdir -p "$STATE_DIR"
+  STATE_DIR=$(cd "$STATE_DIR" && pwd -P)
+fi
+printf '%s\n' "$STATE_DIR" > "$(git rev-parse --git-path review-all-state)"
+rm -f "$STATE_DIR/env" "$STATE_DIR/inputs.md" "$STATE_DIR/fold-paths" "$STATE_DIR/rounds" "$STATE_DIR"/fingerprint-*
+
+BRANCH=$(git symbolic-ref -q --short HEAD || true)
+[ -n "$BRANCH" ] ||
+  stop detached "HEAD is detached. Check out the branch to review first: git switch <branch>"
+SLUG=$(printf '%s' "$BRANCH" | tr / -)
+
+has_ref() { git show-ref --verify --quiet "$1"; }
+if [ -n "$base_arg" ]; then
+  BASE=$base_arg
+else
+  BASE=main
+fi
+
+# A stale local base inflates the diff with work already merged upstream, so the merge base comes
+# from origin/<base> when the local branch is strictly behind it.
+if has_ref "refs/heads/$BASE"; then
+  BASE_REF=$BASE
+  if has_ref "refs/remotes/origin/$BASE"; then
+    local_sha=$(git rev-parse "refs/heads/$BASE")
+    origin_sha=$(git rev-parse "refs/remotes/origin/$BASE")
+    if [ "$local_sha" != "$origin_sha" ] && git merge-base --is-ancestor "$local_sha" "$origin_sha"; then
+      BASE_REF=origin/$BASE
+      warn "local $BASE is $(git rev-list --count "$local_sha..$origin_sha") commits behind origin/$BASE as of the last fetch; the merge base comes from origin/$BASE"
+    fi
+  fi
+elif has_ref "refs/remotes/origin/$BASE"; then
+  BASE_REF=origin/$BASE
+elif git rev-parse --verify -q "$BASE^{commit}" >/dev/null 2>&1; then
+  BASE_REF=$BASE
+else
+  stop base-not-found "Base branch \`$BASE\` not found. Pass an existing branch with --base <branch>."
+fi
+
+MERGE_BASE=$(git merge-base "$BASE_REF" HEAD) ||
+  stop no-merge-base "\`$BRANCH\` and \`$BASE_REF\` share no history. Pass the right base with --base <branch>."
+[ "$BRANCH" != "${BASE#origin/}" ] ||
+  warn "reviewing the base branch itself; fix and fold commits would land on $BRANCH"
+HEAD_SHA=$(git rev-parse --short HEAD)
+REMOTE=$(git remote get-url origin 2>/dev/null || echo none)
+
+X_REPORT=":(exclude)$REPORT_DIR"
+X_LEDGER=":(exclude)$LEDGER_DIR"
+CHANGED=$( { git diff --name-only -z "$MERGE_BASE" -- . "$X_REPORT" "$X_LEDGER"
+             git ls-files -z --others --exclude-standard -- . "$X_REPORT" "$X_LEDGER"; } |
+           tr '\0' '\n' | sort -u | grep -c . || true)
+[ "$CHANGED" -gt 0 ] || stop no-changes "No changes to review against $BASE_REF."
+
+# A work tree of its own (git worktree add) starts without node_modules, and then no check runs.
+if [ -f pnpm-lock.yaml ] && [ ! -d node_modules ]; then
+  stop no-deps "No node_modules in $ROOT. Run \`pnpm install\` there first: the checks cannot run without it."
+fi
+
+if [ "$review_only" = 0 ]; then
+  dirty=$(git status --porcelain --untracked-files=all -- . "$X_REPORT")
+  if [ -n "$dirty" ]; then
+    n=$(printf '%s\n' "$dirty" | grep -c .)
+    list=$(printf '%s\n' "$dirty" | head -n 20)
+    [ "$n" -le 20 ] || list="$list
+… and $((n - 20)) more"
+    stop dirty "Working tree has uncommitted changes. Commit or stash them first, or pass --review-only: the fix phases commit everything they touch and would sweep your edits into their commits.
+$list"
+  fi
+fi
+
+SPECS=none
+if [ "${#specs[@]}" -gt 0 ]; then
+  SPECS=""
+  for p in "${specs[@]}"; do
+    case "$p" in *' '*|*$'\t'*) p="'$p'" ;; esac
+    SPECS="${SPECS:+$SPECS }$p"
+  done
+fi
+
+mkdir -p "$REPORT_DIR"
+REPORT=$ROOT/$REPORT_DIR/$(printf '%s' "$SLUG" | tr -c 'A-Za-z0-9._+@=-' '-').md
+
+{
+  echo "ROOT=$ROOT"
+  echo "BRANCH=$BRANCH"
+  echo "SLUG=$SLUG"
+  echo "BASE=$BASE"
+  echo "BASE_REF=$BASE_REF"
+  echo "MERGE_BASE=$MERGE_BASE"
+  echo "HEAD_SHA=$HEAD_SHA"
+  echo "REMOTE=$REMOTE"
+  echo "REVIEW_ONLY=$review_only"
+  echo "TICKET=$ticket"
+  echo "SPECS=$SPECS"
+  echo "CHANGED=$CHANGED"
+  echo "STATE_DIR=$STATE_DIR"
+  echo "REPORT=$REPORT"
+  printf '%s' "$WARNS"
+} > "$STATE_DIR/env.tmp"
+mv "$STATE_DIR/env.tmp" "$STATE_DIR/env"
+cat "$STATE_DIR/env"

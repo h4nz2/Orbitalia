@@ -1,0 +1,116 @@
+#!/usr/bin/env bash
+#
+# self-test: check the scripts the fix loop relies on, in a throwaway repository: the round
+# counter of review-inputs, the fix commit of commit-phase, and check-lines --since.
+#
+# Usage: self-test
+#
+# Prints "ok <what>" per check. Exit: 0 all passed · 1 at the first failure, with what was expected.
+
+set -euo pipefail
+
+here=$(cd "$(dirname "$0")" && pwd)
+tmp=$(mktemp -d "${TMPDIR:-/tmp}/review-all-self-test.XXXXXX")
+trap 'rm -rf "$tmp"' EXIT
+
+fail() { echo "FAIL $1" >&2; exit 1; }
+want() { [ "$2" = "$3" ] || fail "$1: expected '$2', got '$3'"; echo "ok $1"; }   # what, expected, got
+val() { printf '%s\n' "$2" | sed -n "s/^$1=//p" | head -n 1; }                    # key, output
+
+git init -q -b main "$tmp/repo"
+cd "$tmp/repo"
+git config user.email self-test@example.invalid
+git config user.name self-test
+git config commit.gpgsign false
+git config core.hooksPath /dev/null
+printf '%s\n' one two three four five six > a.txt
+git add . && git commit -q -m base
+git switch -q -c feature
+printf '%s\n' one two THREE four five six > a.txt
+printf 'b%s\n' 1 2 3 4 5 6 7 8 9 10 > b.txt
+printf '%s\n' d > d.txt
+printf '%s\n' e1 e2 e3 > e.txt
+mkdir -p 'app/[id]' app/i
+printf '%s\n' 1 2 3 > 'app/[id]/p'
+printf '%s\n' 1 2 3 > app/i/p
+seq 1 20000 > big
+git add . && git commit -q -m change
+
+"$here/preflight" --state-dir "$tmp/state" > /dev/null
+out=$("$here/review-inputs" < /dev/null)
+want "round 1" 1 "$(val ROUND "$out")"
+want "round 1 leaves two fix rounds" 2 "$(val FIXES_LEFT "$out")"
+want "round 1 has no previous round" none "$(val PREV_SHA "$out")"
+want "round 1 reads the whole branch" 7 "$(val FILE_COUNT "$out")"
+out=$("$here/review-inputs" < /dev/null)
+want "a second call at the same HEAD repeats the round" 1 "$(val ROUND "$out")"
+touch stray.tmp
+want "an uncommitted file leaves no fix round" 0 "$(val FIXES_LEFT "$("$here/review-inputs" < /dev/null)")"
+rm stray.tmp
+want "a clean tree gets its fix rounds back" 2 "$(val FIXES_LEFT "$("$here/review-inputs" < /dev/null)")"
+r1=$(git rev-parse --short HEAD)
+
+# Fix round 1: one line added above "one", one above "four", "five" rewritten.
+printf '%s\n' zero one two THREE new four FIVE six > a.txt
+out=$("$here/commit-phase" fixes)
+case "$(val COMMIT "$out")" in
+  *"fix: apply review findings") echo "ok commit-phase fixes commits the round" ;;
+  *) fail "commit-phase fixes: $out" ;;
+esac
+want "commit-phase fixes without a change commits nothing" none "$(val COMMIT "$("$here/commit-phase" fixes)")"
+
+out=$("$here/review-inputs" < /dev/null)
+want "round 2" 2 "$(val ROUND "$out")"
+want "round 2 leaves one fix round" 1 "$(val FIXES_LEFT "$out")"
+want "round 2 names the commit round 1 reviewed" "$r1" "$(val PREV_SHA "$out")"
+want "round 2 reads only the file the fix changed" 1 "$(val FILE_COUNT "$out")"
+want "round 2 counts only the fix's lines" 4 "$(val LINE_COUNT "$out")"
+grep -q "fix: apply review findings" "$tmp/state/inputs.md" || fail "inputs.md does not list the fix commit"
+! grep -q '^b.txt$' "$tmp/state/inputs.md" || fail "round 2 lists a file no fix changed"
+grep -q "git diff $r1 -- <path>" "$tmp/state/inputs.md" || fail "round 2 does not diff against round 1"
+echo "ok round 2 inputs"
+
+carried=$(printf '%s\n' a.txt:1 a.txt:4 a.txt:5 a.txt:6 b.txt:1 a.txt:1-2 a.txt:2-4 a.txt:4-6 a.txt:1,6 |
+          "$here/check-lines" --since "$r1")
+want "check-lines --since: shifted, rewritten, ranges, lists" \
+"ok a.txt:1 · now a.txt:2
+ok a.txt:4 · now a.txt:6
+stale a.txt:5 · rewritten since $r1 · now near a.txt:7
+ok a.txt:6 · now a.txt:8
+ok b.txt:1
+ok a.txt:1-2 · now a.txt:2-3
+stale a.txt:2-4 · rewritten since $r1 · now near a.txt:5
+stale a.txt:4-6 · rewritten since $r1 · now near a.txt:7
+ok a.txt:1,6 · now a.txt:2,8" "$carried"
+want "check-lines without --since is unchanged" "ok a.txt:8
+stale a.txt:9 · line 9 > 8 lines" "$(printf '%s\n' a.txt:8 a.txt:9 | "$here/check-lines")"
+r2=$(git rev-parse --short HEAD)
+
+# Fix round 2: a rename with a line added on top, a path with glob characters next to a sibling
+# that changes more, a diff too large for one pipe buffer, an emptied file and a removed one.
+git mv b.txt c.txt
+{ echo top; cat c.txt; } > c.new && mv c.new c.txt
+printf '%s\n' new 1 2 3 > 'app/[id]/p'
+printf '%s\n' x y 1 2 3 > app/i/p
+seq 20001 40000 > big
+: > e.txt
+git rm -q d.txt
+"$here/commit-phase" fixes > /dev/null
+out=$("$here/review-inputs" < /dev/null)
+want "round 3" 3 "$(val ROUND "$out")"
+want "round 3 leaves no fix round" 0 "$(val FIXES_LEFT "$out")"
+
+carried=$(printf '%s\n' b.txt:3 'app/[id]/p:1' big:1 e.txt:2 d.txt:1 a.txt:8 | "$here/check-lines" --since "$r2")
+want "check-lines --since: rename, glob path, large diff, emptied and removed file" \
+"ok b.txt:3 · now c.txt:4
+ok app/[id]/p:1 · now app/[id]/p:2
+stale big:1 · rewritten since $r2 · now near big:1
+stale e.txt:2 · rewritten since $r2 · the file is empty now
+stale d.txt:1 · no such file
+ok a.txt:8" "$carried"
+
+"$here/preflight" --review-only --state-dir "$tmp/state" > /dev/null
+out=$("$here/review-inputs" < /dev/null)
+want "a new run starts at round 1" 1 "$(val ROUND "$out")"
+want "--review-only leaves no fix round" 0 "$(val FIXES_LEFT "$out")"
+echo "all passed"

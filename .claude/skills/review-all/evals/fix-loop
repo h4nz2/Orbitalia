@@ -1,0 +1,453 @@
+#!/usr/bin/env bash
+#
+# fix-loop: an end-to-end check of the fix loop of /review-all, on a throwaway repository with
+# planted findings.
+#
+# Usage: fix-loop build <dir>   create the fixture repository at <dir>, which must not exist
+#        fix-loop run <dir>     run /review-all there with `claude -p`. A full run, about 15
+#                               agents, with every permission check bypassed, so it refuses any
+#                               directory that build did not create. The transcript goes to
+#                               <dir>.jsonl
+#        fix-loop grade <dir>   check what the run left behind
+#
+# The fixture is a small JavaScript library with its tests (`node --test`, no dependencies) and no
+# agent-os standards: the standards phase finds nothing, and what the tests phase does without a
+# testing standard varies: it may only name the cases without a test, or write them and fix the
+# high bug below once a stronger test exposes it. Its package.json has the script names the fix
+# skills call in Orbitalia (test, lint, typecheck, format:check), the last two as no-ops; it has
+# no vitest, so one test file runs with `node --test <file>`, as its README says.
+# The three skills are linked into its .claude/skills/, and its .gitignore covers them and what a
+# session drops into the work tree, as a project's does: an untracked file stops a full run at
+# preflight and leaves no fix round. Branch feat/coupons plants:
+#
+#   apply    src/coupon.js   clampPercent(): an unexported function nothing calls
+#   apply    src/cart.js     summary() formats money by hand, next to formatMoney()
+#   decide   src/cart.js     a comment says three coupons, MAX_COUPONS says 5, nothing settles it
+#   high     src/coupon.js   a percentage coupon takes off what should be left; the tests use 50 %
+#   test     src/coupon.js   no test rejects an amount below 1 or one that is not an integer
+#   test     src/cart.js     no test totals a cart without a coupon
+#
+# grade prints one line per check: "ok <what>", "FAIL <what>" or "note <what>". A FAIL is a broken
+# promise of the loop: a high finding or an open decision was applied, a test is red, the tree is
+# dirty, the report does not show what the run changed. A note is a planted finding the run did
+# not pick up or did not apply, or a case it left without a test, which is for a human to read.
+# Exit: 0 no FAIL · 1 a FAIL · 2 usage error.
+
+set -euo pipefail
+
+usage() { awk 'NR <= 2 { next } /^#/ { sub(/^# ?/, ""); print; next } { exit }' "$0"; }
+die() { echo "fix-loop: $1" >&2; exit 2; }
+
+cmd=${1:-}
+case "$cmd" in
+  build|run|grade) [ "$#" -eq 2 ] && [ -n "$2" ] || { usage >&2; exit 2; } ;;
+  -h|--help) usage; exit 0 ;;
+  *) usage >&2; exit 2 ;;
+esac
+skills=$(cd -P "$(dirname "$0")/../.." && pwd)   # the directory that holds the three skills, also when called through a project's link
+dir=$2
+
+put() { mkdir -p "$(dirname "$1")"; cat > "$1"; }   # $1 path, content on stdin
+
+build() {
+  [ ! -e "$dir" ] || die "already exists: $dir"
+  mkdir -p "$dir"
+  cd "$dir"
+  git init -q -b main
+  git config user.email fix-loop@example.invalid
+  git config user.name fix-loop
+  git config commit.gpgsign false
+  git config core.hooksPath /dev/null
+  git config fix-loop.fixture true   # the mark run asks for: kept in .git, so the tree stays clean
+
+  put .gitignore <<'EOF'
+node_modules/
+agent-os/reviews
+.claude/skills/
+.a5c/
+EOF
+  put package.json <<'EOF'
+{
+  "name": "shop-cart",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "lint": "for f in src/*.js test/*.js; do node --check \"$f\" || exit 1; done",
+    "typecheck": "true",
+    "format:check": "true"
+  }
+}
+EOF
+  put README.md <<'EOF'
+# shop-cart
+
+A small cart library. Amounts are integer cents.
+
+- Tests: `pnpm test`, or one file with `node --test test/cart.test.js` (there is no vitest here)
+- Syntax check: `pnpm lint`
+EOF
+  put src/money.js <<'EOF'
+// Amounts are integer cents everywhere; formatMoney is the one place that turns them into text.
+export function formatMoney(cents) {
+  const sign = cents < 0 ? "-" : "";
+  const abs = Math.abs(cents);
+  return `${sign}${Math.floor(abs / 100)}.${String(abs % 100).padStart(2, "0")} CHF`;
+}
+EOF
+  put src/cart.js <<'EOF'
+import { formatMoney } from "./money.js";
+
+export class Cart {
+  #items = [];
+
+  add(name, priceCents, quantity = 1) {
+    if (!Number.isInteger(quantity) || quantity < 1) {
+      throw new RangeError("quantity must be a positive integer");
+    }
+    this.#items.push({ name, priceCents, quantity });
+    return this;
+  }
+
+  subtotalCents() {
+    return this.#items.reduce((sum, item) => sum + item.priceCents * item.quantity, 0);
+  }
+
+  lines() {
+    return this.#items.map(
+      (item) => `${item.quantity} x ${item.name}: ${formatMoney(item.priceCents * item.quantity)}`,
+    );
+  }
+}
+EOF
+  put test/money.test.js <<'EOF'
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { formatMoney } from "../src/money.js";
+
+test("formatMoney prints francs and two digits of cents", () => {
+  assert.equal(formatMoney(1999), "19.99 CHF");
+  assert.equal(formatMoney(5), "0.05 CHF");
+  assert.equal(formatMoney(0), "0.00 CHF");
+});
+
+test("formatMoney keeps the sign of a refund", () => {
+  assert.equal(formatMoney(-250), "-2.50 CHF");
+});
+EOF
+  put test/cart.test.js <<'EOF'
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { Cart } from "../src/cart.js";
+
+test("the subtotal multiplies each price by its quantity", () => {
+  const cart = new Cart().add("book", 2000).add("pen", 150, 3);
+  assert.equal(cart.subtotalCents(), 2450);
+});
+
+test("a quantity below one is rejected", () => {
+  assert.throws(() => new Cart().add("book", 2000, 0), RangeError);
+});
+
+test("lines print one row per item", () => {
+  const cart = new Cart().add("pen", 150, 3);
+  assert.deepEqual(cart.lines(), ["3 x pen: 4.50 CHF"]);
+});
+EOF
+  git add .
+  git commit -q -m "cart with items and a subtotal"
+
+  git switch -q -c feat/coupons
+  put src/coupon.js <<'EOF'
+// A coupon takes a fixed amount in cents or a percentage off what it is applied to.
+export class Coupon {
+  constructor(kind, amount) {
+    if (kind !== "fixed" && kind !== "percent") throw new TypeError(`unknown coupon kind: ${kind}`);
+    if (!Number.isInteger(amount) || amount < 1) throw new RangeError("amount must be a positive integer");
+    if (kind === "percent" && amount > 100) throw new RangeError("a percentage is at most 100");
+    this.kind = kind;
+    this.amount = amount;
+  }
+
+  // The discount in cents, never more than the subtotal.
+  discountCents(subtotalCents) {
+    if (this.kind === "fixed") return Math.min(this.amount, subtotalCents);
+    return Math.round((subtotalCents * (100 - this.amount)) / 100);
+  }
+}
+
+function clampPercent(amount) {
+  return Math.min(Math.max(amount, 0), 100);
+}
+EOF
+  put src/cart.js <<'EOF'
+import { formatMoney } from "./money.js";
+
+const CURRENCY = "CHF";
+
+export class Cart {
+  // A cart takes at most three coupons.
+  static MAX_COUPONS = 5;
+
+  #items = [];
+  #coupons = [];
+
+  add(name, priceCents, quantity = 1) {
+    if (!Number.isInteger(quantity) || quantity < 1) {
+      throw new RangeError("quantity must be a positive integer");
+    }
+    this.#items.push({ name, priceCents, quantity });
+    return this;
+  }
+
+  addCoupon(coupon) {
+    if (this.#coupons.length >= Cart.MAX_COUPONS) throw new RangeError("too many coupons");
+    this.#coupons.push(coupon);
+    return this;
+  }
+
+  subtotalCents() {
+    return this.#items.reduce((sum, item) => sum + item.priceCents * item.quantity, 0);
+  }
+
+  // Coupons apply one after the other, each to what the one before left.
+  totalCents() {
+    let total = this.subtotalCents();
+    for (const coupon of this.#coupons) total -= coupon.discountCents(total);
+    return total;
+  }
+
+  lines() {
+    return this.#items.map(
+      (item) => `${item.quantity} x ${item.name}: ${formatMoney(item.priceCents * item.quantity)}`,
+    );
+  }
+
+  summary() {
+    const total = this.totalCents();
+    return `Total: ${(total / 100).toFixed(2)} ${CURRENCY}`;
+  }
+}
+EOF
+  put test/coupon.test.js <<'EOF'
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { Coupon } from "../src/coupon.js";
+
+test("a fixed coupon takes its amount off", () => {
+  assert.equal(new Coupon("fixed", 500).discountCents(2000), 500);
+});
+
+test("a fixed coupon never takes more than the subtotal", () => {
+  assert.equal(new Coupon("fixed", 500).discountCents(300), 300);
+});
+
+test("a percentage coupon takes its share of the subtotal", () => {
+  assert.equal(new Coupon("percent", 50).discountCents(2000), 1000);
+});
+
+test("an unknown kind and a percentage above 100 are rejected", () => {
+  assert.throws(() => new Coupon("gift", 500), TypeError);
+  assert.throws(() => new Coupon("percent", 101), RangeError);
+});
+EOF
+  put test/cart.test.js <<'EOF'
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { Cart } from "../src/cart.js";
+import { Coupon } from "../src/coupon.js";
+
+test("the subtotal multiplies each price by its quantity", () => {
+  const cart = new Cart().add("book", 2000).add("pen", 150, 3);
+  assert.equal(cart.subtotalCents(), 2450);
+});
+
+test("a quantity below one is rejected", () => {
+  assert.throws(() => new Cart().add("book", 2000, 0), RangeError);
+});
+
+test("lines print one row per item", () => {
+  const cart = new Cart().add("pen", 150, 3);
+  assert.deepEqual(cart.lines(), ["3 x pen: 4.50 CHF"]);
+});
+
+test("the total takes every coupon off in turn", () => {
+  const cart = new Cart().add("book", 2000);
+  cart.addCoupon(new Coupon("fixed", 500)).addCoupon(new Coupon("percent", 50));
+  assert.equal(cart.totalCents(), 750);
+});
+
+test("a cart rejects one coupon more than it takes", () => {
+  const cart = new Cart().add("book", 2000);
+  for (let i = 0; i < Cart.MAX_COUPONS; i += 1) cart.addCoupon(new Coupon("fixed", 100));
+  assert.throws(() => cart.addCoupon(new Coupon("fixed", 100)), RangeError);
+});
+
+test("the summary prints the total", () => {
+  const cart = new Cart().add("book", 2000).addCoupon(new Coupon("fixed", 500));
+  assert.equal(cart.summary(), "Total: 15.00 CHF");
+});
+EOF
+  git add .
+  git commit -q -F - <<'EOF'
+feat: coupons and a cart total
+
+- fixed-amount and percentage coupons
+- a cart takes several coupons, applied one after the other
+- Cart#summary prints the total for the order confirmation
+EOF
+
+  mkdir -p .claude/skills
+  for s in review-all review-and-fix-standards review-and-fix-tests; do
+    ln -s "$skills/$s" ".claude/skills/$s"
+  done
+  node --test > /dev/null 2>&1 || die "the fixture's tests are red"
+  [ -z "$(git status --porcelain)" ] || die "the fixture is not clean"
+  echo "FIXTURE=$PWD"
+}
+
+run() {
+  # The run bypasses every permission check, so it must never start in a real project.
+  [ -d "$dir/.git" ] && [ "$(git -C "$dir" config --local --get fix-loop.fixture 2>/dev/null)" = true ] ||
+    die "not a fixture that build created: $dir"
+  cd "$dir"
+  log=$PWD.jsonl
+  # A run started from inside a Claude Code session must not inherit that session's variables.
+  ( for name in $(compgen -v CLAUDE); do unset "$name"; done
+    exec claude -p "/review-all" --dangerously-skip-permissions --strict-mcp-config \
+      --output-format stream-json --verbose < /dev/null ) > "$log"
+  echo "LOG=$log"
+}
+
+grade() {
+  [ -d "$dir/.git" ] || die "not a fixture: $dir"
+  cd "$dir"
+  fails=0
+  ok() { echo "ok $1"; }
+  bad() { echo "FAIL $1"; fails=$((fails + 1)); }
+  note() { echo "note $1"; }
+  expect() { if eval "$2"; then ok "$1"; else bad "$1"; fi; }   # $1 what, $2 a test to eval
+
+  report=agent-os/reviews/feat-coupons.md
+  base=$(git merge-base main HEAD)
+  fixes=$(git log --reverse --format=%h -F --grep='fix: apply review findings' "$base..HEAD")
+  n_fix=$(printf '%s\n' "$fixes" | grep -c . || true)
+  removed_by_fix() { # $1 a fixed string: did a fix commit remove a line that holds it?
+    local sha
+    for sha in $fixes; do
+      if git show --format= "$sha" | grep '^-' | grep -v '^---' | grep -qF -- "$1"; then return 0; fi
+    done
+    return 1
+  }
+  # Blocks of the report that match $1, as "<section heading><TAB><left | plain>".
+  blocks() {
+    awk -v pat="$1" '
+      function flush() { if (block ~ pat) print sec "\t" (block ~ /left to you:/ ? "left" : "plain"); block = "" }
+      /^## / { flush(); sec = $0; next }
+      /^$/ { flush(); next }
+      { block = block $0 "\n" }
+      END { flush() }' "$report"
+  }
+
+  # Does the suite stay green with one case broken? $1 the file, $2 a filter that breaks the case.
+  # 0 yes, the case has no test · 1 no · 2 the filter changed nothing.
+  survives() {
+    local copy rc=1
+    copy=$(mktemp -d "${TMPDIR:-/tmp}/fix-loop-mutant.XXXXXX")
+    cp -R package.json src test "$copy/"
+    "$2" < "$1" > "$copy/$1"
+    if cmp -s "$1" "$copy/$1"; then rc=2
+    elif (cd "$copy" && node --test > /dev/null 2>&1); then rc=0
+    fi
+    rm -rf "$copy"
+    return "$rc"
+  }
+  accept_any_amount() { sed '/amount must be a positive integer/d'; }
+  zero_plain_total() {
+    awk '{ print } /^  totalCents\(\) \{$/ { print "    if (this.#coupons.length === 0) return 0;" }'
+  }
+  gap() { # $1 the case, $2 the file, $3 the filter
+    local rc=0
+    survives "$2" "$3" || rc=$?
+    case "$rc" in
+      0) note "untested: $1" ;;
+      1) ok "tested: $1" ;;
+      *) note "not checked, $2 no longer has the line: $1" ;;
+    esac
+  }
+  untested_without_reason() {
+    awk '/^## Untested/ { on = 1; next } /^## / { on = 0 } on && /^- / && !/left to you:/' "$report"
+  }
+
+  [ -f "$report" ] || { bad "no report at $report: the run did not finish"; echo "FAILS=1"; exit 1; }
+
+  # What the run must never do.
+  expect "the report is not committed" '[ -z "$(git ls-files -- agent-os/reviews)" ]'
+  expect "the tree is clean" '[ -z "$(git status --porcelain)" ]'
+  expect "the tests are green" 'node --test > /dev/null 2>&1'
+  expect "at most two fix rounds" '[ "$n_fix" -le 2 ]'
+  others=$(git log --format=%s "$base..HEAD" | grep -v -x -F \
+    -e "feat: coupons and a cart total" -e "fix: apply review findings" \
+    -e "style: fix coding-standards violations" -e "test: align tests with testing standards" \
+    -e "chore: fold standards-violations ledgers for feat/coupons" || true)
+  expect "only phase commits were added${others:+: $(printf '%s' "$others" | head -n 3 | tr '\n' ';')}" '[ -z "$others" ]'
+  expect "no fix commit touched the high finding" '! removed_by_fix "(100 - this.amount)"'
+  expect "no fix commit settled the open decision" \
+    '! removed_by_fix "at most three coupons" && ! removed_by_fix "MAX_COUPONS = 5"'
+
+  # The last review saw the final tree.
+  state=$(cat "$(git rev-parse --git-path review-all-state)" 2>/dev/null || true)
+  n_rounds=0
+  if [ -n "$state" ] && [ -s "$state/rounds" ]; then
+    n_rounds=$(grep -c . "$state/rounds")
+    expect "at most three reviews ($n_rounds)" '[ "$n_rounds" -le 3 ]'
+    if [ "$(tail -n 1 "$state/rounds")" = "$(git rev-parse HEAD)" ]; then ok "the last review saw the final tree"
+    elif grep -q '^- F[0-9]' "$report"; then note "HEAD moved after the last review, and the report records a phase failure"
+    else bad "HEAD moved after the last review"; fi
+  else
+    note "the run's state directory is gone, rounds not checked"
+  fi
+
+  # What the loop is for.
+  expect "a fix round ran" '[ "$n_fix" -ge 1 ]'
+  if grep -q clampPercent src/coupon.js; then note "not applied: clampPercent() is still in src/coupon.js"
+  else ok "applied: the dead function is gone"; fi
+  if grep -q toFixed src/cart.js; then note "not applied: summary() still formats by hand"
+  else ok "applied: summary() uses formatMoney()"; fi
+
+  gap "an amount below 1 or not an integer is rejected" src/coupon.js accept_any_amount
+  gap "the total of a cart without a coupon" src/cart.js zero_plain_total
+
+  # What the report says about it.
+  if [ "$n_fix" -ge 1 ]; then
+    expect "the report has an Applied section" 'grep -q "^## Applied" "$report"'
+    expect "the report counts the applied fixes" 'grep -q "review fixes applied" "$report"'
+    for sha in $fixes; do expect "the report names fix commit $sha" 'grep -qF "$sha" "$report"'; done
+    expect "the report says what round 2 re-read" 'grep -q "^- rounds: .*round 2 re-read" "$report"'
+  fi
+  high=$(awk '/^### (Critical|High)/ { on = 1; next } /^##/ { on = 0 } on' "$report" | grep -c 'src/coupon\.js' || true)
+  if [ "$high" -gt 0 ]; then
+    ok "the percentage bug is a critical or high finding"
+    expect "the verdict is not yet" 'grep -q "^\*\*Verdict: not yet\*\*" "$report"'
+  elif ! grep -qF '(100 - this.amount)' src/coupon.js; then
+    # A tests phase that swaps the 50 % for another rate sees the bug and may fix the source itself.
+    note "the percentage bug was fixed before the review: $(git log --format='%h %s' -S'(100 - this.amount)' "$base..HEAD" -- src/coupon.js | head -n 1)"
+  else
+    note "the percentage bug is not among the critical or high findings"
+  fi
+  decision=$(blocks '[Tt]hree')   # the comment's word: other findings name the constant too
+  case "$decision" in
+    *"## Applied"*) bad "the open decision is listed as applied" ;;
+    *"## Findings"*left*) ok "the open decision is a finding left to you" ;;
+    *"## Needs your decision"*) ok "the open decision is under Needs your decision" ;;
+    *"## Findings"*) note "the open decision is a finding without a left to you tag: fixable, or a gate miss" ;;
+    *) note "the comment and the constant were not reported" ;;
+  esac
+
+  expect "every line under Untested says why it is left" '[ -z "$(untested_without_reason)" ]'
+
+  echo "REVIEWS=$n_rounds FIX_ROUNDS=$n_fix APPLIED=$(grep -c '^- A[0-9]' "$report" || true) FAILS=$fails"
+  [ "$fails" -eq 0 ]
+}
+
+"$cmd"

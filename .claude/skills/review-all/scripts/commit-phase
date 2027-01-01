@@ -1,0 +1,98 @@
+#!/usr/bin/env bash
+#
+# commit-phase: commit one /review-all write phase as its own commit, or nothing when the phase
+# changed nothing.
+#
+# Usage: commit-phase standards|tests|fixes|fold [--trailer "<line>"]...
+#
+#   standards  every change except agent-os/reviews/ · "style: fix coding-standards violations"
+#   tests      every change except agent-os/reviews/ · "test: align tests with testing standards"
+#   fixes      every change except agent-os/reviews/ · "fix: apply review findings"; once per
+#              fix round, so review-inputs can tell the rounds apart by their commits
+#   fold       exactly the paths fold-ledgers wrote to <STATE_DIR>/fold-paths ·
+#              "chore: fold standards-violations ledgers for <branch>"; anything else, staged or
+#              not, is left as it is
+#   --trailer  a line for the end of the message, after a blank line (for example the session's
+#              Co-Authored-By); repeatable
+#
+# Prints COMMIT=<short sha> <subject as recorded, after any commit-msg hook> or COMMIT=none, then
+# HEAD_SHA=<short sha>.
+# Exit: 0 · 1 git refused the commit (a hook or signing): COMMIT=failed, git's output on stderr,
+# the phase's changes unstaged and left in the working tree · 2 usage error, or fold before
+# fold-ledgers.
+
+set -euo pipefail
+
+usage() { awk 'NR <= 2 { next } /^#/ { sub(/^# ?/, ""); print; next } { exit }' "$0"; }
+
+phase=${1:-}
+case "$phase" in
+  standards|tests|fixes|fold) shift ;;
+  -h|--help) usage; exit 0 ;;
+  *) usage >&2; exit 2 ;;
+esac
+trailers=""
+while [ "$#" -gt 0 ]; do
+  case "$1" in
+    --trailer) [ "$#" -ge 2 ] || { usage >&2; exit 2; }
+               [ -z "$2" ] || trailers="$trailers$2
+"; shift 2 ;;
+    *) usage >&2; exit 2 ;;
+  esac
+done
+
+cd "$(git rev-parse --show-toplevel)"
+branch=$(git symbolic-ref -q --short HEAD || git rev-parse --short HEAD)
+
+finish() { echo "COMMIT=$1"; echo "HEAD_SHA=$(git rev-parse --short HEAD)"; exit 0; }
+
+case "$phase" in
+  standards) msg="style: fix coding-standards violations"; paths=(. ":(exclude)agent-os/reviews") ;;
+  tests)     msg="test: align tests with testing standards"; paths=(. ":(exclude)agent-os/reviews") ;;
+  fixes)     msg="fix: apply review findings"; paths=(. ":(exclude)agent-os/reviews") ;;
+  fold)
+    msg="chore: fold standards-violations ledgers for $branch"
+    ptr=$(git rev-parse --git-path review-all-state)
+    if [ -s "$ptr" ]; then STATE_DIR=$(head -n 1 "$ptr"); else STATE_DIR=$(git rev-parse --git-path review-all); fi
+    [ -f "$STATE_DIR/fold-paths" ] ||
+      { echo "commit-phase: no $STATE_DIR/fold-paths; run fold-ledgers first" >&2; exit 2; }
+    # A path is committed when it exists (the ledger) or is in HEAD (a deleted run file that was
+    # committed). A deleted run file that was only ever staged is unstaged: nothing to record.
+    # An untracked path the project gitignores is left alone: `git add` would refuse it.
+    paths=() unstage=()
+    while IFS= read -r p; do
+      [ -n "$p" ] || continue
+      ! git check-ignore -q -- "$p" || continue
+      if [ -e "$p" ] || [ -n "$(git ls-tree --name-only HEAD -- "$p")" ]; then paths+=("$p")
+      elif [ -n "$(git ls-files -- "$p")" ]; then unstage+=("$p")
+      fi
+    done < "$STATE_DIR/fold-paths"
+    [ "${#unstage[@]}" -eq 0 ] || git rm -q --cached -- "${unstage[@]}"
+    [ "${#paths[@]}" -gt 0 ] || finish none ;;
+esac
+
+if [ "$phase" = fold ]; then
+  git add -A -- "${paths[@]}"
+else
+  # Stage everything, then take the report back out: `git add` with an exclude pathspec exits 1
+  # once agent-os/reviews/ is gitignored, although it staged the rest.
+  git add -A -- .
+  git reset -q -- agent-os/reviews
+fi
+if git diff --cached --quiet -- "${paths[@]}"; then
+  finish none
+fi
+if [ -n "$trailers" ]; then
+  set -- -m "$msg" -m "${trailers%
+}"
+else
+  set -- -m "$msg"
+fi
+if ! out=$(git commit -q "$@" -- "${paths[@]}" 2>&1); then
+  printf '%s\n' "$out" >&2
+  git reset -q -- "${paths[@]}" >/dev/null 2>&1 || true
+  echo "COMMIT=failed"
+  echo "HEAD_SHA=$(git rev-parse --short HEAD)"
+  exit 1
+fi
+finish "$(git log -1 --format='%h %s')"

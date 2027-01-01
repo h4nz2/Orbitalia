@@ -1,0 +1,176 @@
+#!/usr/bin/env bash
+#
+# check-lines: check that cited path:line locations exist in the working tree.
+#
+# Usage: check-lines [--since <commit>] [file ...]   one location per line; stdin when no file is given
+#
+# A location is <path>:<N>, <path>:<N>-<M>, <path>:<N>–<M> or <path>:<N>,<M>,…; backticks and a
+# leading "- " are ignored, and a bare ":<N>" reuses the previous path. Paths are relative to the
+# repository root and may contain spaces. A location is ok when the file exists and every cited
+# line lies between 1 and the file's line count; a last line without a newline counts.
+# A location may end in " · quote: <code>": it is then ok only when one line within 2 of the cited
+# lines contains the quote, comparing with backticks dropped and whitespace runs collapsed.
+#
+# With --since <commit>, each location is a line of that commit and is carried to the working
+# tree before it is checked: lines added or removed above it since then shift it, and a rename of
+# its file moves it. A carried location prints "ok <loc> · now <path>:<lines>" when it moved, and
+# "stale <loc> · rewritten since <commit> · now near <path>:<line>" when a cited line itself was
+# changed or removed, or lines were inserted inside a cited range. A file removed since <commit>
+# is "stale <loc> · no such file".
+#
+# Prints one line per location, without its quote: "ok <loc>" or "stale <loc> · <reason>".
+# Exit: 0, stale locations included (they are a result, not an error) · 2 usage error.
+
+set -euo pipefail
+export LC_ALL=C
+
+since=""
+case "${1:-}" in
+  -h|--help) awk 'NR <= 2 { next } /^#/ { sub(/^# ?/, ""); print; next } { exit }' "$0"; exit 0 ;;
+  --since) [ "$#" -ge 2 ] && [ -n "$2" ] || { echo "check-lines: --since needs a commit" >&2; exit 2; }
+           since=$2; shift 2 ;;
+esac
+
+orig=$PWD
+cd "$(git rev-parse --show-toplevel)"
+top=$PWD
+[ -z "$since" ] || git rev-parse -q --verify "$since^{commit}" >/dev/null ||
+  { echo "check-lines: unknown commit $since" >&2; exit 2; }
+
+prev_path=""
+cached_path=""
+cached_count=0
+
+line_count() { # like an editor: a final line without "\n" still counts
+  if [ "$1" != "$cached_path" ]; then
+    cached_path=$1
+    cached_count=$(awk 'END { print NR }' "$1")
+  fi
+}
+
+quote_near() { # $1 path, $2 first line, $3 last line: is $Q on a line within 2 of them?
+  awk -v s=$(($2 - 2)) -v e=$(($3 + 2)) '
+    function norm(x) { gsub(/`/, "", x); gsub(/[[:space:]]+/, " ", x); sub(/^ /, "", x); sub(/ $/, "", x); return x }
+    BEGIN { q = norm(ENVIRON["Q"]); if (q == "") exit }
+    NR > e { exit }
+    NR >= s && index(norm($0), q) { found = 1; exit }
+    END { exit (q == "" || found) ? 0 : 1 }' "$1"
+}
+
+renamed_to() { # $1 a path of $since that the working tree no longer has: prints its new path, if it was renamed
+  local status old new
+  git diff -M --name-status -z --no-ext-diff "$since" -- . |
+    while IFS= read -r -d '' status; do
+      case "$status" in
+        R*) IFS= read -r -d '' old; IFS= read -r -d '' new
+            [ "$old" != "$1" ] || printf '%s\n' "$new" ;;
+        C*) IFS= read -r -d '' old; IFS= read -r -d '' new ;;
+        *)  IFS= read -r -d '' old ;;
+      esac
+    done
+}
+
+# $1 path at $since, $2 path now, $3 and $4 the first and last cited line at $since. Prints where
+# they are now, "N" or "N-M"; or "x <line>" when a cited line was rewritten or removed, or lines
+# were inserted between them. awk reads the whole diff: an early exit would kill git with SIGPIPE
+# on a large one, and pipefail would end the script.
+carry() {
+  git diff -M -U0 --no-ext-diff --no-color "$since" -- ":(literal)$1" ":(literal)$2" |
+    awk -v lo="$3" -v hi="$4" '
+      /^@@ / && !hit {
+        k = split(substr($2, 2), o, ","); a = o[1] + 0; b = (k > 1) ? o[2] + 0 : 1   # old start, count
+        k = split(substr($3, 2), w, ","); c = w[1] + 0; d = (k > 1) ? w[2] + 0 : 1   # new start, count
+        if (b == 0) {                                  # lines inserted after old line a
+          if (a < lo) off += d
+          else if (a < hi) { hit = 1; near = c }
+          next
+        }
+        if (a + b - 1 < lo) { off += d - b; next }     # a change wholly above the cited lines
+        if (a <= hi) { hit = 1; near = c }
+      }
+      END { if (hit) print "x " near; else if (lo == hi) print lo + off; else print (lo + off) "-" (hi + off) }'
+}
+
+check() { # $1 = one raw location, optionally followed by " · quote: <code>"
+  local loc=$1 path spec n max min nums quote="" from to out rest part lo hi m near now=""
+  case "$loc" in *" · quote: "*) quote=${loc#* · quote: }; loc=${loc%% · quote: *} ;; esac
+  loc=${loc#"${loc%%[![:space:]]*}"}
+  loc=${loc%"${loc##*[![:space:]]}"}
+  loc=${loc#- }
+  loc=${loc//\`/}
+  [ -n "$loc" ] || return 0
+
+  case "$loc" in
+    *:[0-9]*) path=${loc%:*}; spec=${loc##*:} ;;
+    *) echo "stale $loc · not a path:line"; return 0 ;;
+  esac
+  [ -n "$path" ] || path=$prev_path
+  spec=${spec//–/-}
+  case "$spec" in
+    *[!0-9,-]*|''|[,-]*|*[,-]) echo "stale $loc · not a path:line"; return 0 ;;
+  esac
+  prev_path=$path
+  case "$path" in "$top"/*) path=${path#"$top"/} ;; esac
+
+  from=$path
+  if [ -n "$since" ] && [ ! -e "$path" ]; then   # follow a rename since $since
+    to=$(renamed_to "$path")
+    [ -z "$to" ] || path=$to
+  fi
+  if [ ! -e "$path" ]; then echo "stale $loc · no such file"; return 0; fi
+  if [ ! -f "$path" ]; then echo "stale $loc · not a regular file"; return 0; fi
+
+  nums=${spec//[,-]/ }
+  for n in $nums; do
+    if [ "${#n}" -gt 9 ]; then echo "stale $loc · line $n out of range"; return 0; fi
+    if [ "$((10#$n))" -lt 1 ]; then echo "stale $loc · line 0"; return 0; fi
+  done
+  if [ -n "$since" ]; then   # carry every cited line from $since to the working tree
+    out="" rest=$spec
+    while [ -n "$rest" ]; do   # one comma-separated part at a time: "N" or "N-M"
+      part=${rest%%,*}; rest=${rest#"$part"}; rest=${rest#,}
+      lo=${part%%-*}; hi=${part##*-}
+      if [ -z "$lo" ] || [ -z "$hi" ]; then echo "stale $loc · not a path:line"; return 0; fi
+      m=$(carry "$from" "$path" "$((10#$lo))" "$((10#$hi))")
+      case "$m" in
+        "x "*)
+          near=${m#x }; line_count "$path"
+          [ "$near" -ge 1 ] || near=1
+          [ "$near" -le "$cached_count" ] || near=$cached_count
+          if [ "$cached_count" -lt 1 ]; then echo "stale $loc · rewritten since $since · the file is empty now"
+          else echo "stale $loc · rewritten since $since · now near $path:$near"; fi
+          return 0 ;;
+      esac
+      out=$out${out:+,}$m
+    done
+    if [ "$out" != "$spec" ] || [ "$from" != "$path" ]; then now=" · now $path:$out"; fi
+    spec=$out
+    nums=${spec//[,-]/ }
+  fi
+  max=0 min=999999999
+  for n in $nums; do
+    n=$((10#$n))
+    [ "$n" -le "$max" ] || max=$n
+    [ "$n" -ge "$min" ] || min=$n
+  done
+  line_count "$path"
+  if [ "$max" -gt "$cached_count" ]; then
+    echo "stale $loc · line $max > $cached_count lines"; return 0
+  fi
+  if [ -n "$quote" ] && ! Q=$quote quote_near "$path" "$min" "$max"; then
+    echo "stale $loc · quote not within 2 lines"; return 0
+  fi
+  echo "ok $loc$now"
+}
+
+[ "$#" -gt 0 ] || set -- -
+for src in "$@"; do
+  if [ "$src" = - ]; then
+    while IFS= read -r l || [ -n "$l" ]; do check "$l"; done
+  else
+    case "$src" in /*) ;; *) src=$orig/$src ;; esac
+    [ -f "$src" ] || { echo "check-lines: no such input file: $src" >&2; exit 2; }
+    while IFS= read -r l || [ -n "$l" ]; do check "$l"; done < "$src"
+  fi
+done
+exit 0

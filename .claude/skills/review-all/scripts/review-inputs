@@ -1,0 +1,196 @@
+#!/usr/bin/env bash
+#
+# review-inputs: write the reviewers' inputs file, <STATE_DIR>/inputs.md, from preflight's env and
+# the ticket agent's return.
+#
+# Usage: review-inputs <<'END_OF_TICKET'      the ticket agent's return, verbatim
+#        <return>
+#        END_OF_TICKET
+#        review-inputs </dev/null            no ticket
+#
+# inputs.md lists: the base, the merge base and HEAD; the fix commits since the merge base (subject
+# "style: fix coding-standards violations", "test: align tests with testing standards" or
+# "fix: apply review findings", also behind a prefix a commit-msg hook added), or none; the test
+# paths as claims, or none; the ticket return verbatim, or "no ticket" (also for an "error: …"
+# return); every file changed between the merge base and the working tree, rename-aware
+# ("<old> → <new>", "deleted: <path>"); the untracked files; the previous review, when the report
+# file from preflight exists and names a commit that still exists: its HEAD and one
+# "<id> · <kind> · <title> · <path:line> · via <lanes>" line per finding; and the "- " entries of
+# agent-os/review-suppressions.md. agent-os/reviews/, agent-os/standards-violations/ and
+# agent-os/review-suppressions.md are left out of the files.
+#
+# Rounds. Each call reviews one HEAD: <STATE_DIR>/rounds holds the HEAD of every round, in order,
+# and a second call at the same HEAD repeats its round. From round 2 on, after a
+# `commit-phase fixes` commit, inputs.md covers only that change: the files and lines are those
+# changed since the HEAD the round before reviewed, the ticket reads "no ticket" (coverage stands
+# from round 1) and there are no claims and no previous review.
+#
+# Prints INPUTS=<STATE_DIR>/inputs.md, ROUND=<1…>, FIXES_LEFT=<fix rounds still allowed after this
+# review: 3 reviews at most, 0 under --review-only and on a tree with uncommitted changes, which a
+# fix commit would sweep up>, PREV_SHA=<the HEAD the round before reviewed, or none>,
+# FILE_COUNT=<files to review + untracked files>, LINE_COUNT=<lines added and deleted, untracked
+# files counted whole> and PREV_FINDINGS=<findings of the previous review, or none when there is
+# no previous review>.
+# Exit: 0 written · 2 usage error, or no env from preflight.
+
+set -euo pipefail
+export LC_ALL=C
+
+usage() { awk 'NR <= 2 { next } /^#/ { sub(/^# ?/, ""); print; next } { exit }' "$0"; }
+case "${1:-}" in
+  "") ;;
+  -h|--help) usage; exit 0 ;;
+  *) usage >&2; exit 2 ;;
+esac
+
+cd "$(git rev-parse --show-toplevel)"
+ptr=$(git rev-parse --git-path review-all-state)
+if [ -s "$ptr" ]; then STATE_DIR=$(head -n 1 "$ptr"); else STATE_DIR=$(git rev-parse --git-path review-all); fi
+[ -f "$STATE_DIR/env" ] || { echo "review-inputs: no env in $STATE_DIR; run preflight first" >&2; exit 2; }
+env_get() { sed -n "s/^$1=//p" "$STATE_DIR/env" | head -n 1; }
+MERGE_BASE=$(env_get MERGE_BASE)
+BASE_REF=$(env_get BASE_REF)
+SPECS=$(env_get SPECS)
+REPORT=$(env_get REPORT)
+REVIEW_ONLY=$(env_get REVIEW_ONLY)
+[ -n "$MERGE_BASE" ] || { echo "review-inputs: no MERGE_BASE in $STATE_DIR/env; run preflight first" >&2; exit 2; }
+
+# One round per reviewed HEAD. `since` is what this round diffs against: the merge base in round 1,
+# then the HEAD the round before reviewed, so a later round sees only what the fixes changed.
+MAX_REVIEWS=3
+head_full=$(git rev-parse HEAD)
+round=1 prev_round="" since=$MERGE_BASE
+if [ -s "$STATE_DIR/rounds" ]; then
+  round=$(grep -c . "$STATE_DIR/rounds")
+  if [ "$(tail -n 1 "$STATE_DIR/rounds")" != "$head_full" ]; then
+    round=$((round + 1))
+    echo "$head_full" >> "$STATE_DIR/rounds"
+  fi
+  [ "$round" -lt 2 ] || prev_round=$(sed -n "$((round - 1))p" "$STATE_DIR/rounds")
+else
+  echo "$head_full" > "$STATE_DIR/rounds"
+fi
+[ -z "$prev_round" ] || since=$(git rev-parse --short "$prev_round")
+fixes_left=$((MAX_REVIEWS - round))
+[ "$fixes_left" -ge 0 ] || fixes_left=0
+[ "$REVIEW_ONLY" != 1 ] || fixes_left=0
+# A fix round commits everything in the tree, so it needs a clean one: a failed phase leaves its
+# edits uncommitted, and they must not ride along in a fix commit.
+[ -z "$(git status --porcelain --untracked-files=all -- . ':(exclude)agent-os/reviews')" ] || fixes_left=0
+
+ticket=""
+[ -t 0 ] || ticket=$(cat)
+case "$ticket" in *[![:space:]]*) ;; *) ticket="no ticket" ;; esac
+case "$ticket" in error:*) ticket="no ticket" ;; esac   # a failed fetch is reported as F<n>, not here
+claims=${SPECS:-none}
+if [ "$round" -gt 1 ]; then ticket="no ticket"; claims=none; fi
+
+STD_SUBJECT="style: fix coding-standards violations"
+TST_SUBJECT="test: align tests with testing standards"
+FIX_SUBJECT="fix: apply review findings"
+fixes=$(git log --reverse --format='%h%x09%s' -F --grep="$STD_SUBJECT" --grep="$TST_SUBJECT" \
+          --grep="$FIX_SUBJECT" "$MERGE_BASE..HEAD" |
+        awk -F '\t' -v s="$STD_SUBJECT" -v t="$TST_SUBJECT" -v f="$FIX_SUBJECT" '
+          function ends(x, y) { return length(x) >= length(y) && substr(x, length(x) - length(y) + 1) == y }
+          ends($2, s) || ends($2, t) || ends($2, f) { out = out (out == "" ? "" : " · ") $1 " " $2 }
+          END { print (out == "" ? "none" : out) }')
+
+SUPPRESSIONS=agent-os/review-suppressions.md
+X1=":(exclude)agent-os/reviews"
+X2=":(exclude)agent-os/standards-violations"
+X3=":(exclude)$SUPPRESSIONS"
+work=$(mktemp -d "${TMPDIR:-/tmp}/review-inputs.XXXXXX")
+trap 'rm -rf "$work"' EXIT
+
+git diff --name-status -z -M --no-ext-diff "$since" -- . "$X1" "$X2" "$X3" |
+  while IFS= read -r -d '' status; do
+    case "$status" in
+      R*) IFS= read -r -d '' old; IFS= read -r -d '' new
+          printf '%s → %s  (renamed: diff both paths)\n' "$old" "$new" ;;
+      C*) IFS= read -r -d '' old; IFS= read -r -d '' new; printf '%s\n' "$new" ;;
+      D)  IFS= read -r -d '' path; printf 'deleted: %s\n' "$path" ;;
+      *)  IFS= read -r -d '' path; printf '%s\n' "$path" ;;
+    esac
+  done > "$work/files"
+git ls-files -z --others --exclude-standard -- . "$X1" "$X2" "$X3" | tr '\0' '\n' > "$work/untracked"
+
+n_files=$(grep -c . "$work/files" || true)
+n_untracked=$(grep -c . "$work/untracked" || true)
+n_lines=$(git diff --numstat -M --no-ext-diff "$since" -- . "$X1" "$X2" "$X3" |
+          awk '$1 != "-" { n += $1 + $2 } END { print n + 0 }')
+if [ "$n_untracked" -gt 0 ]; then
+  n_lines=$((n_lines + $( { tr '\n' '\0' < "$work/untracked" | xargs -0 cat -- 2>/dev/null || true; } | wc -l)))
+fi
+[ "$n_files" -gt 0 ] || echo none > "$work/files"
+[ "$n_untracked" -gt 0 ] || echo none > "$work/untracked"
+
+# The previous review: the report this run will replace, if the commit it reviewed still exists.
+# Round 1 only: a later round converges with its own run, which the orchestrator carries.
+prev_sha="" n_prev=none
+if [ "$round" -eq 1 ] && [ -n "$REPORT" ] && [ -f "$REPORT" ]; then
+  prev_sha=$(sed -n 's/^`[^`]*` at `\([0-9a-f]\{4,40\}\)` against .*/\1/p' "$REPORT" | head -n 1)
+  if [ -n "$prev_sha" ] && git cat-file -e "$prev_sha^{commit}" 2>/dev/null; then
+    awk '
+      function flush() { if (h != "") print h " · " loc " · via " via; h = "" }
+      /^## / { flush(); inf = ($0 == "## Findings"); next }
+      !inf { next }
+      /^\*\*[CHML][0-9]+ · / { flush(); h = $0; gsub(/^\*\*|\*\*$/, "", h); loc = ""; via = ""; next }
+      h != "" && loc == "" && /^`/ { loc = $0; sub(/^`/, "", loc); sub(/`.*/, "", loc); next }
+      h != "" && /^Source: via / { via = $0; sub(/^Source: via /, "", via); sub(/ · .*/, "", via) }
+      END { flush() }' "$REPORT" > "$work/prev"
+    n_prev=$(grep -c . "$work/prev" || true)
+    [ "$n_prev" -gt 0 ] || echo "no findings" > "$work/prev"
+  else
+    prev_sha=""
+  fi
+fi
+
+if [ -f "$SUPPRESSIONS" ]; then grep '^- ' "$SUPPRESSIONS" > "$work/suppressions" || true; fi
+[ -s "$work/suppressions" ] || echo none > "$work/suppressions"
+
+
+{
+  echo "# /review-all inputs"
+  echo
+  echo "- Base: $BASE_REF · merge base: $MERGE_BASE · HEAD: $(git rev-parse --short HEAD)"
+  if [ "$round" -gt 1 ]; then
+    echo "- Round $round of this run: review only what its own fixes changed since $since, the commit the round before reviewed. The earlier rounds reviewed the rest."
+  fi
+  echo "- Fix commits (tag a finding on a line they wrote; check with \`git blame -L <n>,<n> -- <path>\`): $fixes"
+  echo "- Claims to verify, without T<n> bookkeeping: $claims"
+  echo
+  if [ "$round" -gt 1 ]; then
+    echo "## Ticket — coverage stands from round 1: return \`no ticket\`"
+  else
+    echo "## Ticket"
+  fi
+  echo
+  printf '%s\n' "$ticket"
+  echo
+  echo "## Files to review — \`git diff $since -- <path>\` (working tree)"
+  echo
+  cat "$work/files"
+  echo
+  echo "## Untracked files — no diff, read in full"
+  echo
+  cat "$work/untracked"
+  if [ -n "$prev_sha" ]; then
+    echo
+    echo "## Previous review — at $prev_sha; a new low finding only on lines changed since: \`git diff $prev_sha -- <path>\`"
+    echo
+    cat "$work/prev"
+  fi
+  echo
+  echo "## Suppressions — never report a medium or low finding these cover"
+  echo
+  cat "$work/suppressions"
+} > "$work/inputs.md"
+mv "$work/inputs.md" "$STATE_DIR/inputs.md"
+
+echo "INPUTS=$STATE_DIR/inputs.md"
+echo "ROUND=$round"
+echo "FIXES_LEFT=$fixes_left"
+if [ -n "$prev_round" ]; then echo "PREV_SHA=$since"; else echo "PREV_SHA=none"; fi
+echo "FILE_COUNT=$((n_files + n_untracked))"
+echo "LINE_COUNT=$n_lines"
+echo "PREV_FINDINGS=$n_prev"
