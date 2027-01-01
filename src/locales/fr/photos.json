@@ -1,0 +1,88 @@
+{
+	"photos": {
+		"mars-hubble": {
+			"title": "Mars au télescope",
+			"caption": {
+				"simple": "Voici Mars, vue par un télescope qui vole très haut au-dessus de la Terre. Les parties blanches et bleu pâle sont des nuages et du givre. Les parties orange sont des terres sèches et poussiéreuses.",
+				"standard": "Mars vue par le télescope spatial Hubble, à environ 80 millions de kilomètres. Des nuages et du givre brillent en blanc et bleu pâle sur les bords, et les terres orange du centre sont peut-être parmi les plus anciennes de la planète."
+			},
+			"alt": "Le disque rond et entier de Mars sur fond noir : des terres orange au centre, des taches brun foncé en dessous et des nuages blancs et bleu pâle sur le pourtour."
+		},
+		"mars-valles-marineris": {
+			"title": "Le grand canyon de Mars",
+			"caption": {
+				"simple": "La longue balafre au milieu est un canyon géant, une vallée très profonde. Il est plus long que beaucoup de pays. Les trois taches sombres à gauche sont des volcans. On a assemblé beaucoup de petites images pour faire cette grande image, et on a rendu les couleurs plus fortes.",
+				"standard": "La longue balafre au milieu est Valles Marineris, un réseau de canyons de plus de 3000 km de long. Les trois taches sombres à gauche sont des volcans. C’est une mosaïque de 102 images, aux couleurs renforcées."
+			},
+			"alt": "Une face de Mars aux bords dentelés là où les images s’arrêtent : des terres brunes et orange, un long canyon sombre au milieu et trois taches rondes et sombres à gauche."
+		},
+		"mars-olympus-mons": {
+			"title": "Olympus Mons vu d’en haut",
+			"caption": {
+				"simple": "Voici le plus grand volcan que l’on connaisse, vu de très haut. Il est aussi large qu’un pays entier. Le petit trou au milieu est le sommet du volcan, et de hautes falaises entourent son pied.",
+				"standard": "Olympus Mons est le plus grand volcan connu du système solaire, avec plus de 600 km de large. Son sommet s’est effondré en un grand creux, et les falaises à son pied atteignent 6 km de haut. C’est une mosaïque de plusieurs images."
+			},
+			"alt": "Un immense volcan rond vu à la verticale, sombre et strié, avec un creux au centre et un anneau clair de falaises, sur une plaine lisse et rosée."
+		},
+		"mars-blue-sunset": {
+			"title": "Un coucher de soleil bleu sur Mars",
+			"caption": "Sur Mars, le ciel autour du Soleil couchant est bleu. La fine poussière de l’air laisse mieux passer la lumière bleue que la rouge et la jaune.",
+			"alt": "Un petit Soleil blanc juste au-dessus de collines sombres, entouré d’une lueur bleu pâle dans un ciel gris."
+		},
+		"mars-earth-evening-star": {
+			"title": "La Terre dans le ciel du soir de Mars",
+			"caption": {
+				"simple": "Le tout petit point dans le ciel, c’est la Terre, notre maison. Voilà à quoi elle ressemble depuis Mars après le coucher du Soleil : une étoile du soir qui brille.",
+				"standard": "Environ 80 minutes après le coucher du Soleil, la Terre est le point le plus brillant du ciel de Mars. La Lune se trouve juste en dessous, bien plus pâle."
+			},
+			"alt": "Un ciel du soir gris foncé au-dessus d’une ligne noire de collines, avec un seul minuscule point de lumière : la Terre."
+		},
+		"mars-curiosity-selfie": {
+			"title": "L’autoportrait d’un rover",
+			"caption": {
+				"simple": "Le rover Curiosity s’est pris lui-même en photo. Une caméra au bout de son long bras a pris beaucoup de petites images, et des gens sur la Terre les ont assemblées. Le rocher derrière le rover est haut comme une maison.",
+				"standard": "Le rover Curiosity devant le Mont Mercou, un rocher d’environ 6 mètres de haut. La caméra au bout de son bras robotique a pris 60 images, et 11 autres de la caméra de son mât complètent cette mosaïque."
+			},
+			"alt": "Un rover à six roues couvert de poussière sur une roche claire et fissurée, avec des rides de sable, une petite falaise et des collines derrière lui sous un ciel ocre."
+		},
+		"mars-phobos-crossing-the-sun": {
+			"title": "Phobos passe devant le Soleil",
+			"caption": {
+				"simple": "La forme sombre est Phobos, une petite lune de Mars. Elle passe devant le Soleil. Phobos est trop petite pour cacher tout le Soleil, alors il ne fait jamais nuit.",
+				"standard": "Phobos, la plus grande des deux lunes de Mars, passe devant le Soleil. Trop petite et trop bosselée pour le cacher, elle a disparu en moins d’une minute."
+			},
+			"alt": "Le Soleil comme un disque orange sur fond noir, avec la silhouette sombre et bosselée d’une lune qui en cache une partie."
+		},
+		"mars-frost": {
+			"title": "Du givre sur le sol de Mars",
+			"caption": {
+				"simple": "Les parties blanches sur le sol sont du givre, comme par un froid matin d’hiver. Il est si fin que tu ne pourrais pas faire un bonhomme de neige. En bas, on voit un morceau de l’atterrisseur qui a pris la photo.",
+				"standard": "Une très fine couche de glace d’eau recouvre les roches et le sol autour de l’atterrisseur Viking 2, dans la plaine Utopia Planitia. Elle est restée environ 100 jours."
+			},
+			"alt": "Une plaine plate et rougeâtre pleine de pierres, avec un fin givre blanc entre elles, sous un ciel orange pâle ; un morceau de l’atterrisseur est visible en bas."
+		},
+		"mars-gusev-sunset": {
+			"title": "Coucher de soleil sur le cratère Gusev",
+			"caption": {
+				"simple": "Le Soleil descend derrière le bord d’un immense cratère, un grand trou rond laissé par un choc. Mars est plus loin du Soleil que nous, alors le Soleil y paraît plus petit.",
+				"standard": "Le Soleil s’enfonce derrière le rebord du cratère Gusev, vu par le rover Spirit à son 489e jour martien. Mars est plus loin du Soleil que la Terre, le Soleil y paraît donc plus petit. C’est une mosaïque."
+			},
+			"alt": "Un minuscule Soleil blanc bas sur un horizon sombre, entouré d’une large lueur bleue qui se fond dans un ciel gris-brun."
+		}
+	},
+	"places": {
+		"gale-crater": "Cratère Gale",
+		"olympus-mons": "Olympus Mons",
+		"utopia-planitia": "Utopia Planitia",
+		"jezero-crater": "Cratère Jezero",
+		"gusev-crater": "Cratère Gusev"
+	},
+	"makers": {
+		"hubble": "Télescope spatial Hubble",
+		"viking1-orbiter": "Orbiteur Viking 1",
+		"curiosity": "Rover Curiosity",
+		"perseverance": "Rover Perseverance",
+		"viking2-lander": "Atterrisseur Viking 2",
+		"spirit": "Rover Spirit"
+	}
+}

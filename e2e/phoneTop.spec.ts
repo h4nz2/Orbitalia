@@ -8,7 +8,7 @@
  * controls and the next tap anywhere only brings them back. iPads keep the
  * corner, and a mouse never hides anything by clicking the sky.
  */
-import { expect, test, type Page } from "@playwright/test"
+import { expect, test, type Page } from "./support/test"
 
 import { pageInPlace } from "./support/hud"
 import { cameraAtRest, menuAtRest } from "./support/scene"

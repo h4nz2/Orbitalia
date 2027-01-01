@@ -4,7 +4,7 @@
  * the scene, a step for teachers and the help page, and every way out ends
  * in a calm view; it can be replayed from the Help menu and a link.
  */
-import { expect, test, type Page } from "@playwright/test"
+import { expect, test, type Page } from "./support/test"
 
 import { cameraAtRest } from "./support/scene"
 

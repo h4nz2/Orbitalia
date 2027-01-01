@@ -2,7 +2,7 @@
  * Feedback: from the Help menu to the inbox, with the view attached; no email
  * needed; and an honest way out (the address) when the form cannot send.
  */
-import { expect, test } from "@playwright/test"
+import { expect, test } from "./support/test"
 
 import { stubTurnstile, stubWorker } from "./support/feedback"
 

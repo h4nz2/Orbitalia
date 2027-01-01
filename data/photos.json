@@ -1,0 +1,694 @@
+{
+	"$comment": "Every real photograph the app shows (#77), loaded from NASA's and ESA's servers at runtime; none is stored here. Fields: src/data/photosSchema.ts. Rules, and how to add one: docs/ARCHITECTURE.md, \"Photographs\". The words are in src/locales/<locale>/photos.json. A subject is a body id or a craft id; the spacecraft Juno is \"craft:juno\", because \"juno\" is the asteroid. Order: by subject as in src/data/bodies.json, craft last; within a subject as shown, its portrait (the first \"of\") first. After editing: pnpm build:data.",
+	"asOf": "2027-01-01",
+	"photos": [
+		{
+			"id": "mars-hubble",
+			"subject": "mars",
+			"view": "of",
+			"kind": "photo",
+			"source": {
+				"library": "esa-hubble",
+				"id": "heic1609a",
+				"page": "https://esahubble.org/images/heic1609a/",
+				"sizes": {
+					"thumb": {
+						"url": "https://cdn.esahubble.org/archives/images/thumb700x/heic1609a.jpg",
+						"width": 700,
+						"height": 700,
+						"bytes": 39010
+					},
+					"view": {
+						"url": "https://cdn.esahubble.org/archives/images/screen/heic1609a.jpg",
+						"width": 1280,
+						"height": 1280,
+						"bytes": 78794
+					},
+					"full": {
+						"url": "https://cdn.esahubble.org/archives/images/large/heic1609a.jpg",
+						"width": 2000,
+						"height": 2000,
+						"bytes": 247361
+					}
+				}
+			},
+			"credit": "NASA, ESA, the Hubble Heritage Team (STScI/AURA), J. Bell (ASU), and M. Wolff (Space Science Institute)",
+			"short": "NASA, ESA, Hubble Heritage Team",
+			"licence": "CC BY 4.0",
+			"licenceUrl": "https://esahubble.org/copyright/",
+			"licenceLine": "NASA, ESA, the Hubble Heritage Team (STScI/AURA), J. Bell (ASU), and M. Wolff (Space Science Institute)",
+			"taken": {
+				"by": "hubble",
+				"date": "2016-05-12",
+				"precision": "day"
+			},
+			"fit": "whole",
+			"note": "The day and the features: NASA's caption of the same picture (GSFC_20171208_Archive_e000332). Taken from ESA/Hubble, whose page puts a licence (CC BY 4.0) on a credit that names people."
+		},
+		{
+			"id": "mars-valles-marineris",
+			"subject": "mars",
+			"view": "of",
+			"kind": "mosaic",
+			"source": {
+				"library": "nasa-images",
+				"id": "PIA00003",
+				"page": "https://images.nasa.gov/details/PIA00003",
+				"sizes": {
+					"thumb": {
+						"url": "https://images-assets.nasa.gov/image/PIA00003/PIA00003~thumb.jpg",
+						"width": 640,
+						"height": 604,
+						"bytes": 29562
+					},
+					"view": {
+						"url": "https://images-assets.nasa.gov/image/PIA00003/PIA00003~medium.jpg",
+						"width": 1280,
+						"height": 1208,
+						"bytes": 102410
+					},
+					"full": {
+						"url": "https://images-assets.nasa.gov/image/PIA00003/PIA00003~orig.jpg",
+						"width": 6736,
+						"height": 6359,
+						"bytes": 3037057
+					}
+				}
+			},
+			"credit": "NASA/JPL/USGS",
+			"short": "NASA/JPL/USGS",
+			"licence": "Public domain",
+			"licenceUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+			"licenceLine": "NASA/JPL/USGS",
+			"taken": {
+				"by": "viking1-orbiter",
+				"date": "1980",
+				"precision": "year"
+			},
+			"fit": "whole",
+			"note": "Caption: 102 Viking Orbiter images, acquired by Viking Orbiter 1 in 1980; colour variations enhanced by a factor of about two."
+		},
+		{
+			"id": "mars-olympus-mons",
+			"subject": "mars",
+			"view": "of",
+			"kind": "mosaic",
+			"source": {
+				"library": "nasa-images",
+				"id": "PIA00300",
+				"page": "https://images.nasa.gov/details/PIA00300",
+				"sizes": {
+					"thumb": {
+						"url": "https://images-assets.nasa.gov/image/PIA00300/PIA00300~thumb.jpg",
+						"width": 639,
+						"height": 591,
+						"bytes": 49030
+					},
+					"view": {
+						"url": "https://images-assets.nasa.gov/image/PIA00300/PIA00300~medium.jpg",
+						"width": 1279,
+						"height": 1183,
+						"bytes": 185887
+					},
+					"full": {
+						"url": "https://images-assets.nasa.gov/image/PIA00300/PIA00300~orig.jpg",
+						"width": 4511,
+						"height": 4172,
+						"bytes": 2083932
+					}
+				}
+			},
+			"credit": "NASA/JPL/USGS",
+			"short": "NASA/JPL/USGS",
+			"licence": "Public domain",
+			"licenceUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+			"licenceLine": "NASA/JPL/USGS",
+			"taken": {
+				"by": "viking1-orbiter"
+			},
+			"place": "olympus-mons",
+			"fit": "whole",
+			"note": "The caption gives no date, so none is recorded. (NASA dates the same mosaic in other colours, PIA02982, to 22 June 1978; NSSDC says that is the day of its colour only, laid over a mosaic of black and white frames.) The orbiter: PIA00300's page at pds-rings.seti.org."
+		},
+		{
+			"id": "mars-blue-sunset",
+			"subject": "mars",
+			"view": "from",
+			"kind": "photo",
+			"source": {
+				"library": "nasa-images",
+				"id": "PIA19400",
+				"page": "https://images.nasa.gov/details/PIA19400",
+				"sizes": {
+					"thumb": {
+						"url": "https://images-assets.nasa.gov/image/PIA19400/PIA19400~thumb.jpg",
+						"width": 640,
+						"height": 514,
+						"bytes": 11853
+					},
+					"view": {
+						"url": "https://images-assets.nasa.gov/image/PIA19400/PIA19400~orig.jpg",
+						"width": 1344,
+						"height": 1080,
+						"bytes": 52852
+					},
+					"full": {
+						"url": "https://images-assets.nasa.gov/image/PIA19400/PIA19400~orig.jpg",
+						"width": 1344,
+						"height": 1080,
+						"bytes": 52852
+					}
+				}
+			},
+			"credit": "NASA/JPL-Caltech/MSSS/Texas A&M Univ.",
+			"short": "NASA/JPL-Caltech/MSSS",
+			"licence": "Public domain",
+			"licenceUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+			"licenceLine": "NASA/JPL-Caltech/MSSS/Texas A&M Univ.",
+			"taken": {
+				"by": "curiosity",
+				"date": "2015-04-15",
+				"precision": "day"
+			},
+			"place": "gale-crater",
+			"fit": "crop",
+			"focus": {
+				"x": 34.6,
+				"y": 59
+			},
+			"note": "Caption, first sentence: sol 956, 15 April 2015, the left eye of Mastcam."
+		},
+		{
+			"id": "mars-earth-evening-star",
+			"subject": "mars",
+			"view": "from",
+			"kind": "photo",
+			"source": {
+				"library": "nasa-images",
+				"id": "PIA17936",
+				"page": "https://images.nasa.gov/details/PIA17936",
+				"sizes": {
+					"thumb": {
+						"url": "https://images-assets.nasa.gov/image/PIA17936/PIA17936~thumb.jpg",
+						"width": 640,
+						"height": 400,
+						"bytes": 8705
+					},
+					"view": {
+						"url": "https://images-assets.nasa.gov/image/PIA17936/PIA17936~medium.jpg",
+						"width": 1280,
+						"height": 800,
+						"bytes": 44412
+					},
+					"full": {
+						"url": "https://images-assets.nasa.gov/image/PIA17936/PIA17936~orig.jpg",
+						"width": 3200,
+						"height": 2000,
+						"bytes": 394957
+					}
+				}
+			},
+			"credit": "NASA/JPL-Caltech/MSSS/TAMU",
+			"short": "NASA/JPL-Caltech/MSSS/TAMU",
+			"licence": "Public domain",
+			"licenceUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+			"licenceLine": "NASA/JPL-Caltech/MSSS/TAMU",
+			"taken": {
+				"by": "curiosity",
+				"date": "2014-01-31",
+				"precision": "day"
+			},
+			"place": "gale-crater",
+			"fit": "crop",
+			"focus": {
+				"x": 33.5,
+				"y": 35.4
+			},
+			"marks": [
+				{
+					"key": "earth",
+					"body": "earth",
+					"x": 33.5,
+					"y": 35.4
+				}
+			],
+			"note": "The day: JPL's page of the picture (www.jpl.nasa.gov/images/pia17936-bright-evening-star-seen-from-mars-is-earth), about 80 minutes after sunset on sol 529. Earth is the brightest pixel of the sky; the Moon is the faint one just below it."
+		},
+		{
+			"id": "mars-curiosity-selfie",
+			"subject": "mars",
+			"view": "from",
+			"kind": "mosaic",
+			"source": {
+				"library": "nasa-images",
+				"id": "PIA24543",
+				"page": "https://images.nasa.gov/details/PIA24543",
+				"sizes": {
+					"thumb": {
+						"url": "https://images-assets.nasa.gov/image/PIA24543/PIA24543~thumb.jpg",
+						"width": 640,
+						"height": 422,
+						"bytes": 41028
+					},
+					"view": {
+						"url": "https://images-assets.nasa.gov/image/PIA24543/PIA24543~medium.jpg",
+						"width": 1280,
+						"height": 845,
+						"bytes": 151008
+					},
+					"full": {
+						"url": "https://images-assets.nasa.gov/image/PIA24543/PIA24543~orig.jpg",
+						"width": 2196,
+						"height": 1450,
+						"bytes": 2350678
+					}
+				}
+			},
+			"credit": "NASA/JPL-Caltech/MSSS",
+			"short": "NASA/JPL-Caltech/MSSS",
+			"licence": "Public domain",
+			"licenceUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+			"licenceLine": "NASA/JPL-Caltech/MSSS",
+			"taken": {
+				"by": "curiosity",
+				"date": "2021-03-26",
+				"precision": "day"
+			},
+			"place": "gale-crater",
+			"fit": "crop",
+			"focus": {
+				"x": 76,
+				"y": 50
+			},
+			"note": "Caption: 60 images by MAHLI on 26 March 2021, combined with 11 by Mastcam of 16 March 2021."
+		},
+		{
+			"id": "mars-phobos-crossing-the-sun",
+			"subject": "mars",
+			"view": "from",
+			"kind": "photo",
+			"source": {
+				"library": "nasa-images",
+				"id": "PIA25179",
+				"page": "https://images.nasa.gov/details/PIA25179",
+				"sizes": {
+					"thumb": {
+						"url": "https://images-assets.nasa.gov/image/PIA25179/PIA25179~thumb.jpg",
+						"width": 640,
+						"height": 640,
+						"bytes": 13393
+					},
+					"view": {
+						"url": "https://images-assets.nasa.gov/image/PIA25179/PIA25179~orig.jpg",
+						"width": 720,
+						"height": 720,
+						"bytes": 15733
+					},
+					"full": {
+						"url": "https://images-assets.nasa.gov/image/PIA25179/PIA25179~orig.jpg",
+						"width": 720,
+						"height": 720,
+						"bytes": 15733
+					}
+				}
+			},
+			"credit": "NASA/JPL-Caltech/ASU/MSSS/SSI",
+			"short": "NASA/JPL-Caltech/ASU/MSSS/SSI",
+			"licence": "Public domain",
+			"licenceUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+			"licenceLine": "NASA/JPL-Caltech/ASU/MSSS/SSI",
+			"taken": {
+				"by": "perseverance",
+				"date": "2022-04-02",
+				"precision": "day"
+			},
+			"place": "jezero-crater",
+			"fit": "whole",
+			"note": "A frame of the video. The day is not in the caption but in JPL's news release of 20 April 2022 (www.jpl.nasa.gov/news/nasas-perseverance-rover-captures-video-of-solar-eclipse-on-mars): 2 April, sol 397."
+		},
+		{
+			"id": "mars-frost",
+			"subject": "mars",
+			"view": "from",
+			"kind": "photo",
+			"source": {
+				"library": "nasa-images",
+				"id": "PIA00571",
+				"page": "https://images.nasa.gov/details/PIA00571",
+				"sizes": {
+					"thumb": {
+						"url": "https://images-assets.nasa.gov/image/PIA00571/PIA00571~thumb.jpg",
+						"width": 478,
+						"height": 512,
+						"bytes": 36441
+					},
+					"view": {
+						"url": "https://images-assets.nasa.gov/image/PIA00571/PIA00571~orig.jpg",
+						"width": 478,
+						"height": 512,
+						"bytes": 40906
+					},
+					"full": {
+						"url": "https://images-assets.nasa.gov/image/PIA00571/PIA00571~orig.jpg",
+						"width": 478,
+						"height": 512,
+						"bytes": 40906
+					}
+				}
+			},
+			"credit": "NASA/JPL",
+			"short": "NASA/JPL",
+			"licence": "Public domain",
+			"licenceUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+			"licenceLine": "NASA/JPL",
+			"taken": {
+				"by": "viking2-lander",
+				"date": "1979-05-18",
+				"precision": "day"
+			},
+			"place": "utopia-planitia",
+			"fit": "whole",
+			"note": "The day and the frost: the full caption at science.nasa.gov/photojournal/ice-on-mars-utopia-planitia-again (NASA's library has only the title)."
+		},
+		{
+			"id": "mars-gusev-sunset",
+			"subject": "mars",
+			"view": "from",
+			"kind": "mosaic",
+			"source": {
+				"library": "nasa-images",
+				"id": "PIA07997",
+				"page": "https://images.nasa.gov/details/PIA07997",
+				"sizes": {
+					"thumb": {
+						"url": "https://images-assets.nasa.gov/image/PIA07997/PIA07997~thumb.jpg",
+						"width": 640,
+						"height": 492,
+						"bytes": 11389
+					},
+					"view": {
+						"url": "https://images-assets.nasa.gov/image/PIA07997/PIA07997~medium.jpg",
+						"width": 1280,
+						"height": 985,
+						"bytes": 34767
+					},
+					"full": {
+						"url": "https://images-assets.nasa.gov/image/PIA07997/PIA07997~orig.jpg",
+						"width": 2486,
+						"height": 1914,
+						"bytes": 111133
+					}
+				}
+			},
+			"credit": "NASA/JPL/Texas A&M/Cornell",
+			"short": "NASA/JPL/Texas A&M/Cornell",
+			"licence": "Public domain",
+			"licenceUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+			"licenceLine": "NASA/JPL/Texas A&M/Cornell",
+			"taken": {
+				"by": "spirit",
+				"date": "2005-05-19",
+				"precision": "day"
+			},
+			"place": "gusev-crater",
+			"fit": "crop",
+			"focus": {
+				"x": 57.1,
+				"y": 82.9
+			},
+			"note": "Caption: Pancam mosaic, 19 May 2005, sol 489."
+		}
+	],
+	"places": [
+		{
+			"id": "gale-crater",
+			"subject": "mars",
+			"lat": -4.59,
+			"lonEast": 137.44,
+			"priority": 1,
+			"source": "https://mars.nasa.gov/mmgis-maps/MSL/Layers/json/MSL_waypoints.json"
+		},
+		{
+			"id": "olympus-mons",
+			"subject": "mars",
+			"lat": 18.65,
+			"lonEast": 226.2,
+			"priority": 2,
+			"source": "https://planetarynames.wr.usgs.gov/Feature/4453"
+		},
+		{
+			"id": "utopia-planitia",
+			"subject": "mars",
+			"lat": 47.64,
+			"lonEast": 134.29,
+			"priority": 3,
+			"source": "https://nssdc.gsfc.nasa.gov/planetary/viking.html"
+		},
+		{
+			"id": "jezero-crater",
+			"subject": "mars",
+			"lat": 18.44,
+			"lonEast": 77.45,
+			"priority": 4,
+			"source": "https://mars.nasa.gov/mmgis-maps/M20/Layers/json/M20_waypoints.json"
+		},
+		{
+			"id": "gusev-crater",
+			"subject": "mars",
+			"lat": -14.57,
+			"lonEast": 175.48,
+			"priority": 5,
+			"source": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2003-027A"
+		}
+	],
+	"none": [],
+	"pending": [
+		"sun",
+		"mercury",
+		"venus",
+		"earth",
+		"jupiter",
+		"saturn",
+		"uranus",
+		"neptune",
+		"moon",
+		"phobos",
+		"deimos",
+		"metis",
+		"adrastea",
+		"amalthea",
+		"thebe",
+		"io",
+		"europa",
+		"ganymede",
+		"callisto",
+		"themisto",
+		"leda",
+		"ersa",
+		"himalia",
+		"pandia",
+		"lysithea",
+		"elara",
+		"dia",
+		"carpo",
+		"euporie",
+		"s2011j1",
+		"s2003j18",
+		"s2010j2",
+		"thelxinoe",
+		"euanthe",
+		"helike",
+		"s2017j7",
+		"s2017j3",
+		"s2016j1",
+		"orthosie",
+		"praxidike",
+		"s2003j16",
+		"thyone",
+		"s2017j9",
+		"ananke",
+		"s2003j12",
+		"aitne",
+		"s2017j6",
+		"s2003j9",
+		"chaldene",
+		"s2003j19",
+		"philophrosyne",
+		"s2003j10",
+		"s2003j24",
+		"s2017j5",
+		"s2017j8",
+		"carme",
+		"s2003j4",
+		"s2017j2",
+		"pasithee",
+		"s2010j1",
+		"s2011j2",
+		"s2017j1",
+		"pasiphae",
+		"kallichore",
+		"s2003j23",
+		"sinope",
+		"megaclite",
+		"s2003j2",
+		"s2009s1",
+		"pan",
+		"daphnis",
+		"atlas",
+		"prometheus",
+		"pandora",
+		"epimetheus",
+		"janus",
+		"aegaeon",
+		"mimas",
+		"methone",
+		"anthe",
+		"pallene",
+		"enceladus",
+		"telesto",
+		"tethys",
+		"calypso",
+		"polydeuces",
+		"dione",
+		"helene",
+		"rhea",
+		"titan",
+		"hyperion",
+		"iapetus",
+		"kiviuq",
+		"ijiraq",
+		"phoebe",
+		"paaliaq",
+		"skathi",
+		"s2004s37",
+		"albiorix",
+		"s2007s2",
+		"bebhionn",
+		"erriapus",
+		"s2004s31",
+		"s2004s29",
+		"siarnaq",
+		"skoll",
+		"tarvos",
+		"tarqeq",
+		"greip",
+		"hyrrokkin",
+		"s2004s13",
+		"s2004s17",
+		"mundilfari",
+		"jarnsaxa",
+		"s2006s1",
+		"narvi",
+		"s2004s20",
+		"bergelmir",
+		"suttungr",
+		"s2004s12",
+		"s2004s27",
+		"s2004s7",
+		"hati",
+		"bestla",
+		"s2004s22",
+		"farbauti",
+		"s2004s30",
+		"thrymr",
+		"s2007s3",
+		"s2004s25",
+		"aegir",
+		"s2006s3",
+		"s2004s23",
+		"s2004s32",
+		"s2004s28",
+		"s2004s35",
+		"kari",
+		"fenrir",
+		"surtur",
+		"s2004s39",
+		"s2004s38",
+		"ymir",
+		"loge",
+		"s2004s24",
+		"s2004s36",
+		"s2004s33",
+		"s2004s21",
+		"s2004s34",
+		"fornjot",
+		"s2004s26",
+		"cordelia",
+		"ophelia",
+		"bianca",
+		"cressida",
+		"desdemona",
+		"juliet",
+		"portia",
+		"rosalind",
+		"cupid",
+		"belinda",
+		"perdita",
+		"puck",
+		"mab",
+		"miranda",
+		"ariel",
+		"umbriel",
+		"titania",
+		"oberon",
+		"francisco",
+		"caliban",
+		"stephano",
+		"trinculo",
+		"sycorax",
+		"margaret",
+		"prospero",
+		"setebos",
+		"ferdinand",
+		"naiad",
+		"thalassa",
+		"despina",
+		"galatea",
+		"larissa",
+		"hippocamp",
+		"proteus",
+		"triton",
+		"nereid",
+		"halimede",
+		"sao",
+		"laomedeia",
+		"psamathe",
+		"neso",
+		"ceres",
+		"pluto",
+		"haumea",
+		"makemake",
+		"eris",
+		"bennu",
+		"eros",
+		"vesta",
+		"juno",
+		"pallas",
+		"hygiea",
+		"arrokoth",
+		"encke",
+		"67p",
+		"halley",
+		"halebopp",
+		"neowise",
+		"charon",
+		"styx",
+		"nix",
+		"kerberos",
+		"hydra",
+		"namaka",
+		"hiiaka",
+		"s20151364721",
+		"dysnomia",
+		"voyager1",
+		"voyager2",
+		"pioneer10",
+		"pioneer11",
+		"newHorizons",
+		"cassini",
+		"parker",
+		"jwst",
+		"craft:juno",
+		"europaClipper"
+	]
+}

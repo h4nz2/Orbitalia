@@ -1349,6 +1349,10 @@
 			"title": "Cartes de surface",
 			"intro": "Les images enroulées autour des globes."
 		},
+		"photos": {
+			"title": "Photographies",
+			"intro": "De vraies images de mondes et de sondes spatiales. Elles arrivent directement des serveurs de la NASA et de l’ESA quand tu ouvres les photographies d’un monde. Orbitalia n’en conserve aucune."
+		},
 		"models": {
 			"title": "Modèles des sondes spatiales",
 			"intro": "Les modèles 3D des vraies sondes spatiales, réalisés par la NASA."
@@ -1396,6 +1400,11 @@
 		"gsap": "licence standard GSAP (gratuite)",
 		"ccBy": "CC BY 4.0 (Saturne : CC BY 3.0)",
 		"publicDomainPlain": "domaine public",
-		"noKnownRestrictions": "aucune restriction connue (à vérifier avant un usage commercial)"
+		"noKnownRestrictions": "aucune restriction connue (à vérifier avant un usage commercial)",
+		"cc0": "CC0 (aucun droit réservé)",
+		"ccBy3": "CC BY 3.0 (cite la source)",
+		"ccBy4": "CC BY 4.0 (cite la source)",
+		"ccBySaIgo3": "CC BY-SA 3.0 IGO (cite la source, partage à l’identique)",
+		"ccBySa4": "CC BY-SA 4.0 (cite la source, partage à l’identique)"
 	}
 }

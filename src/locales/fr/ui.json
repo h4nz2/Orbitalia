@@ -162,6 +162,15 @@
 			"moonDescription@advanced": "{name} orbite autour {parentId, select, sun {du Soleil} earth {de la Terre} moon {de la Lune} uranus {d’{parent}} io {d’{parent}} europa {d’{parent}} enceladus {d’{parent}} hyperion {d’{parent}} ariel {d’{parent}} umbriel {d’{parent}} oberon {d’{parent}} eris {d’{parent}} other {de {parent}}} à une distance moyenne de {distance}, avec une période de {period}. Son diamètre moyen est d’environ {diameter}."
 		}
 	},
+	"photos": {
+		"dot": {
+			"title": "{name}, un point de lumière",
+			"caption": "{name} n’est qu’un point de lumière sur cette image : sa taille est trop petite et la distance trop grande pour qu’on voie sa forme. Image prise par : {instrument}{year, select, none {} other {, {year}}}.",
+			"caption@simple": "{name} n’est qu’un point sur cette image. C’est si petit et si loin qu’on ne voit pas sa forme.",
+			"alt": "{name}, petit point de lumière. Image prise par : {instrument}{year, select, none {} other {, {year}}}.",
+			"alt@simple": "{name}, tout petit point de lumière."
+		}
+	},
 	"dictionary": {
 		"pick": "Afficher {name}",
 		"back": "Retour",
@@ -2054,7 +2063,8 @@
 		},
 		"credits": {
 			"title": "Crédits et sources",
-			"licence": "Licence : {licence}"
+			"licence": "Licence : {licence}",
+			"allPhotos": "Voir toutes les photographies"
 		},
 		"about": {
 			"title": "À propos d’Orbitalia",

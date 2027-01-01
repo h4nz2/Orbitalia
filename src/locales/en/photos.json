@@ -1,0 +1,88 @@
+{
+	"photos": {
+		"mars-hubble": {
+			"title": "Mars through a telescope",
+			"caption": {
+				"simple": "This is Mars, seen by a telescope that flies high above Earth. The white and pale blue parts are clouds and frost. The orange parts are dry, dusty land.",
+				"standard": "Mars as the Hubble Space Telescope saw it, about 80 million kilometres away. Clouds and frost shine white and pale blue at its edges, and the orange land in the middle may be some of the oldest on the planet."
+			},
+			"alt": "The whole round face of Mars on black: orange land in the middle, dark brown patches below it, and white and pale blue clouds around the edge."
+		},
+		"mars-valles-marineris": {
+			"title": "The great canyon of Mars",
+			"caption": {
+				"simple": "The long scar across the middle is a giant canyon, a very deep valley. It is longer than many countries. The three dark spots on the left are volcanoes. Many small pictures were put together to make this big one, and the colours were made stronger.",
+				"standard": "The long scar across the middle is Valles Marineris, a system of canyons more than 3,000 km long; the three dark spots on the left are volcanoes. This is a mosaic of 102 pictures, with the colours made stronger."
+			},
+			"alt": "One side of Mars with jagged edges where the pictures end: brown and orange land, a long dark canyon across the middle and three round dark spots on the left."
+		},
+		"mars-olympus-mons": {
+			"title": "Olympus Mons from above",
+			"caption": {
+				"simple": "This is the biggest volcano we know of, seen from high above. It is as wide as a whole country. The small hole in the middle is the top of the volcano, and tall cliffs run around its foot.",
+				"standard": "Olympus Mons is the largest known volcano in the Solar System, more than 600 km wide. Its top has sunk into a pit, and the cliffs around its foot are up to 6 km high. This is a mosaic of several pictures."
+			},
+			"alt": "A huge round volcano seen from straight above, dark and ribbed, with a pit at its centre and a bright ring of cliffs around it, on a smooth pink plain."
+		},
+		"mars-blue-sunset": {
+			"title": "A blue sunset on Mars",
+			"caption": "On Mars the sky around the setting Sun is blue. The fine dust in the air lets blue light through better than red and yellow light.",
+			"alt": "A small white Sun just above dark hills, with a pale blue glow around it in a grey sky."
+		},
+		"mars-earth-evening-star": {
+			"title": "Earth in the evening sky of Mars",
+			"caption": {
+				"simple": "The tiny dot in the sky is Earth, our home. This is what it looks like from Mars after sunset: a bright evening star.",
+				"standard": "About 80 minutes after sunset, Earth is the brightest point in the sky of Mars. The Moon is just below it, much fainter."
+			},
+			"alt": "A dark grey evening sky over a black line of hills, with one tiny point of light: Earth."
+		},
+		"mars-curiosity-selfie": {
+			"title": "A rover’s self-portrait",
+			"caption": {
+				"simple": "The Curiosity rover took this picture of itself. A camera on its long arm took many small pictures, and people on Earth put them together. The rock behind the rover is as tall as a house.",
+				"standard": "The Curiosity rover in front of Mont Mercou, a rock about 6 metres tall. The camera at the end of its robotic arm took 60 pictures, and 11 more from the camera on its mast complete this mosaic."
+			},
+			"alt": "A six-wheeled rover covered in dust stands on cracked, pale rock, with sand ripples, a small cliff and hills behind it under a tan sky."
+		},
+		"mars-phobos-crossing-the-sun": {
+			"title": "Phobos crosses the Sun",
+			"caption": {
+				"simple": "The dark shape is Phobos, a small moon of Mars. It is moving in front of the Sun. Phobos is too small to cover the whole Sun, so it never gets dark.",
+				"standard": "Phobos, the larger of the two moons of Mars, passes in front of the Sun. It is too small and too lumpy to cover it, and it is gone in less than a minute."
+			},
+			"alt": "The Sun as an orange disc on black, with the dark, lumpy shape of a moon covering part of it."
+		},
+		"mars-frost": {
+			"title": "Frost on the ground of Mars",
+			"caption": {
+				"simple": "The white parts on the ground are frost, like the frost on a cold winter morning. It is so thin that you could not build a snowman. Part of the lander that took the picture shows at the bottom.",
+				"standard": "A very thin layer of water ice lies on the rocks and the soil around the Viking 2 lander, on the plain Utopia Planitia. It stayed for about 100 days."
+			},
+			"alt": "A flat, reddish plain full of stones with thin white frost between them, under a pale orange sky; a piece of the lander is at the bottom."
+		},
+		"mars-gusev-sunset": {
+			"title": "Sunset over Gusev Crater",
+			"caption": {
+				"simple": "The Sun goes down behind the edge of a huge crater, a big round hole from a crash. Mars is farther from the Sun than we are, so the Sun looks smaller there.",
+				"standard": "The Sun sinks behind the rim of Gusev Crater, seen by the Spirit rover on its 489th Martian day. Mars is farther from the Sun than Earth is, so the Sun looks smaller there. This is a mosaic."
+			},
+			"alt": "A tiny white Sun low over a dark horizon, with a wide blue glow around it that fades into a brownish-grey sky."
+		}
+	},
+	"places": {
+		"gale-crater": "Gale Crater",
+		"olympus-mons": "Olympus Mons",
+		"utopia-planitia": "Utopia Planitia",
+		"jezero-crater": "Jezero Crater",
+		"gusev-crater": "Gusev Crater"
+	},
+	"makers": {
+		"hubble": "Hubble Space Telescope",
+		"viking1-orbiter": "Viking 1 orbiter",
+		"curiosity": "Curiosity rover",
+		"perseverance": "Perseverance rover",
+		"viking2-lander": "Viking 2 lander",
+		"spirit": "Spirit rover"
+	}
+}

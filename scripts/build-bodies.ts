@@ -6,14 +6,16 @@
  * curated data/featured-moons.json (#17), the moon surfaces data/moon-surfaces.json (#37) and
  * the Sun's and planets' textures data/planet-textures.json (both give src/data/credits.json, as
  * does data/spacecraft-models.json for the spacecraft's 3D models, #72, which also gives the app's
- * slim src/data/spacecraftModels.json), check texture and model paths against public/, validate
- * with the zod schema, write, print stats.
+ * slim src/data/spacecraftModels.json), and the photographs data/photos.json (#77, which give
+ * src/data/photos.json), check texture and model paths against public/, validate with the zod
+ * schema, write, print stats.
  * Warnings go to stderr, the summary to stdout. Exit code 1 on any data error.
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs"
 import { dirname, join, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
 
+import { PhotosFile } from "../src/data/photosSchema"
 import { BeltsFile, BodiesFile, CreditsFile } from "../src/data/schema"
 import { CraftModelsFile } from "../src/data/spacecraftModelsSchema"
 
@@ -30,11 +32,14 @@ const paths = {
 	builtSurfaces: join(root, "data", "moon-surfaces.built.json"),
 	planetTextures: join(root, "data", "planet-textures.json"),
 	spacecraftModels: join(root, "data", "spacecraft-models.json"),
+	spacecraft: join(root, "data", "spacecraft.json"),
+	photos: join(root, "data", "photos.json"),
 	publicDir: join(root, "public"),
 	out: join(root, "src", "data", "bodies.json"),
 	beltsOut: join(root, "src", "data", "belts.json"),
 	credits: join(root, "src", "data", "credits.json"),
 	craftModels: join(root, "src", "data", "spacecraftModels.json"),
+	photosOut: join(root, "src", "data", "photos.json"),
 }
 
 const out = (line: string): void => {
@@ -76,6 +81,10 @@ const main = (): number => {
 			: undefined,
 		planetTextures: readJson(paths.planetTextures),
 		spacecraftModels: readJson(paths.spacecraftModels),
+		photos: readJson(paths.photos),
+		craftIds: (
+			readJson(paths.spacecraft) as { craft: { id: string }[] }
+		).craft.map((craft) => craft.id),
 	})
 	for (const warning of result.warnings) err(`warning: ${warning}`)
 
@@ -112,6 +121,14 @@ const main = (): number => {
 		}
 		return 1
 	}
+	const photos = PhotosFile.safeParse(result.photos)
+	if (!photos.success) {
+		err("photos.json failed schema validation:")
+		for (const issue of photos.error.issues) {
+			err(`  ${issue.path.map(String).join(".")}: ${issue.message}`)
+		}
+		return 1
+	}
 
 	writeFileSync(paths.out, toJsonFile(result.bodies))
 	out(`wrote ${paths.out}`)
@@ -125,6 +142,10 @@ const main = (): number => {
 	writeFileSync(paths.craftModels, toJsonFile(craftModels.data))
 	out(
 		`wrote ${paths.craftModels} (${Object.keys(craftModels.data).length} craft)`,
+	)
+	writeFileSync(paths.photosOut, toJsonFile(photos.data))
+	out(
+		`wrote ${paths.photosOut} (${photos.data.photos.length} photographs, ${photos.data.places.length} places, ${photos.data.none.length} without one)`,
 	)
 	printStats(result.stats)
 	return 0

@@ -108,6 +108,17 @@
 		flex-wrap: wrap;
 		min-height: var(--touch-target);
 	}
+
+	a.licence {
+		display: flex;
+		align-items: center;
+		min-height: var(--touch-target);
+	}
+
+	/* not flex: that would take the summary's triangle away */
+	.creditFold > summary {
+		line-height: var(--touch-target);
+	}
 }
 
 .section {
@@ -323,6 +334,22 @@ a.creditName svg {
 
 .licence {
 	color: var(--mantine-color-gray-5);
+}
+
+a.licence {
+	align-self: flex-start;
+}
+
+/* the photographs (#77), when there are many: closed, but every row is in the page */
+.creditFold > summary {
+	cursor: pointer;
+	font-size: var(--mantine-font-size-sm);
+	font-weight: 600;
+	color: var(--mantine-color-orange-3);
+}
+
+.creditFold[open] > summary {
+	margin-bottom: 0.6rem;
 }
 
 .footer {

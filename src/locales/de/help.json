@@ -1349,6 +1349,10 @@
 			"title": "Oberflächenkarten",
 			"intro": "Die Bilder, die um die Globen gelegt sind."
 		},
+		"photos": {
+			"title": "Fotografien",
+			"intro": "Echte Bilder von Welten und Raumsonden. Sie kommen direkt von den Servern der NASA und der ESA, wenn du die Fotografien einer Welt öffnest. Orbitalia speichert keines davon."
+		},
 		"models": {
 			"title": "Modelle der Raumsonden",
 			"intro": "Die 3D-Modelle der echten Raumsonden, von der NASA."
@@ -1396,6 +1400,11 @@
 		"gsap": "GSAP-Standardlizenz (kostenlos)",
 		"ccBy": "CC BY 4.0 (Saturn: CC BY 3.0)",
 		"publicDomainPlain": "gemeinfrei",
-		"noKnownRestrictions": "keine bekannten Einschränkungen (vor kommerzieller Nutzung prüfen)"
+		"noKnownRestrictions": "keine bekannten Einschränkungen (vor kommerzieller Nutzung prüfen)",
+		"cc0": "CC0 (keine Rechte vorbehalten)",
+		"ccBy3": "CC BY 3.0 (Quelle nennen)",
+		"ccBy4": "CC BY 4.0 (Quelle nennen)",
+		"ccBySaIgo3": "CC BY-SA 3.0 IGO (Quelle nennen, unter gleichen Bedingungen weitergeben)",
+		"ccBySa4": "CC BY-SA 4.0 (Quelle nennen, unter gleichen Bedingungen weitergeben)"
 	}
 }

@@ -4,7 +4,7 @@
  */
 import { readFileSync } from "node:fs"
 
-import { expect, test, type Page } from "@playwright/test"
+import { expect, test, type Page } from "./support/test"
 
 import { cameraAtRest } from "./support/scene"
 import { openTool } from "./support/hud"

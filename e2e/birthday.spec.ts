@@ -5,7 +5,7 @@
  * on Mars as a trip, a picture saved on the device, and the birth date kept
  * out of the URL until it is forgotten.
  */
-import { expect, test, type Page } from "@playwright/test"
+import { expect, test, type Page } from "./support/test"
 
 import { openTool } from "./support/hud"
 

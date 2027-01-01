@@ -13,7 +13,7 @@
  * slides in as it opens, the canvas and the HUD together (see #61's
  * `onCanvas`).
  */
-import { expect, test, type Locator, type Page } from "@playwright/test"
+import { expect, test, type Locator, type Page } from "./support/test"
 
 import { stubSpeech } from "./support/speech"
 import { openLayers, openTool, unobstructed } from "./support/hud"

@@ -20,6 +20,7 @@ import type {
 	Rings,
 	Rotation,
 } from "../../src/data/schema"
+import type { PhotosFile } from "../../src/data/photosSchema"
 import type { CraftModelsFile } from "../../src/data/spacecraftModelsSchema"
 import type { Vec3 } from "../../src/sim/kepler"
 import { eclipticDirection } from "../../src/sim/rotation"
@@ -34,6 +35,7 @@ import { normalizeName } from "./names"
 import { parseMass, parseNumber } from "./numbers"
 import { creditsOf, resolveSurfaces, surfacePath } from "./surfaces"
 import { applyPlanetTextures } from "./planetTextures"
+import { buildPhotos } from "./photos"
 import { craftModelRanges, modelCredits } from "./spacecraftModels"
 import { densityKgPerM3, laplaceRadiusKm, periodDaysFromKepler } from "./orbit"
 import {
@@ -158,6 +160,13 @@ export interface BuildOptions {
 	 * (unit fixtures).
 	 */
 	spacecraftModels?: unknown
+	/**
+	 * parsed data/photos.json (#77): the photographs; the app's copy of them is `photos` of the
+	 * result. Absent: none (unit fixtures).
+	 */
+	photos?: unknown
+	/** the craft ids of data/spacecraft.json: a photograph may be of one of them */
+	craftIds?: readonly string[]
 }
 
 export interface BuildStats {
@@ -185,6 +194,8 @@ export interface BuildResult {
 	warnings: string[]
 	/** image sources and 3D models in use, with credit and licence (src/data/credits.json; #37, #72) */
 	credits: ImageCredit[]
+	/** src/data/photos.json (#77); absent without `photos` in the options */
+	photos?: PhotosFile
 	/**
 	 * which model each craft wears when (src/data/spacecraftModels.json, #72); absent without
 	 * `spacecraftModels` in the options
@@ -1077,6 +1088,22 @@ const withSpacecraftModels = (
 	}
 }
 
+/** The photographs (data/photos.json, #77), checked, as the app reads them. */
+const withPhotos = (
+	bodies: readonly Body[],
+	options: Pick<BuildOptions, "photos" | "craftIds">,
+): PhotosFile | undefined => {
+	if (options.photos === undefined) return undefined
+	try {
+		return buildPhotos(options.photos, {
+			bodyIds: bodies.map((body) => body.id),
+			craftIds: options.craftIds ?? [],
+		})
+	} catch (error) {
+		throw new BuildError(error instanceof Error ? error.message : String(error))
+	}
+}
+
 /** data/moon-surfaces.built.json: moon id -> the generated map's mean colour. */
 const BuiltSurfaces = z.record(
 	z.string(),
@@ -1213,6 +1240,7 @@ export const buildBodies = (
 
 	markFeatured(bodies, options.featuredMoons)
 	const models = withSpacecraftModels(options)
+	const photos = withPhotos(bodies, options)
 	const credits = [
 		...withPlanetTextures(bodies, options, applySurfaces(bodies, options)),
 		...models.credits,
@@ -1231,6 +1259,7 @@ export const buildBodies = (
 		warnings: ctx.warnings,
 		credits,
 		...(models.craft === undefined ? {} : { spacecraftModels: models.craft }),
+		...(photos === undefined ? {} : { photos }),
 	}
 }
 

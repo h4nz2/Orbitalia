@@ -1,0 +1,88 @@
+{
+	"photos": {
+		"mars-hubble": {
+			"title": "Der Mars durchs Teleskop",
+			"caption": {
+				"simple": "Das ist der Mars, gesehen von einem Teleskop, das hoch über der Erde fliegt. Die weißen und hellblauen Stellen sind Wolken und Reif. Die orangefarbenen Stellen sind trockenes, staubiges Land.",
+				"standard": "So sah das Hubble-Weltraumteleskop den Mars aus etwa 80 Millionen Kilometern Entfernung. Wolken und Reif leuchten weiß und blassblau an seinen Rändern, und das orangefarbene Land in der Mitte gehört vielleicht zum ältesten des Planeten."
+			},
+			"alt": "Die ganze runde Scheibe des Mars vor Schwarz: orangefarbenes Land in der Mitte, darunter dunkelbraune Flecken und am Rand weiße und blassblaue Wolken."
+		},
+		"mars-valles-marineris": {
+			"title": "Die große Schlucht des Mars",
+			"caption": {
+				"simple": "Die lange Narbe in der Mitte ist eine riesige Schlucht, also ein sehr tiefes Tal. Sie ist länger als viele Länder. Die drei dunklen Punkte links sind Vulkane. Viele kleine Bilder wurden zu diesem großen zusammengesetzt, und die Farben wurden kräftiger gemacht.",
+				"standard": "Die lange Narbe in der Mitte sind die Valles Marineris, ein über 3000 km langes System von Schluchten. Die drei dunklen Punkte links sind Vulkane. Es ist ein Mosaik aus 102 Bildern mit verstärkten Farben."
+			},
+			"alt": "Eine Seite des Mars mit gezackten Rändern, wo die Bilder enden: braunes und orangefarbenes Land, eine lange dunkle Schlucht in der Mitte und links drei runde dunkle Flecken."
+		},
+		"mars-olympus-mons": {
+			"title": "Olympus Mons von oben",
+			"caption": {
+				"simple": "Das ist der größte Vulkan, den wir kennen, von hoch oben gesehen. Er ist so breit wie ein ganzes Land. Das kleine Loch in der Mitte ist die Spitze des Vulkans, und rund um seinen Fuß ziehen sich hohe Steilwände.",
+				"standard": "Olympus Mons ist der größte bekannte Vulkan im Sonnensystem, mehr als 600 km breit. Sein Gipfel ist zu einem Kessel eingesunken, und die Steilwände an seinem Fuß sind bis zu 6 km hoch. Es ist ein Mosaik aus mehreren Bildern."
+			},
+			"alt": "Ein riesiger runder Vulkan senkrecht von oben, dunkel und gerillt, mit einem Kessel in der Mitte und einem hellen Ring aus Steilwänden, auf einer glatten rosafarbenen Ebene."
+		},
+		"mars-blue-sunset": {
+			"title": "Blauer Sonnenuntergang auf dem Mars",
+			"caption": "Auf dem Mars ist der Himmel rund um die untergehende Sonne blau. Der feine Staub in der Luft lässt blaues Licht besser durch als rotes und gelbes.",
+			"alt": "Eine kleine weiße Sonne knapp über dunklen Hügeln, umgeben von einem blassblauen Schein an einem grauen Himmel."
+		},
+		"mars-earth-evening-star": {
+			"title": "Die Erde am Abendhimmel des Mars",
+			"caption": {
+				"simple": "Der winzige Punkt am Himmel ist die Erde, unser Zuhause. So sieht sie nach Sonnenuntergang vom Mars aus: wie ein heller Abendstern.",
+				"standard": "Etwa 80 Minuten nach Sonnenuntergang ist die Erde der hellste Punkt am Marshimmel. Knapp darunter steht der viel schwächere Mond."
+			},
+			"alt": "Ein dunkelgrauer Abendhimmel über einer schwarzen Hügellinie mit einem einzigen winzigen Lichtpunkt: der Erde."
+		},
+		"mars-curiosity-selfie": {
+			"title": "Selbstporträt eines Rovers",
+			"caption": {
+				"simple": "Der Rover Curiosity hat sich selbst fotografiert. Eine Kamera an seinem langen Arm hat viele kleine Bilder gemacht, und Menschen auf der Erde haben sie zusammengesetzt. Der Fels hinter dem Rover ist so hoch wie ein Haus.",
+				"standard": "Der Rover Curiosity vor dem Mont Mercou, einem etwa 6 Meter hohen Fels. Die Kamera am Ende seines Roboterarms machte 60 Aufnahmen, und 11 weitere von der Kamera auf seinem Mast vervollständigen das Mosaik."
+			},
+			"alt": "Ein staubbedeckter Rover mit sechs Rädern steht auf rissigem, hellem Gestein, dahinter Sandrippel, eine kleine Steilwand und Hügel unter einem gelbbraunen Himmel."
+		},
+		"mars-phobos-crossing-the-sun": {
+			"title": "Phobos zieht vor der Sonne vorbei",
+			"caption": {
+				"simple": "Die dunkle Form ist Phobos, ein kleiner Mond des Mars. Er zieht gerade vor der Sonne vorbei. Phobos ist zu klein, um die ganze Sonne zu verdecken. Deshalb wird es nie dunkel.",
+				"standard": "Phobos, der größere der beiden Marsmonde, zieht vor der Sonne vorbei. Er ist zu klein und zu unförmig, um sie zu bedecken, und nach weniger als einer Minute ist er wieder weg."
+			},
+			"alt": "Die Sonne als orangefarbene Scheibe vor Schwarz, teilweise verdeckt von der dunklen, unförmigen Gestalt eines Mondes."
+		},
+		"mars-frost": {
+			"title": "Reif auf dem Marsboden",
+			"caption": {
+				"simple": "Das Weiße auf dem Boden ist Reif, wie an einem kalten Wintermorgen. Er ist so dünn, dass man daraus keinen Schneemann bauen könnte. Unten sieht man ein Stück der Landesonde, die das Bild gemacht hat.",
+				"standard": "Eine sehr dünne Schicht Wassereis liegt auf den Steinen und dem Boden rund um den Lander Viking 2 in der Ebene Utopia Planitia. Sie blieb etwa 100 Tage liegen."
+			},
+			"alt": "Eine flache, rötliche Ebene voller Steine, dazwischen dünner weißer Reif, unter einem blassorangefarbenen Himmel; unten ein Teil der Landesonde."
+		},
+		"mars-gusev-sunset": {
+			"title": "Sonnenuntergang über dem Gusev-Krater",
+			"caption": {
+				"simple": "Die Sonne geht hinter dem Rand eines riesigen Kraters unter, eines großen runden Lochs von einem Einschlag. Der Mars ist weiter von der Sonne weg als wir. Darum sieht die Sonne dort kleiner aus.",
+				"standard": "Die Sonne versinkt hinter dem Rand des Gusev-Kraters, gesehen vom Rover Spirit an seinem 489. Marstag. Der Mars ist weiter von der Sonne entfernt als die Erde, deshalb wirkt die Sonne dort kleiner. Es ist ein Mosaik."
+			},
+			"alt": "Eine winzige weiße Sonne tief über einem dunklen Horizont, umgeben von einem weiten blauen Schein, der in einen bräunlich grauen Himmel übergeht."
+		}
+	},
+	"places": {
+		"gale-crater": "Gale-Krater",
+		"olympus-mons": "Olympus Mons",
+		"utopia-planitia": "Utopia Planitia",
+		"jezero-crater": "Jezero-Krater",
+		"gusev-crater": "Gusev-Krater"
+	},
+	"makers": {
+		"hubble": "Hubble-Weltraumteleskop",
+		"viking1-orbiter": "Viking-1-Orbiter",
+		"curiosity": "Rover Curiosity",
+		"perseverance": "Rover Perseverance",
+		"viking2-lander": "Viking-2-Lander",
+		"spirit": "Rover Spirit"
+	}
+}

@@ -162,6 +162,15 @@
 			"moonDescription@advanced": "{name} orbits {parentId, select, other {{parent}}} at an average distance of {distance} with a period of {period}. Its mean diameter is about {diameter}."
 		}
 	},
+	"photos": {
+		"dot": {
+			"title": "{name}, a dot of light",
+			"caption": "{name} is only a point of light in this picture: it is too small and too far away for its shape to show. Taken by: {instrument}{year, select, none {} other {, {year}}}.",
+			"caption@simple": "{name} is only a dot in this picture. It is so small and so far away that you cannot see its shape.",
+			"alt": "{name} as a small point of light. Taken by: {instrument}{year, select, none {} other {, {year}}}.",
+			"alt@simple": "{name} as a tiny dot of light."
+		}
+	},
 	"dictionary": {
 		"pick": "Show {name}",
 		"back": "Back",
@@ -2054,7 +2063,8 @@
 		},
 		"credits": {
 			"title": "Credits and sources",
-			"licence": "Licence: {licence}"
+			"licence": "Licence: {licence}",
+			"allPhotos": "Show all photographs"
 		},
 		"about": {
 			"title": "About Orbitalia",

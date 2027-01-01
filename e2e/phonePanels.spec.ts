@@ -16,7 +16,7 @@
  *
  * Boxes are read in one evaluate: the page slides in as it opens.
  */
-import { expect, test, type Page } from "@playwright/test"
+import { expect, test, type Page } from "./support/test"
 
 import { openTool, pageInPlace } from "./support/hud"
 import { cameraAtRest } from "./support/scene"

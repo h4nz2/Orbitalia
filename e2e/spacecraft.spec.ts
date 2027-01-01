@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test"
+import { expect, test, type Page } from "./support/test"
 import { openLayers, openTool } from "./support/hud"
 
 // Real spacecraft (#35) in the real browser: the menu, the info panel with its

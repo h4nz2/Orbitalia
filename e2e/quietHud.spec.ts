@@ -6,7 +6,7 @@
  * interface hides and returns with one key or button outside presentation
  * mode; tools open one at a time; phones get the panels from the bottom.
  */
-import { expect, test, type Page } from "@playwright/test"
+import { expect, test, type Page } from "./support/test"
 
 import {
 	expandCard,
