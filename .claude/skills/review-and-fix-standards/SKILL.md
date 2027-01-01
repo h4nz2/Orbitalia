@@ -18,6 +18,7 @@ argument-hint: "[--base <ref>] [standard-path ...]"
 ## Principles
 
 - **One repository root.** Work in the repository the caller names, else the session's directory: every command starts with `cd '<root>'`, and every agent you dispatch is told the root. A branch in a worktree under `.claude/worktrees/` is never fixed from the main checkout.
+- **The standards are the repository's own.** Read `agent-os/standards/index.yml` in the root and nowhere else: never the standards of the repository this skill's files live in. Without that file there is nothing to enforce: report "No standards in this repository: nothing checked", which is not a clean bill, and stop.
 - **The orchestrator never loads the full diff.** Each agent fetches its own scoped diff (`git diff <base>...HEAD -- <its files>`). This is the root-cause fix for the context overflow that makes whole-branch reviews skim past violations — it is non-negotiable.
 - **One focused context per group.** Size each group so its diff plus its standards fit comfortably in a single agent's context. Nothing gets skimmed under context pressure.
 - **Review only touched lines.** Flag violations introduced by new or modified lines only — never pre-existing code the branch did not change.

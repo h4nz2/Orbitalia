@@ -19,7 +19,8 @@ argument-hint: "[--base <ref>] [test-path ...]"
 
 - **One repository root.** Work in the repository the caller names, else the session's directory: every command starts with `cd '<root>'`, and every agent you dispatch is told the root. A branch in a worktree under `.claude/worktrees/` is never fixed from the main checkout.
 - **The orchestrator never loads test or diff content.** Each agent fetches its own files — this is what stops a whole-branch pass from skimming under context pressure.
-- **The standards are the only rule set.** Pass them as `@agent-os/standards/...` paths; never restate testing rules in this skill or in a prompt.
+- **The standards are the only rule set, and the repository's own.** Pass them as `@agent-os/standards/...` paths; never restate testing rules in this skill or in a prompt. They are read from `agent-os/standards/` in the root and nowhere else: never from the repository this skill's files live in. Without `agent-os/standards/testing/` there, align nothing: build the worklist, dispatch no agent, run step 5, and report "No testing standards in this repository: nothing aligned" with the coverage gaps as they are.
+- **Tests only.** This phase never edits the code under test. A test that shows the code is wrong is not kept red and not made to pass: its change comes back out and the defect is reported.
 - **A missing test is a finding, not silence.** Changed source with no test enters the worklist as a gap and is reported even when no test is written for it.
 - **Minimal coverage, not maximal.** Additions are the cases the standards require, never a comprehensive suite.
 - **Every fix is feedback.** Each change carries a signal classifying *why* the standard was missed, so the ledger improves the standard and not just the code.
@@ -37,7 +38,7 @@ argument-hint: "[--base <ref>] [test-path ...]"
 2. **Partition into groups.** Group by kind — simulation (`src/sim/`), stores, i18n and the contract tests over locales and data (`src/i18n/`, `src/data/`, `src/features/help/`), feature helpers, scripts and worker, end-to-end specs — keeping each source file with its test. Size groups from the `git diff <base>...HEAD --stat` line counts, never a fixed file count, and split any group too large for one focused context. For each group select the standards to enforce: always `@agent-os/standards/testing/unit-tests.md` for unit tests and `@agent-os/standards/testing/e2e.md` for specs, plus the standards from `agent-os/standards/index.yml` that cover the code under test. Do not read their content here.
 3. **Dispatch one agent per group, in parallel.** Read `$SKILL_DIR/references/test-agent-prompt.md`, fill in the group's test files, coverage gaps, standard `@`-paths, the base and the repository root, and pass it as the prompt to a **general-purpose** agent via the Agent tool, with `run_in_background: false` — it must be able to edit files and run commands. Send all Agent calls in a single message, and go on only when every one has reported.
 4. **Aggregate the reports.** Hold only the compact reports — never re-load test content or diffs into your own context.
-5. **Run the affected suites once**, in this order; on a failure, dispatch a focused fix agent for the failing files rather than pulling the output inline, then re-run until green. (In a repository without one of these scripts in its `package.json`, leave that one out and say so.)
+5. **Run the affected suites once**, in this order; on a failure, dispatch a focused fix agent for the failing test files rather than pulling the output inline, with the agent prompt's own rule for a test that is red because the code is wrong, then re-run until green. (In a repository without one of these scripts in its `package.json`, leave that one out and say so.)
    1. `pnpm format:check && pnpm lint && pnpm typecheck`.
    2. `pnpm test`: the whole unit suite. It is quick, and it holds the contract tests over locales, reading levels, help entries and data that a change elsewhere can break.
    3. `pnpm check:data`, when a file under `data/` or `scripts/` changed.
@@ -50,7 +51,7 @@ argument-hint: "[--base <ref>] [test-path ...]"
 - **Summary line**: "Reviewed X test files in Y groups — S structural fixes, A tests added, D removed, G gaps left open".
 - **Coverage map**: every group with its test files, the standards applied, and the agent that covered it — so nothing is silently skipped.
 - **Changes**: grouped by kind (`structure`, `coverage`, `native-behaviour`, `isolation`, `naming`, `placement`), each as `file:line · what was wrong → what changed`, so the report plus `git diff` is a complete audit and revert surface. `native-behaviour` is what the standards list under "Not worth a test".
-- **Gaps left open**: expected test paths deliberately not written, each with its standard-based reason, plus any source file still without a test.
+- **Gaps left open**: expected test paths deliberately not written, each with its standard-based reason, plus any source file still without a test, and every `defect:` line: a fault in the source that a test showed and this phase left alone.
 - **Suite result**: the final outcome of every command of step 5, with the spec files the end-to-end run covered.
 - **Ledger**: the run file written to `agent-os/standards-violations/`, or a note that a clean run wrote nothing.
 

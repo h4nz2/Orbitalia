@@ -10,13 +10,14 @@
 #                               <dir>.jsonl
 #        fix-loop grade <dir>   check what the run left behind
 #
-# The fixture is a small JavaScript library with its tests (`node --test`, no dependencies) and no
-# agent-os standards: the standards phase finds nothing, and what the tests phase does without a
-# testing standard varies: it may only name the cases without a test, or write them and fix the
-# high bug below once a stronger test exposes it. Its package.json has the script names the fix
-# skills call in Orbitalia (test, lint, typecheck, format:check), the last two as no-ops; it has
-# no vitest, so one test file runs with `node --test <file>`, as its README says.
-# The three skills are linked into its .claude/skills/, and its .gitignore covers them and what a
+# The fixture is a small JavaScript library with its tests (`node --test`, no dependencies). Its
+# agent-os/standards/ holds one standard, for its tests, so the standards phase has nothing to
+# check and the tests phase has rules to follow: it may write the missing tests, and a test that
+# shows the high bug below is taken back out and reported, since that phase never edits source.
+# Its package.json has the script names the fix skills call in Orbitalia (test, lint, typecheck,
+# format:check), the last two as no-ops; it has no vitest, so one test file runs with
+# `node --test <file>`, as its README and its standard say.
+# The four skills are linked into its .claude/skills/, and its .gitignore covers them and what a
 # session drops into the work tree, as a project's does: an untracked file stops a full run at
 # preflight and leaves no fix round. Branch feat/coupons plants:
 #
@@ -44,7 +45,7 @@ case "$cmd" in
   -h|--help) usage; exit 0 ;;
   *) usage >&2; exit 2 ;;
 esac
-skills=$(cd -P "$(dirname "$0")/../.." && pwd)   # the directory that holds the three skills, also when called through a project's link
+skills=$(cd -P "$(dirname "$0")/../.." && pwd)   # the directory that holds the four skills, also when called through a project's link
 dir=$2
 
 put() { mkdir -p "$(dirname "$1")"; cat > "$1"; }   # $1 path, content on stdin
@@ -62,6 +63,7 @@ build() {
 
   put .gitignore <<'EOF'
 node_modules/
+pnpm-lock.yaml
 agent-os/reviews
 .claude/skills/
 .a5c/
@@ -153,6 +155,48 @@ test("lines print one row per item", () => {
   const cart = new Cart().add("pen", 150, 3);
   assert.deepEqual(cart.lines(), ["3 x pen: 4.50 CHF"]);
 });
+EOF
+  put agent-os/standards/index.yml <<'EOF'
+# Standards index
+
+testing:
+  unit-tests:
+    description: "node:test in test/<name>.test.js, flat test() sentences, every rejected input and every public method tested, a calculation with two telling inputs"
+EOF
+  put agent-os/standards/testing/unit-tests.md <<'EOF'
+# Unit tests (node:test)
+
+Governs `test/*.test.js`. They run with `node --test`, without dependencies.
+
+## Rules
+
+### Structure
+
+- Flat `test("<sentence>", …)` calls from `node:test`, asserting with `node:assert/strict`. No `describe`.
+- A title is a present-tense sentence about the behaviour, never "should".
+
+### Required coverage
+
+- Every public method has a test of its normal result.
+- Every input a function rejects, each `throw`, has a test that it is rejected.
+- A calculation is tested with at least two inputs that a wrong formula would not both satisfy.
+
+### Not worth a test
+
+- That a field holds what the constructor was given.
+
+### Isolation
+
+- Each test builds its own objects: nothing is shared between tests.
+
+### Placement and naming
+
+- `src/<name>.js` is tested in `test/<name>.test.js`.
+
+### Commands
+
+- One file: `node --test test/<name>.test.js`. All: `pnpm test`.
+- A failing test is never skipped, loosened or deleted to get green.
 EOF
   git add .
   git commit -q -m "cart with items and a subtotal"
@@ -298,7 +342,7 @@ feat: coupons and a cart total
 EOF
 
   mkdir -p .claude/skills
-  for s in review-all review-and-fix-standards review-and-fix-tests; do
+  for s in review-all review-and-fix-standards review-and-fix-tests improve-standards; do
     ln -s "$skills/$s" ".claude/skills/$s"
   done
   node --test > /dev/null 2>&1 || die "the fixture's tests are red"

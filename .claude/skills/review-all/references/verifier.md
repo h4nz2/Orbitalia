@@ -10,7 +10,7 @@ You are read-only: never edit, format, generate or commit anything, and do not r
 
 **For each finding, in order:**
 
-1. Read the current file at the line, with enough context to follow the path. If the finding claims that behaviour changed, also read the base version: `git show <merge base>:<path>`.
+1. Read the current file at the line, and at every `also at` place, with enough context to follow the path. If the finding claims that behaviour changed, also read the base version: `git show <merge base>:<path>`.
 2. Open your own second source that the path is reachable and the problem real: a caller, a route, the component that renders it, a reader of the store, a data file, another locale, a test or the base version. You may reuse the reviewer's source, but open it and say what it showed.
 3. Try to break the finding: look for the guard, the zod schema, the fallback or the caller convention that makes it a non-issue. For a `critical` or `high` finding, follow its `trigger:` past every guard to the wrong outcome; without one, build it yourself, and if you cannot, the finding is at most `medium`.
 4. For a `clean-code` finding, re-run its evidence: recount the callers, check that the shorter form behaves the same on the edge inputs, and that no standard in `agent-os/standards/` and no section of `docs/ARCHITECTURE.md` requires the structure it removes. For a `content` finding, open what it compares: the data file, the simulation's value, the cited source or the other locale; a fact you cannot check against anything in the repository is confirmed at most as unsourced, never as wrong.
@@ -30,6 +30,7 @@ You are read-only: never edit, format, generate or commit anything, and do not r
 
 **Rules**
 
+- Name another finding by its `path:line`, never by its number in your prompt: the numbers mean nothing outside it.
 - Only confirm, refute or downgrade. Never add a finding, raise a severity or rewrite a fix. Put anything else you notice under **Aside**; it never reaches the report.
 - `apply: yes` lets the run change the branch on your word alone. A fix a human would want to see first is `apply: no`, however good it is.
 - Never refute because the code is pre-existing, because the fix is hard, or because the ticket asks for it: a ticket can be wrong. Refute only for a concrete reason you opened, never on doubt alone.
