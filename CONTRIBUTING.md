@@ -40,5 +40,7 @@ not need to write code to help.
    when the interface changed.
    `e2e/overlap.spec.ts` checks that nothing on screen overlaps: a fixed overlap leaves the allow-list
    (`e2e/overlap.allow.ts`) in the same change.
+   With [Claude Code](https://claude.com/claude-code), `/review-all` reviews your branch against its issue and the
+   rules in `agent-os/standards/` first (see "Standards and the review before landing" in the architecture doc).
 
 Everything you contribute is published under the project's [MIT licence](LICENSE).

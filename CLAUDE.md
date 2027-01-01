@@ -10,6 +10,10 @@ The in-app help page (issue #43) lists every user-facing feature with what it is
 
 How: add the entry (its group and a "try it" link) to `src/data/help.json` and its words to `src/locales/<locale>/help.json` in every locale, with a simple and a standard version; no code is needed. `pnpm test` (`src/features/help/help.test.ts`) and `e2e/help.spec.ts` check that every entry is complete and every link opens. See `docs/ARCHITECTURE.md`, "Help page".
 
+## Keep the standards current
+
+`agent-os/standards/` holds the checkable rules of `docs/ARCHITECTURE.md`, one short file per topic, listed in `index.yml`; `/review-all` and its fix phases enforce exactly what is written there. A rule that changes in the architecture doc changes in its standard in the same change, and a new convention gets its line in both. See `docs/ARCHITECTURE.md`, "Standards and the review before landing".
+
 ## Keep the interface quiet
 
 The solar system's screen belongs to space (issue #42). Only what you are looking at, the way out and the time stay on screen; everything else lives behind the existing entry points: Tours, Layers, Scale and Tools, the time bar's speed button, the Present menu (on a phone, More: the whole teacher's corner, #59) and a body's card. A new feature puts its controls behind one of those, never as a new permanent panel over the scene. A tool with a panel registers in the Tools menu (`TOOLS`; on a phone held upright the menu is a panel of tiles, placed by `PHONE_ORDER`, #62) and opens in the dock, one panel at a time; on a phone held upright the dock is one sheet from the bottom (#60), so a new panel opens in the sheet with nothing more to do (a `DockPanel`; other content marks its kind, its one-line summary and its ×, see `docs/ARCHITECTURE.md`, "The phone's sheet"). See `docs/ARCHITECTURE.md`, "HUD layout".
