@@ -1,0 +1,53 @@
+# Agent OS Standards Index
+#
+# The checkable rules of docs/ARCHITECTURE.md, one file per key: agent-os/standards/<group>/<key>.md.
+# /review-and-fix-standards, /review-and-fix-tests and /review-all pick a change's standards from
+# the descriptions below. A rule that changes in the architecture doc changes here in the same change.
+
+frontend:
+  components:
+    description: "Function components, export default last, exported props types, CSS modules or Mantine style props, dark only, no SSR leftovers, @/ alias, public files through assetUrl()"
+  i18n:
+    description: "Strings through t() in every locale, ICU messages without concatenation, complete plurals, English's arguments only, i18n formatters, bodyName, helpers take I18n"
+  reading-levels:
+    description: "@simple/@advanced variants, no number above 100 or scientific unit at simple, quantities.ts helpers, isSimple branches, countArgs with {n}, PENDING and NEVER_AT_SIMPLE"
+  quiet-hud:
+    description: "New controls behind existing entry points, TOOLS, one dock panel at a time (DockPanel, DOCK_ENTRIES), 80 % free scene, store selectors only, never the SimFrame"
+  phones-and-touch:
+    description: "$phone/$touch/$uprightPhone from sizeClasses.json, 44 px targets, More, PHONE_ORDER, sheet data attributes, sky tap, gesture hint, safe areas, no new overlaps"
+  hints:
+    description: "<Hint text> on every toggle and non-obvious scene choice, reason while disabled, options/hintKey, no title= or Tooltip, hint texts in every locale"
+  help-page:
+    description: "Feature changes update help.json and every locale's help text (simple and standard), valid try links without lang/reading, controls named, never screen corners"
+  routing-and-url:
+    description: "File routes, generated route tree, zod search params that fall back, view state mirrored in urlSync, defaults left out, markStep for Back, no personal data, way back"
+
+scene:
+  render-loop:
+    description: "useFrame and refs, never setState; exported mutators, no allocations; frame order and SimFrame writers; floating origin; isBodyShown; raw threeLine; no three.js lights"
+  camera-ownership:
+    description: "Only camera/ moves the camera; features call setFocus, focus, overview, goTo; framing helpers, homeShot, sequences, markStep and withoutSteps for Back"
+
+sim:
+  pure-simulation:
+    description: "src/sim has no React, three.js or clock reads; true km, Julian dates, toUnits; out arguments; presets are data; tested against astronomy-engine"
+
+state:
+  stores:
+    description: "Selectors, useThrottledSimTime, clock actions only; simSearch.ts and urlSync.ts own the URL; guarded orbitalia.* keys; private data in memory; one DockEntry per tool"
+
+data:
+  static-data:
+    description: "Generated JSON, textures, models and routeTree.gen.ts are never hand-edited; build:data and check:data; zod schemas; mapping in scripts/lib; lookups from @/data"
+  content-and-sources:
+    description: "Every image, model, sound and fact has a source, credit and licence; sky events are real and checked; tours are JSON; what is drawn untrue says so"
+
+testing:
+  unit-tests:
+    description: "Vitest in node: sibling x.test.ts, it() sentences without should, Julian dates not the wall clock, stores reset, no component rendering, contract tests for locales, help, tours, hunts"
+  e2e:
+    description: "Playwright: a spec per feature flow and phone arrangement, waits on conditions not sleeps, returning visitor by default, own E2E_PORT, overlap allow-list only shrinks"
+
+docs:
+  architecture-doc:
+    description: "ARCHITECTURE.md changes in the same change set; help entry and quiet HUD; typecheck, lint, test, build (e2e for UI) before done; agents do not commit"
