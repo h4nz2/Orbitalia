@@ -1349,6 +1349,10 @@
 			"title": "Mapy povrchu",
 			"intro": "Obrázky obtočené kolem glóbů."
 		},
+		"photos": {
+			"title": "Fotografie",
+			"intro": "Skutečné snímky světů a kosmických sond. Načítají se přímo ze serverů NASA a ESA, když si otevřeš fotografie některého světa. Orbitalia žádný z nich neukládá."
+		},
 		"models": {
 			"title": "Modely kosmických sond",
 			"intro": "3D modely skutečných kosmických sond od NASA."
@@ -1396,6 +1400,11 @@
 		"gsap": "standardní licence GSAP (zdarma)",
 		"ccBy": "CC BY 4.0 (Saturn: CC BY 3.0)",
 		"publicDomainPlain": "volné dílo",
-		"noKnownRestrictions": "žádná známá omezení (před komerčním použitím ověř)"
+		"noKnownRestrictions": "žádná známá omezení (před komerčním použitím ověř)",
+		"cc0": "CC0 (bez vyhrazených práv)",
+		"ccBy3": "CC BY 3.0 (uveď zdroj)",
+		"ccBy4": "CC BY 4.0 (uveď zdroj)",
+		"ccBySaIgo3": "CC BY-SA 3.0 IGO (uveď zdroj, sdílej pod stejnou licencí)",
+		"ccBySa4": "CC BY-SA 4.0 (uveď zdroj, sdílej pod stejnou licencí)"
 	}
 }

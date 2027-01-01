@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs"
 import path from "node:path"
 
-import { expect, test, type Page } from "@playwright/test"
+import { expect, test, type Page } from "./support/test"
 
 import { stubTurnstile } from "./support/feedback"
 import { nextFrames } from "./support/scene"

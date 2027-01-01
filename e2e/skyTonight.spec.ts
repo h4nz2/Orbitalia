@@ -9,7 +9,7 @@
  * Saturn and Neptune at opposition, Venus low in the evening twilight) and the
  * browser to Zurich's time zone, so the sky is known.
  */
-import { expect, test, type Page } from "@playwright/test"
+import { expect, test, type Page } from "./support/test"
 import { openTool } from "./support/hud"
 
 // every test drives the software-rendered scene and opens a lazy panel: slow under a full parallel run

@@ -4,7 +4,7 @@
  * freezes on pause, and time travel passes through the dates in between
  * instead of teleporting.
  */
-import { expect, test, type Locator, type Page } from "@playwright/test"
+import { expect, test, type Locator, type Page } from "./support/test"
 
 import { nextFrames } from "./support/scene"
 import { openTime } from "./support/hud"

@@ -3,8 +3,9 @@
  *
  * UI strings: `const { t } = useI18n(); t("solarSystem.time.now")`.
  * Editorial body content (names, taglines, descriptions, facts) lives in
- * `@/i18n/bodies`, kept out of this barrel so the eagerly loaded root chunk
- * does not pull in the body data.
+ * `@/i18n/bodies`, and the photographs' words in `@/i18n/photos` (#77), both
+ * kept out of this barrel so the eagerly loaded root chunk does not pull in
+ * the body data.
  */
 export {
 	DEFAULT_LOCALE,
@@ -22,11 +23,13 @@ export {
 	clockWidths,
 	formatClockUTC,
 	formatDateTimeUTC,
+	formatDateUTC,
 	formatNumber,
 	formatQuantity,
 	formatSignificant,
 	isoMinuteUTC,
 	MISSING_VALUE,
+	type DatePrecision,
 	type IntlUnit,
 } from "./format"
 export type { MessageValues } from "./messages"

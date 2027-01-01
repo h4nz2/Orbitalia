@@ -6,7 +6,7 @@
 import { mkdirSync } from "node:fs"
 import path from "node:path"
 
-import { expect, test, type Page } from "@playwright/test"
+import { expect, test, type Page } from "./support/test"
 import { closeTime, expandCard, openLayers, openTime } from "./support/hud"
 
 const screenshotDir = path.join("test-results", "rotation")

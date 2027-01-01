@@ -162,6 +162,15 @@
 			"moonDescription@advanced": "{name} umläuft {parentId, select, earth {die Erde} eris {die Eris} haumea {die Haumea} other {den {parent}}} in einem mittleren Abstand von {distance} mit einer Umlaufzeit von {period}. Sein mittlerer Durchmesser beträgt etwa {diameter}."
 		}
 	},
+	"photos": {
+		"dot": {
+			"title": "{name}, ein Lichtpunkt",
+			"caption": "{name} ist auf diesem Bild nur ein Lichtpunkt: zu klein und zu weit weg, als dass man die Form erkennen könnte. Aufnahme: {instrument}{year, select, none {} other {, {year}}}.",
+			"caption@simple": "{name} ist auf diesem Bild nur ein Punkt. Das ist so klein und so weit weg, dass man die Form nicht sehen kann.",
+			"alt": "{name} als kleiner Lichtpunkt. Aufnahme: {instrument}{year, select, none {} other {, {year}}}.",
+			"alt@simple": "{name} als winziger Lichtpunkt."
+		}
+	},
 	"dictionary": {
 		"pick": "{name} anzeigen",
 		"back": "Zurück",
@@ -2054,7 +2063,8 @@
 		},
 		"credits": {
 			"title": "Mitwirkende und Quellen",
-			"licence": "Lizenz: {licence}"
+			"licence": "Lizenz: {licence}",
+			"allPhotos": "Alle Fotografien zeigen"
 		},
 		"about": {
 			"title": "Über Orbitalia",

@@ -1,0 +1,441 @@
+{
+	"asOf": "2027-01-01",
+	"photos": [
+		{
+			"id": "mars-hubble",
+			"subject": "mars",
+			"view": "of",
+			"kind": "photo",
+			"source": {
+				"library": "esa-hubble",
+				"id": "heic1609a",
+				"page": "https://esahubble.org/images/heic1609a/",
+				"sizes": {
+					"thumb": {
+						"url": "https://cdn.esahubble.org/archives/images/thumb700x/heic1609a.jpg",
+						"width": 700,
+						"height": 700,
+						"bytes": 39010
+					},
+					"view": {
+						"url": "https://cdn.esahubble.org/archives/images/screen/heic1609a.jpg",
+						"width": 1280,
+						"height": 1280,
+						"bytes": 78794
+					},
+					"full": {
+						"url": "https://cdn.esahubble.org/archives/images/large/heic1609a.jpg",
+						"width": 2000,
+						"height": 2000,
+						"bytes": 247361
+					}
+				}
+			},
+			"credit": "NASA, ESA, the Hubble Heritage Team (STScI/AURA), J. Bell (ASU), and M. Wolff (Space Science Institute)",
+			"short": "NASA, ESA, Hubble Heritage Team",
+			"licence": "CC BY 4.0",
+			"licenceUrl": "https://esahubble.org/copyright/",
+			"taken": {
+				"by": "hubble",
+				"date": "2016-05-12",
+				"precision": "day"
+			},
+			"fit": "whole"
+		},
+		{
+			"id": "mars-valles-marineris",
+			"subject": "mars",
+			"view": "of",
+			"kind": "mosaic",
+			"source": {
+				"library": "nasa-images",
+				"id": "PIA00003",
+				"page": "https://images.nasa.gov/details/PIA00003",
+				"sizes": {
+					"thumb": {
+						"url": "https://images-assets.nasa.gov/image/PIA00003/PIA00003~thumb.jpg",
+						"width": 640,
+						"height": 604,
+						"bytes": 29562
+					},
+					"view": {
+						"url": "https://images-assets.nasa.gov/image/PIA00003/PIA00003~medium.jpg",
+						"width": 1280,
+						"height": 1208,
+						"bytes": 102410
+					},
+					"full": {
+						"url": "https://images-assets.nasa.gov/image/PIA00003/PIA00003~orig.jpg",
+						"width": 6736,
+						"height": 6359,
+						"bytes": 3037057
+					}
+				}
+			},
+			"credit": "NASA/JPL/USGS",
+			"short": "NASA/JPL/USGS",
+			"licence": "Public domain",
+			"licenceUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+			"taken": {
+				"by": "viking1-orbiter",
+				"date": "1980",
+				"precision": "year"
+			},
+			"fit": "whole"
+		},
+		{
+			"id": "mars-olympus-mons",
+			"subject": "mars",
+			"view": "of",
+			"kind": "mosaic",
+			"source": {
+				"library": "nasa-images",
+				"id": "PIA00300",
+				"page": "https://images.nasa.gov/details/PIA00300",
+				"sizes": {
+					"thumb": {
+						"url": "https://images-assets.nasa.gov/image/PIA00300/PIA00300~thumb.jpg",
+						"width": 639,
+						"height": 591,
+						"bytes": 49030
+					},
+					"view": {
+						"url": "https://images-assets.nasa.gov/image/PIA00300/PIA00300~medium.jpg",
+						"width": 1279,
+						"height": 1183,
+						"bytes": 185887
+					},
+					"full": {
+						"url": "https://images-assets.nasa.gov/image/PIA00300/PIA00300~orig.jpg",
+						"width": 4511,
+						"height": 4172,
+						"bytes": 2083932
+					}
+				}
+			},
+			"credit": "NASA/JPL/USGS",
+			"short": "NASA/JPL/USGS",
+			"licence": "Public domain",
+			"licenceUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+			"taken": {
+				"by": "viking1-orbiter"
+			},
+			"place": "olympus-mons",
+			"fit": "whole"
+		},
+		{
+			"id": "mars-blue-sunset",
+			"subject": "mars",
+			"view": "from",
+			"kind": "photo",
+			"source": {
+				"library": "nasa-images",
+				"id": "PIA19400",
+				"page": "https://images.nasa.gov/details/PIA19400",
+				"sizes": {
+					"thumb": {
+						"url": "https://images-assets.nasa.gov/image/PIA19400/PIA19400~thumb.jpg",
+						"width": 640,
+						"height": 514,
+						"bytes": 11853
+					},
+					"view": {
+						"url": "https://images-assets.nasa.gov/image/PIA19400/PIA19400~orig.jpg",
+						"width": 1344,
+						"height": 1080,
+						"bytes": 52852
+					},
+					"full": {
+						"url": "https://images-assets.nasa.gov/image/PIA19400/PIA19400~orig.jpg",
+						"width": 1344,
+						"height": 1080,
+						"bytes": 52852
+					}
+				}
+			},
+			"credit": "NASA/JPL-Caltech/MSSS/Texas A&M Univ.",
+			"short": "NASA/JPL-Caltech/MSSS",
+			"licence": "Public domain",
+			"licenceUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+			"taken": {
+				"by": "curiosity",
+				"date": "2015-04-15",
+				"precision": "day"
+			},
+			"place": "gale-crater",
+			"fit": "crop",
+			"focus": {
+				"x": 34.6,
+				"y": 59
+			}
+		},
+		{
+			"id": "mars-earth-evening-star",
+			"subject": "mars",
+			"view": "from",
+			"kind": "photo",
+			"source": {
+				"library": "nasa-images",
+				"id": "PIA17936",
+				"page": "https://images.nasa.gov/details/PIA17936",
+				"sizes": {
+					"thumb": {
+						"url": "https://images-assets.nasa.gov/image/PIA17936/PIA17936~thumb.jpg",
+						"width": 640,
+						"height": 400,
+						"bytes": 8705
+					},
+					"view": {
+						"url": "https://images-assets.nasa.gov/image/PIA17936/PIA17936~medium.jpg",
+						"width": 1280,
+						"height": 800,
+						"bytes": 44412
+					},
+					"full": {
+						"url": "https://images-assets.nasa.gov/image/PIA17936/PIA17936~orig.jpg",
+						"width": 3200,
+						"height": 2000,
+						"bytes": 394957
+					}
+				}
+			},
+			"credit": "NASA/JPL-Caltech/MSSS/TAMU",
+			"short": "NASA/JPL-Caltech/MSSS/TAMU",
+			"licence": "Public domain",
+			"licenceUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+			"taken": {
+				"by": "curiosity",
+				"date": "2014-01-31",
+				"precision": "day"
+			},
+			"place": "gale-crater",
+			"fit": "crop",
+			"focus": {
+				"x": 33.5,
+				"y": 35.4
+			},
+			"marks": [
+				{
+					"key": "earth",
+					"body": "earth",
+					"x": 33.5,
+					"y": 35.4
+				}
+			]
+		},
+		{
+			"id": "mars-curiosity-selfie",
+			"subject": "mars",
+			"view": "from",
+			"kind": "mosaic",
+			"source": {
+				"library": "nasa-images",
+				"id": "PIA24543",
+				"page": "https://images.nasa.gov/details/PIA24543",
+				"sizes": {
+					"thumb": {
+						"url": "https://images-assets.nasa.gov/image/PIA24543/PIA24543~thumb.jpg",
+						"width": 640,
+						"height": 422,
+						"bytes": 41028
+					},
+					"view": {
+						"url": "https://images-assets.nasa.gov/image/PIA24543/PIA24543~medium.jpg",
+						"width": 1280,
+						"height": 845,
+						"bytes": 151008
+					},
+					"full": {
+						"url": "https://images-assets.nasa.gov/image/PIA24543/PIA24543~orig.jpg",
+						"width": 2196,
+						"height": 1450,
+						"bytes": 2350678
+					}
+				}
+			},
+			"credit": "NASA/JPL-Caltech/MSSS",
+			"short": "NASA/JPL-Caltech/MSSS",
+			"licence": "Public domain",
+			"licenceUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+			"taken": {
+				"by": "curiosity",
+				"date": "2021-03-26",
+				"precision": "day"
+			},
+			"place": "gale-crater",
+			"fit": "crop",
+			"focus": {
+				"x": 76,
+				"y": 50
+			}
+		},
+		{
+			"id": "mars-phobos-crossing-the-sun",
+			"subject": "mars",
+			"view": "from",
+			"kind": "photo",
+			"source": {
+				"library": "nasa-images",
+				"id": "PIA25179",
+				"page": "https://images.nasa.gov/details/PIA25179",
+				"sizes": {
+					"thumb": {
+						"url": "https://images-assets.nasa.gov/image/PIA25179/PIA25179~thumb.jpg",
+						"width": 640,
+						"height": 640,
+						"bytes": 13393
+					},
+					"view": {
+						"url": "https://images-assets.nasa.gov/image/PIA25179/PIA25179~orig.jpg",
+						"width": 720,
+						"height": 720,
+						"bytes": 15733
+					},
+					"full": {
+						"url": "https://images-assets.nasa.gov/image/PIA25179/PIA25179~orig.jpg",
+						"width": 720,
+						"height": 720,
+						"bytes": 15733
+					}
+				}
+			},
+			"credit": "NASA/JPL-Caltech/ASU/MSSS/SSI",
+			"short": "NASA/JPL-Caltech/ASU/MSSS/SSI",
+			"licence": "Public domain",
+			"licenceUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+			"taken": {
+				"by": "perseverance",
+				"date": "2022-04-02",
+				"precision": "day"
+			},
+			"place": "jezero-crater",
+			"fit": "whole"
+		},
+		{
+			"id": "mars-frost",
+			"subject": "mars",
+			"view": "from",
+			"kind": "photo",
+			"source": {
+				"library": "nasa-images",
+				"id": "PIA00571",
+				"page": "https://images.nasa.gov/details/PIA00571",
+				"sizes": {
+					"thumb": {
+						"url": "https://images-assets.nasa.gov/image/PIA00571/PIA00571~thumb.jpg",
+						"width": 478,
+						"height": 512,
+						"bytes": 36441
+					},
+					"view": {
+						"url": "https://images-assets.nasa.gov/image/PIA00571/PIA00571~orig.jpg",
+						"width": 478,
+						"height": 512,
+						"bytes": 40906
+					},
+					"full": {
+						"url": "https://images-assets.nasa.gov/image/PIA00571/PIA00571~orig.jpg",
+						"width": 478,
+						"height": 512,
+						"bytes": 40906
+					}
+				}
+			},
+			"credit": "NASA/JPL",
+			"short": "NASA/JPL",
+			"licence": "Public domain",
+			"licenceUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+			"taken": {
+				"by": "viking2-lander",
+				"date": "1979-05-18",
+				"precision": "day"
+			},
+			"place": "utopia-planitia",
+			"fit": "whole"
+		},
+		{
+			"id": "mars-gusev-sunset",
+			"subject": "mars",
+			"view": "from",
+			"kind": "mosaic",
+			"source": {
+				"library": "nasa-images",
+				"id": "PIA07997",
+				"page": "https://images.nasa.gov/details/PIA07997",
+				"sizes": {
+					"thumb": {
+						"url": "https://images-assets.nasa.gov/image/PIA07997/PIA07997~thumb.jpg",
+						"width": 640,
+						"height": 492,
+						"bytes": 11389
+					},
+					"view": {
+						"url": "https://images-assets.nasa.gov/image/PIA07997/PIA07997~medium.jpg",
+						"width": 1280,
+						"height": 985,
+						"bytes": 34767
+					},
+					"full": {
+						"url": "https://images-assets.nasa.gov/image/PIA07997/PIA07997~orig.jpg",
+						"width": 2486,
+						"height": 1914,
+						"bytes": 111133
+					}
+				}
+			},
+			"credit": "NASA/JPL/Texas A&M/Cornell",
+			"short": "NASA/JPL/Texas A&M/Cornell",
+			"licence": "Public domain",
+			"licenceUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+			"taken": {
+				"by": "spirit",
+				"date": "2005-05-19",
+				"precision": "day"
+			},
+			"place": "gusev-crater",
+			"fit": "crop",
+			"focus": {
+				"x": 57.1,
+				"y": 82.9
+			}
+		}
+	],
+	"places": [
+		{
+			"id": "gale-crater",
+			"subject": "mars",
+			"lat": -4.59,
+			"lonEast": 137.44,
+			"priority": 1
+		},
+		{
+			"id": "olympus-mons",
+			"subject": "mars",
+			"lat": 18.65,
+			"lonEast": 226.2,
+			"priority": 2
+		},
+		{
+			"id": "utopia-planitia",
+			"subject": "mars",
+			"lat": 47.64,
+			"lonEast": 134.29,
+			"priority": 3
+		},
+		{
+			"id": "jezero-crater",
+			"subject": "mars",
+			"lat": 18.44,
+			"lonEast": 77.45,
+			"priority": 4
+		},
+		{
+			"id": "gusev-crater",
+			"subject": "mars",
+			"lat": -14.57,
+			"lonEast": 175.48,
+			"priority": 5
+		}
+	],
+	"none": []
+}

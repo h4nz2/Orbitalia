@@ -14,7 +14,7 @@
 import { appendFileSync, readFileSync } from "node:fs"
 import path from "node:path"
 
-import { expect, test, type Page, type TestInfo } from "@playwright/test"
+import { expect, test, type Page, type TestInfo } from "./support/test"
 
 import { ALLOWED, type Allowed, type Lang, type Size } from "./overlap.allow"
 import { stubTurnstile } from "./support/feedback"

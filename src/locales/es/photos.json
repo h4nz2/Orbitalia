@@ -1,0 +1,88 @@
+{
+	"photos": {
+		"mars-hubble": {
+			"title": "Marte con un telescopio",
+			"caption": {
+				"simple": "Este es Marte, visto por un telescopio que vuela muy alto sobre la Tierra. Las partes blancas y azul claro son nubes y escarcha. Las partes naranjas son tierra seca y llena de polvo.",
+				"standard": "Marte tal como lo vio el telescopio espacial Hubble, a unos 80 millones de kilómetros. Las nubes y la escarcha brillan en blanco y azul pálido en los bordes, y la tierra naranja del centro quizá sea de las más antiguas del planeta."
+			},
+			"alt": "El disco redondo y completo de Marte sobre negro: tierra naranja en el centro, manchas marrón oscuro debajo y nubes blancas y azul pálido alrededor del borde."
+		},
+		"mars-valles-marineris": {
+			"title": "El gran cañón de Marte",
+			"caption": {
+				"simple": "La larga cicatriz del centro es un cañón gigante, un valle muy profundo. Es más largo que muchos países. Los tres puntos oscuros de la izquierda son volcanes. Se juntaron muchas fotos pequeñas para hacer esta grande, y los colores se hicieron más fuertes.",
+				"standard": "La larga cicatriz del centro es Valles Marineris, un sistema de cañones de más de 3000 km de largo. Los tres puntos oscuros de la izquierda son volcanes. Es un mosaico de 102 imágenes con los colores intensificados."
+			},
+			"alt": "Una cara de Marte con bordes dentados donde terminan las imágenes: tierra marrón y naranja, un largo cañón oscuro en el centro y tres manchas redondas y oscuras a la izquierda."
+		},
+		"mars-olympus-mons": {
+			"title": "El Olympus Mons desde arriba",
+			"caption": {
+				"simple": "Este es el volcán más grande que conocemos, visto desde muy arriba. Es tan ancho como un país entero. El agujerito del centro es la cima del volcán, y unos acantilados altos rodean su base.",
+				"standard": "El Olympus Mons es el mayor volcán conocido del sistema solar, con más de 600 km de ancho. Su cima se ha hundido y forma un gran hoyo, y los acantilados de su base llegan a los 6 km de altura. Es un mosaico de varias imágenes."
+			},
+			"alt": "Un enorme volcán redondo visto justo desde arriba, oscuro y estriado, con un hoyo en el centro y un anillo claro de acantilados, sobre una llanura lisa de color rosado."
+		},
+		"mars-blue-sunset": {
+			"title": "Un atardecer azul en Marte",
+			"caption": "En Marte, el cielo alrededor del Sol que se pone es azul. El polvo fino del aire deja pasar mejor la luz azul que la roja y la amarilla.",
+			"alt": "Un Sol pequeño y blanco justo sobre unas colinas oscuras, con un resplandor azul pálido alrededor en un cielo gris."
+		},
+		"mars-earth-evening-star": {
+			"title": "La Tierra en el cielo del atardecer de Marte",
+			"caption": {
+				"simple": "El puntito del cielo es la Tierra, nuestro hogar. Así se ve desde Marte después de ponerse el Sol: como una estrella brillante del atardecer.",
+				"standard": "Unos 80 minutos después de la puesta de Sol, la Tierra es el punto más brillante del cielo de Marte. La Luna está justo debajo, mucho más débil."
+			},
+			"alt": "Un cielo gris oscuro al atardecer sobre una línea negra de colinas, con un solo puntito de luz: la Tierra."
+		},
+		"mars-curiosity-selfie": {
+			"title": "El autorretrato de un rover",
+			"caption": {
+				"simple": "El rover Curiosity se hizo esta foto a sí mismo. Una cámara en su largo brazo tomó muchas fotos pequeñas, y en la Tierra las juntaron. La roca que hay detrás del rover es tan alta como una casa.",
+				"standard": "El rover Curiosity delante de Mont Mercou, una roca de unos 6 metros de alto. La cámara del extremo de su brazo robótico tomó 60 fotos, y otras 11 de la cámara de su mástil completan este mosaico."
+			},
+			"alt": "Un rover de seis ruedas cubierto de polvo sobre roca clara y agrietada, con ondas de arena, un pequeño acantilado y colinas detrás bajo un cielo color canela."
+		},
+		"mars-phobos-crossing-the-sun": {
+			"title": "Fobos cruza por delante del Sol",
+			"caption": {
+				"simple": "La forma oscura es Fobos, una luna pequeña de Marte. Está pasando por delante del Sol. Fobos es demasiado pequeña para tapar todo el Sol, así que nunca se hace de noche.",
+				"standard": "Fobos, la mayor de las dos lunas de Marte, pasa por delante del Sol. Es demasiado pequeña e irregular para taparlo, y en menos de un minuto ya ha pasado."
+			},
+			"alt": "El Sol como un disco naranja sobre negro, con la silueta oscura e irregular de una luna tapando una parte."
+		},
+		"mars-frost": {
+			"title": "Escarcha en el suelo de Marte",
+			"caption": {
+				"simple": "Las partes blancas del suelo son escarcha, como la de una fría mañana de invierno. Es tan fina que no podrías hacer un muñeco de nieve. Abajo se ve un trozo de la nave que hizo la foto.",
+				"standard": "Una capa muy fina de hielo de agua cubre las rocas y el suelo alrededor del módulo de aterrizaje Viking 2, en la llanura Utopia Planitia. Duró unos 100 días."
+			},
+			"alt": "Una llanura rojiza y plana llena de piedras, con una fina escarcha blanca entre ellas, bajo un cielo naranja pálido; abajo se ve una pieza de la nave."
+		},
+		"mars-gusev-sunset": {
+			"title": "Atardecer sobre el cráter Gusev",
+			"caption": {
+				"simple": "El Sol se esconde detrás del borde de un cráter enorme, un gran agujero redondo que dejó un choque. Marte está más lejos del Sol que nosotros, por eso allí el Sol se ve más pequeño.",
+				"standard": "El Sol se hunde tras el borde del cráter Gusev, visto por el rover Spirit en su día marciano número 489. Marte está más lejos del Sol que la Tierra, por eso allí el Sol se ve más pequeño. Es un mosaico."
+			},
+			"alt": "Un Sol blanco y diminuto muy bajo sobre un horizonte oscuro, rodeado de un amplio resplandor azul que se funde con un cielo gris parduzco."
+		}
+	},
+	"places": {
+		"gale-crater": "Cráter Gale",
+		"olympus-mons": "Olympus Mons",
+		"utopia-planitia": "Utopia Planitia",
+		"jezero-crater": "Cráter Jezero",
+		"gusev-crater": "Cráter Gusev"
+	},
+	"makers": {
+		"hubble": "Telescopio espacial Hubble",
+		"viking1-orbiter": "Orbitador Viking 1",
+		"curiosity": "Rover Curiosity",
+		"perseverance": "Rover Perseverance",
+		"viking2-lander": "Módulo de aterrizaje Viking 2",
+		"spirit": "Rover Spirit"
+	}
+}

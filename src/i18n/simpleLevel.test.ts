@@ -85,6 +85,7 @@ type Resource =
 	| "events"
 	| "spacecraft"
 	| "worlds"
+	| "photos"
 
 /**
  * Resources whose simple texts still break the rule, per locale: the prose
@@ -110,13 +111,15 @@ const NEVER_AT_SIMPLE: ReadonlySet<string> = new Set([
 
 /**
  * Fields that are not text for the reader to understand: catalogue names
- * ("S/2015 (136472) 1") and the help page's credits and licences, written
- * once for the adults who check them.
+ * ("S/2015 (136472) 1"), the names of places and of who took a photograph
+ * ("STS-125 crew"), and the help page's credits and licences, written once
+ * for the adults who check them.
  */
 const NOT_PROSE: Readonly<Partial<Record<Resource, readonly string[]>>> = {
 	bodies: ["name"],
 	spacecraft: ["name"],
 	help: ["credits", "creditNames", "licences"],
+	photos: ["places", "makers"],
 }
 
 // ------------------------------------------------------------ the texts
@@ -197,7 +200,7 @@ function* simpleTexts(
 }
 
 const resourceFiles: Readonly<Record<string, unknown>> = import.meta.glob(
-	"../locales/*/{bodies,hunts,tours,help,events,spacecraft,worlds}.json",
+	"../locales/*/{bodies,hunts,tours,help,events,spacecraft,worlds,photos}.json",
 	{ eager: true, import: "default" },
 )
 
@@ -222,6 +225,7 @@ const RESOURCES: readonly Resource[] = [
 	"events",
 	"spacecraft",
 	"worlds",
+	"photos",
 ]
 
 describe("the simple level's texts (#51)", () => {

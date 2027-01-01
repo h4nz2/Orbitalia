@@ -5,7 +5,7 @@
  * offers it; and the first switch to True scale points at it, once, never
  * while presenting.
  */
-import { expect, test, type Locator, type Page } from "@playwright/test"
+import { expect, test, type Locator, type Page } from "./support/test"
 
 import { expandCard, openScale } from "./support/hud"
 

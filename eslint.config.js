@@ -59,6 +59,27 @@ export default defineConfig(
 			],
 		},
 	},
+	// every spec has the agencies' image servers answered for it (docs/ARCHITECTURE.md,
+	// "Photographs"): no test may depend on NASA or ESA being up
+	{
+		files: ["e2e/**/*.ts"],
+		ignores: ["e2e/support/test.ts"],
+		rules: {
+			"no-restricted-imports": [
+				"error",
+				{
+					paths: [
+						{
+							name: "@playwright/test",
+							importNames: ["test", "expect"],
+							message:
+								"Import test and expect from ./support/test, which answers NASA's and ESA's image servers with placeholders.",
+						},
+					],
+				},
+			],
+		},
+	},
 	// keep last: turns off every rule that would fight prettier
 	prettier,
 )

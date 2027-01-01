@@ -1,0 +1,88 @@
+{
+	"photos": {
+		"mars-hubble": {
+			"title": "Mars dalekohledem",
+			"caption": {
+				"simple": "Tohle je Mars. Vyfotil ho dalekohled, který létá vysoko nad Zemí. Bílé a bledě modré skvrny jsou mraky a jinovatka. Oranžové části jsou suchá, prašná země.",
+				"standard": "Mars, jak ho viděl Hubbleův vesmírný dalekohled ze vzdálenosti asi 80 milionů kilometrů. Na okrajích září bílé a bledě modré mraky a jinovatka. Oranžová krajina uprostřed může patřit k nejstarším na celé planetě."
+			},
+			"alt": "Celý kulatý kotouč Marsu na černém pozadí: uprostřed oranžová krajina, pod ní tmavě hnědé skvrny a kolem okraje bílé a bledě modré mraky."
+		},
+		"mars-valles-marineris": {
+			"title": "Velký kaňon na Marsu",
+			"caption": {
+				"simple": "Dlouhá jizva přes prostředek je obrovský kaňon, tedy velmi hluboké údolí. Je delší než leckterá země. Tři tmavé tečky vlevo jsou sopky. Velký obrázek je poskládaný z mnoha malých a barvy jsou zesílené.",
+				"standard": "Dlouhá jizva přes prostředek je Valles Marineris, soustava kaňonů dlouhá přes 3000 km. Tři tmavé tečky vlevo jsou sopky. Je to mozaika ze 102 snímků se zesílenými barvami."
+			},
+			"alt": "Jedna strana Marsu se zubatými okraji tam, kde snímky končí: hnědá a oranžová krajina, přes prostředek dlouhý tmavý kaňon a vlevo tři kulaté tmavé skvrny."
+		},
+		"mars-olympus-mons": {
+			"title": "Olympus Mons shora",
+			"caption": {
+				"simple": "Tohle je největší sopka, jakou známe, viděná z velké výšky. Je široká jako celý stát. Malá jáma uprostřed je vrchol sopky a kolem jejího úpatí se táhnou vysoké srázy.",
+				"standard": "Olympus Mons je největší známá sopka ve sluneční soustavě, široká přes 600 km. Její vrchol se propadl do jámy a srázy kolem úpatí jsou vysoké až 6 km. Je to mozaika z několika snímků."
+			},
+			"alt": "Obrovská kulatá sopka viděná přímo shora, tmavá a rýhovaná, s jámou uprostřed a světlým prstencem srázů kolem, na hladké narůžovělé pláni."
+		},
+		"mars-blue-sunset": {
+			"title": "Modrý západ Slunce na Marsu",
+			"caption": "Na Marsu je obloha kolem zapadajícího Slunce modrá. Jemný prach ve vzduchu totiž propouští modré světlo lépe než červené a žluté.",
+			"alt": "Malé bílé Slunce těsně nad tmavými kopci, kolem něj bledě modrá záře na šedé obloze."
+		},
+		"mars-earth-evening-star": {
+			"title": "Země na večerní obloze Marsu",
+			"caption": {
+				"simple": "Ta maličká tečka na obloze je Země, náš domov. Takhle vypadá z Marsu po západu Slunce: jako jasná večernice.",
+				"standard": "Asi 80 minut po západu Slunce je Země nejjasnějším bodem na obloze Marsu. Těsně pod ní je mnohem slabší Měsíc."
+			},
+			"alt": "Tmavě šedá večerní obloha nad černou linií kopců s jediným maličkým bodem světla: Zemí."
+		},
+		"mars-curiosity-selfie": {
+			"title": "Autoportrét vozítka",
+			"caption": {
+				"simple": "Vozítko Curiosity vyfotilo samo sebe. Kamera na jeho dlouhé paži udělala spoustu malých snímků a lidé na Zemi je poskládali dohromady. Skála za vozítkem je vysoká jako dům.",
+				"standard": "Vozítko Curiosity před skálou Mont Mercou, vysokou asi 6 metrů. Kamera na konci robotické paže pořídila 60 snímků a dalších 11 z kamery na stožáru tuto mozaiku doplňuje."
+			},
+			"alt": "Šestikolové vozítko pokryté prachem stojí na popraskané světlé skále, za ním písečné vlnky, malý sráz a kopce pod žlutohnědou oblohou."
+		},
+		"mars-phobos-crossing-the-sun": {
+			"title": "Phobos přechází přes Slunce",
+			"caption": {
+				"simple": "Ten tmavý tvar je Phobos, malý měsíc Marsu. Právě přechází před Sluncem. Phobos je moc malý na to, aby zakryl celé Slunce, takže se nikdy nesetmí.",
+				"standard": "Phobos, větší ze dvou měsíců Marsu, prochází před Sluncem. Je příliš malý a hrbolatý, aby ho zakryl celé, a za necelou minutu je pryč."
+			},
+			"alt": "Slunce jako oranžový kotouč na černém pozadí a přes jeho část tmavý hrbolatý obrys měsíce."
+		},
+		"mars-frost": {
+			"title": "Jinovatka na povrchu Marsu",
+			"caption": {
+				"simple": "Bílá místa na zemi jsou jinovatka, jaká bývá za mrazivého zimního rána. Je tak tenká, že by se z ní nedal postavit sněhulák. Dole je vidět kousek sondy, která snímek pořídila.",
+				"standard": "Na kamenech a půdě kolem přistávacího modulu Viking 2 na pláni Utopia Planitia leží velmi tenká vrstva vodního ledu. Vydržela tam asi 100 dní."
+			},
+			"alt": "Rovná načervenalá pláň plná kamenů s tenkou bílou jinovatkou mezi nimi pod bledě oranžovou oblohou; dole je kus přistávacího modulu."
+		},
+		"mars-gusev-sunset": {
+			"title": "Západ Slunce nad kráterem Gusev",
+			"caption": {
+				"simple": "Slunce zapadá za okraj obrovského kráteru, velké kulaté jámy po nárazu. Mars je od Slunce dál než my, proto tam Slunce vypadá menší.",
+				"standard": "Slunce mizí za okrajem kráteru Gusev, jak ho viděl rover Spirit v den číslo 489 své mise, počítáno ve dnech na Marsu. Mars je od Slunce dál než Země, proto tam Slunce vypadá menší. Je to mozaika."
+			},
+			"alt": "Maličké bílé Slunce nízko nad tmavým obzorem, kolem něj široká modrá záře, která přechází do hnědošedé oblohy."
+		}
+	},
+	"places": {
+		"gale-crater": "Kráter Gale",
+		"olympus-mons": "Olympus Mons",
+		"utopia-planitia": "Utopia Planitia",
+		"jezero-crater": "Kráter Jezero",
+		"gusev-crater": "Kráter Gusev"
+	},
+	"makers": {
+		"hubble": "Hubbleův vesmírný dalekohled",
+		"viking1-orbiter": "Orbitální sonda Viking 1",
+		"curiosity": "Vozítko Curiosity",
+		"perseverance": "Vozítko Perseverance",
+		"viking2-lander": "Přistávací modul Viking 2",
+		"spirit": "Vozítko Spirit"
+	}
+}

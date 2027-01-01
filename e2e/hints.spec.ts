@@ -5,7 +5,7 @@
  * what to turn on first; options get one hint each; every hint is the
  * control's accessible description, in the current language and reading level.
  */
-import { expect, test, type Locator, type Page } from "@playwright/test"
+import { expect, test, type Locator, type Page } from "./support/test"
 
 import { openLayers, openScale, openTime } from "./support/hud"
 

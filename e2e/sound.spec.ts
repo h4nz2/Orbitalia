@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test"
+import { expect, test, type Page } from "./support/test"
 
 import { cameraAtRest } from "./support/scene"
 import { expandCard } from "./support/hud"

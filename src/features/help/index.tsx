@@ -11,7 +11,14 @@
  * search, `?topic=` scrolls to an entry, a group, `controls`, `about` or
  * `credits`.
  */
-import { useEffect, useMemo, useState, type MouseEvent } from "react"
+import {
+	lazy,
+	Suspense,
+	useEffect,
+	useMemo,
+	useState,
+	type MouseEvent,
+} from "react"
 import {
 	Button,
 	CloseButton,
@@ -25,7 +32,6 @@ import {
 	IconArrowLeft,
 	IconArrowRight,
 	IconBrandGithub,
-	IconExternalLink,
 	IconMessageCircle,
 	IconMessages,
 	IconSearch,
@@ -50,10 +56,14 @@ import {
 	type HelpEntry,
 	type HelpGroupId,
 } from "./content"
+import CreditList from "./CreditList"
 import { CornerBar } from "./HelpButton"
 import { parseTryLink } from "./links"
 
 import classes from "./Help.module.css"
+
+// needs the photographs' words and the worlds' names, which the rest of the page does without
+const PhotoCredits = lazy(() => import("./PhotoCredits"))
 
 const route = getRouteApi("/help")
 
@@ -284,7 +294,8 @@ function Credits({ i18n }: { i18n: I18n }) {
 			<div className={classes.creditGrid}>
 				{CREDIT_SECTIONS.map((section) => {
 					const credits = creditRows(section, i18n)
-					if (credits.length === 0) return null
+					// the photographs bring their own rows, once they are loaded
+					if (credits.length === 0 && section !== "photos") return null
 					const text = creditSectionText(section, i18n)
 					return (
 						<div
@@ -294,29 +305,13 @@ function Credits({ i18n }: { i18n: I18n }) {
 						>
 							<h3 className={classes.creditTitle}>{text.title}</h3>
 							<p className={classes.creditIntro}>{text.intro}</p>
-							<ul className={classes.creditList}>
-								{credits.map((credit) => (
-									<li key={credit.id} data-credit={credit.id}>
-										{credit.url === undefined ? (
-											<span className={classes.creditName}>{credit.name}</span>
-										) : (
-											<a
-												className={classes.creditName}
-												href={credit.url}
-												target="_blank"
-												rel="noreferrer"
-											>
-												{credit.name}
-												<IconExternalLink size={13} aria-hidden />
-											</a>
-										)}
-										<span className={classes.creditWhat}>{credit.what}</span>
-										<span className={classes.licence}>
-											{t("help.credits.licence", { licence: credit.licence })}
-										</span>
-									</li>
-								))}
-							</ul>
+							{section === "photos" ? (
+								<Suspense fallback={null}>
+									<PhotoCredits i18n={i18n} />
+								</Suspense>
+							) : (
+								<CreditList credits={credits} i18n={i18n} />
+							)}
 						</div>
 					)
 				})}

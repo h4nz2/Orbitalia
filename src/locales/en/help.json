@@ -1349,6 +1349,10 @@
 			"title": "Surface maps",
 			"intro": "The pictures wrapped around the globes."
 		},
+		"photos": {
+			"title": "Photographs",
+			"intro": "Real pictures of worlds and spacecraft. They come straight from NASA’s and ESA’s servers when you open a world’s photographs. Orbitalia stores none of them."
+		},
 		"models": {
 			"title": "Spacecraft models",
 			"intro": "The 3D models of the real spacecraft, made by NASA."
@@ -1396,6 +1400,11 @@
 		"gsap": "GSAP standard licence (no charge)",
 		"ccBy": "CC BY 4.0 (Saturn: CC BY 3.0)",
 		"publicDomainPlain": "public domain",
-		"noKnownRestrictions": "no known restrictions (check before commercial use)"
+		"noKnownRestrictions": "no known restrictions (check before commercial use)",
+		"cc0": "CC0 (no rights reserved)",
+		"ccBy3": "CC BY 3.0 (name the source)",
+		"ccBy4": "CC BY 4.0 (name the source)",
+		"ccBySaIgo3": "CC BY-SA 3.0 IGO (name the source, share alike)",
+		"ccBySa4": "CC BY-SA 4.0 (name the source, share alike)"
 	}
 }

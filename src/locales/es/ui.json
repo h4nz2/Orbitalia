@@ -162,6 +162,15 @@
 			"moonDescription@advanced": "{name} orbita alrededor de {parentId, select, earth {la Tierra} other {{parent}}} a una distancia media de {distance}, con un periodo de {period}. Su diámetro medio es de unos {diameter}."
 		}
 	},
+	"photos": {
+		"dot": {
+			"title": "{name}, un punto de luz",
+			"caption": "{name} es solo un punto de luz en esta imagen: su tamaño es demasiado pequeño y la distancia demasiado grande para ver su forma. Imagen de: {instrument}{year, select, none {} other {, {year}}}.",
+			"caption@simple": "{name} es solo un punto en esta foto. Es tan poca cosa y está tan lejos que no se ve su forma.",
+			"alt": "{name} como un pequeño punto de luz. Imagen de: {instrument}{year, select, none {} other {, {year}}}.",
+			"alt@simple": "{name} como un puntito de luz."
+		}
+	},
 	"dictionary": {
 		"pick": "Mostrar {name}",
 		"back": "Volver",
@@ -2054,7 +2063,8 @@
 		},
 		"credits": {
 			"title": "Créditos y fuentes",
-			"licence": "Licencia: {licence}"
+			"licence": "Licencia: {licence}",
+			"allPhotos": "Ver todas las fotografías"
 		},
 		"about": {
 			"title": "Acerca de Orbitalia",

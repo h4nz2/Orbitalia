@@ -5,7 +5,7 @@
  * reader's live region; sharing (this view or a fresh start, #69; a clock
  * showing now stays out of the link); and a layout that survives a projector.
  */
-import { expect, test, type Locator, type Page } from "@playwright/test"
+import { expect, test, type Locator, type Page } from "./support/test"
 
 import { cameraAtRest } from "./support/scene"
 import { expandCard } from "./support/hud"

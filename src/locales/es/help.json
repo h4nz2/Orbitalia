@@ -1349,6 +1349,10 @@
 			"title": "Mapas de superficie",
 			"intro": "Las imágenes que envuelven los globos."
 		},
+		"photos": {
+			"title": "Fotografías",
+			"intro": "Imágenes reales de mundos y naves espaciales. Llegan directamente de los servidores de la NASA y la ESA cuando abres las fotografías de un mundo. Orbitalia no guarda ninguna."
+		},
 		"models": {
 			"title": "Modelos de naves espaciales",
 			"intro": "Los modelos 3D de las naves espaciales reales, hechos por la NASA."
@@ -1396,6 +1400,11 @@
 		"gsap": "licencia estándar de GSAP (gratuita)",
 		"ccBy": "CC BY 4.0 (Saturno: CC BY 3.0)",
 		"publicDomainPlain": "dominio público",
-		"noKnownRestrictions": "sin restricciones conocidas (compruébalo antes de un uso comercial)"
+		"noKnownRestrictions": "sin restricciones conocidas (compruébalo antes de un uso comercial)",
+		"cc0": "CC0 (sin derechos reservados)",
+		"ccBy3": "CC BY 3.0 (cita la fuente)",
+		"ccBy4": "CC BY 4.0 (cita la fuente)",
+		"ccBySaIgo3": "CC BY-SA 3.0 IGO (cita la fuente, comparte igual)",
+		"ccBySa4": "CC BY-SA 4.0 (cita la fuente, comparte igual)"
 	}
 }

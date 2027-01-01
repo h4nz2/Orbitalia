@@ -4,7 +4,7 @@
  * announced as they happen; the signal delay from Earth for any body; the
  * exit ramp beyond the solar system; English and German.
  */
-import { expect, test, type Page } from "@playwright/test"
+import { expect, test, type Page } from "./support/test"
 
 import { nextFrames } from "./support/scene"
 import { openTool, setSpeed, speedButton, speedName } from "./support/hud"

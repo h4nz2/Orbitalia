@@ -162,6 +162,15 @@
 			"moonDescription@advanced": "{name} obíhá kolem {parentId, select, sun {Slunce} mercury {Merkuru} venus {Venuše} earth {Země} mars {Marsu} jupiter {Jupiteru} saturn {Saturnu} uranus {Uranu} neptune {Neptunu} moon {Měsíce} pluto {Pluta} eris {Eridy} haumea {Haumey} makemake {Makemaka} other {planety {parent}}} ve střední vzdálenosti {distance} s oběžnou dobou {period}. Střední průměr je asi {diameter}."
 		}
 	},
+	"photos": {
+		"dot": {
+			"title": "{name}, tečka světla",
+			"caption": "Na tomto snímku je {name} jen svítící bod: při tak malé velikosti a na takovou dálku se tvar nedá rozeznat. Snímek: {instrument}{year, select, none {} other {, {year}}}.",
+			"caption@simple": "Na tomto obrázku je {name} jen tečka. Je to tak malé a tak daleko, že tvar není vidět.",
+			"alt": "{name} jako malý bod světla. Snímek: {instrument}{year, select, none {} other {, {year}}}.",
+			"alt@simple": "{name} jako maličká tečka světla."
+		}
+	},
 	"dictionary": {
 		"pick": "Zobrazit: {name}",
 		"back": "Zpět",
@@ -2054,7 +2063,8 @@
 		},
 		"credits": {
 			"title": "Poděkování a zdroje",
-			"licence": "Licence: {licence}"
+			"licence": "Licence: {licence}",
+			"allPhotos": "Zobrazit všechny fotografie"
 		},
 		"about": {
 			"title": "O aplikaci Orbitalia",

@@ -2,10 +2,13 @@ import { describe, expect, it } from "vitest"
 import type { z } from "zod"
 
 import { bodyById } from "@/data"
+import { photos } from "@/data/photos"
+import { PHOTO_LICENCES } from "@/data/photosSchema"
 import { spacecraftById } from "@/data/spacecraft"
 import { eventOfTourId } from "@/data/skyEvents"
 import { tourById } from "@/data/tours"
 import { DEFAULT_LOCALE, LOCALES, READING_LEVELS, createI18n } from "@/i18n"
+import { loadPhotos } from "@/i18n/photos"
 import { isScalePresetId } from "@/sim"
 import { parseOffset, parseShot } from "@/store/navigation"
 import { simSearchSchema } from "@/store/simSearch"
@@ -36,6 +39,7 @@ import {
 	searchEntries,
 } from "./content"
 import { parseTryLink, type TryRoute } from "./links"
+import { photoCreditRows } from "./photoCreditRows"
 import { helpSearchSchema } from "./search"
 
 const english = helpText.get(DEFAULT_LOCALE)!
@@ -102,13 +106,15 @@ describe("the help page's words (src/locales/<locale>/help.json)", () => {
 				]),
 			].sort(),
 		)
-		// the image sources of src/data/credits.json are listed under "maps", its 3D models under "models"
+		// the image sources of src/data/credits.json are listed under "maps", its 3D models under
+		// "models", the photographs of src/data/photos.json under "photos"
 		expect(Object.keys(english.creditSections).sort()).toEqual(
 			[
 				...new Set([
 					...HELP_CREDITS.map((credit) => credit.section),
 					"maps",
 					"models",
+					"photos",
 				]),
 			].sort(),
 		)
@@ -298,6 +304,32 @@ describe("credits", () => {
 		).toBe("gemeinfrei")
 		expect(rows.find((row) => row.id === "image-sdo-aia304")).toBeDefined()
 		expect(rows.every((row) => row.licence !== "Quelle unbekannt")).toBe(true)
+	})
+
+	it("lists every photograph with its title, credit, licence and links (#77)", async () => {
+		await loadPhotos(["en"])
+		expect(photos.length).toBeGreaterThan(0)
+		const rows = photoCreditRows(createI18n({ locale: "en" }))
+		expect(rows.map((row) => row.id)).toEqual(
+			photos.map((photo) => `photo-${photo.id}`),
+		)
+		expect(rows.find((row) => row.id === "photo-mars-hubble")).toEqual({
+			id: "photo-mars-hubble",
+			name: "Mars through a telescope",
+			url: "https://esahubble.org/images/heic1609a/",
+			what: "NASA, ESA, the Hubble Heritage Team (STScI/AURA), J. Bell (ASU), and M. Wolff (Space Science Institute)",
+			licence: "CC BY 4.0 (name the source)",
+			licenceUrl: "https://esahubble.org/copyright/",
+		})
+		for (const row of rows) {
+			expect(row.what, row.id).not.toBe("")
+			expect(row.licenceUrl, row.id).toMatch(/^https:/)
+		}
+	})
+
+	it("has a name for every licence a photograph may have", () => {
+		for (const licence of PHOTO_LICENCES)
+			expect(IMAGE_LICENCE_IDS[licence], licence).toBeDefined()
 	})
 
 	it("lists the spacecraft's 3D models apart from the pictures (#72)", () => {
