@@ -1,6 +1,6 @@
 # Unit tests (Vitest)
 
-Governs every `*.test.ts` under `src/`, `scripts/` and `worker/`. They run in node, without a DOM.
+Governs every `*.test.ts` under `src/`, `scripts/`, `worker/` and `e2e/support/`. They run in node, without a DOM.
 
 Explained in `docs/ARCHITECTURE.md`: "Stack", "Conventions", "Simulation", "Resources", "Help page".
 

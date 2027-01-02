@@ -46,7 +46,7 @@ testing:
   unit-tests:
     description: "Vitest in node: sibling x.test.ts, it() sentences without should, Julian dates not the wall clock, stores reset, no component rendering, contract tests for locales, help, tours, hunts"
   e2e:
-    description: "Playwright: a spec per feature flow and phone arrangement, waits on conditions not sleeps, returning visitor by default, own E2E_PORT, overlap allow-list only shrinks"
+    description: "Playwright: a spec per feature flow and phone arrangement, waits on conditions not sleeps, returning visitor by default, one run at a time on a machine, overlap allow-list only shrinks"
 
 docs:
   architecture-doc:
