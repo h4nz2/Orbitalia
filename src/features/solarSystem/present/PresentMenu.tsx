@@ -34,7 +34,7 @@ import classes from "./Presentation.module.css"
 const SharePanel = lazy(() => import("./SharePanel"))
 
 const fullscreenAvailable = () =>
-	typeof document !== "undefined" && document.fullscreenEnabled === true
+	typeof document !== "undefined" && document.fullscreenEnabled
 
 /** A menu action with its key shown on the right. */
 function Action({

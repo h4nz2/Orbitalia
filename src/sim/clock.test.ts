@@ -105,7 +105,8 @@ describe("timeline sampling", () => {
 		expect(monotonic).toBe(true)
 
 		let accumulated = J2000_JD
-		for (let i = 0; i < samples.length; i++) accumulated += 1 / 144 / 86400
+		const frames = samples.length
+		for (let i = 0; i < frames; i++) accumulated += 1 / 144 / 86400
 		expect(Math.abs(accumulated - last)).toBeGreaterThan(100 * ulp)
 	})
 

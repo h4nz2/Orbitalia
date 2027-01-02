@@ -66,7 +66,10 @@ afterEach(() => {
 })
 
 /** Lets the watcher's microtasks run. */
-const flush = () => new Promise<void>((resolve) => queueMicrotask(resolve))
+const flush = () =>
+	new Promise<void>((resolve) => {
+		queueMicrotask(resolve)
+	})
 
 describe("the script (src/data/quickLook.json)", () => {
 	it("has five features, a step for teachers and one for the help page", () => {

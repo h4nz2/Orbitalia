@@ -24,7 +24,7 @@ export interface OrbitingBody {
 }
 
 /** Anything with numeric index access to write x, y, z into (Float64Array, Float32Array, number[]). */
-export type WritableVec3 = { [index: number]: number }
+export type WritableVec3 = Record<number, number>
 
 /** Maps body id -> index into `bodies` (and into the positions array, times 3). */
 export function buildIndex(

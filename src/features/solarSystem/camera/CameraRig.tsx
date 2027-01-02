@@ -66,8 +66,9 @@ function CameraRig({ craftFrame }: CameraRigProps) {
 	const frame = useSimFrame()
 	const camera = useThree((state) => state.camera)
 	const gl = useThree((state) => state.gl)
-	const connected = useThree((state) => state.events.connected) as
-		HTMLElement | null | undefined
+	const connected = useThree(
+		(state) => state.events.connected as HTMLElement | null | undefined,
+	)
 	const domElement = connected ?? gl.domElement
 
 	const controls = useMemo(() => new CameraControlsImpl(camera), [camera])

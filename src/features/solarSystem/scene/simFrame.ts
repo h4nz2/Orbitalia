@@ -66,11 +66,11 @@ export interface SimFrame {
 	/** Top-level body (the root's child it belongs to) of every body; the root for the root. */
 	readonly topIndex: Int32Array
 	/** `toUnits(displayKm[i] - originKm)` written into `out`. */
-	renderPosition(i: number, out: Vector3): Vector3
+	renderPosition: (i: number, out: Vector3) => Vector3
 	/** Same by id; throws for an unknown id. */
-	renderPositionOf(id: string, out: Vector3): Vector3
+	renderPositionOf: (id: string, out: Vector3) => Vector3
 	/** Drawn radius of body `i` in scene units: `toUnits(displayRadiiKm[i])`. */
-	renderRadius(i: number): number
+	renderRadius: (i: number) => number
 }
 
 /**

@@ -62,7 +62,7 @@ export function watchSoundEvents(
 		const now = state.flight
 		const before = prev.flight
 		if (before !== null && !before.arrived) {
-			if (now === null || now.id !== before.id || now.arrived) cues.flightEnd()
+			if (now?.id !== before.id || now.arrived) cues.flightEnd()
 		}
 		if (now !== null && !now.arrived && now.id !== before?.id) {
 			cues.flightStart(now)

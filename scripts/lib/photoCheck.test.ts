@@ -55,6 +55,9 @@ describe("sizeProblems", () => {
 				height: undefined,
 			}),
 		).toEqual(["view: cannot be read as an image"])
+		expect(
+			sizeProblems("view", recorded, { ...answer, height: undefined }),
+		).toEqual(["view: cannot be read as an image"])
 	})
 
 	it("lets a copy science.nasa.gov makes on request weigh what it likes, not change its pixels", () => {
@@ -185,8 +188,8 @@ describe("contradiction", () => {
 			'By A. Person (<a href="https://creativecommons.org/licenses/by-sa/3.0/">licence</a>)',
 			"creativecommons.org/licenses/by-sa/3.0",
 		],
-	] as const)("finds that %s is not “%s”", (recorded, caption, found) => {
-		expect(contradiction(recorded, caption)).toBe(found)
+	] as const)("finds that %s is not “%s”", (licence, caption, found) => {
+		expect(contradiction(licence, caption)).toBe(found)
 	})
 
 	it("is content with the recorded licence, however the caption writes it", () => {
@@ -254,6 +257,6 @@ describe("going through the catalogue", () => {
 		})
 		expect(results).toEqual([50, 10, 30, 20, 40])
 		expect(most).toBe(2)
-		expect(await mapLimited([], 2, async () => 1)).toEqual([])
+		expect(await mapLimited([], 2, () => Promise.resolve(1))).toEqual([])
 	})
 })

@@ -48,7 +48,7 @@ export const sizeProblems = (
 	const problems: string[] = []
 	if (answer.width !== recorded.width || answer.height !== recorded.height) {
 		problems.push(
-			answer.width === undefined
+			answer.width === undefined || answer.height === undefined
 				? `${size}: cannot be read as an image`
 				: `${size}: ${answer.width}×${answer.height} px, recorded ${recorded.width}×${recorded.height}`,
 		)
@@ -83,7 +83,7 @@ export const plainText = (html: string): string =>
 		.replace(/<(script|style)\b[\s\S]*?<\/\1\s*>/gi, " ")
 		.replace(/<[^>]*>/g, " ")
 		.replace(/&(#x[0-9a-f]+|#\d+|\w+);/gi, (entity, name: string) => {
-			if (name[0] !== "#") return ENTITIES[name.toLowerCase()] ?? entity
+			if (!name.startsWith("#")) return ENTITIES[name.toLowerCase()] ?? entity
 			const code =
 				name[1].toLowerCase() === "x"
 					? parseInt(name.slice(2), 16)
@@ -195,8 +195,7 @@ export const contradiction = (
 	const recorded = /^CC ?(0|BY(?:-SA)?)(?: (\d\.\d))?/.exec(licence)
 	const other = statedLicences(nasaText).find(
 		(stated) =>
-			recorded === null ||
-			stated.terms !== recorded[1] ||
+			stated.terms !== recorded?.[1] ||
 			(stated.version !== undefined &&
 				recorded[2] !== undefined &&
 				stated.version !== recorded[2]),

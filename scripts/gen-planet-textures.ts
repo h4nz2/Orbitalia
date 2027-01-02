@@ -263,7 +263,7 @@ const processMap = async (
 	if (map.fill) {
 		valid = new Uint8Array(gray.data.length)
 		for (let i = 0; i < valid.length; i++) {
-			const blank = noData !== undefined && noData[i] === 1
+			const blank = noData?.[i] === 1
 			valid[i] = !blank && gray.data[i] > 0 ? 1 : 0
 		}
 	}

@@ -12,7 +12,10 @@ import CutAway, { thickened } from "./CutAway"
 import Sources from "./Sources"
 import classes from "./Stories.module.css"
 
-export type MadeOfProps = { world: World; name: string }
+export interface MadeOfProps {
+	world: World
+	name: string
+}
 
 /** What a world is made of: the cut-away picture, its air, how heavy it is. */
 const MadeOf: FC<MadeOfProps> = ({ world, name }) => {

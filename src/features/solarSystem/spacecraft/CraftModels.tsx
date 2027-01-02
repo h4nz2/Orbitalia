@@ -288,8 +288,8 @@ function modelAt(
 	models: readonly CraftModel[],
 	jd: number,
 ): CraftModel | undefined {
-	for (let m = 0; m < models.length; m++) {
-		if (jd >= models[m].fromJD && jd < models[m].untilJD) return models[m]
+	for (const model of models) {
+		if (jd >= model.fromJD && jd < model.untilJD) return model
 	}
 	return undefined
 }
@@ -331,8 +331,7 @@ function craftBodyLimitKm(
 	const passages = runtime.slots[k].passages
 	let phase = Number.NaN
 	if (trajectory !== null && passages.length > 0) {
-		for (let p = 0; p < passages.length; p++) {
-			const entry = passages[p]
+		for (const entry of passages) {
 			if (Number.isNaN(entry.trueJD)) {
 				entry.trueJD =
 					watchPlan(trajectory, { jd: entry.jd, target: entry.body }, frame)
@@ -368,8 +367,7 @@ function isBehindBody(
 	const dz = craftKm[2] - cameraKm[2]
 	const length = Math.hypot(dx, dy, dz)
 	if (!(length > 0)) return false
-	for (let s = 0; s < runtime.sizeBodies.length; s++) {
-		const i = runtime.sizeBodies[s].index
+	for (const { index: i } of runtime.sizeBodies) {
 		if (runtime.shown[i] !== 1) continue
 		const o = i * 3
 		const bx = frame.displayKm[o] - cameraKm[0]
@@ -418,8 +416,7 @@ export function updateCraftModels(
 	cameraKm[1] = frame.originKm[1] + toKm(camera.position.y)
 	cameraKm[2] = frame.originKm[2] + toKm(camera.position.z)
 	// which of the bodies that limit a model are on screen, once a frame
-	for (let b = 0; b < runtime.limitBodies.length; b++) {
-		const i = runtime.limitBodies[b]
+	for (const i of runtime.limitBodies) {
 		runtime.shown[i] = isBodyShown(frame.bodies[i], sim) ? 1 : 0
 	}
 	let anyDrawn = false
@@ -501,6 +498,7 @@ export function updateCraftModels(
 				selectedFactor = drawnFactor(
 					sizing.lengthKm,
 					craftLengthScaleAt(craftFrame, frame, k),
+					// eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- drawn as a model only while there is one to draw ("drawn" above), in the frame loop
 					model!.sizeM,
 				)
 			}
@@ -559,8 +557,8 @@ export function updateCraftModels(
 			holder.quaternion.multiply(spinTurn)
 		}
 		if (instance !== undefined) {
-			for (let m = 0; m < instance.materials.length; m++) {
-				instance.materials[m].opacity = slot.blend
+			for (const material of instance.materials) {
+				material.opacity = slot.blend
 			}
 		}
 	}

@@ -136,14 +136,11 @@ const words = (page: Page, scroll?: number | "end") =>
 				continue
 			if (control.getBoundingClientRect().bottom > edge + 1) hidden = true
 		}
-		const style = getComputedStyle(area)
-		const mask = style.maskImage || style.webkitMaskImage
 		return {
 			cut,
 			hidden,
 			more: area.hasAttribute("data-sheet-more"),
-			masked:
-				mask !== undefined && mask !== "none" && mask.includes("gradient"),
+			masked: getComputedStyle(area).maskImage.includes("gradient"),
 			fadeEnd: parseFloat(area.style.getPropertyValue("--sheet-fade-end")),
 			foot: footBox === undefined ? 0 : view.bottom - footBox.top,
 		}
@@ -595,8 +592,8 @@ const pageOverlaps = (page: Page, at: "top" | "middle" | "end" = "top") =>
 				element,
 				boxes,
 				text: (
-					(element as HTMLElement).innerText ||
-					element.getAttribute("aria-label") ||
+					((element as HTMLElement).innerText ||
+						element.getAttribute("aria-label")) ??
 					""
 				)
 					.trim()
@@ -749,9 +746,7 @@ for (const [width, height, lang] of [
 					return {
 						start: element.hasAttribute("data-more-start"),
 						end: element.hasAttribute("data-more-end"),
-						masked: (style.maskImage || style.webkitMaskImage).includes(
-							"gradient",
-						),
+						masked: style.maskImage.includes("gradient"),
 						scrolls: element.scrollWidth > element.clientWidth,
 						// how far the last dot in view (its 20 px dot, 12 px in) lies from the row's end
 						lastFromEnd: box.right - (inView[inView.length - 1].right - 12),

@@ -69,7 +69,7 @@ export function quickLookTour(
 		order: Number.MAX_SAFE_INTEGER,
 		returnOnExit: true,
 		stops: steps.map(
-			// eslint-disable-next-line @typescript-eslint/no-unused-vars
+			// eslint-disable-next-line @typescript-eslint/no-unused-vars -- named to leave them out of the stop
 			({ spot, flash, compare, ...stop }) => stop,
 		),
 	}

@@ -47,7 +47,7 @@ export const spacecraftAsOf: string = file.asOf
 let trajectoryData: Promise<TrajectoriesFile> | null = null
 
 /** The trajectory segments of every craft, by id (fetched once, then cached). */
-export function loadTrajectoryData(): Promise<TrajectoriesFile> {
+export async function loadTrajectoryData(): Promise<TrajectoriesFile> {
 	trajectoryData ??= import("./spacecraftTrajectories.json").then(
 		(module) => module.default as TrajectoriesFile,
 	)

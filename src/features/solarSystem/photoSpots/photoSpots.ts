@@ -176,8 +176,14 @@ export function createPhotoSpots(
 			wishAt = at
 			const target = createWorldTurn(frame, wish.bodyId)
 			const place = placesOf(wish.bodyId).find((p) => p.id === wish.placeId)
-			if (target === null || place === undefined || !canHaveSpots(target.body))
-				return setWish(null)
+			if (
+				target === null ||
+				place === undefined ||
+				!canHaveSpots(target.body)
+			) {
+				setWish(null)
+				return
+			}
 			const { rotation } = target.body
 			const spinsAway =
 				!sim.paused &&

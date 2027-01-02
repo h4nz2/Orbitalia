@@ -14,18 +14,18 @@ const SITE_KEY = "0x4AAAAAAFQLalosbJAszFHY"
 const TEST_SITE_KEY = "1x00000000000000000000AA"
 
 interface TurnstileApi {
-	render(
+	render: (
 		element: HTMLElement,
 		options: {
 			sitekey: string
 			theme?: "auto" | "light" | "dark"
 			language?: string
-			callback(token: string): void
-			"expired-callback"(): void
-			"error-callback"(): void
+			callback: (token: string) => void
+			"expired-callback": () => void
+			"error-callback": () => void
 		},
-	): string
-	remove(widgetId: string): void
+	) => string
+	remove: (widgetId: string) => void
 }
 
 declare global {
@@ -36,8 +36,8 @@ declare global {
 
 let loading: Promise<TurnstileApi> | null = null
 
-function loadTurnstile(): Promise<TurnstileApi> {
-	if (window.turnstile !== undefined) return Promise.resolve(window.turnstile)
+async function loadTurnstile(): Promise<TurnstileApi> {
+	if (window.turnstile !== undefined) return window.turnstile
 	loading ??= new Promise((resolve, reject) => {
 		const script = document.createElement("script")
 		script.src = SCRIPT
@@ -60,9 +60,9 @@ export interface TurnstileProps {
 	/** The page's language, for the widget's own words. */
 	language: string
 	/** A fresh token, or null when it expired or the check failed. */
-	onToken(token: string | null): void
+	onToken: (token: string | null) => void
 	/** The script could not load (blocked, offline): the page offers the email address instead. */
-	onUnavailable(): void
+	onUnavailable: () => void
 }
 
 export default function Turnstile({

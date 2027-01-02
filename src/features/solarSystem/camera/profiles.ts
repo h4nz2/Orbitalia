@@ -45,11 +45,11 @@ export interface TransitSample {
 
 export interface TransitProfile {
 	/** Relative length of the move; the automatic duration grows with it (`transitDurationMs`). */
-	length(input: TransitInput): number
+	length: (input: TransitInput) => number
 	/** The camera at normalized time `t` (0..1). Must start at the start pose and end exactly at the destination. */
-	sample(t: number, input: TransitInput, out: TransitSample): TransitSample
+	sample: (t: number, input: TransitInput, out: TransitSample) => TransitSample
 	/** The automatic duration, ms; without it the rig derives one from `length` (`transitDurationMs`). */
-	durationMs?(input: TransitInput): number
+	durationMs?: (input: TransitInput) => number
 }
 
 const scratch: ZoomPanSample = { u: 0, w: 0 }

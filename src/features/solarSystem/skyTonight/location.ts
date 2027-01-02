@@ -27,8 +27,7 @@ export const suggestion = (): City =>
 /** The observing place of a choice; null for an unknown city id. */
 export function placeOf(choice: SkyPlaceChoice): SkyPlace | null {
 	if (choice.kind === "device") return choice
-	const city = cityById.get(choice.cityId)
-	return city === undefined ? null : city
+	return cityById.get(choice.cityId) ?? null
 }
 
 /** The city a device location is near (to name it), if one of the list is within 150 km. */
@@ -46,7 +45,7 @@ export type LocateResult =
  * prompt). Low accuracy is plenty and is kinder: no GPS fix is needed. The
  * position is rounded to 0.1 deg straight away.
  */
-export function locateDevice(
+export async function locateDevice(
 	geolocation: Geolocation | undefined = typeof navigator === "undefined"
 		? undefined
 		: navigator.geolocation,

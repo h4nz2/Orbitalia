@@ -117,7 +117,7 @@ test("travels to the next birthday on Mars and saves a picture", async ({
 		.getByRole("button", { name: "Travel to your next birthday on Mars" })
 		.click()
 	// the clock glides to that day (in the future) and stops there
-	const day = new Date(`${next?.replace(/^(Next|First) birthday: /, "")} UTC`)
+	const day = new Date(`${next!.replace(/^(Next|First) birthday: /, "")} UTC`)
 		.toISOString()
 		.slice(0, 10)
 	expect(Date.parse(day)).toBeGreaterThan(Date.now() - 86_400_000)

@@ -167,6 +167,7 @@ export const hudPanels = (page: Page): Promise<Box[]> =>
 						child.getBoundingClientRect()
 					const name =
 						(child as HTMLElement).dataset.testid ??
+						// eslint-disable-next-line @typescript-eslint/no-unnecessary-type-conversion -- an SVG element's className is an object, whatever the type says
 						String(child.className).split(" ")[0]
 					if (width > 0 && height > 0)
 						panels.push({ name, left, top, right, bottom })

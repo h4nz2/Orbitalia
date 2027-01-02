@@ -704,7 +704,7 @@ const heldBack = (page: Page) =>
 					style.overscrollBehaviorY !== "auto"
 				)
 			})
-			.map((element) => `${element.tagName} ${String(element.className)}`),
+			.map((element) => `${element.tagName} ${element.className}`),
 	)
 
 /** The hunt's chooser at half, a panel, on the screen with a card whole in view and the finger's to tap. */

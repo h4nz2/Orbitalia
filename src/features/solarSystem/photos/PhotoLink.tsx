@@ -72,27 +72,29 @@ const PhotoLink = () => {
 		if (wanted === null || !ready || waiting.current) return
 		const { turns } = usePhotosStore.getState()
 		const next = linkedPhotograph(photoById.get(wanted), now, i18n)
-		if (next === "drop") usePhotosStore.getState().want(null)
-		else if (next !== "open") {
-			if ("as" in next) usePhotosStore.getState().want(next.as, turns)
+		if (next !== "open") {
+			if (next === "drop") usePhotosStore.getState().want(null)
+			else if ("as" in next) usePhotosStore.getState().want(next.as, turns)
 			else if ("goTo" in next) goTo(next.goTo)
 			else
 				withoutSteps(() =>
 					useSpacecraftStore.getState().selectCraft(next.choose),
 				)
-		} else {
-			// a phone's sheet first rests small with the new card, which folds it
-			let stop = () => {}
-			const frame = requestAnimationFrame(() => {
-				stop = whenSheetRests(() => {
-					useHudStore.getState().setCardSection("photographs")
-					showLinkedPlace(wanted, turns)
-				})
+			return
+		}
+		// a phone's sheet first rests small with the new card, which folds it
+		let stop = () => {
+			// nothing waits for the sheet before the frame below
+		}
+		const frame = requestAnimationFrame(() => {
+			stop = whenSheetRests(() => {
+				useHudStore.getState().setCardSection("photographs")
+				showLinkedPlace(wanted, turns)
 			})
-			return () => {
-				cancelAnimationFrame(frame)
-				stop()
-			}
+		})
+		return () => {
+			cancelAnimationFrame(frame)
+			stop()
 		}
 	}, [wanted, ready, card, overview, i18n])
 	return null

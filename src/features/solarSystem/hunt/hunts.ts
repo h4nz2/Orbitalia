@@ -156,13 +156,12 @@ export function resolveHunt(
 			questions,
 		}
 	}
-	const ids = [...new Set(key.split(CUSTOM_SEPARATOR))].filter((qid) =>
-		questionById.has(qid),
+	const questions = [...new Set(key.split(CUSTOM_SEPARATOR))].flatMap(
+		(qid) => questionById.get(qid) ?? [],
 	)
-	if (ids.length === 0) return null
-	const questions = ids.map((qid) => questionById.get(qid)!)
+	if (questions.length === 0) return null
 	return {
-		key: ids.join(CUSTOM_SEPARATOR),
+		key: questions.map((question) => question.id).join(CUSTOM_SEPARATOR),
 		id: null,
 		difficulty: difficultyOf(questions),
 		questions,

@@ -100,7 +100,7 @@ const dateTimeFormat = (
 	withEra: boolean,
 	day: Day = "numeric",
 ) => {
-	const key = `${locale}|${withEra}|${day}`
+	const key = `${locale}|${String(withEra)}|${day}`
 	let format = dateTimeFormats.get(key)
 	if (format === undefined) {
 		format = new Intl.DateTimeFormat(locale, {
@@ -245,7 +245,7 @@ const clockWidthsByLocale = new Map<string, ClockWidths>()
 export function clockWidths(locale: string): ClockWidths {
 	let widths = clockWidthsByLocale.get(locale)
 	if (widths === undefined) {
-		const length = (text: string) => [...text].length
+		const length = (text: string) => Array.from(text).length
 		widths = { date: 0, time: 0, whole: 0 }
 		for (let month = 0; month < 12; month++) {
 			const { date, separator, time } = formatClockUTC(

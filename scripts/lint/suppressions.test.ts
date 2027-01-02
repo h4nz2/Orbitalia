@@ -1,0 +1,78 @@
+import { existsSync, readFileSync } from "node:fs"
+import { join } from "node:path"
+
+import { describe, expect, it } from "vitest"
+
+/**
+ * `eslint-suppressions.json` is the baseline: reports that were there when a rule came in and
+ * that nobody can fix without a judgment about behaviour. It only shrinks. After fixing one,
+ * run `pnpm lint --prune-suppressions` and lower the number here; a number never goes up.
+ */
+
+/** Rules the baseline may hold in any file, each with all the reports it has left. */
+const CEILINGS: Record<string, number> = {
+	"@typescript-eslint/strict-boolean-expressions": 58,
+	"no-nested-ternary": 92,
+}
+
+/**
+ * Ids that many of the project's own rules share, so a total says too little: the baseline may
+ * hold them only in these files, each with the reports it has left.
+ */
+const FILES: Record<string, Record<string, number>> = {
+	"no-restricted-imports": {},
+	"no-restricted-syntax": {},
+}
+
+interface Entry {
+	file: string
+	rule: string
+	count: number
+}
+
+const root = join(__dirname, "..", "..")
+
+const baseline = JSON.parse(
+	readFileSync(join(root, "eslint-suppressions.json"), "utf8"),
+) as Record<string, Record<string, { count: number }>>
+
+const entries: Entry[] = Object.entries(baseline).flatMap(([file, rules]) =>
+	Object.entries(rules).map(([rule, { count }]) => ({ file, rule, count })),
+)
+
+const entriesOf = (rule: string) =>
+	entries.filter((entry) => entry.rule === rule)
+
+describe("the lint baseline (eslint-suppressions.json)", () => {
+	it("holds only the rules it was made for", () => {
+		const allowed = [...Object.keys(CEILINGS), ...Object.keys(FILES)]
+		expect(entries.filter(({ rule }) => !allowed.includes(rule))).toEqual([])
+	})
+
+	it.each(Object.entries(CEILINGS))(
+		"has exactly the reports of %s that are left",
+		(rule, ceiling) => {
+			const total = entriesOf(rule).reduce((sum, { count }) => sum + count, 0)
+			expect(total, "fewer: lower the ceiling; more: fix the new report").toBe(
+				ceiling,
+			)
+		},
+	)
+
+	it.each(Object.entries(FILES))(
+		"has %s only in the files that still hold a report",
+		(rule, files) => {
+			const held = Object.fromEntries(
+				entriesOf(rule).map(({ file, count }) => [file, count]),
+			)
+			expect(held).toEqual(files)
+		},
+	)
+
+	it("names no file that is gone", () => {
+		const gone = Object.keys(baseline).filter(
+			(file) => !existsSync(join(root, file)),
+		)
+		expect(gone).toEqual([])
+	})
+})

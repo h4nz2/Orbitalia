@@ -39,7 +39,7 @@ export type Mat4 = [
 
 /** "+y" -> [0, 1, 0], "-z" -> [0, 0, -1]. */
 export const axisVector = (axis: SourceAxis): Vec3 => {
-	const sign = axis[0] === "-" ? -1 : 1
+	const sign = axis.startsWith("-") ? -1 : 1
 	const index = "xyz".indexOf(axis[1])
 	const out: Vec3 = [0, 0, 0]
 	out[index] = sign

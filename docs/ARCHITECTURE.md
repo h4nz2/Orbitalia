@@ -7,7 +7,8 @@ it, and if it must change, change it in the same change set.
 
 ## Stack
 
-- Vite + React 19 + TypeScript (strict), pnpm, Node 22 (`.nvmrc`).
+- Vite + React 19 + TypeScript, pnpm, Node 22 (`.nvmrc`). The compiler runs with `strict`, `noImplicitOverride`,
+  `noImplicitReturns` and `noFallthroughCasesInSwitch`.
 - TanStack Router, file routes in `src/routes`. URLs stay `/solar_system`, `/solar_dictionary`, plus `/solar_walk` (#25), `/compare` (#24), `/help` (#43) and `/feedback`; `/` redirects to `/solar_system` with its search (#45, see "The way in and the way back"). Search params are
   zod-validated and invalid values fall back to defaults (`/solar_dictionary?entity=<0..8>&texture=<base|topo|specular|clouds>&section=<madeOf|weather|names>`).
 - 3D: `three`, `@react-three/fiber` 9, `@react-three/drei` 10, `@react-three/postprocessing` 3.
@@ -17,13 +18,20 @@ it, and if it must change, change it in the same change set.
   form's (`worker/`).
 - Tests: Vitest (`src/**/*.test.ts`, `scripts/**/*.test.ts`); Playwright smoke tests (`e2e/`, against `vite preview`).
   `astronomy-engine` is the tests' reference ephemeris and, since #36, the observing astronomy of Sky tonight.
-- ESLint 10 flat config + typescript-eslint + react-hooks; Prettier (tabs, no semicolons).
+- ESLint 10 flat config: typescript-eslint's `strictTypeChecked` and `stylisticTypeChecked`, react-hooks and the rules
+  `eslint.config.js` adds; Prettier (tabs, no semicolons). One rule set in two tiers, and every rule is an error:
+  - `pnpm lint` is the whole truth: every rule, with type information, over the whole repository, without a cache. It
+    takes one to two minutes and close to 6 GB (three threads), so it runs before a pull request, not at every commit.
+  - `pnpm lint:fast` is what the hook runs: `eslint.config.fast.js`, which is `eslint.config.js` without the rules that
+    need type information, with a cache per file (`node_modules/.cache/`). So it holds only rules that look at one file
+    at a time. A rule is added to `eslint.config.js`, never to the fast file.
 - Hosting: static `dist/` on Cloudflare Workers at https://orbitalia.app (`wrangler.jsonc`: SPA fallback for deep
   links, custom domain route). The only server code is `worker/index.ts`, which runs for `/api/*` alone (the feedback
   form, see "Feedback"); every other request is a static asset. Deploy by hand: `pnpm build && npx wrangler deploy`
   (`wrangler` is a pinned devDependency). `VITE_BASE` sets Vite `base` for serving from a sub path.
-- No CI: the husky pre-commit hook runs `pnpm format:check && pnpm lint && pnpm typecheck`; run `pnpm test`,
-  `pnpm check:data` and `pnpm test:e2e` yourself before deploying.
+- No CI: the husky pre-commit hook runs `pnpm format:check && pnpm lint:fast && pnpm typecheck`. It does not see the
+  typed lint rules: run `pnpm lint` yourself before a pull request, and `pnpm test`, `pnpm check:data` and
+  `pnpm test:e2e` before deploying.
 - Known noise: fiber 9.8 logs a `THREE.Clock` deprecation once per `<Canvas>` mount. Do not pin `three` down for it.
 
 ## Directory layout
@@ -45,6 +53,7 @@ data/spacecraft-models.json  NASA's 3D models of the craft (#72): source, credit
                              read by src/data/spacecraftModels.ts
 scripts/gen-moon-surfaces.ts data/moon-surfaces.json -> public/assets/textures/<planet>/satellites/<id>.jpg (pnpm gen:surfaces)
 scripts/gen-planet-textures.ts  data/planet-textures.json -> public/assets/textures/<body>/*.jpg (run by pnpm gen:surfaces)
+scripts/lint/                tests of the lint setup: suppressions.test.ts guards the baseline, eslint-suppressions.json
 src/routes/                  file routes; src/routeTree.gen.ts is generated and committed
 worker/                      the Cloudflare Worker for /api/* (feedback.ts: POST /api/feedback, tested in feedback.test.ts)
 .github/ISSUE_TEMPLATE/      the GitHub issue forms (bug, idea) and the chooser's links (Discussions, the app's form)
@@ -101,6 +110,13 @@ agent-os/reviews/            /review-all's reports, one per branch (git-ignored)
   a screen corner.
 - Every toggle, and every choice that changes the scene and is not self-explanatory, has a hint: wrap it in
   `<Hint text={t("…hint.x")}>` (see Hints). No `title=` attributes and no Mantine `Tooltip` for this.
+- **A lint report is fixed, not silenced.** Only where the code is right and the rule is wrong for that line is the line
+  exempt, and it says why: `// eslint-disable-next-line <rule> -- <reason>`. Never a comment for a whole file, never one
+  without a reason, never `@ts-expect-error`. An exception a standard itself makes (a folder, a file) goes into the
+  rule's block in `eslint.config.js`.
+- **The lint baseline only shrinks.** `eslint-suppressions.json` holds the reports that were there when
+  `strict-boolean-expressions` and `no-nested-ternary` came in; new code has none. After fixing one, run
+  `pnpm lint --prune-suppressions` and lower the number in `scripts/lint/suppressions.test.ts`, which guards the file.
 - Nobody commits; the orchestrator commits at the end of each phase. The one exception is `/review-all`, which commits
   its own phases on the issue branch it reviews (see "Standards and the review before landing").
 - Done means `pnpm typecheck && pnpm lint && pnpm test && pnpm build` pass (plus `pnpm test:e2e` when the UI changed).

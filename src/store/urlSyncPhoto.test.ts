@@ -28,7 +28,10 @@ import {
 import { onArrive } from "./viewHistory"
 
 let history: RouterHistory
-let disconnect: () => void = () => {}
+const nothingOpen = () => {
+	// no page is open: nothing to disconnect
+}
+let disconnect: () => void = nothingOpen
 
 const photos = () => usePhotosStore.getState()
 const address = (): SimSearch =>
@@ -55,7 +58,7 @@ const taskEnd = async () => {
 
 afterEach(() => {
 	disconnect()
-	disconnect = () => {}
+	disconnect = nothingOpen
 	useSimStore.setState(useSimStore.getInitialState(), true)
 	usePhotosStore.setState(usePhotosStore.getInitialState(), true)
 	useSpacecraftStore.setState(useSpacecraftStore.getInitialState(), true)

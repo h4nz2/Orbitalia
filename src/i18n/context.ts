@@ -12,8 +12,12 @@ export interface I18nContextValue extends I18n {
 
 const fallback: I18nContextValue = {
 	...createI18n(),
-	setLocale: () => {},
-	setReadingLevel: () => {},
+	setLocale: () => {
+		// no provider, nothing to switch
+	},
+	setReadingLevel: () => {
+		// no provider, nothing to switch
+	},
 }
 
 /** Provided by `I18nProvider` (src/providers); English/standard outside of it. */

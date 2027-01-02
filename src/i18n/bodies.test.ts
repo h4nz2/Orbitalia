@@ -143,7 +143,7 @@ describe("pickLevel", () => {
 			"easy",
 		)
 		expect(pickLevel({ standard: "std" }, "advanced")).toBe("std")
-		expect(pickLevel(undefined, "simple")).toBeUndefined()
+		expect(pickLevel<string>(undefined, "simple")).toBeUndefined()
 	})
 })
 

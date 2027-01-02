@@ -171,7 +171,7 @@ describe("the catalogue's schema", () => {
 		expect(threeModels("2004-12-25T02:00Z", "2004-12-25T02:00:00Z")).toContain(
 			'craft "cassini": model 1 must begin before it ends',
 		)
-		const notTiled = expect.stringMatching(/end where the next begins/)
+		const notTiled: unknown = expect.stringMatching(/end where the next begins/)
 		expect(switchAt("2004-12-25T02:00Z", "2004-12-25T02:01Z")).toContainEqual(
 			notTiled,
 		)

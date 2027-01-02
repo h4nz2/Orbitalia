@@ -516,8 +516,12 @@ test.describe("the gesture hint on a phone held upright", () => {
 
 		// above the time chip: clear of the sheet, its handle and the card
 		const boxes = await page.evaluate(() => {
-			const box = (selector: string) =>
-				document.querySelector(selector)!.getBoundingClientRect().toJSON()
+			const box = (selector: string) => {
+				const { top, bottom } = document
+					.querySelector(selector)!
+					.getBoundingClientRect()
+				return { top, bottom }
+			}
 			return {
 				hint: box("[data-gesture-hint]"),
 				chip: box("[data-testid=time-chip]"),

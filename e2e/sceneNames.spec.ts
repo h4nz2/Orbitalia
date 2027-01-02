@@ -108,7 +108,7 @@ const shownNames = (page: Page): Promise<Box[]> =>
 				(element.dataset.orbit && `orbit ${element.dataset.orbit}`) ??
 				(element.dataset.craft && `craft ${element.dataset.craft}`) ??
 				(element.dataset.photoSpot && `photo ${element.dataset.photoSpot}`) ??
-				`belt ${element.dataset.belt}`
+				`belt ${String(element.dataset.belt)}`
 			boxes.push(toBox(name, element.getBoundingClientRect()))
 		}
 		return boxes

@@ -128,10 +128,12 @@ const jdToIso = (jd: number): string =>
 
 const bodies = JSON.parse(readFileSync(paths.bodies, "utf8")) as Body[]
 const sunBody = bodies.find((body) => body.parentId === null)
-if (sunBody === undefined || sunBody.massKg === null) throw new Error("no Sun")
+if (sunBody?.massKg == null) throw new Error("no Sun")
 const sunMass = sunBody.massKg
+
+type Planet = Body & { orbit: NonNullable<Body["orbit"]> }
 const planets = bodies.filter(
-	(body) => body.parentId === sunBody.id && body.orbit !== null,
+	(body): body is Planet => body.parentId === sunBody.id && body.orbit !== null,
 )
 
 /** Hill radius (km) of a planet orbiting the Sun. */
@@ -148,8 +150,8 @@ const hillRadiusKm = (planet: Body): number => {
 const modelPosition: Vec3 = { x: 0, y: 0, z: 0 }
 
 /** The app's model distance (km) from the craft's heliocentric sample `k` to `planet`. */
-function modelDistance(helio: StateSeries, k: number, planet: Body): number {
-	propagateEcliptic(planet.orbit!, helio.jd[k], modelPosition)
+function modelDistance(helio: StateSeries, k: number, planet: Planet): number {
+	propagateEcliptic(planet.orbit, helio.jd[k], modelPosition)
 	return Math.hypot(
 		helio.p[k * 3] - modelPosition.x,
 		helio.p[k * 3 + 1] - modelPosition.y,

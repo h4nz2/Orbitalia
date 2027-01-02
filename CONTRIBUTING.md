@@ -37,7 +37,8 @@ not need to write code to help.
    - **The help page stays current:** a new or changed feature updates its help entry in every language and reading
      level, in the same change.
 4. Before you open the pull request: `pnpm typecheck && pnpm lint && pnpm test && pnpm build`, and `pnpm test:e2e`
-   when the interface changed.
+   when the interface changed. Every commit runs a quicker check (formatting, types and `pnpm lint:fast`); `pnpm lint`
+   also runs the rules that need type information, which takes a minute or two.
    `e2e/overlap.spec.ts` checks that nothing on screen overlaps: a fixed overlap leaves the allow-list
    (`e2e/overlap.allow.ts`) in the same change.
    With [Claude Code](https://claude.com/claude-code), `/review-all` reviews your branch against its issue and the

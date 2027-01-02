@@ -46,11 +46,11 @@ export const bodies: Body[] = bodiesJson as Body[]
  */
 export const imageCredits: ImageCredit[] = creditsJson as ImageCredit[]
 
-export const creditById: Map<string, ImageCredit> = new Map(
+export const creditById = new Map<string, ImageCredit>(
 	imageCredits.map((credit) => [credit.id, credit]),
 )
 
-export const bodyById: Map<string, Body> = new Map(
+export const bodyById = new Map<string, Body>(
 	bodies.map((body) => [body.id, body]),
 )
 

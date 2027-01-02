@@ -19,7 +19,7 @@ import { spacecraftById } from "@/data/spacecraft"
 import { ToursTextFile, tourContent } from "@/features/solarSystem/tours/text"
 
 import { bodyById } from "./index"
-import { TOURS, TourFile, tourFiles, type Tour } from "./tours"
+import { TOURS, TourFile, tourFiles } from "./tours"
 
 const localesDir = fileURLToPath(new URL("../locales/", import.meta.url))
 
@@ -39,7 +39,7 @@ describe("tour files (src/data/tours)", () => {
 			expect(parsed.error?.issues ?? []).toEqual([])
 		})
 
-		const tour = parsed.data as Tour
+		const tour = parsed.data!
 
 		it("is named after its file, with unique stop ids", () => {
 			expect(tour.id).toBe(fileId(path))

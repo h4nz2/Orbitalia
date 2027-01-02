@@ -254,9 +254,9 @@ test.describe("on an upright phone", () => {
 				const state = handle.store.getState()
 				const start = state.simTimeJD
 				const frame = () =>
-					new Promise((resolve) =>
-						requestAnimationFrame(() => requestAnimationFrame(resolve)),
-					)
+					new Promise((resolve) => {
+						requestAnimationFrame(() => requestAnimationFrame(resolve))
+					})
 				const out: number[] = []
 				for (let k = 0; k < 12; k++) {
 					state.setSimTime(start + (k * 60190) / 12)

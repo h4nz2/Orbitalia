@@ -24,9 +24,9 @@ import { panelFloats } from "../photoSpots/panel"
 /** A panel that shares the dock: whether it is open, how to close it, and when to look again. */
 export interface DockEntry {
 	readonly id: string
-	isOpen(): boolean
-	close(): void
-	subscribe(listener: () => void): () => void
+	isOpen: () => boolean
+	close: () => void
+	subscribe: (listener: () => void) => () => void
 }
 
 /**
@@ -49,8 +49,8 @@ export function keepOneOpen(entries: readonly DockEntry[]): () => void {
 }
 
 interface OpenStore {
-	getState(): { open: boolean; setOpen(open: boolean): void }
-	subscribe(listener: () => void): () => void
+	getState: () => { open: boolean; setOpen: (open: boolean) => void }
+	subscribe: (listener: () => void) => () => void
 }
 
 const toolEntry = (id: string, store: OpenStore): DockEntry => ({

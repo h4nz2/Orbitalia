@@ -332,7 +332,7 @@ describe("where the craft are", () => {
 				// the event is rounded to the minute, the path to its tolerance
 				expect(
 					Math.abs(d / event.distanceKm - 1),
-					`${craft.id} ${event.target}`,
+					`${craft.id} ${event.target!}`,
 				).toBeLessThan(0.02)
 				checked++
 			}
@@ -403,7 +403,7 @@ function sampled(
 	const centres = createCentresAt(root)
 	const state = createCraftState()
 	const planet = bodies[encounter.planet]
-	const at = { x: 0, y: 0, z: 0 }
+	const planetAt = { x: 0, y: 0, z: 0 }
 	const mapped = new Float64Array(3)
 	const n = times.length
 	const drawn = new Float64Array(n * 3)
@@ -416,8 +416,16 @@ function sampled(
 	for (let k = 0; k < n; k++) {
 		centres.jd = times[k]
 		craftStateAt(trajectory, times[k], frame, state, centres.lookup)
-		propagate(planet.orbit!, times[k], at)
-		displayOffset(at.x, at.y, at.z, rootKm, rootDrawnKm, curve, mapped)
+		propagate(planet.orbit!, times[k], planetAt)
+		displayOffset(
+			planetAt.x,
+			planetAt.y,
+			planetAt.z,
+			rootKm,
+			rootDrawnKm,
+			curve,
+			mapped,
+		)
 		const r = root * 3
 		const relative: [number, number, number] = [
 			state.trueKm[0] - frame.positionsKm[r],
@@ -425,9 +433,9 @@ function sampled(
 			state.trueKm[2] - frame.positionsKm[r + 2],
 		]
 		const o = k * 3
-		trueOffset[o] = relative[0] - at.x
-		trueOffset[o + 1] = relative[1] - at.y
-		trueOffset[o + 2] = relative[2] - at.z
+		trueOffset[o] = relative[0] - planetAt.x
+		trueOffset[o + 1] = relative[1] - planetAt.y
+		trueOffset[o + 2] = relative[2] - planetAt.z
 		for (let c = 0; c < 3; c++) {
 			drawn[o + c] = state.displayKm[c]
 			drawnPlanet[o + c] = frame.displayKm[root * 3 + c] + mapped[c]

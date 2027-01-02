@@ -31,7 +31,7 @@ const before = {
 await loadPhotoCatalogue()
 
 const photo = (id: string, changes: Partial<Photo>): Photo => ({
-	...photos.find(({ id }) => id === "mars-hubble")!,
+	...photos.find((entry) => entry.id === "mars-hubble")!,
 	id,
 	place: undefined,
 	...changes,
@@ -108,7 +108,7 @@ describe("photoLookup", () => {
 })
 
 describe("the catalogue", () => {
-	it("is empty until it is loaded, then there for every importer", async () => {
+	it("is empty until it is loaded, then there for every importer", () => {
 		expect(before).toEqual({
 			loaded: false,
 			photos: [],

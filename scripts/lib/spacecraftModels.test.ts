@@ -246,6 +246,9 @@ describe("verifySource", () => {
 
 describe("parseOnly", () => {
 	const ids = ["voyager", "juno", "cassini-no-huygens"]
+	const problem = (words: RegExp) => ({
+		problem: expect.stringMatching(words) as unknown,
+	})
 
 	it("makes every model without --only, and the named ones with it", () => {
 		expect(parseOnly([], ids)).toEqual({ ids: null })
@@ -260,16 +263,16 @@ describe("parseOnly", () => {
 			["--only", ""],
 			["--only", "--only", "juno"],
 		]) {
-			expect(parseOnly(args, ids), args.join(" ")).toEqual({
-				problem: expect.stringMatching(/--only needs model ids.*voyager, juno/),
-			})
+			expect(parseOnly(args, ids), args.join(" ")).toEqual(
+				problem(/--only needs model ids.*voyager, juno/),
+			)
 		}
-		expect(parseOnly(["--only", "juno,vojager"], ids)).toEqual({
-			problem: expect.stringMatching(/no model "vojager"/),
-		})
-		expect(parseOnly(["--onyl", "juno"], ids)).toEqual({
-			problem: expect.stringMatching(/unknown argument "--onyl"/),
-		})
+		expect(parseOnly(["--only", "juno,vojager"], ids)).toEqual(
+			problem(/no model "vojager"/),
+		)
+		expect(parseOnly(["--onyl", "juno"], ids)).toEqual(
+			problem(/unknown argument "--onyl"/),
+		)
 	})
 })
 

@@ -75,7 +75,7 @@ describe("readTiffPage", () => {
 		["Deflate strips", 1, { compression: "deflate" }],
 		["BigTIFF", 3, { compression: "lzw", bigtiff: true }],
 	] as const)("reads %s exactly", async (_, channels, options) => {
-		const file = await tiff(channels, options as TiffOptions)
+		const file = await tiff(channels, options)
 		const pages = await readTiffPages(reader(file))
 		expect(pages[0]).toMatchObject({ width: W, height: H })
 		const raster = await readTiffPage(reader(file), pages[0])

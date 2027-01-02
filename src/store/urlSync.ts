@@ -498,7 +498,7 @@ export function mountState(
 	now: Date = new Date(),
 ): Partial<MirroredClock> {
 	const next = stateFromSearch(search)
-	if (next.simTimeJD === undefined) next.simTimeJD = dateToJD(now)
+	next.simTimeJD ??= dateToJD(now)
 	return next
 }
 

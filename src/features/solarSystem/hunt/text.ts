@@ -65,12 +65,12 @@ export const huntText: ReadonlyMap<Locale, HuntTextFile> = new Map(
 
 function lookup<T>(
 	i18n: Pick<I18n, "chain" | "readingLevel">,
-	read: (file: HuntTextFile) => unknown,
+	read: (file: HuntTextFile) => Parameters<typeof pickLevel<T>>[0],
 ): T | undefined {
 	for (const locale of i18n.chain) {
 		const file = huntText.get(locale)
 		if (file === undefined) continue
-		const value = pickLevel<T>(read(file) as T | undefined, i18n.readingLevel)
+		const value = pickLevel(read(file), i18n.readingLevel)
 		if (value !== undefined) return value
 	}
 	return undefined

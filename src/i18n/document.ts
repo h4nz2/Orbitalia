@@ -44,7 +44,7 @@ export interface ManifestLocale {
 }
 
 type Manifest = Record<string, unknown> & {
-	icons?: Array<Record<string, unknown>>
+	icons?: Record<string, unknown>[]
 }
 
 /**

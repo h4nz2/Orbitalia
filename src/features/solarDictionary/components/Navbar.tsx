@@ -1,4 +1,4 @@
-import { FC, useEffect, useRef, useState } from "react"
+import { type FC, useEffect, useRef, useState } from "react"
 import { Box, Menu } from "@mantine/core"
 import type { SolarDictionaryItem } from "@/data/solarDictionary"
 import { useI18n } from "@/i18n"
@@ -8,7 +8,7 @@ import type { Texture } from ".."
 import { dictionaryBodyId } from "../utils/bodyId"
 import classes from "./Navbar.module.css"
 
-export type NavbarProps = {
+export interface NavbarProps {
 	solarDict: SolarDictionaryItem[]
 	activeEntityIndex: number
 	onChange: (newIndex: number) => void
@@ -101,7 +101,7 @@ const Navbar: FC<NavbarProps> = ({
 							<Menu.Divider />
 
 							{(entity.textures ? getTypedKeys(entity.textures) : [])
-								.filter((t) => !!entity.textures?.[t])
+								.filter((texture) => Boolean(entity.textures?.[texture]))
 								.map((texture) => {
 									const active = texture === activeTexture
 									return (

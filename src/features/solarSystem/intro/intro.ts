@@ -298,7 +298,7 @@ export function onSimChange(
 	}
 	// not started yet (playSequence sets the view before the sequence)
 	const last = previous.sequence
-	if (last === null || last.steps !== intro.steps) return
+	if (last?.steps !== intro.steps) return
 	// the sequence is gone: its last hold ran out, or something else ended it
 	const ranOut =
 		sequence === null &&

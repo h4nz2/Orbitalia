@@ -122,7 +122,7 @@ describe("texts name the control, not the screen corner (#58)", () => {
 
 	it("reads every resource of every locale", () => {
 		const locales = new Set(
-			Object.keys(resources).map((module) => module.split("/").at(-2)),
+			Object.keys(resources).map((module) => module.split("/").at(-2)!),
 		)
 		expect([...locales].sort()).toEqual([...LOCALES].sort())
 	})
@@ -131,8 +131,8 @@ describe("texts name the control, not the screen corner (#58)", () => {
 		const found = findings
 			.filter((finding) => finding.locale === locale && !isReal(finding))
 			.map(
-				({ file, path, words }) =>
-					`${locale}/${file} ${path}: “${words}” (name the control instead)`,
+				({ file, path, words: corner }) =>
+					`${locale}/${file} ${path}: “${corner}” (name the control instead)`,
 			)
 		expect(found).toEqual([])
 	})
@@ -170,6 +170,6 @@ describe("texts name the control, not the screen corner (#58)", () => {
 		["cs", "v pravém horním rohu", true],
 		["cs", "Světlo doletí k Zemi; tlačítka dole", false],
 	])("%s: %j names a corner: %s", (locale, text, corner) => {
-		expect(CORNER_WORDS[locale]!.test(text)).toBe(corner)
+		expect(CORNER_WORDS[locale].test(text)).toBe(corner)
 	})
 })

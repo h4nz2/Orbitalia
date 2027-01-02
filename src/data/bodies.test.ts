@@ -82,9 +82,10 @@ describe("bodies.json", () => {
 				expect(body.parentId).toBeNull()
 			} else {
 				expect(body.parentId, body.id).not.toBeNull()
-				expect(seen.has(body.parentId!), `${body.id} -> ${body.parentId}`).toBe(
-					true,
-				)
+				expect(
+					seen.has(body.parentId!),
+					`${body.id} -> ${body.parentId!}`,
+				).toBe(true)
 			}
 			seen.add(body.id)
 		}
@@ -328,7 +329,7 @@ describe("bodies.json", () => {
 		const bases = new Set<string>()
 		for (const moon of moons) {
 			expect(moon.textures, moon.id).toEqual({
-				base: `/assets/textures/${moon.parentId}/satellites/${moon.id}.jpg`,
+				base: `/assets/textures/${moon.parentId!}/satellites/${moon.id}.jpg`,
 			})
 			// the placeholder of the unit fixtures is the Moon's own map
 			if (moon.id !== "moon")

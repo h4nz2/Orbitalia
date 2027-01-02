@@ -66,7 +66,7 @@ export function createCraftFrame(
 		craft,
 		trajectories: craft.map((entry) => trajectoryOf(entry.id)),
 		states: craft.map(() => createCraftState()),
-		phases: craft.map(() => "planned" as CraftPhase),
+		phases: craft.map(() => "planned"),
 		present: new Uint8Array(craft.length),
 		jd: Number.NaN,
 		scaleVersion: -1,

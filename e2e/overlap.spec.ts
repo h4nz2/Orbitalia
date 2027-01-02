@@ -574,7 +574,11 @@ for (const device of DEVICES)
 							let late = false
 							const lines = await Promise.race([
 								check(page, device, lang, screen, testInfo).catch(
-									(error: Error) => stuck(error.message.split("\n")[0]),
+									(error: unknown) => {
+										const why =
+											error instanceof Error ? error.message : String(error)
+										return stuck(why.split("\n")[0])
+									},
 								),
 								new Promise<string[]>((resolve) => {
 									timer = setTimeout(() => {

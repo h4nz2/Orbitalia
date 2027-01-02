@@ -1,0 +1,416 @@
+{
+  "e2e/phonePanels.spec.ts": {
+    "no-nested-ternary": {
+      "count": 1
+    }
+  },
+  "e2e/phoneTop.spec.ts": {
+    "@typescript-eslint/strict-boolean-expressions": {
+      "count": 1
+    }
+  },
+  "e2e/sceneNames.spec.ts": {
+    "@typescript-eslint/strict-boolean-expressions": {
+      "count": 3
+    }
+  },
+  "e2e/support/overlap.ts": {
+    "@typescript-eslint/strict-boolean-expressions": {
+      "count": 1
+    },
+    "no-nested-ternary": {
+      "count": 2
+    }
+  },
+  "playwright.config.ts": {
+    "@typescript-eslint/strict-boolean-expressions": {
+      "count": 4
+    }
+  },
+  "scripts/lib/build.ts": {
+    "@typescript-eslint/strict-boolean-expressions": {
+      "count": 2
+    },
+    "no-nested-ternary": {
+      "count": 2
+    }
+  },
+  "scripts/lib/paint.ts": {
+    "no-nested-ternary": {
+      "count": 1
+    }
+  },
+  "scripts/lib/planetTextures.ts": {
+    "no-nested-ternary": {
+      "count": 1
+    }
+  },
+  "src/GSAPAnimation/AnimateInOut.tsx": {
+    "@typescript-eslint/strict-boolean-expressions": {
+      "count": 1
+    }
+  },
+  "src/data/bodies.test.ts": {
+    "@typescript-eslint/strict-boolean-expressions": {
+      "count": 2
+    }
+  },
+  "src/data/schema.ts": {
+    "@typescript-eslint/strict-boolean-expressions": {
+      "count": 1
+    }
+  },
+  "src/data/solarDictionary.ts": {
+    "@typescript-eslint/strict-boolean-expressions": {
+      "count": 6
+    }
+  },
+  "src/features/compare/Stage.tsx": {
+    "@typescript-eslint/strict-boolean-expressions": {
+      "count": 1
+    },
+    "no-nested-ternary": {
+      "count": 1
+    }
+  },
+  "src/features/compare/compareFacts.ts": {
+    "@typescript-eslint/strict-boolean-expressions": {
+      "count": 1
+    },
+    "no-nested-ternary": {
+      "count": 3
+    }
+  },
+  "src/features/compare/picture.ts": {
+    "@typescript-eslint/strict-boolean-expressions": {
+      "count": 1
+    }
+  },
+  "src/features/help/content.ts": {
+    "no-nested-ternary": {
+      "count": 1
+    }
+  },
+  "src/features/solarDictionary/THREE/Scene.tsx": {
+    "@typescript-eslint/strict-boolean-expressions": {
+      "count": 1
+    }
+  },
+  "src/features/solarDictionary/components/MadeOf.tsx": {
+    "@typescript-eslint/strict-boolean-expressions": {
+      "count": 2
+    }
+  },
+  "src/features/solarDictionary/components/Sidebar.tsx": {
+    "@typescript-eslint/strict-boolean-expressions": {
+      "count": 1
+    }
+  },
+  "src/features/solarDictionary/components/WorldStories.tsx": {
+    "no-nested-ternary": {
+      "count": 1
+    }
+  },
+  "src/features/solarDictionary/index.tsx": {
+    "@typescript-eslint/strict-boolean-expressions": {
+      "count": 4
+    }
+  },
+  "src/features/solarDictionary/utils/getSidebarLabels.ts": {
+    "@typescript-eslint/strict-boolean-expressions": {
+      "count": 2
+    },
+    "no-nested-ternary": {
+      "count": 1
+    }
+  },
+  "src/features/solarDictionary/utils/quantity.ts": {
+    "@typescript-eslint/strict-boolean-expressions": {
+      "count": 1
+    },
+    "no-nested-ternary": {
+      "count": 6
+    }
+  },
+  "src/features/solarSystem/birthday/BirthdayPanel.tsx": {
+    "no-nested-ternary": {
+      "count": 3
+    }
+  },
+  "src/features/solarSystem/bodies/BodyMesh.tsx": {
+    "@typescript-eslint/strict-boolean-expressions": {
+      "count": 1
+    }
+  },
+  "src/features/solarSystem/camera/director.ts": {
+    "no-nested-ternary": {
+      "count": 2
+    }
+  },
+  "src/features/solarSystem/camera/pose.ts": {
+    "no-nested-ternary": {
+      "count": 1
+    }
+  },
+  "src/features/solarSystem/events/EventCard.tsx": {
+    "no-nested-ternary": {
+      "count": 2
+    }
+  },
+  "src/features/solarSystem/frame/FrameMenu.tsx": {
+    "no-nested-ternary": {
+      "count": 2
+    }
+  },
+  "src/features/solarSystem/hunt/Hunt.tsx": {
+    "no-nested-ternary": {
+      "count": 1
+    }
+  },
+  "src/features/solarSystem/hunt/HuntPanel.tsx": {
+    "no-nested-ternary": {
+      "count": 3
+    }
+  },
+  "src/features/solarSystem/hunt/spot.ts": {
+    "no-nested-ternary": {
+      "count": 1
+    }
+  },
+  "src/features/solarSystem/hunt/startView.ts": {
+    "@typescript-eslint/strict-boolean-expressions": {
+      "count": 1
+    }
+  },
+  "src/features/solarSystem/intro/IntroOverlay.tsx": {
+    "no-nested-ternary": {
+      "count": 2
+    }
+  },
+  "src/features/solarSystem/labels/Labels.tsx": {
+    "@typescript-eslint/strict-boolean-expressions": {
+      "count": 1
+    }
+  },
+  "src/features/solarSystem/light/LightPanel.tsx": {
+    "no-nested-ternary": {
+      "count": 1
+    }
+  },
+  "src/features/solarSystem/lighting/bodyLighting.ts": {
+    "@typescript-eslint/strict-boolean-expressions": {
+      "count": 1
+    }
+  },
+  "src/features/solarSystem/photoSpots/PhotoSpotLayer.tsx": {
+    "no-nested-ternary": {
+      "count": 1
+    }
+  },
+  "src/features/solarSystem/photoSpots/rules.ts": {
+    "no-nested-ternary": {
+      "count": 1
+    }
+  },
+  "src/features/solarSystem/photos/frame.ts": {
+    "no-nested-ternary": {
+      "count": 1
+    }
+  },
+  "src/features/solarSystem/postcard/capture.ts": {
+    "@typescript-eslint/strict-boolean-expressions": {
+      "count": 1
+    }
+  },
+  "src/features/solarSystem/postcard/postcard.ts": {
+    "no-nested-ternary": {
+      "count": 1
+    }
+  },
+  "src/features/solarSystem/present/MoreMenu.tsx": {
+    "@typescript-eslint/strict-boolean-expressions": {
+      "count": 3
+    },
+    "no-nested-ternary": {
+      "count": 3
+    }
+  },
+  "src/features/solarSystem/scene/picking.ts": {
+    "no-nested-ternary": {
+      "count": 1
+    }
+  },
+  "src/features/solarSystem/sheet/Sheet.tsx": {
+    "@typescript-eslint/strict-boolean-expressions": {
+      "count": 1
+    },
+    "no-nested-ternary": {
+      "count": 2
+    }
+  },
+  "src/features/solarSystem/sheet/heights.ts": {
+    "@typescript-eslint/strict-boolean-expressions": {
+      "count": 1
+    },
+    "no-nested-ternary": {
+      "count": 1
+    }
+  },
+  "src/features/solarSystem/skyTonight/SkyTonightPanel.tsx": {
+    "no-nested-ternary": {
+      "count": 4
+    }
+  },
+  "src/features/solarSystem/smallBodies/smallBodyText.ts": {
+    "no-nested-ternary": {
+      "count": 1
+    }
+  },
+  "src/features/solarSystem/spacecraft/CraftModels.tsx": {
+    "no-nested-ternary": {
+      "count": 2
+    }
+  },
+  "src/features/solarSystem/spacecraft/SpacecraftMenu.tsx": {
+    "no-nested-ternary": {
+      "count": 1
+    }
+  },
+  "src/features/solarSystem/tours/player.ts": {
+    "no-nested-ternary": {
+      "count": 1
+    }
+  },
+  "src/features/solarSystem/ui/BodyHighlight.tsx": {
+    "no-nested-ternary": {
+      "count": 1
+    }
+  },
+  "src/features/solarSystem/ui/BodyInfo.tsx": {
+    "no-nested-ternary": {
+      "count": 1
+    }
+  },
+  "src/features/solarSystem/ui/FocusPicker.tsx": {
+    "@typescript-eslint/strict-boolean-expressions": {
+      "count": 1
+    },
+    "no-nested-ternary": {
+      "count": 1
+    }
+  },
+  "src/features/solarSystem/ui/SceneToggles.tsx": {
+    "no-nested-ternary": {
+      "count": 1
+    }
+  },
+  "src/features/solarSystem/ui/WorldSurfaceNote.tsx": {
+    "no-nested-ternary": {
+      "count": 2
+    }
+  },
+  "src/features/solarSystem/ui/bodyFacts.ts": {
+    "@typescript-eslint/strict-boolean-expressions": {
+      "count": 1
+    },
+    "no-nested-ternary": {
+      "count": 5
+    }
+  },
+  "src/features/solarSystem/ui/moonSystem.test.ts": {
+    "@typescript-eslint/strict-boolean-expressions": {
+      "count": 1
+    }
+  },
+  "src/features/solarSystem/ui/scaleStatement.ts": {
+    "no-nested-ternary": {
+      "count": 1
+    }
+  },
+  "src/i18n/bodies.test.ts": {
+    "@typescript-eslint/strict-boolean-expressions": {
+      "count": 1
+    }
+  },
+  "src/i18n/catalog.ts": {
+    "no-nested-ternary": {
+      "count": 1
+    }
+  },
+  "src/i18n/format.ts": {
+    "no-nested-ternary": {
+      "count": 2
+    }
+  },
+  "src/i18n/locales.test.ts": {
+    "@typescript-eslint/strict-boolean-expressions": {
+      "count": 2
+    }
+  },
+  "src/i18n/quantities.ts": {
+    "no-nested-ternary": {
+      "count": 7
+    }
+  },
+  "src/i18n/simpleLevel.test.ts": {
+    "@typescript-eslint/strict-boolean-expressions": {
+      "count": 1
+    }
+  },
+  "src/primitives/hint/Hint.tsx": {
+    "@typescript-eslint/strict-boolean-expressions": {
+      "count": 1
+    },
+    "no-nested-ternary": {
+      "count": 1
+    }
+  },
+  "src/primitives/hint/controller.ts": {
+    "@typescript-eslint/strict-boolean-expressions": {
+      "count": 1
+    }
+  },
+  "src/primitives/hint/placement.ts": {
+    "no-nested-ternary": {
+      "count": 2
+    }
+  },
+  "src/sim/flyby.ts": {
+    "no-nested-ternary": {
+      "count": 1
+    }
+  },
+  "src/sim/lighting.ts": {
+    "no-nested-ternary": {
+      "count": 1
+    }
+  },
+  "src/sim/positions.test.ts": {
+    "@typescript-eslint/strict-boolean-expressions": {
+      "count": 1
+    }
+  },
+  "src/sim/skyEvents.ts": {
+    "no-nested-ternary": {
+      "count": 2
+    }
+  },
+  "src/sim/spacecraft.ts": {
+    "no-nested-ternary": {
+      "count": 2
+    }
+  },
+  "src/store/flight.ts": {
+    "no-nested-ternary": {
+      "count": 1
+    }
+  },
+  "src/store/urlSync.ts": {
+    "@typescript-eslint/strict-boolean-expressions": {
+      "count": 3
+    },
+    "no-nested-ternary": {
+      "count": 2
+    }
+  }
+}

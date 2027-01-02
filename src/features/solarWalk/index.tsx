@@ -134,7 +134,7 @@ const SolarWalk = () => {
 							fullWidth
 							color="orange"
 							value={sunObject}
-							onChange={(value) => setSun(value as SunObjectId)}
+							onChange={(value) => setSun(value)}
 							data={SUN_OBJECT_IDS.map((objectId) => ({
 								value: objectId,
 								label: (
@@ -157,7 +157,7 @@ const SolarWalk = () => {
 							orientation={orientation}
 							fullWidth
 							value={landmarkOption}
-							onChange={(value) => setLandmark(value as LandmarkOption)}
+							onChange={(value) => setLandmark(value)}
 							data={LANDMARK_OPTIONS.map((option) => ({
 								value: option,
 								label: t(`solarWalk.landmarkOption.${option}`, {
@@ -175,7 +175,7 @@ const SolarWalk = () => {
 							<SegmentedControl
 								aria-labelledby={`${id}-view`}
 								value={view}
-								onChange={(value) => setView(value as WalkView)}
+								onChange={(value) => setView(value)}
 								data={WALK_VIEWS.map((option) => ({
 									value: option,
 									label: t(`solarWalk.view.${option}`),

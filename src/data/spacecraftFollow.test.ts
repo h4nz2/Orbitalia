@@ -187,7 +187,7 @@ describe("following a craft (#57)", () => {
 									Math.max(speed, previous) / Math.min(speed, previous)
 								if (change > worst) {
 									worst = change
-									where = `${(from + k * dt).toFixed(2)}`
+									where = (from + k * dt).toFixed(2)
 								}
 							}
 							previous = speed

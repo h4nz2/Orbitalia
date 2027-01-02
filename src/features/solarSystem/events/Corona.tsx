@@ -13,10 +13,10 @@
 import { useMemo, useRef } from "react"
 import { useFrame, useThree } from "@react-three/fiber"
 import {
+	type Mesh,
 	AdditiveBlending,
 	type Camera,
 	DoubleSide,
-	Mesh,
 	PlaneGeometry,
 	ShaderMaterial,
 	Vector3,

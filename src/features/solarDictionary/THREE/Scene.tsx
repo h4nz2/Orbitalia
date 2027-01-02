@@ -7,7 +7,7 @@ import { useIsMobile } from "@/hooks/useIsMobile"
 import { usePhone } from "@/hooks/useSizeClass"
 import Sphere from "./Sphere"
 
-export type SceneProps = {
+export interface SceneProps {
 	texture?: string
 }
 

@@ -27,7 +27,7 @@ export const CHROME_HINT_MS = 3000
 /** The keyboard shortcuts, grouped as in the dialog; keys are shown as written, names from the locale. */
 const SHORTCUTS: readonly {
 	group: MessageKey
-	rows: readonly { keys: readonly (string | MessageKey)[]; text: MessageKey }[]
+	rows: readonly { keys: readonly string[]; text: MessageKey }[]
 }[] = [
 	{
 		group: "solarSystem.present.help.groups.move",

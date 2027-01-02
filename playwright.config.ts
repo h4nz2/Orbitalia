@@ -16,7 +16,7 @@ export default defineConfig({
 	timeout: 60_000,
 	// software rendering on a busy machine can hold a frame for a second or more
 	expect: { timeout: 10_000 },
-	forbidOnly: !!process.env.CI,
+	forbidOnly: Boolean(process.env.CI),
 	retries: process.env.CI ? 1 : 0,
 	reporter: process.env.CI ? "github" : "list",
 	use: {

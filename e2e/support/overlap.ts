@@ -149,7 +149,12 @@ export const findOverlaps = (
 ): Promise<Findings> =>
 	page.evaluate(
 		({ listed, skip, min, visibleOpacity, sceneNames, CONTROL }) => {
-			type Rect = { left: number; top: number; right: number; bottom: number }
+			interface Rect {
+				left: number
+				top: number
+				right: number
+				bottom: number
+			}
 			interface Item {
 				element: Element
 				/** what a finger hits, for a control (a switch's label) */
@@ -479,7 +484,7 @@ export const findOverlaps = (
 			// a CSS module's class without its hash ("_label_1x2y3_12" → "label"), for reading only
 			const moduleClass = (element: Element) => {
 				for (const name of element.classList) {
-					const local = name.match(/^_(.+)_[a-z0-9]{5}_\d+$/)?.[1]
+					const local = /^_(.+)_[a-z0-9]{5}_\d+$/.exec(name)?.[1]
 					if (local !== undefined) return `.${local}`
 				}
 				return ""
@@ -518,6 +523,7 @@ export const findOverlaps = (
 			const textOf = (element: Element) =>
 				(
 					(element as HTMLElement).innerText ||
+					// eslint-disable-next-line @typescript-eslint/prefer-nullish-coalescing -- an empty label ("") must give way to the element's words, as a missing one does
 					element.getAttribute("aria-label") ||
 					element.textContent ||
 					""
@@ -692,10 +698,7 @@ export const findOverlaps = (
 								cover.kind === "bar" &&
 								c.top > rect.top &&
 								cover.scroller !== null &&
-								[
-									style(cover.scroller).maskImage,
-									style(cover.scroller).webkitMaskImage,
-								].some((mask) => mask !== undefined && mask !== "none")
+								style(cover.scroller).maskImage !== "none"
 							if (
 								item.text &&
 								cover.kind !== "layer" &&
@@ -936,7 +939,7 @@ export const namesAtRest = (
 			const state = [...document.querySelectorAll<HTMLElement>(names)]
 				.map(
 					(name) =>
-						`${name.style.transform}|${name.style.opacity}|${name.style.visibility}|${name.dataset.visible}`,
+						`${name.style.transform}|${name.style.opacity}|${name.style.visibility}|${String(name.dataset.visible)}`,
 				)
 				.join()
 			if (state !== probe.namesState) {

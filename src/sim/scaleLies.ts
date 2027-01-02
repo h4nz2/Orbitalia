@@ -114,7 +114,7 @@ export function bodyDistortion(
 			? 0
 			: displayRadiusKm(parent.radiusKm, rootRadiusKm, scale.bodySize)
 	const drawnRadius =
-		parent === null || parent.parentId === null
+		parent?.parentId == null
 			? displayRadiusKm(body.radiusKm, rootRadiusKm, scale.bodySize)
 			: displayMoonRadiusKm(
 					body.radiusKm,

@@ -7,7 +7,7 @@
  * orbit line's own (bodies/OrbitLine.tsx: `sampleOrbit` mapped through
  * `displayOffset`), so the name sits on the line in every scale preset.
  */
-import { PerspectiveCamera, Vector3 } from "three"
+import { type PerspectiveCamera, Vector3 } from "three"
 
 import type { Body } from "@/data"
 import { childDistanceCurve, orbitAt, toUnits } from "@/sim"

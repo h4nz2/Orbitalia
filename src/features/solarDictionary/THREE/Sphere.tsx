@@ -3,7 +3,7 @@ import { useFrame } from "@react-three/fiber"
 import { ContactShadows, useTexture } from "@react-three/drei"
 import { MathUtils, type Mesh } from "three"
 
-export type SphereProps = {
+export interface SphereProps {
 	texture: string
 }
 

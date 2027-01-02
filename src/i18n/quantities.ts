@@ -82,6 +82,7 @@ export const moreThanLimit = (i18n: I18n): string =>
 	i18n.t("quantity.moreThan", { limit: SIMPLE_LIMIT })
 
 /** The two arguments of a counted phrase: `count` picks the plural, `n` is shown. */
+// eslint-disable-next-line @typescript-eslint/consistent-type-definitions -- an interface does not fit the Record a message takes its values from
 export type CountArgs = {
 	count: number
 	n: string
@@ -136,7 +137,7 @@ export function formatScientific(value: number, i18n: I18n): string {
 	const exponent = Math.floor(Math.log10(Math.abs(value)))
 	const power = String(Math.abs(exponent)).replace(
 		/\d/g,
-		(digit) => SUPERSCRIPT[Number(digit)]!,
+		(digit) => SUPERSCRIPT[Number(digit)],
 	)
 	return `${i18n.significant(value / 10 ** exponent, 3)} × 10${exponent < 0 ? "⁻" : ""}${power}`
 }

@@ -35,7 +35,10 @@ const WALL = new Date("2026-03-20T09:30:00Z")
 let realMs = 0
 let history: RouterHistory
 let writes = 0
-let disconnect: () => void = () => {}
+const nothingOpen = () => {
+	// no page is open: nothing to disconnect
+}
+let disconnect: () => void = nothingOpen
 
 const sim = () => useSimStore.getState()
 /** The address's search params as the router would read them. */
@@ -92,7 +95,7 @@ beforeEach(() => {
 
 afterEach(() => {
 	disconnect()
-	disconnect = () => {}
+	disconnect = nothingOpen
 	vi.useRealTimers()
 	vi.restoreAllMocks()
 	useSimStore.setState(useSimStore.getInitialState(), true)

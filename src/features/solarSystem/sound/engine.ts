@@ -113,7 +113,9 @@ export function glide(
 	param.setTargetAtTime(value, now, Math.max(0.001, tau))
 }
 
-function noop(): void {}
+function noop(): void {
+	// a browser that refuses to resume or suspend: the sound stays as it is
+}
 
 /** Test hook: forget the engine. */
 export function resetEngineForTests(): void {

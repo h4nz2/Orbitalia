@@ -131,13 +131,13 @@ describe("a sticky foot never rests across a control (#60)", () => {
 
 	it("keeps no room where the room would cut the control right above it", () => {
 		// a list of buttons one under the other: the cut one waits, the one above stays whole
-		const list = Array.from({ length: 10 }, (_, i) => ({
+		const buttons = Array.from({ length: 10 }, (_, i) => ({
 			top: 20 + 48 * i,
 			bottom: 68 + 48 * i,
 		}))
-		const height = clearOfFoot(300 + foot, foot, list, 0)
+		const height = clearOfFoot(300 + foot, foot, buttons, 0)
 		expect(height).toBe(260 + foot)
-		expect(clearOfFoot(height, foot, list, 0)).toBe(height)
+		expect(clearOfFoot(height, foot, buttons, 0)).toBe(height)
 		// with a gap above, the room is kept
 		const link = { top: 180, bottom: 210 }
 		expect(clearOfFoot(294, foot, [link, tools], 0)).toBe(
