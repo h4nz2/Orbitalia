@@ -22,6 +22,15 @@ it, and if it must change, change it in the same change set.
   next run prints whom it waits for, and the lock of a run that was killed is taken over. A run starts its own server
   and fails when its port is taken. `E2E_NO_LOCK=1` switches the lock off and reuses a server on the port.
   `astronomy-engine` is the tests' reference ephemeris and, since #36, the observing astronomy of Sky tonight.
+- Pictures of screens, for a person or `/review-all` to look at: `SHOTS_LIST=<shots.json> SHOTS_OUT=<folder> pnpm shots`
+  (`e2e/shots/`, run by Playwright with a config of its own, under the same lock and on the same `E2E_PORT`) opens each
+  address of the list in `dist/`, or in the built folder `SHOTS_DIST` names, waits until the screen has settled as
+  `e2e/overlap.spec.ts` does, and saves it as `<id>.<device>.png`. A shot is
+  `{ id, url, device: "laptop" | "phone", lang, reading?, then? }`: 1366×768 with a mouse or 360×640 with touch, and
+  `then` is one thing to open first (`openPanel layers`, `openTool sky`, `expandCard`; all of them in `ACTIONS`,
+  `e2e/shots/list.ts`). `manifest.json` beside the pictures says for each shot which address it opened, whether it
+  succeeded or why not, and what errors the console showed. A shot that fails does not stop the others: the run exits
+  with 0 once every shot was attempted.
 - ESLint 10 flat config: typescript-eslint's `strictTypeChecked` and `stylisticTypeChecked`, react-hooks, the rules
   `eslint.config.js` adds and the project's own (`scripts/lint/projectRules.js`, see "Conventions"); Prettier (tabs, no
   semicolons). One rule set in two tiers, and every rule is an error:
@@ -67,6 +76,8 @@ scripts/gen-planet-textures.ts  data/planet-textures.json -> public/assets/textu
 scripts/lint/                projectRules.js: the project's own lint rules, and projectRules.test.ts, which shows that each fires;
                              suppressions.test.ts guards the baseline, eslint-suppressions.json
 src/routes/                  file routes; src/routeTree.gen.ts is generated and committed
+e2e/                         the Playwright specs, one per feature; support/ holds what several share
+e2e/shots/                   pnpm shots: takes pictures of screens to look at (see "Stack"); no tests
 worker/                      the Cloudflare Worker for /api/* (feedback.ts: POST /api/feedback, tested in feedback.test.ts)
 .github/ISSUE_TEMPLATE/      the GitHub issue forms (bug, idea) and the chooser's links (Discussions, the app's form)
 src/providers/               Mantine theme (touch.css: finger sizes, fit.css: dropdowns that fit, #58), I18nProvider, GSAP transition context, Layout
@@ -153,9 +164,9 @@ Four Claude Code skills in `.claude/skills/` work from the standards:
 
 - `/review-all [--worktree <path>] [--review-only]` reviews an issue branch before it lands. It fixes coding standards
   (`/review-and-fix-standards`) and tests (`/review-and-fix-tests`), one commit each; reviews the branch against its
-  GitHub issue in up to five lanes (correctness, ux, content, architecture, simplicity), with an independent verifier
-  for every finding; applies the fixes, at any severity, and reviews those again, three reviews at most; and writes
-  its report to `agent-os/reviews/<branch>.md`, which git ignores. It pushes nothing and touches no issue.
+  GitHub issue in up to six lanes (correctness, ux, screen, content, architecture, simplicity), with an independent
+  verifier for every finding; applies the fixes, at any severity, and reviews those again, three reviews at most; and
+  writes its report to `agent-os/reviews/<branch>.md`, which git ignores. It pushes nothing and touches no issue.
 - It decides instead of asking. Where a fix or a finding leaves a choice, a decider settles it from the issue, the
   standards, this document, the branch's own record, the codebase's habit and the spirit of the issue, and the report
   lists each decision with its reason and the alternative set aside (`S<n>`), to be overruled by naming it. Only what
@@ -167,9 +178,12 @@ Four Claude Code skills in `.claude/skills/` work from the standards:
 - What the fix phases corrected is logged per branch in `agent-os/standards-violations/`, with the reason the rule was
   missed (`slip`, `ambiguous`, `gap`, `contradicts`). `/improve-standards` turns those logs into clearer standards and
   deletes them.
-- The review is static: it reads code, texts and data and runs the unit suite and the touched e2e specs, but never
-  looks at the screen. It has no security lane: after a change to `worker/` or the dependencies, run
-  `/security-review`.
+- It reads code, texts and data, runs the unit suite and the touched e2e specs, and looks at the screen: for a change
+  that can alter what is shown, the screen lane has `pnpm shots` (see "Stack") picture at most eight states of the
+  branch's build and of its merge base's, on a laptop and on a phone, and a reviewer compares before and after. The
+  pictures lie beside the report, in `agent-os/reviews/<branch>/screens/`. It does not click through flows, so
+  `pnpm test:e2e` stays the check of a flow. It has no security lane: after a change to `worker/` or the dependencies,
+  run `/security-review`.
 
 The skill's maintainer notes, with its limits and what a run costs: `.claude/skills/review-all/README.md`.
 
@@ -2223,6 +2237,8 @@ the same features at every size and shows fewer at once). Laptops with a mouse l
   at rest, every fade over, nothing loading, no text or control moving for 5 frames, the scene's names still for
   0.6 s, longer than the label layout's 0.25 s look at the panels; what plays by itself is held: the opening paused
   on its first caption, the quick look's autoplay off), then every pair of visible texts and controls is compared.
+  The devices, the pinned date (`e2e/support/screens.ts`) and that wait (`e2e/support/settled.ts`) are shared with
+  `pnpm shots`.
   Every wait has a 20 s bound (60 s for a page and its scene to load) and every screen a 90 s one: a stuck screen
   reports itself and the others still get their look. A link without a date gets one (`t`), so the names stand in
   the same places every day; the page's entrance slide is put at its end at once; screens share a page, eight at a

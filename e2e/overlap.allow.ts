@@ -13,7 +13,8 @@
  * `[class*="_text_"]` matches it whatever the hash.
  */
 
-export type Size = "360x640" | "390x844" | "1366x768"
+import type { Size } from "./support/screens"
+
 export type Lang = "en" | "de"
 
 export interface Allowed {

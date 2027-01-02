@@ -22,6 +22,7 @@
 		"format:check": "prettier --check --cache .",
 		"test": "vitest run",
 		"test:e2e": "playwright test",
+		"shots": "playwright test --config e2e/shots/playwright.config.ts",
 		"gen:rings": "tsx scripts/gen-ring-textures.ts",
 		"prepare": "husky",
 		"gen:surfaces": "tsx scripts/gen-moon-surfaces.ts",
