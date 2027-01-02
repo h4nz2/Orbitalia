@@ -1,6 +1,35 @@
+/* as wide as its words need, up to this: the HUD's panel round it is no wider */
 .root {
-	width: min(26rem, 100%);
+	max-width: 26rem;
 	font-size: var(--mantine-font-size-sm);
+}
+
+/* unfolded: a definite width, whatever its words need */
+.root[data-card-section] {
+	width: 26rem;
+	max-width: 100%;
+}
+
+/* the small picture (#78) makes the card wider, not taller: its words wrap where they did */
+.root:has([data-card-photos]):not([data-card-section="photographs"]) {
+	--with-photos: calc(26rem + 56px + 0.625rem);
+	max-width: var(--with-photos);
+
+	&[data-card-section] {
+		width: var(--with-photos);
+		max-width: 100%;
+	}
+}
+
+/* the photographs are open: the sentence makes room for them */
+.root[data-card-section="photographs"] {
+	.tagline {
+		display: none;
+	}
+
+	.header {
+		align-items: center;
+	}
 }
 
 .header {
@@ -137,6 +166,32 @@
 			"tagline tagline tagline tagline";
 		align-items: center;
 		column-gap: 0.25rem;
+	}
+
+	/* with the small picture of a world that has photographs (#78) */
+	.header[data-tagline="under"]:has([data-card-photos]) {
+		grid-template-columns: auto minmax(0, 1fr) auto auto auto;
+		grid-template-areas:
+			"photos name compare toggle close"
+			"tagline tagline tagline tagline tagline";
+	}
+
+	.header[data-tagline="under"] [data-card-photos] {
+		grid-area: photos;
+	}
+
+	/* a name that needs the room: the word goes, the scales stay (a finger's target) */
+	.header[data-compare="icon"] .compare {
+		width: var(--touch-target);
+		padding-inline: 0;
+
+		:global(.mantine-Button-section) {
+			margin: 0;
+		}
+
+		:global(.mantine-Button-label) {
+			display: none;
+		}
 	}
 
 	.header[data-tagline="under"] .title {

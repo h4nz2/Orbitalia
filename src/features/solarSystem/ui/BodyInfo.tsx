@@ -8,6 +8,8 @@
  * nothing to show (the overview, a free view) it tells a first-time visitor
  * that the planets can be clicked. The card starts small, name and one
  * sentence (#42), and its facts unfold on demand, so it never buries the scene.
+ * A world that has been photographed shows it beside its name (#78): the small
+ * picture unfolds its photographs in place of the facts.
  */
 import { useEffect, useLayoutEffect, useMemo, useRef } from "react"
 import { ActionIcon, Anchor, Button, CloseButton } from "@mantine/core"
@@ -30,6 +32,10 @@ import { useBodyText } from "@/i18n/bodies"
 import { useHudStore } from "@/store/hud"
 import { useSimStore } from "@/store/sim"
 
+import NoPhotographNote from "../photos/NoPhotographNote"
+import PhotoSection from "../photos/PhotoSection"
+import PhotoThumb from "../photos/PhotoThumb"
+import { useCardPhotographs } from "../photos/useCardPhotographs"
 import BodyRecording from "../sound/BodyRecording"
 import {
 	SmallBodiesLegend,
@@ -57,12 +63,18 @@ const CompareButton = ({ bodyId }: { bodyId: string }) => {
 	const navigate = useNavigate()
 	// a phone held upright (#62): the short word, so the world's name keeps its room
 	const upright = useUprightPhone()
+	const label = t(
+		upright ? "solarSystem.card.compareShort" : "solarSystem.card.compare",
+	)
 	return (
 		<Button
+			className={classes.compare}
 			variant="light"
 			color="orange"
 			size="compact-sm"
 			leftSection={<IconScale size={16} />}
+			// beside a long name on a narrow phone only the scales are left of it
+			aria-label={label}
 			// the quick look (#44) points at it
 			data-spot="compare"
 			onClick={() =>
@@ -72,9 +84,7 @@ const CompareButton = ({ bodyId }: { bodyId: string }) => {
 				})
 			}
 		>
-			{t(
-				upright ? "solarSystem.card.compareShort" : "solarSystem.card.compare",
-			)}
+			{label}
 		</Button>
 	)
 }
@@ -107,8 +117,10 @@ const WalkLink = ({ bodyId }: { bodyId: string }) => {
  * card's buttons when both fit there on one line each; else it takes a line
  * of its own across the card, under the name and the buttons
  * (`data-tagline="under"`), so it never wraps word by word beside Compare
- * (German at the simple level). Measured, not guessed: it follows the words,
- * the language and the screen.
+ * (German at the simple level). A name too wide for its room beside the small
+ * picture (#78) takes the word of Compare too, which keeps its scales
+ * (`data-compare="icon"`). Measured, not guessed: it follows the words, the
+ * language and the screen.
  */
 function useTaglinePlace(
 	upright: boolean,
@@ -120,6 +132,7 @@ function useTaglinePlace(
 		if (element === null) return
 		if (!upright) {
 			element.removeAttribute("data-tagline")
+			element.removeAttribute("data-compare")
 			return
 		}
 		/** One line's width of `text`, as laid out now. */
@@ -138,12 +151,16 @@ function useTaglinePlace(
 			const tagline = element.querySelector<HTMLElement>("p")
 			if (title === null || name === null || tagline === null) return
 			const gap = parseFloat(getComputedStyle(element).columnGap) || 0
-			let buttons = 0
-			for (const child of element.children)
-				if (child !== title)
-					buttons += child.getBoundingClientRect().width + gap
-			const room = element.clientWidth - buttons
-			const under = Math.max(natural(name), natural(tagline)) > room + 0.5
+			const room = (): number => {
+				let buttons = 0
+				for (const child of element.children)
+					if (child !== title)
+						buttons += child.getBoundingClientRect().width + gap
+				return element.getBoundingClientRect().width - buttons
+			}
+			element.removeAttribute("data-compare")
+			if (natural(name) > room()) element.dataset.compare = "icon"
+			const under = Math.max(natural(name), natural(tagline)) > room()
 			if ((element.dataset.tagline === "under") !== under)
 				element.dataset.tagline = under ? "under" : "beside"
 		}
@@ -181,10 +198,16 @@ const BodyCard = ({ bodyId }: { bodyId: string }) => {
 		[body, i18n],
 	)
 	// starts small (#42): name and one sentence; the viewer's choice holds from body to body
-	const open = useHudStore((state) => state.cardExpanded)
-	const setExpanded = useHudStore((state) => state.setCardExpanded)
+	const photographs = useCardPhotographs(bodyId)
+	const { section } = photographs
+	const open = section !== null
+	const setSection = useHudStore((state) => state.setCardSection)
 	const upright = useUprightPhone()
-	const headerRef = useTaglinePlace(upright, `${text.name}|${text.tagline}`)
+	// measured again when the words change, and when the small picture comes or goes
+	const headerRef = useTaglinePlace(
+		upright,
+		`${text.name}|${text.tagline}|${photographs.portrait?.id}|${section === "photographs"}`,
+	)
 	if (body === undefined) return null
 	const entry = dictionaryEntry(body.id)
 	const story = text.comparisons[0]
@@ -199,7 +222,11 @@ const BodyCard = ({ bodyId }: { bodyId: string }) => {
 			.setCardClosedFor(view.kind === "body" ? view.id : null)
 	}
 	const toggle = t(
-		open ? "solarSystem.card.hideFacts" : "solarSystem.card.showFacts",
+		section === "photographs"
+			? "solarSystem.photos.fold"
+			: open
+				? "solarSystem.card.hideFacts"
+				: "solarSystem.card.showFacts",
 	)
 
 	return (
@@ -208,9 +235,11 @@ const BodyCard = ({ bodyId }: { bodyId: string }) => {
 			aria-label={t("solarSystem.info.label")}
 			data-testid="body-card"
 			data-card-body={body.id}
+			data-card-section={section ?? undefined}
 			data-sheet-folds
 		>
 			<header className={classes.header} ref={headerRef}>
+				<PhotoThumb subject={body.id} {...photographs} />
 				<div className={classes.title} data-card-title>
 					<h2 className={classes.name}>{text.name}</h2>
 					<p className={classes.tagline}>{text.tagline}</p>
@@ -225,7 +254,7 @@ const BodyCard = ({ bodyId }: { bodyId: string }) => {
 					aria-expanded={open}
 					title={toggle}
 					data-testid="card-toggle"
-					onClick={() => setExpanded(!open)}
+					onClick={() => setSection(open ? null : "facts")}
 				>
 					{open ? <IconChevronUp size={18} /> : <IconChevronDown size={18} />}
 				</ActionIcon>
@@ -238,7 +267,10 @@ const BodyCard = ({ bodyId }: { bodyId: string }) => {
 					onClick={onClose}
 				/>
 			</header>
-			{open && (
+			{section === "photographs" && (
+				<PhotoSection subject={body.id} groups={photographs.groups} />
+			)}
+			{section === "facts" && (
 				<div className={classes.details} data-card-details>
 					{story !== undefined && (
 						<>
@@ -278,6 +310,7 @@ const BodyCard = ({ bodyId }: { bodyId: string }) => {
 						</Anchor>
 					)}
 					<WorldSurfaceNote body={body} />
+					<NoPhotographNote body={body} />
 				</div>
 			)}
 		</section>

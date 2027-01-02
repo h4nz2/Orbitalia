@@ -288,6 +288,38 @@
 				]
 			}
 		},
+		"photographs": {
+			"title": {
+				"standard": "Photographies",
+				"simple": "De vraies images"
+			},
+			"what": {
+				"standard": "De vraies photographies du monde que tu regardes, prises par des sondes, des rovers et des télescopes, et des images prises depuis ce monde : son sol, son ciel, d’autres mondes vus de là-bas. Les sondes spatiales ont aussi des photographies.",
+				"simple": "De vraies images du monde que tu regardes, et des images prises par des machines posées dessus ou qui volent autour."
+			},
+			"why": {
+				"standard": "La scène est dessinée par un ordinateur ; ici, c’est ce qu’un appareil photo a vu. Certaines lunes ne sont qu’un point de lumière, et la fiche dit alors qu’il n’existe pas de meilleure image.",
+				"simple": "Ici, les planètes sont dessinées par un ordinateur. Ces images montrent à quoi elles ressemblent vraiment !"
+			},
+			"how": {
+				"standard": [
+					"Vole vers un monde : la petite image sur sa fiche indique combien il y a de photographies. Appuie dessus pour les ouvrir, et encore pour les replier. Elles restent ouvertes pour le prochain monde qui en a.",
+					"« Photographies : Mars » rassemble des images du monde, prises par un télescope, un orbiteur ou lors d’un survol. « Vu depuis Mars » rassemble des images prises sur ce monde ou près de lui, qui regardent son sol ou son ciel.",
+					"Choisis une autre photographie dans la rangée de petites images ; les flèches du clavier permettent de la parcourir.",
+					"Sur un téléphone tenu droit, fais défiler les photographies avec les deux boutons fléchés sur l’image, et tire le panneau vers le haut pour les phrases et les petites images.",
+					"Le bouton aux quatre flèches affiche la photographie aussi grande que l’écran le permet, avec son crédit complet, sa licence et un lien vers sa propre page. Échap la ferme.",
+					"« Partager » copie un lien qui ouvre la fiche sur la même photographie.",
+					"Les images viennent directement des serveurs de la NASA et de l’ESA. Là où le réseau d’une école les bloque, les fiches ne montrent aucune photographie."
+				],
+				"simple": [
+					"Vole vers Mars.",
+					"Appuie sur la petite image de sa fiche.",
+					"Appuie sur une autre petite image pour la voir en plus grand.",
+					"Sur un téléphone, appuie sur les flèches de l’image pour voir la suivante.",
+					"Les images viennent de la NASA et de l’ESA, qui vont dans l’espace."
+				]
+			}
+		},
 		"moons": {
 			"title": "Les lunes",
 			"what": {

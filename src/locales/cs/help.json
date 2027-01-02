@@ -288,6 +288,38 @@
 				]
 			}
 		},
+		"photographs": {
+			"title": {
+				"standard": "Fotografie",
+				"simple": "Skutečné obrázky"
+			},
+			"what": {
+				"standard": "Skutečné fotografie světa, na který se díváš, pořízené sondami, vozítky a dalekohledy, a také snímky pořízené přímo na něm: jeho povrch, obloha a jiné světy viděné odtamtud. Fotografie mají i kosmické sondy.",
+				"simple": "Skutečné obrázky světa, na který se díváš, a obrázky od strojů, které na něm stojí nebo kolem něj létají."
+			},
+			"why": {
+				"standard": "Scénu kreslí počítač; tohle je to, co viděl fotoaparát. Některé měsíce jsou jen tečka světla, a karta pak řekne, že lepší snímek neexistuje.",
+				"simple": "Planety tady kreslí počítač. Tyhle obrázky ukazují, jak vypadají doopravdy!"
+			},
+			"how": {
+				"standard": [
+					"Leť k nějakému světu: malý obrázek na jeho kartě ukazuje, kolik fotografií tu je. Stisknutím je otevřeš a dalším stisknutím zase sbalíš. Zůstanou otevřené i u dalšího světa, který nějaké má.",
+					"„Fotografie: Mars“ jsou snímky samotného světa z dalekohledu, z oběžné dráhy nebo z průletu. „Pohled z místa: Mars“ jsou snímky pořízené na něm nebo přímo u něj, které se dívají na jeho povrch nebo oblohu.",
+					"Jinou fotografii vybereš v řadě malých obrázků; po řadě se dá pohybovat šipkami na klávesnici.",
+					"Na telefonu drženém na výšku přepínáš fotografie dvěma tlačítky se šipkami na obrázku a popisky a malé obrázky uvidíš, když vytáhneš panel nahoru.",
+					"Tlačítko se čtyřmi šipkami ukáže fotografii tak velkou, jak to obrazovka dovolí, s úplným uvedením autora, licencí a odkazem na její vlastní stránku. Klávesa Esc ji zavře.",
+					"„Sdílet“ zkopíruje odkaz, který otevře kartu na stejné fotografii.",
+					"Snímky se načítají přímo ze serverů NASA a ESA. Tam, kde je školní síť blokuje, karty žádné fotografie neukazují."
+				],
+				"simple": [
+					"Leť k Marsu.",
+					"Ťukni na malý obrázek na jeho kartě.",
+					"Ťukni na jiný malý obrázek a uvidíš ho větší.",
+					"Na telefonu ťukej na šipky na obrázku a uvidíš další.",
+					"Obrázky jsou od NASA a ESA. Ty létají do vesmíru."
+				]
+			}
+		},
 		"moons": {
 			"title": "Měsíce",
 			"what": {

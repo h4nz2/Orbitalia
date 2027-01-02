@@ -859,6 +859,20 @@ export function Sheet({ content, bottom }: SheetProps) {
 
 	// —— moving it ——————————————————————————————————————————————
 
+	/**
+	 * The content's px at small, also while it is unfolded: as it last measured
+	 * folded, else what it keeps then: its header (a world's card a swipe brought
+	 * unfolded, #78), and under it a tour's Back and Next.
+	 */
+	const foldedNow = (): number => {
+		if (foldedPx.current !== null) return foldedPx.current
+		const element = shown?.element
+		const header = element?.querySelector<HTMLElement>(":scope > header")
+		if (element == null || header == null || !FOLDS.includes(kindRef.current!))
+			return levels.current.small
+		return header.offsetHeight + (stickyFoot(element)?.offsetHeight ?? 0)
+	}
+
 	const closable = () =>
 		kindRef.current !== null && !KEEPS.includes(kindRef.current)
 
@@ -1024,7 +1038,7 @@ export function Sheet({ content, bottom }: SheetProps) {
 		// the small height is the folded one, even while unfolded for the drag
 		const heights = {
 			...levels.current,
-			small: foldedPx.current ?? levels.current.small,
+			small: foldedNow(),
 		}
 		const sizes = measure()
 		if (sizes !== null) {
@@ -1160,7 +1174,8 @@ export function Sheet({ content, bottom }: SheetProps) {
 		return FOLDS.includes(kindRef.current!) && height === "small"
 			? { small, half, full: full + 2 }
 			: {
-					small,
+					// unfolded, `small` is what it folds to, not what it measures now
+					small: FOLDS.includes(kindRef.current!) ? foldedNow() : small,
 					half: contentPx("half", sizes),
 					full: contentPx("full", sizes),
 				}

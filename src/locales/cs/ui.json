@@ -600,6 +600,40 @@
 			"walk": "{bodyId, select, sun {Zmenši Slunce na basketbalový míč a projdi sluneční soustavu} other {Zmenši Slunce na basketbalový míč a dojdi až k tomuto světu}}",
 			"walk@simple": "{bodyId, select, sun {Udělej ze Slunce basketbalový míč a dojdi k planetám} other {Udělej ze Slunce basketbalový míč a dojdi k tomuto světu}}"
 		},
+		"photos": {
+			"open": "{count, plural, one {Fotografie} few {Fotografie} many {Fotografie} other {Fotografie}}: {subjectId, select, sun {Slunce} moon {Měsíc} other {{name}}}, počet: {count, number}",
+			"fold": "Skrýt fotografie",
+			"section": "Fotografie: {name}",
+			"tabs": "Které fotografie",
+			"of": "Fotografie: {subjectId, select, sun {Slunce} moon {Měsíc} other {{name}}} · {count, number}",
+			"from": "Pohled z místa: {subjectId, select, sun {Slunce} moon {Měsíc} other {{name}}} · {count, number}",
+			"larger": "Zobrazit fotografii větší",
+			"closeLarger": "Zavřít fotografii",
+			"previous": "Předchozí fotografie",
+			"next": "Další fotografie",
+			"place": "{n, number} / {total, number}",
+			"dot": "Tahle tečka světla je nejlepší snímek, jaký existuje: {subjectId, select, sun {Slunce} moon {Měsíc} other {{name}}}.",
+			"dot@simple": "Tahle tečka je nejlepší obrázek, jaký vůbec máme: {subjectId, select, sun {Slunce} moon {Měsíc} other {{name}}}.",
+			"licence": "Licence:",
+			"publicDomain": "Volné dílo",
+			"credit": "Foto: {credit}",
+			"page": "Zobrazit na webu {agency, select, nasa {NASA} other {ESA}}",
+			"failed": "Tuto fotografii se nepodařilo načíst.",
+			"failed@simple": "Tenhle obrázek nedorazil.",
+			"retry": "Zkusit znovu",
+			"none": {
+				"never": "Žádné fotografie: {subjectId, select, sun {Slunce} moon {Měsíc} other {těleso {name}}} zatím nikdo zblízka nevyfotografoval.",
+				"never@simple": "Žádné obrázky: blízko u světa jménem {subjectId, select, sun {Slunce} moon {Měsíc} other {{name}}} ještě nikdy nebyl žádný foťák.",
+				"notFree": "Žádné fotografie: žádný snímek {subjectId, select, sun {Slunce} moon {Měsíce} other {světa {name}}} není volný k tomu, aby ho směl ukazovat každý.",
+				"notFree@simple": "Žádné obrázky: nějaké obrázky {subjectId, select, sun {Slunce} moon {Měsíce} other {světa {name}}} existují, ale tady je ukázat nesmíme."
+			},
+			"hint": {
+				"open": "Skutečné snímky z kosmických sond a dalekohledů. Dalším stisknutím je zase sbalíš.",
+				"open@simple": "Skutečné obrázky od strojů ve vesmíru. Dalším stisknutím je schováš.",
+				"larger": "Otevře ji tak velkou, jak to obrazovka dovolí, s uvedením autora a odkud pochází.",
+				"larger@simple": "Udělá obrázek velký jako tvoje obrazovka."
+			}
+		},
 		"walkNudge": {
 			"title": "Kam se poděly planety?",
 			"text": "Ve skutečném měřítku jsou příliš malé, aby byly vidět, a jsou od sebe hodně daleko. Zkus si ty vzdálenosti projít pěšky:",

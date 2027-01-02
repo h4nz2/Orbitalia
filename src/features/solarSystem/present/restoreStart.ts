@@ -20,6 +20,7 @@
  */
 import { tourById } from "@/data/tours"
 import { isFrameAnchored } from "@/store/navigation"
+import { usePhotosStore } from "@/store/photos"
 import { useScaleStore } from "@/store/scale"
 import { useSimStore } from "@/store/sim"
 import type { SimSearch } from "@/store/simSearch"
@@ -75,6 +76,9 @@ export function restoreStart(search: SimSearch, instant: boolean): void {
 	useSpacecraftStore.getState().setShowSpacecraft(spacecraftFromSearch(search))
 	// a lesson that rides along with a spacecraft (#57) shows its card again
 	if (view.kind === "craft") useSpacecraftStore.getState().selectCraft(view.id)
+
+	// the photograph the lesson opened on (#78)
+	if (search.photo !== undefined) usePhotosStore.getState().want(search.photo)
 
 	useSimStore.setState(layersFromSearch(search))
 	const scale = scaleFromSearch(search)

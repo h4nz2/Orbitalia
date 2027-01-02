@@ -288,6 +288,38 @@
 				]
 			}
 		},
+		"photographs": {
+			"title": {
+				"standard": "Fotografien",
+				"simple": "Echte Bilder"
+			},
+			"what": {
+				"standard": "Echte Fotografien der Welt, die du gerade ansiehst, aufgenommen von Raumsonden, Rovern und Teleskopen, und Bilder, die von ihr aus gemacht wurden: ihr Boden, ihr Himmel, andere Welten von dort aus gesehen. Auch Raumsonden haben Fotos.",
+				"simple": "Echte Bilder der Welt, die du ansiehst, und Bilder von Maschinen, die auf ihr stehen oder um sie herumfliegen."
+			},
+			"why": {
+				"standard": "Die Szene zeichnet ein Computer; das hier hat eine Kamera gesehen. Manche Monde sind nur ein Lichtpunkt, und dann sagt der Steckbrief, dass es kein besseres Bild gibt.",
+				"simple": "Die Planeten hier zeichnet ein Computer. Diese Bilder zeigen, wie sie wirklich aussehen!"
+			},
+			"how": {
+				"standard": [
+					"Fliege zu einer Welt: Das kleine Bild auf ihrem Steckbrief zeigt, wie viele Fotos es gibt. Drück darauf, um sie zu öffnen, und noch einmal, um sie einzuklappen. Sie bleiben offen für die nächste Welt, die welche hat.",
+					"„Fotos von Mars“ sind Bilder der Welt selbst, von einem Teleskop, einer Umlaufbahn oder einem Vorbeiflug. „Blick von Mars aus“ sind Bilder, die auf ihr oder bei ihr aufgenommen wurden und ihren Boden oder Himmel zeigen.",
+					"Wähle ein anderes Foto in der Reihe der kleinen Bilder; mit den Pfeiltasten bewegst du dich darin.",
+					"Auf einem hochkant gehaltenen Handy blätterst du mit den zwei Pfeiltasten auf dem Bild durch die Fotos, und für die Sätze und die kleinen Bilder ziehst du das Feld hoch.",
+					"Der Knopf mit den vier Pfeilen zeigt das Foto so groß, wie der Bildschirm es erlaubt, mit vollem Bildnachweis, Lizenz und einem Link zu seiner eigenen Seite. Escape schließt es.",
+					"„Teilen“ kopiert einen Link, der den Steckbrief beim selben Foto öffnet.",
+					"Die Bilder kommen direkt von den Servern der NASA und der ESA. Wo das Netz einer Schule diese blockiert, zeigen die Steckbriefe keine Fotos."
+				],
+				"simple": [
+					"Flieg zum Mars.",
+					"Drück auf das kleine Bild auf seinem Steckbrief.",
+					"Drück auf ein anderes kleines Bild, dann siehst du es groß.",
+					"Auf dem Handy drückst du die Pfeile auf dem Bild für das nächste.",
+					"Die Bilder kommen von NASA und ESA. Die fliegen ins All."
+				]
+			}
+		},
 		"moons": {
 			"title": "Monde",
 			"what": {

@@ -22,6 +22,10 @@
  * link taken at 1 day/s opens on its own date, not on the viewer's today. The
  * time bar's Now, back at 1x, takes `t` out again.
  *
+ * The photograph on the card (#78, ./photos.ts) is `photo` while one is shown;
+ * on arrival it is asked for, and the card opens on it once the catalogue has
+ * loaded. Turning to another photograph is no step.
+ *
  * A step (#46: choosing a body, the way out, a tour stop, ...; see
  * ./viewHistory.ts) is written once, at its end, as a new history entry;
  * everything else rewrites the entry on screen (`replace: true`), so the
@@ -68,6 +72,7 @@ import {
 	type View,
 } from "./navigation"
 import { hidesTimeInUrl, useBirthdayStore } from "./birthday"
+import { cardSubject, photoSearch, usePhotosStore } from "./photos"
 import {
 	presentationFromSearch,
 	presentationSearch,
@@ -137,6 +142,8 @@ type Mirrored = Omit<
 		tour?: TourSearch
 		/** The spacecraft layer (#70, `useSpacecraftStore`); absent writes nothing. */
 		showSpacecraft?: boolean
+		/** The photograph the card shows (#78), see `photoSearch` in ./photos.ts. */
+		photo?: string
 	}
 
 type MirroredClock = Pick<SimState, "timeWarp" | "simTimeJD">
@@ -212,6 +219,7 @@ export function searchFromState(
 	search.tour = state.tour?.tour
 	search.stop = state.tour?.stop
 	search.autoplay = state.tour?.autoplay
+	search.photo = state.photo
 	return search
 }
 
@@ -256,6 +264,7 @@ export const sameSearch = (a: SimSearch, b: SimSearch): boolean =>
 	a.tour === b.tour &&
 	a.stop === b.stop &&
 	a.autoplay === b.autoplay &&
+	a.photo === b.photo &&
 	LAYER_PARAMS.every(([param]) => a[param] === b[param])
 
 /**
@@ -478,6 +487,8 @@ export function connectSimUrl(
 	// #29: the presentation settings, and the link as the start of the lesson
 	usePresentationStore.setState(presentationFromSearch(searchRef.current))
 	usePresentationStore.getState().setStartSearch(searchRef.current)
+	// the photograph a link opens the card on (#78), once the catalogue is here
+	usePhotosStore.getState().want(searchRef.current.photo ?? null)
 
 	const history = router.history
 	// this page's path, however the link spelt it ("/solar_system/" too)
@@ -504,6 +515,10 @@ export function connectSimUrl(
 					scalePreset: useScaleStore.getState().targetId,
 					tour: tourSearch(useTourStore.getState(), isListedTour),
 					showSpacecraft: useSpacecraftStore.getState().showSpacecraft,
+					photo: photoSearch(
+						usePhotosStore.getState(),
+						cardSubject(sim, useSpacecraftStore.getState()),
+					),
 				},
 				searchRef.current,
 				hidesTimeInUrl(useBirthdayStore.getState()),
@@ -624,6 +639,11 @@ export function connectSimUrl(
 			write()
 		}
 	})
+	// the card opening on a photograph, showing another one, or folding (#78): no step
+	const unsubscribePhotos = usePhotosStore.subscribe((state, previous) => {
+		if (state.shown !== previous.shown || state.wanted !== previous.wanted)
+			write()
+	})
 	// entering or forgetting a birth date takes `t` out of the URL or puts it back
 	const unsubscribeBirthday = useBirthdayStore.subscribe((state, previous) => {
 		if (hidesTimeInUrl(state) !== hidesTimeInUrl(previous)) write()
@@ -650,6 +670,7 @@ export function connectSimUrl(
 		unsubscribeScale()
 		unsubscribeSpacecraft()
 		unsubscribeTour()
+		unsubscribePhotos()
 		unsubscribeBirthday()
 		unsubscribePresentation()
 		if (timer !== undefined) clearTimeout(timer)

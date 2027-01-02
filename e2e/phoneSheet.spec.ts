@@ -307,6 +307,74 @@ test.describe("an upright phone, 390x844", () => {
 		await expect(handle(page)).toHaveAccessibleDescription(/taller or shorter/)
 	})
 
+	test("the handle of a card that is open: up to full before it folds, by tap and by key", async ({
+		page,
+	}) => {
+		await ready(page, "/solar_system?focus=earth&lang=en")
+		await restsAt(page, "small")
+		const facts = page.locator("[data-fact=size]")
+		await page.getByTestId("card-toggle").tap()
+		await restsAt(page, "half")
+		await expect(facts).toBeVisible()
+		// open, the card is taller than half: there is a height above, and the tap goes there
+		await handle(page).tap()
+		await restsAt(page, "full")
+		await expect(facts).toBeVisible()
+		await handle(page).tap()
+		await restsAt(page, "small")
+		await expect(facts).toHaveCount(0)
+
+		await handle(page).focus()
+		await page.keyboard.press("ArrowUp")
+		await restsAt(page, "half")
+		await page.keyboard.press("ArrowUp")
+		await restsAt(page, "full")
+		await page.keyboard.press("ArrowDown")
+		await restsAt(page, "half")
+		await expect(facts).toBeVisible()
+		await page.keyboard.press("End")
+		await restsAt(page, "full")
+		await page.keyboard.press("Home")
+		await restsAt(page, "small")
+		await expect(facts).toHaveCount(0)
+	})
+
+	test("the handle of a tour's stop a link opened: up to full before it folds, and a drag rests where it is nearest", async ({
+		page,
+	}) => {
+		await ready(page, "/solar_system?tour=grandTour&stop=3&lang=en")
+		await restsAt(page, "half")
+		const card = page.locator("[data-tour-card]")
+		await expect(card).toHaveAttribute("data-collapsed", "false")
+		// never folded yet: folded it keeps its header and Back and Next, not the header alone
+		const px = await card.evaluate((element) => {
+			const height = (selector: string) =>
+				element.querySelector<HTMLElement>(selector)!.offsetHeight
+			return {
+				header: height(":scope > header"),
+				foot: height("[data-sheet-footer]"),
+				half: document
+					.querySelector("[data-testid=sheet-content]")!
+					.getBoundingClientRect().height,
+			}
+		})
+		// released nearer to that than to half, though nearer to half than to the header
+		const release = (px.header + px.foot / 2 + px.half) / 2
+		const at = await handleAt(page)
+		await swipe(page, at.x, at.y, px.half - release, 8, 300)
+		await restsAt(page, "small")
+		await expect(card).toHaveAttribute("data-collapsed", "true")
+
+		await ready(page, "/solar_system?tour=grandTour&stop=3&lang=en")
+		await restsAt(page, "half")
+		await handle(page).tap()
+		await restsAt(page, "full")
+		await expect(card).toHaveAttribute("data-collapsed", "false")
+		await handle(page).tap()
+		await restsAt(page, "small")
+		await expect(card).toHaveAttribute("data-collapsed", "true")
+	})
+
 	test("dragging the handle raises, lowers and closes; the scene never moves", async ({
 		page,
 	}) => {
@@ -829,9 +897,8 @@ test.describe("the hunt's chooser and clue on a small phone, 360x640", () => {
 		await clueFolded(page)
 		await handle(page).tap()
 		await restsAt(page, "half")
-		// a tap would fold it again: a clue goes on up by a drag
-		const at = await handleAt(page)
-		await swipe(page, at.x, at.y, -300)
+		// an open clue is taller than half: the tap goes on up, it does not fold it
+		await handle(page).tap()
 		await restsAt(page, "full")
 		const end = page
 			.locator("#hunt-panel")

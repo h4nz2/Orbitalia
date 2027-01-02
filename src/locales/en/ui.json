@@ -600,6 +600,40 @@
 			"walk": "{bodyId, select, sun {Shrink the Sun to a basketball and walk the solar system} other {Shrink the Sun to a basketball and walk out to this world}}",
 			"walk@simple": "{bodyId, select, sun {Make the Sun a basketball and walk to the planets} other {Make the Sun a basketball and walk to this world}}"
 		},
+		"photos": {
+			"open": "{count, plural, one {Photograph} other {Photographs}} of {subjectId, select, sun {the Sun} moon {the Moon} other {{name}}}: {count, number}",
+			"fold": "Hide photographs",
+			"section": "Photographs: {name}",
+			"tabs": "Which photographs",
+			"of": "Photographs of {subjectId, select, sun {the Sun} moon {the Moon} other {{name}}} · {count, number}",
+			"from": "Seen from {subjectId, select, sun {the Sun} moon {the Moon} other {{name}}} · {count, number}",
+			"larger": "Show the photograph larger",
+			"closeLarger": "Close the photograph",
+			"previous": "Previous photograph",
+			"next": "Next photograph",
+			"place": "{n, number} / {total, number}",
+			"dot": "This point of light is the best picture there is of {subjectId, select, sun {the Sun} moon {the Moon} other {{name}}}.",
+			"dot@simple": "This little dot is the best picture anyone has of {subjectId, select, sun {the Sun} moon {the Moon} other {{name}}}.",
+			"licence": "Licence:",
+			"publicDomain": "Public domain",
+			"credit": "Photograph: {credit}",
+			"page": "See it on {agency, select, nasa {NASA’s} other {ESA’s}} website",
+			"failed": "This photograph could not be loaded.",
+			"failed@simple": "This picture did not arrive.",
+			"retry": "Try again",
+			"none": {
+				"never": "No photographs: nobody has photographed {subjectId, select, sun {the Sun} moon {the Moon} other {{name}}} up close yet.",
+				"never@simple": "No pictures: no camera has ever been close to {subjectId, select, sun {the Sun} moon {the Moon} other {{name}}}.",
+				"notFree": "No photographs: no picture of {subjectId, select, sun {the Sun} moon {the Moon} other {{name}}} is free for everyone to show.",
+				"notFree@simple": "No pictures: there are some of {subjectId, select, sun {the Sun} moon {the Moon} other {{name}}}, but we may not show them here."
+			},
+			"hint": {
+				"open": "Real pictures from spacecraft and telescopes. Press again to fold them away.",
+				"open@simple": "Real pictures, taken by machines in space. Press again to fold them away.",
+				"larger": "Opens it as large as the screen allows, with its credit and where it comes from.",
+				"larger@simple": "Makes the picture as big as your screen."
+			}
+		},
 		"walkNudge": {
 			"title": "Where did the planets go?",
 			"text": "At true scale they are far too small to see, and very far apart. Feel the distances on foot:",
