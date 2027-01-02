@@ -9,7 +9,7 @@ Explained in `docs/ARCHITECTURE.md`: "Stack", "Conventions", "Simulation", "Reso
 ### Structure
 
 - Import `describe`, `expect` and `it` from `vitest`; use `it`, never `test` (enforced by `eslint.config.js`). Every
-  file has a top-level `describe`.
+  file has a top-level `describe` (enforced by `eslint.config.js`).
 - A `describe` names the function or store under test (`"computePositions"`), or the behaviour in words with its
   issue (`"a tap on the sky (#59)"`). One level is the norm; nest only to group a large subject or for `describe.each`.
 - An `it` title is a present-tense sentence about the behaviour ("keeps the focus visible while the moons are

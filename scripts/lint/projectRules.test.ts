@@ -41,6 +41,10 @@ const UNIT_TEST = "src/store/sample.test.ts"
 const on = (file: string, ...codes: string[]): Sample[] =>
 	codes.map((code) => [file, code])
 
+/** Samples of a unit test that must pass: each has the `describe` that such a file needs. */
+const onATest = (file: string, ...codes: string[]): Sample[] =>
+	on(file, ...codes.map((code) => `${code}\ndescribe("sample", () => {})`))
+
 const SAMPLES: Record<string, { reported: Sample[]; passes: Sample[] }> = {
 	"dictionary-source": {
 		reported: on(
@@ -461,10 +465,10 @@ const SAMPLES: Record<string, { reported: Sample[]; passes: Sample[] }> = {
 			["worker/sample.ts", 'const load = () => import("../src/sim/testing/x")'],
 		],
 		passes: [
-			[
+			...onATest(
 				"src/sim/sample.test.ts",
 				'import { length } from "./testing/ephemeris"',
-			],
+			),
 			["src/sim/testing/sample.ts", 'import { length } from "../testing/x"'],
 		],
 	},
@@ -602,13 +606,33 @@ const SAMPLES: Record<string, { reported: Sample[]; passes: Sample[] }> = {
 		reported: on(SPEC, "await expect(page).toHaveScreenshot()"),
 		passes: on(SPEC, "const png = await page.screenshot()"),
 	},
+	"top-level-describe": {
+		reported: on(
+			UNIT_TEST,
+			'it("adds", () => { expect(1 + 1).toBe(2) })',
+			'const suite = () => describe("sample", () => {})',
+			'if (ready) describe("sample", () => {})',
+		),
+		passes: [
+			...on(
+				UNIT_TEST,
+				'describe("sample", () => {})',
+				'describe.skip("sample", () => {})',
+				'describe.each([1, 2])("sample %i", () => {})',
+				'const one = 1\ndescribe("first", () => {})\ndescribe("second", () => {})',
+			),
+			// the specs are Playwright's, and the code is no test
+			...on(SPEC, 'test("adds", () => {})'),
+			...on(SIM, "export const one = 1"),
+		],
+	},
 	"no-rendering-in-unit-tests": {
 		reported: on(
 			UNIT_TEST,
 			'import { render } from "@testing-library/react"',
 			"expect(text).toMatchInlineSnapshot()",
 		),
-		passes: on(UNIT_TEST, "expect(text).toBe(words)"),
+		passes: onATest(UNIT_TEST, "expect(text).toBe(words)"),
 	},
 	"sim-tests-pass-the-instant": {
 		reported: on(
@@ -617,16 +641,16 @@ const SAMPLES: Record<string, { reported: Sample[]; passes: Sample[] }> = {
 			"const now = Date.now()",
 		),
 		passes: [
-			...on(
+			...onATest(
 				"src/sim/sample.test.ts",
 				'const jd = dateToJD(new Date("2026-09-25T12:00:00Z"))',
 			),
-			...on(UNIT_TEST, "const now = new Date()"),
+			...onATest(UNIT_TEST, "const now = new Date()"),
 		],
 	},
 	"mock-single-exports": {
 		reported: on(UNIT_TEST, 'vi.mock("@/data", () => ({ bodies: [] }))'),
-		passes: on(
+		passes: onATest(
 			UNIT_TEST,
 			'vi.mock("./tap", async (importOriginal) => ({ ...(await importOriginal()), isTap: () => true }))',
 		),

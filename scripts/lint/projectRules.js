@@ -596,6 +596,17 @@ export const PROJECT_RULES = {
 	},
 
 	// --- testing/unit-tests -------------------------------------------------
+	"top-level-describe": {
+		standards: ["testing/unit-tests"],
+		message:
+			'Put the file\'s tests in a top-level describe that names what is under test: describe("computePositions", () => { … }).',
+		files: [APP, "e2e/", "scripts/", "worker/"],
+		kinds: TESTS,
+		// a statement of the file itself: describe(…), describe.skip(…) or describe.each(…)(…)
+		syntax: [
+			"Program:not(:has(> ExpressionStatement[expression.callee.name='describe'], > ExpressionStatement[expression.callee.object.name='describe'], > ExpressionStatement[expression.callee.callee.object.name='describe']))",
+		],
+	},
 	"no-rendering-in-unit-tests": {
 		standards: ["testing/unit-tests"],
 		message:
