@@ -107,7 +107,7 @@ describe.each(LOCALES)("the photographs' words, locale %s", (locale) => {
 })
 
 const dot: Photo = {
-	...photos[0],
+	...photos.find(({ id }) => id === "mars-hubble")!,
 	id: "phobos-made-up-dot",
 	subject: "phobos",
 	kind: "dot",
@@ -187,7 +187,10 @@ describe("photoText", () => {
 
 describe("photoOrigin", () => {
 	const at = (changes: Partial<Photo>, locale = "en") =>
-		photoOrigin({ ...photos[0], ...changes }, createI18n({ locale }))
+		photoOrigin(
+			{ ...photos.find(({ id }) => id === "mars-hubble")!, ...changes },
+			createI18n({ locale }),
+		)
 
 	it("says who, where and when, as parts", () => {
 		const sunset = photos.find((photo) => photo.id === "mars-blue-sunset")!
