@@ -49,7 +49,7 @@ export interface LabelsProps {
 	board: LabelBoard
 	/** What a tap on a label does; default: what a tap on the body does (./activate.ts). */
 	onActivate?: LabelActivateHandler
-	/** Labels of things that are not bodies (spacecraft, #35; belts and the light flash, #74) in the same layout; they pick themselves. */
+	/** Labels of things that are not bodies (spacecraft, #35; belts and the light flash, #74; the photographs' markers, #79) in the same layout; they pick themselves. */
 	extensions?: readonly LabelExtension[]
 }
 
@@ -78,7 +78,11 @@ function Labels({
 
 	useFrame(({ camera }, delta) => {
 		const state = useSimStore.getState()
-		if (!state.showLabels || !(camera instanceof PerspectiveCamera)) {
+		// the photographs' markers (#79) are laid out with the names off too
+		if (
+			!(state.showLabels || state.showPhotoSpots) ||
+			!(camera instanceof PerspectiveCamera)
+		) {
 			if (!hidden.current) hideLabels(board)
 			hidden.current = true
 			return

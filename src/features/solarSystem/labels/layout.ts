@@ -23,7 +23,8 @@
  *    its body's disc (right, left, below, above, then the diagonals; the side
  *    it had last frame first, so labels do not hop), never on it, fully
  *    inside the viewport, never over another label and, if at all possible,
- *    never over another body's dot, never under a HUD panel. A label with no
+ *    never over another body's dot, never under a HUD panel (but for the
+ *    marker of the open photograph, `pinned`). A label with no
  *    free side is hidden, never squeezed in. A name centred on a line (an
  *    orbit's, a belt's) has spots instead of sides, tried the same way. At
  *    most `MOON_LABEL_BUDGET` moon
@@ -31,8 +32,8 @@
  *    on a smaller screen (`labelDensity`, #74).
  *
  * Every text drawn in the scene takes part (#74): beside the bodies' and
- * orbits' names, the spacecraft's, the belts' and the light flash's come in
- * through a `LabelExtension` (./project.ts).
+ * orbits' names, the spacecraft's, the belts', the light flash's and the
+ * photographs' markers (#79) come in through a `LabelExtension` (./project.ts).
  *
  * Labels keep their on-screen size whatever the zoom (CSS, relative to the
  * viewport), so they are readable when a planet is one pixel and small beside
@@ -103,6 +104,9 @@ export const SMALL_SCREEN_AREA_PX = 500_000
 export const MIN_MOON_LABEL_BUDGET = 2
 /** Spacecraft names on a small screen besides the selected, hovered or followed craft. */
 export const SMALL_SCREEN_CRAFT_NAMES = 2
+/** Most photographs' markers at once on a world (#79), and on a small screen. */
+export const PHOTO_SPOT_BUDGET = 5
+export const SMALL_SCREEN_PHOTO_SPOTS = 3
 
 /** How many names a screen of this size shows (#74; docs/ARCHITECTURE.md, "Labels"). */
 export interface LabelDensity {
@@ -112,13 +116,19 @@ export interface LabelDensity {
 	familyOrbitsOnly: boolean
 	/** Spacecraft names besides the selected, hovered or followed craft (Infinity: every one). */
 	craftNames: number
+	/** Photographs' markers at once (#79); the one whose photograph is open is the first of them. */
+	photoSpots: number
 }
+
+/** What a label counts against (`LabelLayout.budgeted`): nothing, the moons' budget or the photographs'. */
+export const BUDGET = { none: 0, moons: 1, photoSpots: 2 } as const
 
 /** Every name the rules allow: a laptop's density, and a new layout's. */
 const fullDensity = (): LabelDensity => ({
 	moonBudget: MOON_LABEL_BUDGET,
 	familyOrbitsOnly: false,
 	craftNames: Infinity,
+	photoSpots: PHOTO_SPOT_BUDGET,
 })
 
 /**
@@ -144,6 +154,7 @@ export function labelDensity(
 	)
 	out.familyOrbitsOnly = small
 	out.craftNames = small ? SMALL_SCREEN_CRAFT_NAMES : Infinity
+	out.photoSpots = small ? SMALL_SCREEN_PHOTO_SPOTS : PHOTO_SPOT_BUDGET
 	return out
 }
 /** Spots a centred label may have (`LabelLayout.centred`): a belt's eight on its circle. */
@@ -169,6 +180,11 @@ export interface LabelLayout {
 	 * at NaN is not there this frame (behind the camera, under a panel).
 	 */
 	readonly centred: Uint8Array
+	/**
+	 * 1: a HUD panel does not keep it away, the edge of one may lie over it. The
+	 * marker of the open photograph (#79), which has to show its point.
+	 */
+	readonly pinned: Uint8Array
 	/** A centred label's spots after (cx, cy): `MAX_LABEL_SPOTS - 1` per label, px. */
 	readonly spotX: Float64Array
 	readonly spotY: Float64Array
@@ -198,16 +214,23 @@ export interface LabelLayout {
 	placedLength: number
 	/** How much of each label shows, 0..1 (faded by `fadeLabels`). */
 	readonly opacity: Float32Array
-	/** Counts against `MOON_LABEL_BUDGET` (set per frame by the projection). */
+	/** Which budget it counts against (`BUDGET`; set per frame by the projection). */
 	readonly budgeted: Uint8Array
 	/**
 	 * How many names this screen shows (`labelDensity`, set once per frame by
-	 * the projection); `moonBudget` budgeted labels may be placed per frame.
+	 * the projection); `moonBudget` and `photoSpots` labels of those budgets
+	 * may be placed per frame.
 	 */
 	readonly density: LabelDensity
 	/** Rectangles no label may overlap (HUD panels): x, y, width, height px. */
 	readonly keepOut: Float64Array
 	keepOutLength: number
+	/**
+	 * One more such rectangle, of a panel that moves with the scene (the
+	 * photograph beside its place, #79): written every frame rather than
+	 * measured now and then. No width: there is none.
+	 */
+	readonly movingKeepOut: Float64Array
 	/** Viewport size of the last layout, px. */
 	viewportWidth: number
 	viewportHeight: number
@@ -219,6 +242,7 @@ export const createLabelLayout = (count: number): LabelLayout => ({
 	cy: new Float64Array(count),
 	radius: new Float64Array(count),
 	centred: new Uint8Array(count),
+	pinned: new Uint8Array(count),
 	spotX: new Float64Array(count * (MAX_LABEL_SPOTS - 1)),
 	spotY: new Float64Array(count * (MAX_LABEL_SPOTS - 1)),
 	spot: new Uint8Array(count),
@@ -240,6 +264,7 @@ export const createLabelLayout = (count: number): LabelLayout => ({
 	density: fullDensity(),
 	keepOut: new Float64Array(MAX_KEEP_OUT * 4),
 	keepOutLength: 0,
+	movingKeepOut: new Float64Array(4),
 	viewportWidth: 0,
 	viewportHeight: 0,
 })
@@ -260,6 +285,22 @@ export function setKeepOut(
 		n++
 	}
 	layout.keepOutLength = n
+}
+
+/** Sets the rectangle of the panel that moves with the scene (px), or takes it away (null). */
+export function setMovingKeepOut(
+	layout: LabelLayout,
+	rect: { x: number; y: number; width: number; height: number } | null,
+): void {
+	const { movingKeepOut } = layout
+	if (rect === null) {
+		movingKeepOut.fill(0)
+		return
+	}
+	movingKeepOut[0] = rect.x
+	movingKeepOut[1] = rect.y
+	movingKeepOut[2] = rect.width
+	movingKeepOut[3] = rect.height
 }
 
 export interface LabelState {
@@ -385,7 +426,14 @@ export function isKeptOut(layout: LabelLayout, x: number, y: number): boolean {
 			return true
 		}
 	}
-	return false
+	const moving = layout.movingKeepOut
+	return (
+		moving[2] > 0 &&
+		x >= moving[0] &&
+		x <= moving[0] + moving[2] &&
+		y >= moving[1] &&
+		y <= moving[1] + moving[3]
+	)
 }
 
 /** Whether body `i` sits behind a nearer, larger disc among the candidates (rule 2). */
@@ -504,22 +552,13 @@ const discHitsRect = (
 	return dx * dx + dy * dy < r * r
 }
 
-/**
- * Whether body `i`'s label box collides with a placed label, or with a dot:
- * every eligible body's with `allDots`, else only the placed labels' bodies.
- */
-function collides(
-	layout: LabelLayout,
-	i: number,
-	pad: number,
-	allDots: boolean,
-): boolean {
-	const { x, y, width, height, cx, cy, radius } = layout
+/** Whether body `i`'s label box touches a HUD panel. */
+function hitsPanel(layout: LabelLayout, i: number, pad: number): boolean {
+	const { x, y, width, height, keepOut } = layout
 	const x0 = x[i] - pad
 	const y0 = y[i] - pad
 	const x1 = x[i] + width[i] + pad
 	const y1 = y[i] + height[i] + pad
-	const { keepOut } = layout
 	for (let k = 0; k < layout.keepOutLength * 4; k += 4) {
 		if (
 			x0 < keepOut[k] + keepOut[k + 2] &&
@@ -530,6 +569,33 @@ function collides(
 			return true
 		}
 	}
+	const moving = layout.movingKeepOut
+	return (
+		moving[2] > 0 &&
+		x0 < moving[0] + moving[2] &&
+		x1 > moving[0] &&
+		y0 < moving[1] + moving[3] &&
+		y1 > moving[1]
+	)
+}
+
+/**
+ * Whether body `i`'s label box collides with a panel (unless it is pinned),
+ * with a placed label, or with a dot: every eligible body's with `allDots`,
+ * else only the placed labels' bodies.
+ */
+function collides(
+	layout: LabelLayout,
+	i: number,
+	pad: number,
+	allDots: boolean,
+): boolean {
+	if (!layout.pinned[i] && hitsPanel(layout, i, pad)) return true
+	const { x, y, width, height, cx, cy, radius } = layout
+	const x0 = x[i] - pad
+	const y0 = y[i] - pad
+	const x1 = x[i] + width[i] + pad
+	const y1 = y[i] + height[i] + pad
 	for (let k = 0; k < layout.placedLength; k++) {
 		const j = layout.placed[k]
 		if (
@@ -597,7 +663,8 @@ function tryPlace(
  */
 export function placeLabels(layout: LabelLayout): void {
 	layout.placedLength = 0
-	let budgetLeft = layout.density.moonBudget
+	let moonsLeft = layout.density.moonBudget
+	let photoSpotsLeft = layout.density.photoSpots
 	for (let k = 0; k < layout.orderLength; k++) {
 		const i = layout.order[k]
 		const wasVisible = layout.visible[i] === 1
@@ -605,8 +672,11 @@ export function placeLabels(layout: LabelLayout): void {
 		if (!layout.eligible[i] || layout.width[i] <= 0 || layout.height[i] <= 0) {
 			continue
 		}
-		const budgeted = layout.budgeted[i] === 1
-		if (budgeted && budgetLeft <= 0) {
+		const budget = layout.budgeted[i]
+		if (
+			(budget === BUDGET.moons && moonsLeft <= 0) ||
+			(budget === BUDGET.photoSpots && photoSpotsLeft <= 0)
+		) {
 			putOnSide(layout, i, layout.side[i] >= 0 ? (layout.side[i] as Side) : 0)
 			continue
 		}
@@ -645,7 +715,8 @@ export function placeLabels(layout: LabelLayout): void {
 			}
 		}
 		if (!placed) putOnSide(layout, i, previous >= 0 ? (previous as Side) : 0)
-		else if (budgeted) budgetLeft--
+		else if (budget === BUDGET.moons) moonsLeft--
+		else if (budget === BUDGET.photoSpots) photoSpotsLeft--
 	}
 }
 

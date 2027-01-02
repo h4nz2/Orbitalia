@@ -23,6 +23,7 @@ import { Hint } from "@/primitives/hint"
 import { photoToShow, usePhotosStore } from "@/store/photos"
 import type { Photo } from "@/data/photos"
 
+import ShowWhere from "../photoSpots/ShowWhere"
 import { wayOut } from "../ui/OverviewButton"
 import {
 	allPhotographs,
@@ -181,9 +182,9 @@ const Shown = ({ subject, groups, photographs, photo }: ShownProps) => {
 			<h3 className={classes.title} aria-live="polite">
 				{text.title}
 			</h3>
-			{/* a row: a button about the place ("Show where", #79) goes at its end */}
 			<div className={classes.about}>
 				<PhotoOrigin photo={photo} card={subject} />
+				<ShowWhere photo={photo} />
 			</div>
 			<p className={classes.caption} data-testid="photo-caption">
 				{text.caption}

@@ -28,6 +28,7 @@ export const TOUR_LAYER_FIELDS = {
 	markers: "showMarkers",
 	orbitNames: "showOrbitLabels",
 	allMoons: "showAllMoons",
+	photoSpots: "showPhotoSpots",
 } as const
 
 export type TourLayerKey = keyof typeof TOUR_LAYER_FIELDS

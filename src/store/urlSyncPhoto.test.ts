@@ -11,7 +11,7 @@ import {
 	type RouterHistory,
 } from "@tanstack/react-router"
 
-import { HOME_SHOT } from "./navigation"
+import { HOME_SHOT, formatShot } from "./navigation"
 import { usePhotosStore } from "./photos"
 import { useSimStore } from "./sim"
 import { simSearchSchema, type SimSearch } from "./simSearch"
@@ -21,6 +21,7 @@ import {
 	craftFlownTo,
 	craftOverView,
 	photoCraftFromSearch,
+	turnsToPlace,
 	waypointFromSearch,
 	type UrlSyncRouter,
 } from "./urlSync"
@@ -82,6 +83,43 @@ describe("photo=<id> in the address", () => {
 		photos().show("mars", "mars-frost")
 		expect(photos().wanted).toBeNull()
 		expect(address().photo).toBe("mars-frost")
+	})
+
+	it("brings the camera along, also the one a world opens with: without a camera a link turns the world (#79)", () => {
+		open("?focus=mars")
+		useSimStore.getState().publishShot(HOME_SHOT)
+		expect(address().cam).toBeUndefined()
+		photos().show("mars", "mars-hubble")
+		expect(address().cam).toBe(formatShot(HOME_SHOT))
+		photos().hide("mars")
+		expect(address().cam).toBeUndefined()
+	})
+
+	it("turns its world to the place only from a link that says nothing of the camera, never on Back (#79)", async () => {
+		const photo = "mars-frost"
+		const turns = (search: SimSearch) => turnsToPlace({ ...search, photo })
+		expect(turns({ focus: "mars" })).toBe(true)
+		expect(turns({})).toBe(true)
+		expect(turns({ focus: "mars", cam: "nowhere" })).toBe(true)
+		// the overview's camera, and the link names no world: it goes to Mars anyway
+		expect(turns({ cam: "84_0_2" })).toBe(true)
+		expect(turns({ focus: "mars", cam: "84_0_0.6" })).toBe(false)
+		// a spacecraft's card is only chosen over the view (#82)
+		expect(turns({ focus: "mars", craft: "voyager1" })).toBe(false)
+
+		open(`?focus=mars&photo=${photo}`)
+		expect(photos().turns).toBe(true)
+		// nothing of the camera is written while it is looked up
+		useSimStore.getState().publishShot(HOME_SHOT)
+		expect(address().cam).toBeUndefined()
+		photos().show("mars", photo)
+		expect(address().cam).toBe(formatShot(HOME_SHOT))
+		await taskEnd()
+		useSimStore.getState().setFocus("venus")
+		await taskEnd()
+		history.back()
+		await taskEnd()
+		expect(photos()).toMatchObject({ wanted: photo, turns: false })
 	})
 
 	it("is dropped with a wish nobody can meet", () => {

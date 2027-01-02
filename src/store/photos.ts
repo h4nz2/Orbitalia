@@ -32,18 +32,21 @@ export interface PhotosState {
 	shown: ShownPhoto | null
 	last: Readonly<Record<string, string>>
 	wanted: string | null
+	/** The wanted photograph's world may turn to its place (#79): a link without a view of its own. */
+	turns: boolean
 	/** `card` shows `photo` (which settles what was wanted of it). */
 	show: (card: string, photo: string) => void
 	/** `card` shows no photograph any more. */
 	hide: (card: string) => void
-	/** Asks for a photograph, or takes that back (null). */
-	want: (photo: string | null) => void
+	/** Asks for a photograph, or takes that back (null); the camera stays unless it `turns`. */
+	want: (photo: string | null, turns?: boolean) => void
 }
 
 export const usePhotosStore = create<PhotosState>()((set, get) => ({
 	shown: null,
 	last: {},
 	wanted: null,
+	turns: false,
 	show: (card, photo) => {
 		const { shown, last, wanted } = get()
 		if (shown?.card === card && shown.photo === photo && wanted !== photo)
@@ -57,8 +60,9 @@ export const usePhotosStore = create<PhotosState>()((set, get) => ({
 	hide: (card) => {
 		if (get().shown?.card === card) set({ shown: null })
 	},
-	want: (wanted) => {
-		if (get().wanted !== wanted) set({ wanted })
+	want: (wanted, turns = false) => {
+		const now = get()
+		if (now.wanted !== wanted || now.turns !== turns) set({ wanted, turns })
 	},
 }))
 

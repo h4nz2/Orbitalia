@@ -38,6 +38,7 @@ const state = (partial: Partial<Mirrored> = {}): Mirrored => ({
 	showLabels: true,
 	showMoons: true,
 	showMarkers: true,
+	showPhotoSpots: true,
 	showOrbitLabels: false,
 	...partial,
 })
@@ -308,6 +309,7 @@ describe("urlSync helpers", () => {
 			showLabels: true,
 			showMoons: true,
 			showMarkers: true,
+			showPhotoSpots: true,
 			showOrbitLabels: false,
 			showSmallBodies: false,
 			showAllMoons: false,

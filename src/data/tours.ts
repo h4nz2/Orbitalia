@@ -96,6 +96,8 @@ const TourLayers = z
 		orbitNames: z.boolean().optional(),
 		/** The long tail of small moons (#17); off shows only the featured ones. */
 		allMoons: z.boolean().optional(),
+		/** The photographs' markers on the world in view (#79). */
+		photoSpots: z.boolean().optional(),
 		/**
 		 * The spacecraft (#70), so a stop whose narration names a craft shows it.
 		 * Carried forward like the others, but until a stop sets it the layer stays

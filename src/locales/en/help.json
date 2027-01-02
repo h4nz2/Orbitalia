@@ -346,13 +346,46 @@
 				]
 			}
 		},
+		"photoSpots": {
+			"title": {
+				"standard": "Photographs on the worlds",
+				"simple": "Photos on the planets"
+			},
+			"what": {
+				"standard": "Fly close to Mars and small round pictures appear on the ground: real photographs, each standing on the spot it shows or was taken from. Other worlds with ground have them too, where spacecraft or people took pictures.",
+				"simple": "Fly close to Mars and little round pictures pop up. They are real photos, and each one stands on the place where it was taken."
+			},
+			"why": {
+				"standard": "A photograph says more when you see where it was taken: a rover’s blue sunset belongs to one crater, and the biggest volcano is a place you can turn the planet to.",
+				"simple": "You can see what it looks like to stand on Mars, and where that place is!"
+			},
+			"how": {
+				"standard": [
+					"Fly to a world and zoom in until the round pictures appear. A number after a place’s name says how many photographs it has.",
+					"Click a picture, or tap it: the photograph opens beside its place, on a phone held upright in the panel at the bottom, with who took it and when. The arrows step to the next one from the same place.",
+					"The × or Escape closes it. You stay at the world.",
+					"From a world’s card: open its photographs and press Show where under one. The world turns to the place and the photograph opens there. On a phone held upright, pull the panel all the way up to find the button. Not every photograph has a place.",
+					"Turn the world to find more places. The pictures hide on the far side and while the world spins fast: slow down time to bring them back.",
+					"To keep them off, turn off Photographs under Layers."
+				],
+				"simple": [
+					"Fly to Mars.",
+					"Zoom in until you see little round pictures.",
+					"Click one to see the photo.",
+					"Turn Mars to find more of them.",
+					"Looking at a photo on the card? Press Show where, and Mars turns to the place. On a phone held upright, first pull the panel all the way up.",
+					"If they are gone, make time go slower.",
+					"You can turn them off: press Layers, then Photographs."
+				]
+			}
+		},
 		"layers": {
 			"title": {
 				"standard": "Names, orbits and markers",
 				"simple": "Names, paths and dots"
 			},
 			"what": {
-				"standard": "Switches decide what is drawn: orbits, names, moons, all moons, dot markers, the names of the orbits, small bodies, the spacecraft and “Always lit”.",
+				"standard": "Switches decide what is drawn: orbits, names, moons, all moons, dot markers, the names of the orbits, small bodies, the spacecraft, the photographs on the worlds and “Always lit”.",
 				"simple": "Switches turn the names, the paths, the dots, small worlds like Pluto and the space probes on and off."
 			},
 			"why": {
@@ -1385,7 +1418,7 @@
 		},
 		"photos": {
 			"title": "Photographs",
-			"intro": "Real pictures of worlds and spacecraft. They come straight from NASA’s and ESA’s servers when you open a world’s photographs. Orbitalia stores none of them."
+			"intro": "Real pictures of worlds and spacecraft. They come straight from NASA’s and ESA’s servers when you fly close to a world or open its photographs. Orbitalia stores none of them."
 		},
 		"models": {
 			"title": "Spacecraft models",

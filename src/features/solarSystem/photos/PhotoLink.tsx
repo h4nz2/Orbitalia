@@ -5,7 +5,9 @@
  * photograph's own, or to its spacecraft. A spacecraft's photograph over another
  * view (the address of a craft chosen beside Jupiter names Jupiter) brings that
  * spacecraft's card back and leaves the camera. An id nobody knows, and a
- * photograph that is not on the card the link names, are dropped.
+ * photograph that is not on the card the link names, are dropped. One taken at a
+ * place on the world in view turns it there too, unless the link has a view of
+ * its own (#79, `turnsToPlace`, `showLinkedPlace`).
  */
 import { useEffect, useRef } from "react"
 import { useSearch } from "@tanstack/react-router"
@@ -23,6 +25,7 @@ import { useSpacecraftStore } from "@/store/spacecraft"
 import { craftFlownTo } from "@/store/urlSync"
 import { withoutSteps } from "@/store/viewHistory"
 
+import { showLinkedPlace } from "../photoSpots/showPlace"
 import { showCraft } from "../spacecraft/facts"
 import { linkedPhotograph, type LinkedView } from "./linkedPhotograph"
 
@@ -67,10 +70,11 @@ const PhotoLink = () => {
 		const now = onScreen()
 		if (now.card !== null) waiting.current = false
 		if (wanted === null || !ready || waiting.current) return
+		const { turns } = usePhotosStore.getState()
 		const next = linkedPhotograph(photoById.get(wanted), now, i18n)
 		if (next === "drop") usePhotosStore.getState().want(null)
 		else if (next !== "open") {
-			if ("as" in next) usePhotosStore.getState().want(next.as)
+			if ("as" in next) usePhotosStore.getState().want(next.as, turns)
 			else if ("goTo" in next) goTo(next.goTo)
 			else
 				withoutSteps(() =>
@@ -80,9 +84,10 @@ const PhotoLink = () => {
 			// a phone's sheet first rests small with the new card, which folds it
 			let stop = () => {}
 			const frame = requestAnimationFrame(() => {
-				stop = whenSheetRests(() =>
-					useHudStore.getState().setCardSection("photographs"),
-				)
+				stop = whenSheetRests(() => {
+					useHudStore.getState().setCardSection("photographs")
+					showLinkedPlace(wanted, turns)
+				})
 			})
 			return () => {
 				cancelAnimationFrame(frame)

@@ -2,7 +2,7 @@
  * Search params of `/solar_system?focus=io&at=<x_y_z>&sel=europa&frame=io&cam=<az_el_dist>&t=<jd>&warp=<n>&moons=false&scale=trueScale`
  * (`craft=voyager1&follow=true` while following a spacecraft, #57;
  * `spacecraft=true` while the spacecraft are shown, #70)
- * (the layer switches `orbits`, `labels`, `moons`, `markers` alike; `paused`,
+ * (the layer switches `orbits`, `labels`, `moons`, `markers`, `photoSpots` alike; `paused`,
  * `present`, `contrast` for #29).
  *
  * Kept free of app imports (only zod) because the route module that validates
@@ -55,6 +55,8 @@ export const simSearchSchema = z.object({
 	labels: layerSwitch,
 	moons: layerSwitch,
 	markers: layerSwitch,
+	// the photographs' markers on the worlds (#79): on by default as well
+	photoSpots: layerSwitch,
 	// orbit names (#20) are off by default, so only `true` is ever written
 	orbitNames: layerSwitch,
 	// the small bodies (#23) are off by default, so only `true` is ever written

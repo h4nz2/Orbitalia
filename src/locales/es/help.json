@@ -346,13 +346,46 @@
 				]
 			}
 		},
+		"photoSpots": {
+			"title": {
+				"standard": "Fotografías sobre los mundos",
+				"simple": "Fotos en los planetas"
+			},
+			"what": {
+				"standard": "Vuela cerca de Marte y en el suelo aparecen pequeñas imágenes redondas: fotografías reales, cada una en el punto que muestra o desde donde se tomó. Otros mundos con suelo también las tienen, allí donde naves o personas hicieron fotos.",
+				"simple": "Vuela cerca de Marte y aparecen imágenes redondas y pequeñas. Son fotos de verdad, y cada una está en el lugar donde se hizo."
+			},
+			"why": {
+				"standard": "Una fotografía dice más cuando ves dónde se tomó: el atardecer azul de un vehículo robot pertenece a un cráter concreto, y el volcán más grande es un lugar hacia el que puedes girar el planeta.",
+				"simple": "¡Puedes ver cómo es estar en Marte, y dónde está ese lugar!"
+			},
+			"how": {
+				"standard": [
+					"Vuela a un mundo y acerca la vista hasta que aparezcan las imágenes redondas. Un número detrás del nombre de un lugar dice cuántas fotografías tiene.",
+					"Haz clic en una imagen, o tócala: la fotografía se abre junto a su lugar, en un móvil en vertical en el panel de abajo, con quién la tomó y cuándo. Las flechas pasan a la siguiente del mismo lugar.",
+					"La × o Escape la cierran. Te quedas en el mundo.",
+					"Desde la ficha de un mundo: abre sus fotografías y pulsa Ver dónde debajo de una. El mundo gira hasta el lugar y la fotografía se abre allí. En un móvil en vertical, sube el panel del todo para encontrar el botón. No todas las fotografías tienen un lugar.",
+					"Gira el mundo para encontrar más lugares. Las imágenes se ocultan en la cara de atrás y mientras el mundo gira rápido: haz que el tiempo vaya más despacio para recuperarlas.",
+					"Para no verlas, desactiva Fotografías en Capas."
+				],
+				"simple": [
+					"Vuela a Marte.",
+					"Acércate hasta que veas imágenes redondas y pequeñas.",
+					"Haz clic en una para ver la foto.",
+					"Gira Marte para encontrar más.",
+					"¿Estás mirando una foto en la ficha? Pulsa Ver dónde y Marte gira hasta el lugar. En un móvil en vertical, sube antes el panel del todo.",
+					"Si han desaparecido, haz que el tiempo vaya más despacio.",
+					"Puedes apagarlas: pulsa Capas y luego Fotografías."
+				]
+			}
+		},
 		"layers": {
 			"title": {
 				"standard": "Nombres, órbitas y marcadores",
 				"simple": "Nombres, caminos y puntos"
 			},
 			"what": {
-				"standard": "Unos interruptores deciden qué se dibuja: órbitas, nombres, lunas, todas las lunas, marcadores en forma de punto, nombres de las órbitas, cuerpos menores, naves espaciales y «Siempre iluminado».",
+				"standard": "Unos interruptores deciden qué se dibuja: órbitas, nombres, lunas, todas las lunas, marcadores en forma de punto, nombres de las órbitas, cuerpos menores, naves espaciales, las fotografías sobre los mundos y «Siempre iluminado».",
 				"simple": "Unos interruptores encienden y apagan los nombres, los caminos, los puntos, los mundos pequeños como Plutón y las sondas espaciales."
 			},
 			"why": {
@@ -1385,7 +1418,7 @@
 		},
 		"photos": {
 			"title": "Fotografías",
-			"intro": "Imágenes reales de mundos y naves espaciales. Llegan directamente de los servidores de la NASA y la ESA cuando abres las fotografías de un mundo. Orbitalia no guarda ninguna."
+			"intro": "Imágenes reales de mundos y naves espaciales. Llegan directamente de los servidores de la NASA y la ESA cuando vuelas cerca de un mundo o abres sus fotografías. Orbitalia no guarda ninguna."
 		},
 		"models": {
 			"title": "Modelos de naves espaciales",

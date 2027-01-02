@@ -33,6 +33,7 @@ import {
 	layersFromSearch,
 	scaleFromSearch,
 	spacecraftFromSearch,
+	turnsToPlace,
 	viewFromSearch,
 } from "@/store/urlSync"
 
@@ -103,5 +104,6 @@ export function restoreStart(search: SimSearch, instant: boolean): void {
 	const flownTo = search.photo === undefined ? null : craftFlownTo(search)
 	if (flownTo !== null)
 		showCraft(flownTo, useScaleStore.getState().scale, instant)
-	if (search.photo !== undefined) usePhotosStore.getState().want(search.photo)
+	if (search.photo !== undefined)
+		usePhotosStore.getState().want(search.photo, turnsToPlace(search))
 }

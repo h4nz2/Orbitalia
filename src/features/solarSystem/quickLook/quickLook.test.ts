@@ -257,6 +257,17 @@ describe("the quick look", () => {
 		expect(useSpacecraftStore.getState().showSpacecraft).toBe(false)
 	})
 
+	it("and the photographs on the worlds (#79)", async () => {
+		sim().setShowPhotoSpots(false)
+		startQuickLook()
+		nextStop()
+		sim().setShowPhotoSpots(true)
+		sim().setFocus("jupiter")
+		await flush()
+		expect(sim().showPhotoSpots).toBe(false)
+		sim().setShowPhotoSpots(true)
+	})
+
 	it("a spacecraft picked mid-way stays drawn when it ends there", async () => {
 		startQuickLook()
 		nextStop()

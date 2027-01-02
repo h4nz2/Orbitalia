@@ -70,7 +70,7 @@ test("the help page lists every photograph with its credit and licence", async (
 	await page.goto("/help?lang=en&topic=credits")
 	const group = page.locator("[data-credits=photos]")
 	await expect(group).toContainText(
-		"straight from NASA’s and ESA’s servers when you open a world’s photographs",
+		"straight from NASA’s and ESA’s servers when you fly close to a world or open its photographs",
 	)
 	// every row is in the page, also while a long list is folded
 	await expect(group.locator("li")).toHaveCount(photoCatalogue.photos.length)

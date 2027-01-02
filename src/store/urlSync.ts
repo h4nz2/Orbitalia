@@ -2,9 +2,9 @@
  * Mirrors the simulation store into the `/solar_system` URL and back.
  *
  * On mount the validated search params (`focus`, `at`, `sel`, `cam`, `t`,
- * `warp`, the layer switches `orbits`, `labels`, `moons`, `markers` and the
- * scale preset `scale`; #29's `paused`, `present` and `contrast`; #70's
- * `spacecraft`) seed the store: the view (`focus`: a body, with `at`
+ * `warp`, the layer switches `orbits`, `labels`, `moons`, `markers`,
+ * `photoSpots` (#79) and the scale preset `scale`; #29's `paused`, `present`
+ * and `contrast`; #70's `spacecraft`) seed the store: the view (`focus`: a body, with `at`
  * a point in space near it, absent: the overview) and its camera shot are
  * applied as a jump, so a shared link opens exactly on the view it was taken
  * from. From then on view, selection, camera shot, warp, the layer switches
@@ -121,6 +121,8 @@ export const LAYER_PARAMS = [
 	["labels", "showLabels"],
 	["moons", "showMoons"],
 	["markers", "showMarkers"],
+	// the photographs' markers on the worlds (#79)
+	["photoSpots", "showPhotoSpots"],
 ] as const
 
 type LayerField =
@@ -154,8 +156,9 @@ type Mirrored = Omit<
 		/** The spacecraft whose card shows it (#82), see `photoCraftSearch` in ./photos.ts. */
 		photoCraft?: string
 		/**
-		 * The camera is written even where the overview would open with it: beside a chosen
-		 * `photoCraft`, which a link without a camera flies to (#82, `craftFlownTo`).
+		 * The camera is written even where the view would open with it: with a photograph,
+		 * as a link to one without a camera flies to its `photoCraft` (#82, `craftFlownTo`)
+		 * or turns its world to the place (#79, `turnsToPlace`).
 		 */
 		keepShot?: boolean
 	}
@@ -169,7 +172,8 @@ type MirroredClock = Pick<SimState, "timeWarp" | "simTimeJD">
  * moment on screen. A live clock (`isLive` at the wall clock `now`, #69) writes
  * no `t`: "now" is not part of a view.
  * Defaults (the overview, the home camera, a selection equal to the focus,
- * 1x, a layer switch that is on) are left out to keep the URL short. A point
+ * 1x, a layer switch that is on) are left out to keep the URL short, the
+ * camera not with a photograph (`keepShot`). A point
  * view (the pivot moved into empty space, #15) is its anchor in `focus` and
  * its offset in `at`, in true radii of the anchor (scale free); following a
  * spacecraft (#57) is `craft=<id>&follow=true`, with the neighbourhood it is
@@ -205,8 +209,7 @@ export function searchFromState(
 				: undefined,
 		cam:
 			shot === null ||
-			(sameShot(shot, defaultShotOf(view)) &&
-				!(state.keepShot === true && view.kind === "overview"))
+			(sameShot(shot, defaultShotOf(view)) && state.keepShot !== true)
 				? undefined
 				: formatShot(shot),
 		frame:
@@ -380,6 +383,20 @@ export const craftFlownTo = (search: SimSearch): string | null =>
 		: null
 
 /**
+ * Whether a link turns the world of its photograph to the place it shows
+ * (#79): only one that says nothing of the camera, as people write them. One
+ * with a `cam` for the world it names, as every address the app writes has, or
+ * with a spacecraft's card (`craftOverView`) brings its own view back.
+ */
+export const turnsToPlace = (search: SimSearch): boolean => {
+	const { view, shot } = viewFromSearch(search)
+	return (
+		photoCraftFromSearch(search) === null &&
+		(shot === null || view.kind !== "body")
+	)
+}
+
+/**
  * The body a search holds still (#31): with a known `frame` other than the
  * Sun, the focus (an anchored frame follows it), or `frame` itself when the
  * link has no focus; null for the Sun-centred frame.
@@ -551,7 +568,9 @@ export function connectSimUrl(
 	usePresentationStore.setState(presentationFromSearch(searchRef.current))
 	usePresentationStore.getState().setStartSearch(searchRef.current)
 	// the photograph a link opens the card on (#78), once the catalogue is here
-	usePhotosStore.getState().want(searchRef.current.photo ?? null)
+	usePhotosStore
+		.getState()
+		.want(searchRef.current.photo ?? null, turnsToPlace(searchRef.current))
 
 	const history = router.history
 	// this page's path, however the link spelt it ("/solar_system/" too)
@@ -588,7 +607,11 @@ export function connectSimUrl(
 						chosen.selectedCraftId,
 						searchRef.current.craft,
 					),
-					keepShot: photo !== undefined && chosen.selectedCraftId !== null,
+					// not while a link's own is still looked up: one without a camera
+					// must not read as if it had one before its craft is flown to
+					keepShot:
+						photo !== undefined &&
+						(photos.wanted === null || chosen.selectedCraftId !== null),
 				},
 				searchRef.current,
 				hidesTimeInUrl(useBirthdayStore.getState()),
@@ -636,7 +659,8 @@ export function connectSimUrl(
 			searchRef.current = arrived
 			const waypoint = recorded ?? waypointFromSearch(arrived)
 			arrive(waypoint)
-			// the photograph the entry's card was open on (#82); a tour's stop is the tour's to set
+			// the photograph the entry's card was open on (#82), in the entry's own
+			// view (#79); a tour's stop is the tour's to set
 			usePhotosStore
 				.getState()
 				.want(waypoint.kind === "tourStop" ? null : (arrived.photo ?? null))

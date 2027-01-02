@@ -75,10 +75,11 @@ const CONTROL = [
 /**
  * The names drawn in the scene: the bodies' and orbits' (labels/LabelLayer),
  * the spacecraft's, the belts' and the light flash's. They are `aria-hidden`
- * (a visual aid) but on screen all the same.
+ * (a visual aid) but on screen all the same. The photographs' markers (#79),
+ * laid out with them, are buttons.
  */
 export const SCENE_NAMES =
-	"[data-label-layer] > *, [aria-hidden=true] > [data-craft], [data-belt], [data-light-front-label]"
+	"[data-label-layer] > *, [aria-hidden=true] > [data-craft], [data-belt], [data-light-front-label], [data-photo-spot]"
 
 export interface Box {
 	left: number
@@ -193,6 +194,8 @@ export const findOverlaps = (
 				"data-belt",
 				"data-light-front-label",
 				"data-light-front-stop",
+				"data-photo-spot",
+				"data-photo-panel",
 				"data-entry",
 				"data-tool",
 				"data-dock-panel",
@@ -899,7 +902,7 @@ export const layoutAtRest = (page: Page, frames = 5): Promise<unknown> =>
 
 /** The names the label layout places (the light flash's, outside it, never rests while it travels). */
 const PLACED_NAMES =
-	"[data-label-layer] > *, [aria-hidden=true] > [data-craft], [data-belt]"
+	"[data-label-layer] > *, [aria-hidden=true] > [data-craft], [data-belt], [data-photo-spot]"
 
 /**
  * Waits until the scene's names have stood still, none fading or moving, for

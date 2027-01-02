@@ -80,6 +80,11 @@ export interface SimState extends NavigationSlice {
 	 * default so the planets' overview stays legible. The focused small body's system shows anyway.
 	 */
 	showSmallBodies: boolean
+	/**
+	 * The "Photographs" layer (#79): markers on the ground where the agencies' pictures were
+	 * taken, once the focused world is close. On by default; they never show from afar.
+	 */
+	showPhotoSpots: boolean
 
 	/**
 	 * Speed in simulated seconds per real second; negative reverses. Nothing
@@ -114,6 +119,7 @@ export interface SimState extends NavigationSlice {
 	setShowMarkers: (show: boolean) => void
 	setShowOrbitLabels: (show: boolean) => void
 	setShowSmallBodies: (show: boolean) => void
+	setShowPhotoSpots: (show: boolean) => void
 	/** Travels (glides) to the wall clock, arriving on the present. */
 	setNow: () => void
 }
@@ -204,6 +210,7 @@ export const useSimStore = create<SimState>()((set, get) => ({
 	showMarkers: true,
 	showOrbitLabels: false,
 	showSmallBodies: false,
+	showPhotoSpots: true,
 
 	setTimeWarp: (warp) => {
 		if (!Number.isFinite(warp)) return
@@ -268,6 +275,7 @@ export const useSimStore = create<SimState>()((set, get) => ({
 	setShowMarkers: (show) => set({ showMarkers: show }),
 	setShowOrbitLabels: (show) => set({ showOrbitLabels: show }),
 	setShowSmallBodies: (show) => set({ showSmallBodies: show }),
+	setShowPhotoSpots: (show) => set({ showPhotoSpots: show }),
 	setNow: () => {
 		const { clock, travelTo } = get()
 		const now = dateToJD(new Date())

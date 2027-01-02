@@ -100,10 +100,11 @@ export function hideLabels(board: LabelBoard): void {
  * What the names keep out from under, given the HUD panels' class: every HUD
  * panel, everything in the dock whatever its own class (#74: the birthday
  * and sky-tonight panels bring their own styles, and so may any later tool)
- * and the whole of a phone's sheet (#60, #62).
+ * and the whole of a phone's sheet (#60, #62). Not the photograph beside its
+ * place (#79), which moves with the scene: `setMovingKeepOut`, every frame.
  */
 export const keepOutSelector = (panelClass: string): string =>
-	`.${panelClass}, [data-dock] > *, [data-sheet]`
+	`.${panelClass}:not([data-photo-panel] *), [data-dock] > *, [data-sheet]`
 
 /**
  * Reads the screen rectangles of the elements matching `selector` (the HUD

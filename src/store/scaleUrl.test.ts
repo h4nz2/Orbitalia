@@ -19,6 +19,7 @@ const state = (partial: Partial<Mirrored> = {}): Mirrored => ({
 	showLabels: true,
 	showMoons: true,
 	showMarkers: true,
+	showPhotoSpots: true,
 	...partial,
 })
 
