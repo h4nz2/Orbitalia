@@ -16,7 +16,7 @@
 import { expect, test, type Locator, type Page } from "./support/test"
 
 import { stubSpeech } from "./support/speech"
-import { openLayers, openTool, unobstructed } from "./support/hud"
+import { bandSettled, openLayers, openTool, unobstructed } from "./support/hud"
 import { cameraAtRest, nextFrames } from "./support/scene"
 import { smallControls } from "./support/touch"
 
@@ -56,18 +56,6 @@ async function restsAt(page: Page, value: "small" | "half" | "full") {
 			}),
 		)
 		.toBe(true)
-}
-
-/** Waits until the band the camera frames into (#61) ends at the time chip, and the camera has followed. */
-async function bandSettled(page: Page) {
-	await expect
-		.poll(async () => {
-			const at = await layout(page)
-			const edge = Math.min(at.chip?.top ?? Infinity, at.sheet.top)
-			return Math.abs(at.band.bottom - edge) < 2
-		})
-		.toBe(true)
-	await cameraAtRest(page, 10)
 }
 
 /** Boxes of the sheet's parts, and the band (#61), relative to the canvas, at one instant. */
@@ -643,9 +631,13 @@ test.describe("a small phone, 360x640", () => {
 const scrolled = (page: Page) =>
 	page.getByTestId("sheet-content").evaluate((element) => element.scrollTop)
 
-/** A finger through the sheet's content, stopping before it lifts: the scroll is over when this returns. */
+/**
+ * A finger through the sheet's content, stopping before it lifts: the scroll is over when this
+ * returns. In few moves: the page answers each only after it has drawn, a frame or several, and
+ * software WebGL takes 0.1 s for one on an idle machine.
+ */
 const scrollWith = (page: Page, x: number, y: number, dy: number) =>
-	swipe(page, x, y, dy, 12, 150)
+	swipe(page, x, y, dy, 4, 150)
 
 /** The sheet's content, and where a finger lands low in it, in the middle of its width. */
 const low = async (page: Page) => {
@@ -671,11 +663,12 @@ const inReach = (target: Locator) =>
 		)
 	})
 
-/** Scrolls with a finger only, until `target` is in the content's view. */
+/** Scrolls with a finger only, half the content's height at a time, until `target` is in its view. */
 async function reach(page: Page, target: Locator) {
 	const { x, y } = await low(page)
-	for (let i = 0; i < 60 && !(await inReach(target)); i++)
-		await scrollWith(page, x, y, -100)
+	const { height } = (await page.getByTestId("sheet-content").boundingBox())!
+	for (let i = 0; i < 30 && !(await inReach(target)); i++)
+		await scrollWith(page, x, y, -height / 2)
 	expect(await inReach(target)).toBe(true)
 }
 

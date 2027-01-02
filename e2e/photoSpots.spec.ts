@@ -86,10 +86,15 @@ async function offItsPlace(page: Page, id: string): Promise<number> {
 	return page.evaluate(
 		([id, subject, lat, lonEast]) => {
 			const at = window.__orbitalia!.placeScreenOf(subject, lat, lonEast)!
+			// on the canvas, as the place is: the page slides in as it opens, both with it
+			const canvas = document.querySelector("canvas")!.getBoundingClientRect()
 			const box = document
 				.querySelector(`[data-photo-spot="${id}"]`)!
 				.getBoundingClientRect()
-			return Math.hypot(box.x + box.width / 2 - at.x, box.bottom - at.y)
+			return Math.hypot(
+				box.x + box.width / 2 - canvas.x - at.x,
+				box.bottom - canvas.y - at.y,
+			)
 		},
 		[id, subject, lat, lonEast] as const,
 	)
