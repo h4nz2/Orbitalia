@@ -626,6 +626,30 @@ const SAMPLES: Record<string, { reported: Sample[]; passes: Sample[] }> = {
 			...on(SIM, "export const one = 1"),
 		],
 	},
+	"loop-expect-names-item": {
+		reported: on(
+			UNIT_TEST,
+			'it("shows all", () => { for (const id of ids) expect(shown(id)).toBe(true) })',
+			'it.each(levels)("shows all at %s", (level) => { ids.forEach((id) => { expect(shown(id, level)).toBe(true) }) })',
+			'it("ends", () => { while (t < end) { expect(step(t)).toBeLessThan(1); t += 1 } })',
+			"const expectAll = (ids: string[]) => { for (const id of ids) expect(shown(id)).toBe(true) }",
+		),
+		passes: [
+			...onATest(
+				UNIT_TEST,
+				'it("shows all", () => { for (const id of ids) expect(shown(id), id).toBe(true) })',
+				'it("shows one", () => { expect(shown("mars")).toBe(true) })',
+				// the title names the item
+				"for (const id of ids) it(id, () => { expect(shown(id)).toBe(true) })",
+				"const expectAll = (ids: string[]) => { for (const id of ids) expect(shown(id), id).toBe(true) }",
+			),
+			// a Playwright spec is not a unit test
+			...on(
+				SPEC,
+				"for (const id of ids) await expect(page.getByTestId(id)).toBeVisible()",
+			),
+		],
+	},
 	"no-rendering-in-unit-tests": {
 		reported: on(
 			UNIT_TEST,
@@ -665,7 +689,7 @@ const fastTier = (overrideConfig?: Linter.Config) =>
 		overrideConfig,
 	})
 
-/** What the `no-restricted-…` rules say of a sample. */
+/** What the project's rules say of a sample: the `no-restricted-…` ones and those with a name of their own. */
 const reports = async (
 	eslint: ESLint,
 	[file, code]: Sample,
@@ -677,7 +701,7 @@ const reports = async (
 	const unread = messages.filter(({ ruleId }) => ruleId === null)
 	expect(unread, `${file}: ${code}`).toEqual([])
 	return messages
-		.filter(({ ruleId }) => ruleId?.startsWith("no-restricted-") === true)
+		.filter(({ ruleId }) => /^(no-restricted-|orbitalia\/)/.test(ruleId ?? ""))
 		.map(({ message }) => message)
 }
 

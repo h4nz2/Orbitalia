@@ -23,7 +23,7 @@ Explained in `docs/ARCHITECTURE.md`: "Stack", "Directory layout", "Conventions",
   `// eslint-disable-next-line <rule> -- <reason>`; no comment for a whole file, none without a reason (enforced by
   `eslint.config.js`).
 - `eslint-suppressions.json` only shrinks: no new entry, and no number in its guard goes up (enforced by
-  `scripts/lint/suppressions.test.ts`).
+  `scripts/lint/suppressions.test.ts`). Only a new rule may bring the reports it finds on its first day.
 - Done means `pnpm typecheck && pnpm lint && pnpm test && pnpm build` pass, plus `pnpm test:e2e` when the UI changed.
   There is no CI: the hook does not run the tests, so run them yourself.
 - After a change to `data/`, `scripts/` or the textures, `pnpm check:data` passes too.

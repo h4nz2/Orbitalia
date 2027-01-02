@@ -4,10 +4,11 @@
  * projectRules.test.ts shows that each of them fires. Each rule says where it holds, which
  * files its standard excepts, and what to do instead.
  *
- * They all go through three of ESLint's rules (`no-restricted-syntax`, `-imports`, `-globals`),
+ * They go through three of ESLint's rules (`no-restricted-syntax`, `-imports`, `-globals`),
  * and for one file only the last block that sets such a rule counts. So a `no-restricted-…` entry
  * goes here and nowhere else: `projectRuleBlocks()` gives every folder and file all of its
- * entries at once.
+ * entries at once. A rule that came in with reports in the baseline is reported under its own
+ * name instead (`ownName`, see `projectPlugin`).
  */
 
 /** @typedef {"code" | "tests"} Kind `*.test.ts`, or everything else. */
@@ -24,6 +25,8 @@
  *   a regex a slash is \\u002F. An `import()` needs a selector: `imports` does not see it.
  * @property {({ name: string } | { regex: string })[]} [imports] Entries of no-restricted-imports.
  * @property {string[]} [globals] Names of globals, also as a property of `window`.
+ * @property {boolean} [ownName] Reported as `orbitalia/<its name>`, not as `no-restricted-syntax`:
+ *   for a rule with reports in eslint-suppressions.json. Selectors only.
  */
 
 const APP = "src/"
@@ -65,6 +68,15 @@ const FORMATS = [
 /** Mantine's controls and texts, and the app's own link, that hand `title` on to their element. */
 const PASSES_TITLE_ON =
 	"ActionIcon|Anchor|AnchorLink|Avatar|Badge|Box|Button|Card|Checkbox|Chip|CloseButton|Group|Image|Kbd|Link|NumberInput|Paper|Radio|SegmentedControl|Select|Slider|Stack|Switch|Text|TextInput|Textarea|Title|UnstyledButton"
+
+/** A loop, as a statement or as `forEach`. */
+const LOOP =
+	":matches(ForOfStatement, ForInStatement, ForStatement, WhileStatement, DoWhileStatement, CallExpression[callee.property.name='forEach'])"
+/** it(…), it.fails(…) and it.each(…)(…). */
+const IT =
+	"CallExpression:matches([callee.name='it'], [callee.object.name='it'], [callee.callee.object.name='it'])"
+const EXPECT_WITHOUT_MESSAGE =
+	"CallExpression[callee.name='expect'][arguments.length=1]"
 
 /** @type {Record<string, ProjectRule>} */
 export const PROJECT_RULES = {
@@ -607,6 +619,21 @@ export const PROJECT_RULES = {
 			"Program:not(:has(> ExpressionStatement[expression.callee.name='describe'], > ExpressionStatement[expression.callee.object.name='describe'], > ExpressionStatement[expression.callee.callee.object.name='describe']))",
 		],
 	},
+	"loop-expect-names-item": {
+		standards: ["testing/unit-tests"],
+		message:
+			"Pass the item of the loop as the message, so that a failure says which one it was: expect(shown, id).toBe(true).",
+		files: [APP, "e2e/", "scripts/", "worker/"],
+		kinds: TESTS,
+		// the tests that were there before the rule are in the baseline, which counts by name
+		ownName: true,
+		syntax: [
+			// a loop inside a test; a loop around `it` does not count, its title names the item
+			`${IT} ${LOOP} ${EXPECT_WITHOUT_MESSAGE}`,
+			// a loop in a helper that the tests call
+			`${LOOP} ${EXPECT_WITHOUT_MESSAGE}:not(${IT} CallExpression)`,
+		],
+	},
 	"no-rendering-in-unit-tests": {
 		standards: ["testing/unit-tests"],
 		message:
@@ -682,6 +709,45 @@ const ESLINT_RULES = {
 	},
 }
 
+const PLUGIN = "orbitalia"
+
+/** The rules with a name of their own, each with that name. */
+const OWN_NAMES = new Map(
+	Object.entries(PROJECT_RULES)
+		.filter(([, rule]) => rule.ownName === true)
+		.map(([name, rule]) => [rule, `${PLUGIN}/${name}`]),
+)
+
+/**
+ * The rules that are reported under their own name. The baseline counts the reports of a file
+ * by rule: under `no-restricted-syntax`, which a file's rules all share, a new report of one
+ * rule would pass as long as the file had as many old reports of another.
+ */
+export const projectPlugin = {
+	meta: { name: PLUGIN },
+	rules: Object.fromEntries(
+		[...OWN_NAMES].map(([rule, name]) => [
+			name.slice(PLUGIN.length + 1),
+			{
+				meta: {
+					type: "suggestion",
+					schema: [],
+					messages: { found: messageOf(rule) },
+				},
+				create: (context) =>
+					Object.fromEntries(
+						(rule.syntax ?? []).map((selector) => [
+							selector,
+							(node) => {
+								context.report({ node, messageId: "found" })
+							},
+						]),
+					),
+			},
+		]),
+	),
+}
+
 /** Whether `place` is `outer` or lies in it. */
 const isIn = (outer, place) =>
 	outer === place || (outer.endsWith("/") && place.startsWith(outer))
@@ -720,12 +786,19 @@ export const projectRuleBlocks = (rules = Object.values(PROJECT_RULES)) => {
 						: place,
 				],
 				ignores: kind === "tests" ? [] : ["**/*.test.ts"],
-				rules: Object.fromEntries(
-					Object.entries(ESLINT_RULES).map(([id, optionsFor]) => {
-						const options = optionsFor(held)
+				plugins: { [PLUGIN]: projectPlugin },
+				rules: Object.fromEntries([
+					...Object.entries(ESLINT_RULES).map(([id, optionsFor]) => {
+						const options = optionsFor(
+							held.filter((rule) => !OWN_NAMES.has(rule)),
+						)
 						return [id, options.length === 0 ? "off" : ["error", ...options]]
 					}),
-				),
+					...[...OWN_NAMES].map(([rule, name]) => [
+						name,
+						held.includes(rule) ? "error" : "off",
+					]),
+				]),
 			}
 		})
 	})

@@ -137,7 +137,8 @@ agent-os/reviews/            /review-all's reports, one per branch (git-ignored)
   write the camera, the clock or the URL, what `src/sim` may import, no literal text in JSX, … Each message says what to
   do instead and names its standard, and `scripts/lint/projectRules.test.ts` has a sample that every selector must report
   and one that must pass. Every `no-restricted-…` entry goes there, because a second block in `eslint.config.js` would
-  replace the first for the files they share.
+  replace the first for the files they share. A rule that comes in with reports in the baseline is reported under a
+  name of its own (`ownName`, as `orbitalia/<name>`), because the baseline counts a file's reports by rule.
 - **A lint report is fixed, not silenced.** Only where the code is right and the rule is wrong for that line is the line
   exempt, and it says why: `// eslint-disable-next-line <rule> -- <reason>`. Never a comment for a whole file, never one
   without a reason (the lint checks both), never `@ts-expect-error`. An exception a standard itself makes (a folder, a
@@ -145,8 +146,11 @@ agent-os/reviews/            /review-all's reports, one per branch (git-ignored)
 - **The lint baseline only shrinks.** `eslint-suppressions.json` holds the reports that were there when
   `strict-boolean-expressions`, `no-nested-ternary` and, in `e2e/`, `playwright/no-networkidle`,
   `playwright/no-force-option` and `playwright/no-wait-for-timeout` came in, and the `title=`, the `Tooltip`s and the
-  missing `reason`s that wait for words in five locales; new code has none. After fixing one, run
-  `pnpm lint --prune-suppressions` and lower the number in `scripts/lint/suppressions.test.ts`, which guards the file.
+  missing `reason`s that wait for words in five locales; new code has none. It also holds the 502 `expect`s inside a
+  loop without the item as their message (`orbitalia/loop-expect-names-item`) in the tests that were there before that
+  rule: they stay as they are, and a new one is an error (ESLint then lists the old ones of that file with it).
+  After fixing one, run `pnpm lint --prune-suppressions` and lower the number in `scripts/lint/suppressions.test.ts`,
+  which guards the file.
   A `waitForTimeout` that shows that nothing happens, or that paces a gesture, is not in the baseline: it is exempt on
   its line, with a reason that says which of the two it is.
 - Nobody commits; the orchestrator commits at the end of each phase. The one exception is `/review-all`, which commits

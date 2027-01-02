@@ -16,7 +16,9 @@ Explained in `docs/ARCHITECTURE.md`: "Stack", "Conventions", "Simulation", "Reso
   hidden"). It never starts with "should" (enforced by `eslint.config.js`). Several `expect`s that show one behaviour
   stay in one `it`.
 - Cases over languages or scale presets iterate the exported list (`LOCALES`, `SCALE_PRESET_IDS`), never a copied one.
-- An `expect` inside a loop passes the item as its message: `expect(shown, id).toBe(true)`.
+- An `expect` inside a loop passes the item as its message: `expect(shown, id).toBe(true)` (enforced by
+  `eslint.config.js` for new tests; the tests of before the rule stay as they are, in the lint baseline). A loop
+  around `it` needs none: the title names the item.
 - Inputs that differ in one field come from one base object or builder with overrides (`{ ...calm, hunt: true }`).
 
 ### Required coverage

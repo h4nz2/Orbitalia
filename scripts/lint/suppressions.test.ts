@@ -5,14 +5,18 @@ import { describe, expect, it } from "vitest"
 
 /**
  * `eslint-suppressions.json` is the baseline: reports that were there when a rule came in and
- * that nobody can fix without a judgment about behaviour. It only shrinks. After fixing one,
- * run `pnpm lint --prune-suppressions` and lower the number here; a number never goes up.
+ * that nobody can fix without a judgment about behaviour, and the tests that were there before
+ * `orbitalia/loop-expect-names-item`, which the owner wants left as they are. It only shrinks.
+ * After fixing one, run `pnpm lint --prune-suppressions` and lower the number here; a number
+ * never goes up.
  */
 
 /** Rules the baseline may hold in any file, each with all the reports it has left. */
 const CEILINGS: Record<string, number> = {
 	"@typescript-eslint/strict-boolean-expressions": 58,
 	"no-nested-ternary": 92,
+	// an `expect` in a loop without the item as its message, in the tests of before the rule
+	"orbitalia/loop-expect-names-item": 502,
 	"playwright/no-force-option": 22,
 	"playwright/no-networkidle": 20,
 	// only the waits that neither show that nothing happens nor pace a gesture
