@@ -5,6 +5,13 @@ import reactHooks from "eslint-plugin-react-hooks"
 import globals from "globals"
 import tseslint from "typescript-eslint"
 
+// the plugins of the blocks at the end
+import comments from "@eslint-community/eslint-plugin-eslint-comments/configs"
+import react from "@eslint-react/eslint-plugin"
+import vitest from "@vitest/eslint-plugin"
+import jsxA11y from "eslint-plugin-jsx-a11y-x"
+import playwright from "eslint-plugin-playwright"
+
 // The full tier (`pnpm lint`): every rule, with type information. The pre-commit hook
 // runs eslint.config.fast.js, which is this list without the typed rules: a rule is
 // written here, once (docs/ARCHITECTURE.md, "Stack").
@@ -12,6 +19,21 @@ import tseslint from "typescript-eslint"
 const TYPESCRIPT = ["**/*.{ts,tsx}"]
 const UNIT_TESTS = ["**/*.test.ts"]
 const E2E = ["e2e/**/*.ts"]
+const APP = ["src/**/*.{ts,tsx}"]
+
+/**
+ * A plugin's preset with each rule it turns on as an error. Most presets only warn about some,
+ * and a warning stops a commit as well (`--max-warnings 0`).
+ */
+const asErrors = (preset) => ({
+	...preset,
+	rules: Object.fromEntries(
+		Object.entries(preset.rules).map(([rule, entry]) => {
+			const [severity, ...options] = [entry].flat()
+			return [rule, [severity === "off" ? "off" : "error", ...options]]
+		}),
+	),
+})
 
 export default defineConfig(
 	globalIgnores([
@@ -185,6 +207,83 @@ export default defineConfig(
 					],
 				},
 			],
+		},
+	},
+	// a disable comment names its rule and its reason, and never covers a whole file
+	{
+		extends: [comments.recommended],
+		rules: {
+			"@eslint-community/eslint-comments/no-unlimited-disable": "error",
+			"@eslint-community/eslint-comments/require-description": "error",
+		},
+	},
+	// React and accessibility: React lives in the app alone
+	{
+		files: APP,
+		extends: [
+			asErrors(react.configs["recommended-typescript"]),
+			asErrors(jsxA11y.configs.recommended),
+		],
+		rules: {
+			// names are for the standards to settle
+			"@eslint-react/naming-convention-context-name": "off",
+			"@eslint-react/naming-convention-id-name": "off",
+			"@eslint-react/naming-convention-ref-name": "off",
+		},
+	},
+	// agent-os/standards/testing/unit-tests.md
+	{
+		files: UNIT_TESTS,
+		extends: [asErrors(vitest.configs.recommended)],
+		rules: {
+			"vitest/consistent-test-it": ["error", { fn: "it" }],
+			"vitest/expect-expect": [
+				"error",
+				{ assertFunctionNames: ["expect", "expect*"] },
+			],
+			"vitest/max-nested-describe": ["error", { max: 2 }],
+			"vitest/no-disabled-tests": "error",
+			"vitest/no-focused-tests": "error",
+			"vitest/no-identical-title": "error",
+			"vitest/prefer-hooks-on-top": "error",
+			// expect(value, message): the message names the item of a loop
+			"vitest/valid-expect": ["error", { maxArgs: 2 }],
+			"vitest/valid-title": [
+				"error",
+				{
+					mustNotMatch: {
+						it: [
+							"^[Ss]hould\\b",
+							"Say what it does, in the present tense (testing/unit-tests).",
+						],
+					},
+				},
+			],
+			// off on purpose: a loop over data checks only the entries that have the field
+			"vitest/no-conditional-expect": "off",
+		},
+	},
+	// agent-os/standards/testing/e2e.md. The helpers' own tests run in Vitest (above).
+	{
+		files: E2E,
+		ignores: UNIT_TESTS,
+		extends: [asErrors(playwright.configs["flat/recommended"])],
+		rules: {
+			// the suite's own assertion helpers, by name or as expectTidy, expectInReach, …
+			"playwright/expect-expect": [
+				"error",
+				{
+					assertFunctionNames: ["chooserInView", "clueFolded"],
+					assertFunctionPatterns: ["^expect[A-Z]"],
+				},
+			],
+			"playwright/no-skipped-test": ["error", { disallowFixme: true }],
+			"playwright/valid-title": ["error", { disallowedWords: ["should"] }],
+			// off on purpose: the specs find elements by `data-` attributes, and ask what
+			// the scene holds before they check it
+			"playwright/no-conditional-expect": "off",
+			"playwright/no-conditional-in-test": "off",
+			"playwright/no-raw-locators": "off",
 		},
 	},
 	// keep last: turns off every rule that would fight prettier

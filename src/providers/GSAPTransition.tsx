@@ -39,7 +39,7 @@ const GSAPTransitionProvider: React.FC<GSAPTransitionProviderProps> = ({
 	return <Provider value={context}>{children}</Provider>
 }
 export const useGSAPTransition = (): TransitionContext => {
-	const context = React.useContext(transitionContext)
+	const context = React.use(transitionContext)
 	if (context === null) {
 		throw new Error("useGSAPTransition needs a GSAPTransitionProvider above it")
 	}

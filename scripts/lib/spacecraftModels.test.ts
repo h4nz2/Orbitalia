@@ -20,7 +20,7 @@ import {
 	type Vec3,
 } from "./spacecraftModels"
 
-const close = (a: readonly number[], b: readonly number[]) =>
+const expectClose = (a: readonly number[], b: readonly number[]) =>
 	a.forEach((v, i) => expect(v).toBeCloseTo(b[i], 9))
 
 /** The determinant of the upper 3x3 of a column-major 4x4. */
@@ -38,12 +38,12 @@ describe("normaliseMatrix", () => {
 	it("moves the bus centre to the origin and turns the chosen axes into +Z and +Y", () => {
 		// Voyager-like: the dish opens towards source +y, the magnetometer boom reaches to +z
 		const m = normaliseMatrix({ z: "+y", y: "+z", centre: [1, 2, 3], scale: 2 })
-		close(transformPoint(m, [1, 2, 3]), [0, 0, 0])
+		expectClose(transformPoint(m, [1, 2, 3]), [0, 0, 0])
 		// one source unit along +y (the boresight) is 2 m along +Z
-		close(transformPoint(m, [1, 3, 3]), [0, 0, 2])
-		close(transformPoint(m, [1, 2, 4]), [0, 2, 0])
+		expectClose(transformPoint(m, [1, 3, 3]), [0, 0, 2])
+		expectClose(transformPoint(m, [1, 2, 4]), [0, 2, 0])
 		// +X completes a right-handed frame (Y x Z): here source -x
-		close(transformPoint(m, [2, 2, 3]), [-2, 0, 0])
+		expectClose(transformPoint(m, [2, 2, 3]), [-2, 0, 0])
 	})
 
 	it("never mirrors, so no triangle turns inside out", () => {
@@ -163,7 +163,7 @@ describe("creaseNormals", () => {
 				]
 			return Array.from(creased.normals.slice(3 * out, 3 * out + 3))
 		}
-		close(normalOf(1), normalOf(4))
+		expectClose(normalOf(1), normalOf(4))
 	})
 })
 

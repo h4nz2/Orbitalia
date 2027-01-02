@@ -13,6 +13,10 @@ import { describe, expect, it } from "vitest"
 const CEILINGS: Record<string, number> = {
 	"@typescript-eslint/strict-boolean-expressions": 58,
 	"no-nested-ternary": 92,
+	"playwright/no-force-option": 22,
+	"playwright/no-networkidle": 20,
+	// only the waits that neither show that nothing happens nor pace a gesture
+	"playwright/no-wait-for-timeout": 10,
 }
 
 /**

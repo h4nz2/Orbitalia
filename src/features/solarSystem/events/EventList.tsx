@@ -3,6 +3,8 @@
  * panel, which also holds the named moments of #14 (one list, not two).
  * Choosing an event stages it: time, scale, layers and a viewpoint.
  */
+import { useState } from "react"
+
 import {
 	Badge,
 	Group,
@@ -24,14 +26,13 @@ import classes from "./Events.module.css"
 export interface EventListProps {
 	/** Called after an event was chosen (closes the panel). */
 	onChoose: () => void
-	/** "Now", for marking the events still to come. */
-	now?: Date
 }
 
-const EventList = ({ onChoose, now = new Date() }: EventListProps) => {
+const EventList = ({ onChoose }: EventListProps) => {
 	const { t, formatLocale } = useI18n()
 	const words = useEventWords()
-	const today = now.toISOString()
+	// read once per opening: marks the events still to come
+	const [today] = useState(() => new Date().toISOString())
 	return (
 		<ScrollArea.Autosize mah="min(24rem, 50dvh)" type="auto" offsetScrollbars>
 			<nav aria-label={t("solarSystem.events.listLabel")}>

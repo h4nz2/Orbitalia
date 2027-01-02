@@ -11,7 +11,8 @@ Explained in `docs/ARCHITECTURE.md`: "Stack", "Conventions", "HUD layout", "Size
 - A spec opens with a comment (above or below the imports): what the feature promises the viewer, and its issue number.
 - Tests are flat `test(...)` calls. `test.describe` groups only a device or a kind of visit, is titled by it ("on a
   phone", "a first visit") and holds the matching `test.use(...)`.
-- A title is a present-tense sentence about what the viewer sees or does, never "should".
+- A title is a present-tense sentence about what the viewer sees or does, never "should" (enforced by
+  `eslint.config.js`).
 - One test walks a whole flow with several `expect`s, because every test loads a scene; do not split it by assertion.
 - Find elements by role and accessible name, test id or `data-` attribute, not by CSS class.
 
@@ -42,7 +43,10 @@ Explained in `docs/ARCHITECTURE.md`: "Stack", "Conventions", "HUD layout", "Size
   never written.
 - Wait for a condition, not a time: `cameraAtRest`, `labelsAtRest`, `menuAtRest`, `nextFrames` (`e2e/support/scene.ts`),
   `pageInPlace` (`e2e/support/hud.ts`), `expect.poll` or a retrying `expect`. `waitForTimeout` is only for showing that
-  nothing happens meanwhile, or for pacing a dispatched gesture.
+  nothing happens meanwhile, or for pacing a dispatched gesture, and its disable comment says which of the two
+  (enforced by `eslint.config.js`).
+- Nor for the network to fall silent: `networkidle` says nothing about the scene. Wait for what the test needs (enforced
+  by `eslint.config.js`).
 - Compare the boxes of several elements through `boxesAtOnce`, not separate `boundingBox()` calls: the page slides in.
 - Heavy specs raise their limit with `test.slow()` or `test.describe.configure({ timeout })`, not with retries.
 - No outside service: Turnstile and `/api/feedback` are stubbed with `page.route` (`e2e/support/feedback.ts`).
@@ -60,7 +64,8 @@ Explained in `docs/ARCHITECTURE.md`: "Stack", "Conventions", "HUD layout", "Size
   waits, and starts when the first ends (enforced by `e2e/support/runLock.ts`, which every Playwright config calls).
 - A run starts its own server and fails on a port that is taken, which may serve another checkout's build (enforced by
   `playwright.config.ts`). `E2E_NO_LOCK=1` turns both off: only for a person who knows what else runs.
-- A failing test is never skipped, loosened or deleted to get green.
+- A failing test is never skipped, loosened or deleted to get green. No `.only`, `.skip` or `.fixme` (enforced by
+  `eslint.config.js`).
 
 ## Example
 

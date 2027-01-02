@@ -68,8 +68,11 @@ const FactsPanel = ({ a, b, more, jd, live, idea }: FactsPanelProps) => {
 						<p className={classes.factText}>{fact.comparison}</p>
 						{fact.values.length > 0 && (
 							<p className={classes.factValues}>
-								{fact.values.map((value, i) => (
-									<span key={i} className={classes.factValue}>
+								{fact.values.map((value) => (
+									<span
+										key={value.name ?? value.text}
+										className={classes.factValue}
+									>
 										{value.name !== null && (
 											<span className={classes.factValueName}>
 												{value.name}

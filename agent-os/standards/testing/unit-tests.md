@@ -8,11 +8,13 @@ Explained in `docs/ARCHITECTURE.md`: "Stack", "Conventions", "Simulation", "Reso
 
 ### Structure
 
-- Import `describe`, `expect` and `it` from `vitest`; use `it`, never `test`. Every file has a top-level `describe`.
+- Import `describe`, `expect` and `it` from `vitest`; use `it`, never `test` (enforced by `eslint.config.js`). Every
+  file has a top-level `describe`.
 - A `describe` names the function or store under test (`"computePositions"`), or the behaviour in words with its
   issue (`"a tap on the sky (#59)"`). One level is the norm; nest only to group a large subject or for `describe.each`.
 - An `it` title is a present-tense sentence about the behaviour ("keeps the focus visible while the moons are
-  hidden"). It never starts with "should". Several `expect`s that show one behaviour stay in one `it`.
+  hidden"). It never starts with "should" (enforced by `eslint.config.js`). Several `expect`s that show one behaviour
+  stay in one `it`.
 - Cases over languages or scale presets iterate the exported list (`LOCALES`, `SCALE_PRESET_IDS`), never a copied one.
 - An `expect` inside a loop passes the item as its message: `expect(shown, id).toBe(true)`.
 - Inputs that differ in one field come from one base object or builder with overrides (`{ ...calm, hunt: true }`).
@@ -63,6 +65,7 @@ Explained in `docs/ARCHITECTURE.md`: "Stack", "Conventions", "Simulation", "Reso
 
 - One file: `pnpm exec vitest run <file>`. All: `pnpm test`.
 - A failing test is never skipped, loosened or deleted to get green: fix the code, or the expectation if it is wrong.
+  No `.only` and no `.skip` (enforced by `eslint.config.js`).
 
 ## Example
 

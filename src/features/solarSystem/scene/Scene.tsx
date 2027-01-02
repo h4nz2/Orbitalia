@@ -119,7 +119,7 @@ function Scene() {
 			>
 				<color attach="background" args={[SCENE_BACKGROUND]} />
 				<DprSync />
-				<SimFrameContext.Provider value={frame}>
+				<SimFrameContext value={frame}>
 					<ScaleSync />
 					<ScaleTransition />
 					<ReferenceFrameSync />
@@ -153,7 +153,7 @@ function Scene() {
 					<HuntSpotTracker />
 					<SceneCapture />
 					<SoundProbe />
-				</SimFrameContext.Provider>
+				</SimFrameContext>
 			</Canvas>
 			<LabelLayer board={labels} />
 			<SpacecraftLabelLayer board={labels} firstSlot={craftSlot} />

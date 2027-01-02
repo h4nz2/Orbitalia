@@ -3,8 +3,8 @@ import { Suspense, type FC } from "react"
 import { OrbitControls, PerspectiveCamera, Stats } from "@react-three/drei"
 import { Canvas } from "@react-three/fiber"
 
-import { useIsMobile } from "@/hooks/useIsMobile"
 import { usePhone } from "@/hooks/useSizeClass"
+import { isMobileAgent } from "@/utils/isMobileAgent"
 import Sphere from "./Sphere"
 
 export interface SceneProps {
@@ -12,7 +12,7 @@ export interface SceneProps {
 }
 
 export const Scene: FC<SceneProps> = ({ texture }) => {
-	const isMobile = useIsMobile()
+	const isMobile = isMobileAgent()
 	// a phone (#75): the globe has a box of its own above the facts, and fills more of it
 	const phone = usePhone()
 	return (

@@ -68,6 +68,7 @@ const PhotoRow = ({ group, current, onChoose }: PhotoRowProps) => {
 	}
 
 	return (
+		// eslint-disable-next-line jsx-a11y-x/interactive-supports-focus -- a radio group has its focus on the radio that is on, never on the group
 		<div
 			ref={row}
 			className={classes.row}

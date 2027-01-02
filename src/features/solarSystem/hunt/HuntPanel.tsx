@@ -589,6 +589,7 @@ const Asking = ({ question }: { question: HuntQuestion }) => {
 					{shown.length > 0 && (
 						<ol className={classes.hints}>
 							{shown.map((text, index) => (
+								// eslint-disable-next-line @eslint-react/no-array-index-key -- a hint is known by its number ("Hint 1"), and new ones only come at the end
 								<li key={index} className={classes.hintItem}>
 									<IconBulb size={16} className={classes.hintIcon} />
 									<span className={classes.hintText}>
