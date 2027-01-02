@@ -70,6 +70,7 @@ test("from a link to the ages on every planet, without the date in the URL", asy
 	await expect(panel(page)).toContainText(/billion kilometres around the Sun/)
 
 	// paused on the birth date, yet no `t` goes into the link
+	// eslint-disable-next-line playwright/no-wait-for-timeout -- shows that nothing happens: no `t` is written meanwhile
 	await page.waitForTimeout(1500)
 	expect(new URL(page.url()).searchParams.has("t")).toBe(false)
 

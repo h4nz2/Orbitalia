@@ -30,6 +30,11 @@ it, and if it must change, change it in the same change set.
   - `pnpm lint:fast` is what the hook runs: `eslint.config.fast.js`, which is `eslint.config.js` without the rules that
     need type information, with a cache per file (`node_modules/.cache/`). So it holds only rules that look at one file
     at a time. A rule is added to `eslint.config.js`, never to the fast file.
+  - The plugins, each with its recommended rules as errors and the exceptions `eslint.config.js` names:
+    `eslint-plugin-playwright` on `e2e/`, `@vitest/eslint-plugin` on the unit tests (`**/*.test.ts`, those under
+    `e2e/support/` too), `@eslint-react/eslint-plugin` and `eslint-plugin-jsx-a11y-x` (accessibility; the fork of
+    `eslint-plugin-jsx-a11y` that accepts ESLint 10) on `src/`, and `@eslint-community/eslint-plugin-eslint-comments`
+    everywhere. None of their rules in use needs type information, so the hook runs them all.
 - Hosting: static `dist/` on Cloudflare Workers at https://orbitalia.app (`wrangler.jsonc`: SPA fallback for deep
   links, custom domain route). The only server code is `worker/index.ts`, which runs for `/api/*` alone (the feedback
   form, see "Feedback"); every other request is a static asset. Deploy by hand: `pnpm build && npx wrangler deploy`
@@ -123,12 +128,15 @@ agent-os/reviews/            /review-all's reports, one per branch (git-ignored)
   replace the first for the files they share.
 - **A lint report is fixed, not silenced.** Only where the code is right and the rule is wrong for that line is the line
   exempt, and it says why: `// eslint-disable-next-line <rule> -- <reason>`. Never a comment for a whole file, never one
-  without a reason, never `@ts-expect-error`. An exception a standard itself makes (a folder, a file) goes into the
-  rule's `except` in `scripts/lint/projectRules.js`, or its block in `eslint.config.js`.
+  without a reason (the lint checks both), never `@ts-expect-error`. An exception a standard itself makes (a folder, a
+  file) goes into the rule's `except` in `scripts/lint/projectRules.js`, or its block in `eslint.config.js`.
 - **The lint baseline only shrinks.** `eslint-suppressions.json` holds the reports that were there when
-  `strict-boolean-expressions` and `no-nested-ternary` came in, and the `title=`, the `Tooltip`s and the missing
-  `reason`s that wait for words in five locales; new code has none. After fixing one, run
+  `strict-boolean-expressions`, `no-nested-ternary` and, in `e2e/`, `playwright/no-networkidle`,
+  `playwright/no-force-option` and `playwright/no-wait-for-timeout` came in, and the `title=`, the `Tooltip`s and the
+  missing `reason`s that wait for words in five locales; new code has none. After fixing one, run
   `pnpm lint --prune-suppressions` and lower the number in `scripts/lint/suppressions.test.ts`, which guards the file.
+  A `waitForTimeout` that shows that nothing happens, or that paces a gesture, is not in the baseline: it is exempt on
+  its line, with a reason that says which of the two it is.
 - Nobody commits; the orchestrator commits at the end of each phase. The one exception is `/review-all`, which commits
   its own phases on the issue branch it reviews (see "Standards and the review before landing").
 - Done means `pnpm typecheck && pnpm lint && pnpm test && pnpm build` pass (plus `pnpm test:e2e` when the UI changed).
@@ -1439,7 +1447,7 @@ export const useSimFrame = (): SimFrame // throws outside the provider
   `<time dateTime="2026-09-24T10:35Z">`; warp labels come from the value (`ui/warp.ts` `warpParts`).
   Keys (ignored in fields and with modifiers): Space pause (the opening's own pause while it plays, #49), `+`/`-` next faster/slower preset (direction kept),
   ArrowLeft/Right cycle siblings (step the opening or a tour while one plays), M sound on/mute (#32); the presenter's keys (PageUp/Down, digits, letters) are #29's (see Presentation).
-- Page (`index.tsx`): `<UrlSync />`, then `scene/Scene.tsx` (Canvas + `SimFrameContext.Provider`, `ScaleSync`,
+- Page (`index.tsx`): `<UrlSync />`, then `scene/Scene.tsx` (Canvas + `SimFrameContext`, `ScaleSync`,
   `ScaleTransition`, `ReferenceFrameSync`, `SimClock`, `SpinClock`, `HoverCursor`, `Bodies`, `OrbitLines`, `Trails`, `Markers`, `Belts`, `CometTails`, `LightFront`, `Labels`, `BodyPicking`, `CameraRig`,
   `HighlightTracker`, `SceneCapture` (#33), `SoundProbe` (#32), later `Effects`; then the `LabelLayer` beside the Canvas), `ui/BodyHighlight`, and the HUD.
 

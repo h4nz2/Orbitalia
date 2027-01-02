@@ -546,6 +546,7 @@ for (const device of DEVICES)
 
 			for (const run of runs)
 				test(
+					// eslint-disable-next-line playwright/valid-title -- a string: the names of the screens this test looks at
 					run.map((screen) => screen.name).join(" | "),
 					async ({ page }, testInfo) => {
 						test.setTimeout(run.length * SCREEN_MS + 60_000)

@@ -11,7 +11,7 @@
  * renderer may use. `renderPosition()` subtracts the floating origin in
  * doubles and only then converts to float32-safe scene units.
  */
-import { createContext, useContext } from "react"
+import { createContext, use } from "react"
 import type { Vector3 } from "three"
 
 import type { Body } from "@/data"
@@ -202,11 +202,11 @@ export function setSimFrameScale(frame: SimFrame, scale: ScaleSettings): void {
 
 export const SimFrameContext = createContext<SimFrame | null>(null)
 
-/** The Canvas's SimFrame; throws outside a `SimFrameContext.Provider`. */
+/** The Canvas's SimFrame; throws outside a `<SimFrameContext>`. */
 export const useSimFrame = (): SimFrame => {
-	const frame = useContext(SimFrameContext)
+	const frame = use(SimFrameContext)
 	if (frame === null) {
-		throw new Error("useSimFrame must be used below <SimFrameContext.Provider>")
+		throw new Error("useSimFrame must be used below <SimFrameContext>")
 	}
 	return frame
 }

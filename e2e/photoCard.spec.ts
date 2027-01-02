@@ -619,6 +619,7 @@ test.describe("on a phone held upright", () => {
 					{ x: x + (dx * i) / steps, y: y + (dy * i) / steps, id: 1 },
 				],
 			})
+			// eslint-disable-next-line playwright/no-wait-for-timeout -- paces a gesture: a finger moves a step a frame
 			await page.waitForTimeout(16)
 		}
 		await cdp.send("Input.dispatchTouchEvent", {

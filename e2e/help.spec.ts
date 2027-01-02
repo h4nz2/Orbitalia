@@ -203,6 +203,7 @@ for (let chunk = 0; chunk < CHUNKS; chunk += 1) {
 	const entries = helpData.entries.filter(
 		(_, index) => index % CHUNKS === chunk,
 	)
+
 	test(`try it links open without errors (${chunk + 1} of ${CHUNKS}: ${entries.map((entry) => entry.id).join(", ")})`, async ({
 		page,
 	}) => {

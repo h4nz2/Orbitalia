@@ -1,4 +1,5 @@
-export const useIsMobile = () => {
+/** Whether the user agent names a phone: for drawing cost, never for layout (`usePhone`). */
+export const isMobileAgent = (): boolean => {
 	const agent =
 		(navigator.userAgent ||
 			navigator.vendor ||

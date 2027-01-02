@@ -20,7 +20,8 @@ Explained in `docs/ARCHITECTURE.md`: "Stack", "Directory layout", "Conventions",
 - Formatting, the lint rules that need no type information (`pnpm lint:fast`) and types pass before a commit (enforced
   by `.husky/pre-commit`). The hook does not run the typed lint rules: only `pnpm lint` runs every rule.
 - A lint report is fixed. A line where the code is right and the rule is wrong is exempt with
-  `// eslint-disable-next-line <rule> -- <reason>`; no comment for a whole file, none without a reason.
+  `// eslint-disable-next-line <rule> -- <reason>`; no comment for a whole file, none without a reason (enforced by
+  `eslint.config.js`).
 - `eslint-suppressions.json` only shrinks: no new entry, and no number in its guard goes up (enforced by
   `scripts/lint/suppressions.test.ts`).
 - Done means `pnpm typecheck && pnpm lint && pnpm test && pnpm build` pass, plus `pnpm test:e2e` when the UI changed.

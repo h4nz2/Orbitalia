@@ -230,7 +230,7 @@ describe("the model files", () => {
 		const docs = new Map<string, Document>()
 		beforeAll(async () => {
 			const decoder = await appMeshoptDecoder()
-			expect(decoder.supported).toBe(true)
+			if (!decoder.supported) throw new Error("the meshopt decoder needs WASM")
 			const io = new NodeIO()
 				.registerExtensions(ALL_EXTENSIONS)
 				.registerDependencies({ "meshopt.decoder": decoder })

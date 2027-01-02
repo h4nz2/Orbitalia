@@ -678,6 +678,7 @@ test.describe("on a phone", () => {
 			.toBeLessThan(90)
 		await settled(page)
 		// well past the moment it would have closed in
+		// eslint-disable-next-line playwright/no-wait-for-timeout -- shows that nothing happens: the camera does not close in
 		await page.waitForTimeout(1500)
 		await expect(panel(page)).toContainText("Gale Crater")
 		await expect(

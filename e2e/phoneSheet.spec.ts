@@ -129,8 +129,10 @@ async function swipe(
 			type: "touchMove",
 			touchPoints: point(y + (dy * i) / steps),
 		})
+		// eslint-disable-next-line playwright/no-wait-for-timeout -- paces a gesture: a finger moves a step a frame
 		await page.waitForTimeout(16)
 	}
+	// eslint-disable-next-line playwright/no-wait-for-timeout -- paces a gesture: the finger rests before it lifts
 	if (rest > 0) await page.waitForTimeout(rest)
 	await cdp.send("Input.dispatchTouchEvent", {
 		type: "touchEnd",
@@ -250,6 +252,7 @@ test.describe("an upright phone, 390x844", () => {
 			() => window.__orbitalia!.camera().distance,
 		)
 		await openLayers(page)
+		// eslint-disable-next-line playwright/no-wait-for-timeout -- shows that nothing happens: no frame of the 1.5 s recorded above shows a fade
 		await page.waitForTimeout(1600)
 		const seen = await page.evaluate(() => {
 			const w = window as unknown as { faded: string[]; frames: number }
@@ -543,6 +546,7 @@ test.describe("an upright phone, 390x844", () => {
 				touchPoints: [{ x: at.x, y: at.y - dy, id: 1 }],
 			})
 		await expect(sheet(page)).toHaveAttribute("data-sheet-dragging", "")
+		// eslint-disable-next-line playwright/no-wait-for-timeout -- shows that nothing happens: the band stays while the finger holds the sheet
 		await page.waitForTimeout(400)
 		expect(await bandBottom()).toBeCloseTo(half, 0)
 		await cdp.send("Input.dispatchTouchEvent", {

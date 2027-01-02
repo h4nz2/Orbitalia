@@ -26,18 +26,19 @@ const PhotoOrigin = ({ photo, card = photo.subject }: PhotoOriginProps) => {
 	const { who, where, when } = usePhotoOrigin(photo)
 	const world = worldToName(photo, card)
 	const parts: [string, ReactNode][] = []
-	parts.push([
-		"who",
+	const taker =
 		who.craftId === undefined || craftSubject(who.craftId) === card ? (
 			who.name
 		) : (
 			<CraftName craftId={who.craftId} name={who.name} />
-		),
-	])
+		)
+	parts.push(["who", taker])
 	if (world !== undefined) parts.push(["world", photoSubjectName(world, i18n)])
 	if (where !== undefined) parts.push(["where", where.name])
-	if (when !== undefined)
-		parts.push(["when", <time dateTime={when.dateTime}>{when.text}</time>])
+	if (when !== undefined) {
+		const day = <time dateTime={when.dateTime}>{when.text}</time>
+		parts.push(["when", day])
+	}
 	return (
 		<p className={classes.origin} data-testid="photo-origin">
 			{parts.map(([key, part], i) => (

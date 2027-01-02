@@ -1,4 +1,4 @@
-import { createContext, useContext } from "react"
+import { createContext, use } from "react"
 
 import type { Locale, ReadingLevel } from "./catalog"
 import { createI18n, type I18n } from "./core"
@@ -28,4 +28,4 @@ export const I18nContext = createContext<I18nContextValue>(fallback)
  * Re-renders the component when the language or the reading level changes.
  * Works inside the R3F `<Canvas>` too (fiber 9 bridges context).
  */
-export const useI18n = (): I18nContextValue => useContext(I18nContext)
+export const useI18n = (): I18nContextValue => use(I18nContext)

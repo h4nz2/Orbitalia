@@ -1,4 +1,47 @@
 {
+  "e2e/back.spec.ts": {
+    "playwright/no-force-option": {
+      "count": 1
+    }
+  },
+  "e2e/birthday.spec.ts": {
+    "playwright/no-networkidle": {
+      "count": 1
+    }
+  },
+  "e2e/clock.spec.ts": {
+    "playwright/no-networkidle": {
+      "count": 1
+    }
+  },
+  "e2e/labels.spec.ts": {
+    "playwright/no-force-option": {
+      "count": 3
+    }
+  },
+  "e2e/light.spec.ts": {
+    "playwright/no-networkidle": {
+      "count": 1
+    }
+  },
+  "e2e/lightOff.spec.ts": {
+    "playwright/no-networkidle": {
+      "count": 1
+    }
+  },
+  "e2e/lighting.spec.ts": {
+    "playwright/no-force-option": {
+      "count": 2
+    },
+    "playwright/no-networkidle": {
+      "count": 1
+    }
+  },
+  "e2e/moons.spec.ts": {
+    "playwright/no-force-option": {
+      "count": 2
+    }
+  },
   "e2e/phonePanels.spec.ts": {
     "no-nested-ternary": {
       "count": 1
@@ -9,9 +52,79 @@
       "count": 1
     }
   },
+  "e2e/photos.spec.ts": {
+    "playwright/no-networkidle": {
+      "count": 1
+    }
+  },
+  "e2e/referenceFrame.spec.ts": {
+    "playwright/no-wait-for-timeout": {
+      "count": 1
+    }
+  },
+  "e2e/rings.spec.ts": {
+    "playwright/no-force-option": {
+      "count": 1
+    }
+  },
+  "e2e/rotation.spec.ts": {
+    "playwright/no-force-option": {
+      "count": 1
+    },
+    "playwright/no-networkidle": {
+      "count": 4
+    },
+    "playwright/no-wait-for-timeout": {
+      "count": 3
+    }
+  },
+  "e2e/scale.spec.ts": {
+    "playwright/no-force-option": {
+      "count": 4
+    },
+    "playwright/no-networkidle": {
+      "count": 3
+    }
+  },
+  "e2e/scalePresets.spec.ts": {
+    "playwright/no-networkidle": {
+      "count": 5
+    },
+    "playwright/no-wait-for-timeout": {
+      "count": 1
+    }
+  },
   "e2e/sceneNames.spec.ts": {
     "@typescript-eslint/strict-boolean-expressions": {
       "count": 3
+    }
+  },
+  "e2e/smallBodies.spec.ts": {
+    "playwright/no-force-option": {
+      "count": 2
+    }
+  },
+  "e2e/smoke.spec.ts": {
+    "playwright/no-force-option": {
+      "count": 5
+    },
+    "playwright/no-networkidle": {
+      "count": 1
+    }
+  },
+  "e2e/sound.spec.ts": {
+    "playwright/no-force-option": {
+      "count": 1
+    }
+  },
+  "e2e/spacecraft.spec.ts": {
+    "playwright/no-wait-for-timeout": {
+      "count": 4
+    }
+  },
+  "e2e/spacecraftModels.spec.ts": {
+    "playwright/no-wait-for-timeout": {
+      "count": 1
     }
   },
   "e2e/support/overlap.ts": {
@@ -20,6 +133,11 @@
     },
     "no-nested-ternary": {
       "count": 2
+    }
+  },
+  "e2e/timeControls.spec.ts": {
+    "playwright/no-networkidle": {
+      "count": 1
     }
   },
   "playwright.config.ts": {
