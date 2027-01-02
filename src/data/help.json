@@ -52,6 +52,11 @@
 			"try": "/solar_system?focus=saturn"
 		},
 		{
+			"id": "photographs",
+			"group": "lookingAround",
+			"try": "/solar_system?focus=mars&photo=mars-blue-sunset"
+		},
+		{
 			"id": "moons",
 			"group": "lookingAround",
 			"try": "/solar_system?focus=jupiter"

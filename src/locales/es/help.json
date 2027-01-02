@@ -288,6 +288,38 @@
 				]
 			}
 		},
+		"photographs": {
+			"title": {
+				"standard": "Fotografías",
+				"simple": "Fotos de verdad"
+			},
+			"what": {
+				"standard": "Fotografías reales del mundo que estás mirando, tomadas por naves, vehículos robot y telescopios, y también fotos hechas desde él: su suelo, su cielo y otros mundos vistos desde allí. Las naves espaciales también tienen fotografías.",
+				"simple": "Fotos de verdad del mundo que estás mirando, y fotos hechas por máquinas que están sobre él o vuelan a su alrededor."
+			},
+			"why": {
+				"standard": "La escena la dibuja un ordenador; esto es lo que vio una cámara. Algunas lunas son solo un punto de luz, y entonces la ficha dice que no existe una imagen mejor.",
+				"simple": "Aquí los planetas los dibuja un ordenador. ¡Estas fotos muestran cómo son de verdad!"
+			},
+			"how": {
+				"standard": [
+					"Vuela a un mundo: la imagen pequeña de su ficha indica cuántas fotografías hay. Púlsala para abrirlas y púlsala otra vez para plegarlas. Se quedan abiertas para el siguiente mundo que tenga alguna.",
+					"«Fotografías de Marte» son imágenes del mundo, desde un telescopio, un orbitador o un sobrevuelo. «Visto desde Marte» son fotos hechas en él o junto a él, mirando su suelo o su cielo.",
+					"Elige otra fotografía en la fila de imágenes pequeñas; con las flechas del teclado te mueves por ella.",
+					"En un móvil en vertical, pasa las fotografías con los dos botones de flecha que hay sobre la imagen, y sube el panel para ver las frases y las imágenes pequeñas.",
+					"El botón de las cuatro flechas muestra la fotografía tan grande como permita la pantalla, con su crédito completo, su licencia y un enlace a su propia página. Escape la cierra.",
+					"«Compartir» copia un enlace que abre la ficha en la misma fotografía.",
+					"Las imágenes llegan directamente de los servidores de la NASA y la ESA. Donde la red de un colegio los bloquea, las fichas no muestran fotografías."
+				],
+				"simple": [
+					"Vuela a Marte.",
+					"Pulsa la imagen pequeña de su ficha.",
+					"Pulsa otra imagen pequeña para verla más grande.",
+					"En un móvil, pulsa las flechas de la imagen para ver la siguiente.",
+					"Las fotos son de la NASA y la ESA, que viajan al espacio."
+				]
+			}
+		},
 		"moons": {
 			"title": "Lunas",
 			"what": {

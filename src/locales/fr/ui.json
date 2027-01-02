@@ -600,6 +600,40 @@
 			"walk": "{bodyId, select, sun {Réduis le Soleil à un ballon de basket et parcours le système solaire à pied} other {Réduis le Soleil à un ballon de basket et marche jusqu’à ce monde}}",
 			"walk@simple": "{bodyId, select, sun {Transforme le Soleil en ballon de basket et marche jusqu’aux planètes} other {Transforme le Soleil en ballon de basket et marche jusqu’à ce monde}}"
 		},
+		"photos": {
+			"open": "{count, plural, one {Photographie} many {Photographies} other {Photographies}} : {subjectId, select, sun {le Soleil} moon {la Lune} other {{name}}}, {count, number}",
+			"fold": "Masquer les photographies",
+			"section": "Photographies : {name}",
+			"tabs": "Quelles photographies",
+			"of": "Photographies : {subjectId, select, sun {le Soleil} moon {la Lune} other {{name}}} · {count, number}",
+			"from": "Vu depuis {subjectId, select, sun {le Soleil} moon {la Lune} other {{name}}} · {count, number}",
+			"larger": "Afficher la photographie en grand",
+			"closeLarger": "Fermer la photographie",
+			"previous": "Photographie précédente",
+			"next": "Photographie suivante",
+			"place": "{n, number} / {total, number}",
+			"dot": "Ce point de lumière est la meilleure image qui existe : {subjectId, select, sun {le Soleil} moon {la Lune} other {{name}}}.",
+			"dot@simple": "Ce petit point est la meilleure image qu’on ait : {subjectId, select, sun {le Soleil} moon {la Lune} other {{name}}}.",
+			"licence": "Licence :",
+			"publicDomain": "Domaine public",
+			"credit": "Photo : {credit}",
+			"page": "La voir sur le site de {agency, select, nasa {la NASA} other {l’ESA}}",
+			"failed": "Impossible de charger cette photographie.",
+			"failed@simple": "Cette image n’est pas arrivée.",
+			"retry": "Réessayer",
+			"none": {
+				"never": "Pas de photographies : personne n’a encore photographié {subjectId, select, sun {le Soleil} moon {la Lune} other {{name}}} de près.",
+				"never@simple": "Pas d’images : aucun appareil photo n’est encore allé tout près : {subjectId, select, sun {le Soleil} moon {la Lune} other {{name}}}.",
+				"notFree": "Pas de photographies : aucune image n’est libre d’être montrée par tous : {subjectId, select, sun {le Soleil} moon {la Lune} other {{name}}}.",
+				"notFree@simple": "Pas d’images : il en existe, mais nous n’avons pas le droit de les montrer ici : {subjectId, select, sun {le Soleil} moon {la Lune} other {{name}}}."
+			},
+			"hint": {
+				"open": "De vraies images de sondes et de télescopes. Appuie encore pour les replier.",
+				"open@simple": "De vraies images, prises par des machines dans l’espace. Appuie encore pour les replier.",
+				"larger": "L’ouvre aussi grande que l’écran le permet, avec son crédit et sa provenance.",
+				"larger@simple": "Rend l’image aussi grande que ton écran."
+			}
+		},
 		"walkNudge": {
 			"title": "Où sont passées les planètes ?",
 			"text": "À l’échelle réelle, elles sont bien trop petites pour être vues, et très éloignées les unes des autres. Ressens les distances à pied :",

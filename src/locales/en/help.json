@@ -288,6 +288,38 @@
 				]
 			}
 		},
+		"photographs": {
+			"title": {
+				"standard": "Photographs",
+				"simple": "Real pictures"
+			},
+			"what": {
+				"standard": "Real photographs of the world you are looking at, taken by spacecraft, rovers and telescopes, and pictures taken from it: its ground, its sky, other worlds seen from there. Spacecraft have photographs too.",
+				"simple": "Real pictures of the world you are looking at, and pictures taken by machines that stand on it or fly around it."
+			},
+			"why": {
+				"standard": "The scene is drawn by a computer; this is what a camera saw. Some moons are only a point of light, and then the card says that this is the best picture there is.",
+				"simple": "The planets here are drawn by a computer. These pictures show what they really look like!"
+			},
+			"how": {
+				"standard": [
+					"Fly to a world: the small picture on its card shows how many photographs there are. Press it to open them, and press it again to fold them away. They stay open for the next world that has some.",
+					"“Photographs of Mars” are pictures of the world, from a telescope, an orbiter or a flyby. “Seen from Mars” are pictures taken on it or at it, looking at its ground or its sky.",
+					"Choose another photograph in the row of small pictures; the arrow keys move along it.",
+					"On a phone held upright, turn the photographs with the two arrow buttons on the picture, and pull the panel up for the sentences and the small pictures.",
+					"The button with the four arrows shows the photograph as large as the screen allows, with its full credit, its licence and a link to its own page. Escape closes it.",
+					"Share copies a link that opens the card on the same photograph.",
+					"The pictures come straight from NASA’s and ESA’s servers. Where a school’s network blocks those, the cards show no photographs."
+				],
+				"simple": [
+					"Fly to Mars.",
+					"Press the small picture on its card.",
+					"Press another small picture to see it bigger.",
+					"On a phone, press the arrows on the picture to see the next one.",
+					"The pictures come from NASA and ESA, who fly to space."
+				]
+			}
+		},
 		"moons": {
 			"title": "Moons",
 			"what": {

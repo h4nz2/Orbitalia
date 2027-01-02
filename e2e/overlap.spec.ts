@@ -116,6 +116,8 @@ const quickLookButton = (page: Page, which: "first" | "last") =>
 const HOLD: Record<string, (page: Page) => Promise<void>> = {
 	"intro=play": firstCaption,
 	"look=play": quickLookHeld,
+	// the card opens on a photograph once the catalogue has loaded (#78)
+	"photo=": (page) => page.getByTestId("card-photographs").waitFor(),
 }
 
 /**
@@ -185,6 +187,14 @@ const EXTRA_SCREENS: Screen[] = [
 		name: "a card unfolded",
 		url: "/solar_system?focus=jupiter",
 		act: expandCard,
+	},
+	{
+		name: "a photograph as large as the screen allows",
+		url: "/solar_system?focus=mars&photo=mars-earth-evening-star",
+		act: async (page) => {
+			await page.getByTestId("photo-larger").click()
+			await page.getByTestId("photo-credit").waitFor()
+		},
 	},
 	{
 		name: "the Share panel",

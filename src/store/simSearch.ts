@@ -95,6 +95,10 @@ export const simSearchSchema = z.object({
 	// is in, so the scene opens there before the trajectories have loaded)
 	craft: z.string().optional().catch(undefined),
 	follow: layerSwitch,
+	// the photograph on a world's or a spacecraft's card (#78), an id of
+	// src/data/photos.json: written while the card shows one, and on arrival it
+	// opens the card on it; unknown ids are dropped (features/solarSystem/photos)
+	photo: z.string().optional().catch(undefined),
 	// the scavenger hunt (#34): `true` opens the chooser, a hunt id or question
 	// ids joined by "." play that hunt (resolveHunt in features/solarSystem/hunt);
 	// kept on every navigation of the page (the route's retainSearchParams)

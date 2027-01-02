@@ -59,9 +59,9 @@ src/sim/                     pure simulation, no React or three objects (import 
 src/data/skyEvents.json      the sky events (#41): real instants and the check that each happens in the simulation
 src/data/worlds.json         the dictionary's stories (#53): layers, air, temperatures, nicknames, names, discovery, each with its source
 src/store/                   sim.ts, navigation.ts, flight.ts, scale.ts, lighting.ts, spin.ts, trails.ts, light.ts, hunt.ts,
-                             hud.ts (the quiet HUD, #42), freeArea.ts (the part of the screen the scene is seen in, #61), presentation.ts, postcard.ts, sound.ts, birthday.ts, skyTonight.ts, tour.ts, simSearch.ts (URL schema),
+                             hud.ts (the quiet HUD, #42), freeArea.ts (the part of the screen the scene is seen in, #61), presentation.ts, postcard.ts, sound.ts, birthday.ts, skyTonight.ts, tour.ts, photos.ts (the photograph on the card, #78), simSearch.ts (URL schema),
                              urlSync.ts, viewHistory.ts (Back, #46)
-src/features/                solarDictionary/, solarSystem/ (index.tsx, back/ (#46), scene/, bodies/, camera/, dock/, frame/, hunt/, intro/, labels/, lighting/, light/, postcard/, present/, rings/, sheet/ (#60, #62),
+src/features/                solarDictionary/, solarSystem/ (index.tsx, back/ (#46), scene/, bodies/, camera/, dock/, frame/, hunt/, intro/, labels/, lighting/, light/, photos/ (the card's photographs, #78), postcard/, present/, rings/, sheet/ (#60, #62),
                              smallBodies/ (#23), sound/, tours/, ui/, birthday/, skyTonight/, walk/ (the walk's ways in, #48)),
                              solarWalk/ (the basketball solar system, #25), compare/ (side by side, #24), help/ (the help page, #43),
                              feedback/ (the feedback page, its schema shared with the Worker, the error page)
@@ -1055,6 +1055,41 @@ and under which licence; `src/data/photosSchema.ts` (zod) documents every field.
   `failed`, shared per address) tells the caller, who hides the frame or says that the picture could not be loaded;
   `photoStatus.retry()` lets failed ones load again. `photoFit(photo)` is the CSS for a box: cropped around the focus, or
   whole.
+- **On a card (#78, `features/solarSystem/photos/`).** A world's card and a spacecraft's are the same to it: each calls
+  `useCardPhotographs(subject)` and places `<PhotoThumb>` in its header and `<PhotoSection>` in place of its facts.
+  - **The small picture** (`PhotoThumb`): the portrait at `thumb`, 56×44 px (44×44 on a phone held upright; px, so
+    presenting does not grow it), a camera and the count of all its photographs. Until the catalogue is here, without a
+    photograph, and when that one picture fails or is blocked there is no small picture, no way to open the
+    photographs, and the card is as it was; the card opened again tries a failed one again.
+  - **Groups are the tabs** (`groups.ts`, pure): `photoGroups(subject, i18n)` lists `{ id, label, photographs }`, for a
+    world `of` and `from`, for a spacecraft `of`. Another kind of picture is another entry there and nothing else. An
+    empty group is left out, and one group draws no tabs. A photograph may be in two groups: it counts once.
+  - **The section** (`PhotoSection`): the picture in a 16:9 box as wide as the card (`PhotoFrame`: `photoFit`'s crop or
+    whole on black), the title, `PhotoOrigin` ("who · where · when", at whose end a button about the place belongs), the
+    caption, for a `dot` the line that it is the best picture there is, and `PhotoRow`, 64×48 px pictures of the group as
+    a radio group: the arrow keys move along it and go no further. `frame.ts` (pure) says where the picture and its
+    `marks` lie in a box of any shape; a mark the crop cuts away is not drawn, one near the edge keeps its whole ring
+    in the box.
+  - **The licence** (`licence.ts`): over a share-alike picture nothing is drawn, no credit, no button (it keeps clear of
+    them in its box; the small picture's camera sits under it); its credit and licence are a line right under it. Others
+    have the short credit on the picture, and a link to the licence under the caption unless they are in the public domain.
+  - **Larger** (`PhotoLightbox`): a Mantine modal with the `full` picture over the `view` one (which stays if the large
+    one fails), whole, with the full credit, the licence and the picture's page. Full screen on a phone. It keeps the
+    scene's keys from firing; Escape closes it and the focus returns to the button.
+  - **Which photograph is on show** is `src/store/photos.ts`'s to know: `shown` (card and photograph, null while none is
+    open), `last` (per card, so a card opens again where it was left) and `wanted`. To open a card on a photograph, go to
+    its world and `want(id)`; `PhotoLink` unfolds it.
+  - **In the address**: `photo=<id>` while one is shown, in place, no step for Back; it goes as the photographs fold or
+    the world changes. On arrival `connectSimUrl` only asks for it (`wanted`); `PhotoLink` judges it once the catalogue
+    is here: open on the card on screen, go to the photograph's world or spacecraft when the link names none, drop an id
+    nobody knows or one that is not on the card named. A spacecraft chosen over another view has no place of its own in
+    the address (`focus=jupiter&photo=<Juno's>`): its photograph brings its card back and leaves the camera
+    (`linkedPhotograph.ts`, pure). When the header's picture fails, the choice and the wish are both given up
+    (`giveUpPhotographs`), so no later world unfolds on nothing and the address is clean. Back to the start (#29) asks for the lesson's again.
+  - **No photograph**: `NoPhotographNote`, the last line of the facts beside where the surface comes from, says why
+    (`noPhotoReason`).
+  - Tests: `groups.test.ts`, `frame.test.ts`, `store/photos.test.ts`, `store/hud.test.ts`, `store/urlSyncPhoto.test.ts`,
+    `e2e/photoCard.spec.ts`.
 - **Credits.** The catalogue holds credit, licence and page itself, and the help page lists every photograph from it (see
   Help page). They are not in `src/data/credits.json`, which the scene loads for its surface maps.
 - **`pnpm check:photos [id or world ...]`** asks the servers, by hand, now and then and after adding pictures. It reports
@@ -1228,7 +1263,7 @@ URL: `/solar_system?focus=io&sel=europa&cam=<az_el_dist>&t=<jd>&warp=<n>&moons=f
 Scale presets). `smallBodies=true` while the small bodies are shown (#23, off by default), and so is
 `spacecraft=true` (#70, the spacecraft layer of `useSpacecraftStore`, see Spacecraft). The layer switches `orbits`,
 `labels`, `moons`, `markers` (`LAYER_PARAMS` in `urlSync.ts`) are written as `=false` while off; the orbit names,
-off by default, as `orbitNames=true` while on, and so is `allMoons=true` (#17, the long tail of moons); `frame=<id>` while a body is held still (#31); `tour=<id>&stop=<n>` (and `autoplay=true`) while a guided tour runs (#28); `craft=<id>&follow=true` while a spacecraft is followed (#57, with `focus` naming the neighbourhood it is in). Defaults (overview, home shot `0_45_1`, `warp=1`, a switch that is on)
+off by default, as `orbitNames=true` while on, and so is `allMoons=true` (#17, the long tail of moons); `frame=<id>` while a body is held still (#31); `tour=<id>&stop=<n>` (and `autoplay=true`) while a guided tour runs (#28); `craft=<id>&follow=true` while a spacecraft is followed (#57, with `focus` naming the neighbourhood it is in); `photo=<id>` while the card shows a photograph (#78, see Photographs). Defaults (overview, home shot `0_45_1`, `warp=1`, a switch that is on)
 are left out; a link without a switch turns it on. `simSearch.ts` drops invalid or blank values (never coerces them to
 0). `useSimUrlSync()` runs once, in `<UrlSync />` rendered before `<Scene />`: it seeds the store before the Canvas
 mounts (no `t` means the wall clock at mount), then writes back with `replace: true`, `t` at most once per second and
@@ -1916,9 +1951,17 @@ unobstructed (`e2e/quietHud.spec.ts` measures it). Every control is at most two 
   holds an empty, invisible cell (`dock/FreeArea.tsx`) that tells the camera which part of the screen the scene is
   seen in (#61, "Framing what is free"); on an upright phone the sheet tells it. The tour card (#28) sits in the dock too,
   under the panel, and so does the walk's one-time tip while the Scale panel is closed (#48). On phones a dock panel or a tour takes the body card's place.
-- **The body card starts small**: name, one sentence, Compare, the unfold arrow and close. The facts, moons, stories
-  (the comparison with its way to the walk, #48) and recordings unfold on demand; the choice (`useHudStore.cardExpanded`) holds from body to body while the page
-  is open.
+- **The body card starts small**: a small photograph of it where there is one (#78), name, one sentence, Compare, the
+  unfold arrow and close. It unfolds **one section at a time**: the facts (moons, stories with the comparison's way to
+  the walk, #48, recordings) with the arrow, the photographs with the small picture; the arrow folds whichever is open.
+  The choice is one value, `useHudStore.cardSection` (null, `facts`, `photographs`), and holds from body to body while
+  the page is open: a world without photographs shows its card folded and leaves the choice for the next one that has
+  some. `cardExpanded` follows from it and from `cardPhotographs` (the card on screen has some). The small picture makes
+  the folded card wider by itself, never taller (its words wrap where they did); with the photographs open the card is
+  26rem wide and leaves out the sentence. Both sections are `data-card-details`, so they dim while the camera moves and
+  the header does not. A spacecraft's card has no arrow: its small picture alone shows the photographs in place of the
+  rest, and folds them; on a phone held upright it goes back to the facts and the sheet stays up, since raising the
+  sheet again unfolds what it showed last. See "Photographs", "On a card".
 - **Stepping back while the camera moves**: `camera/motion.ts` `MotionWatch` (fed by `CameraRig` every frame:
   the pose round the pivot changing, or a transition running; a camera following its body while time runs counts
   as still; the distance as a multiple of the framing, `CameraDirector.framingDistance()`, so a re-frame the
@@ -2135,7 +2178,8 @@ controls share it; More stays a popover at the top. Laptops, tablets and a phone
 - **Three heights** (`heights.ts`, pure, unit-tested; content px): `small` shows one line of it: a panel's header
   (`:scope > header` or `[data-sheet-summary]`), and what folds itself (`data-sheet-folds`: the card, a tour, a sky
   event, the hunt) folded, its fold and the sheet's height being one and the same both ways (`cardExpanded`, the
-  tour's and the hunt's `collapsed`): the card's arrow raises the sheet to half, lowering it folds the card. A
+  tour's and the hunt's `collapsed`): the card's arrow and its small picture (#78) raise the sheet to half, lowering it
+  folds the card, and raising it again unfolds the section it showed last. A
   folded hunt keeps its hint button and leaves out its stars. `half` is the whole sheet at `HALF_SHARE` (44 %) of
   the screen, `full` stops under the top row (the grid's gaps kept), which stays in view. Content shorter than a
   height shows whole at it, and equal heights count once. The content is the one scroller in the sheet: a panel's
@@ -2165,8 +2209,16 @@ controls share it; More stays a popover at the top. Laptops, tablets and a phone
   `Sheet.tsx` `hiddenBelow` sets it on every scroll, rest and snap's end. A data attribute, not a scroll-driven
   mask, so Safari and Chromium behave alike; the mask switches and never animates, so reduced motion needs nothing
   more. No line is ever sliced by a hard edge, and the fade says there is more.
+- **Photographs in it** (#78): at half the card's photographs show the picture, its title and its line, clear of the
+  fade on every phone: the section is a grid whose first four rows (picture, a share-alike picture's credit, title,
+  line) share a fixed height, and the picture takes what the words leave, down to one row of 44 px buttons
+  (`Photos.module.css`, `--at-half`; under 96 px Larger stands beside the arrow). At full the picture at 16:9, the sentences, the tabs and the row of small pictures. Previous and next are 44 px buttons on the
+  picture, with "4 / 9", through every group. There is no swipe between photographs: a sideways finger on the picture
+  is still the next world (see "Students first"), only a row of small pictures longer than the screen scrolls sideways.
+  A link's photograph waits for the sheet to rest (`whenSheetRests`) before it unfolds, since a new card first rests small.
 - **Moving it.** The handle is a 44 px button drawn as a bar: a tap (Enter, Space) steps up and from full back to
-  small, ArrowUp / ArrowDown raise and lower, Home / End go to the ends; its name says the height ("Panel height:
+  small, ArrowUp / ArrowDown raise and lower, Home / End go to the ends (for what is unfolded, small is the height it
+  folds to, `foldedNow`, so an open card, tour stop or clue goes up to full before it folds); its name says the height ("Panel height:
   half") and its hint how to move it. A drag on the handle or the header (pointer events, `touch-action: none`)
   moves it both ways; on the content only a touch that starts with the content scrolled to its top and moves down
   does (touch events, so it can `preventDefault` the scroll; scrolling inside never moves the sheet). Released, it
@@ -2273,7 +2325,8 @@ first: a link skips the opening and the quick look (#30, #44), and nothing else 
 - **Children's words fit** (German at the simple level, 360 x 640): the card's header puts the tagline on a line of
   its own under the name and the buttons when either would wrap beside them (`useTaglinePlace` in `ui/BodyInfo.tsx`
   measures and sets `data-tagline`, so a short tagline keeps the compact header and the scene its share), and
-  Compare says "Compare" there (`solarSystem.card.compareShort`); the hunt's and the tour's names wrap; the phone's
+  Compare says "Compare" there (`solarSystem.card.compareShort`), and only shows its scales where a name needs the
+  word's room beside the small photograph (`data-compare="icon"`, #78; its name stays); the hunt's and the tour's names wrap; the phone's
   entry buttons are as wide as their words need (`flex: 1 1 auto`: "Herramientas" whole). `e2e/studentsFirst.spec.ts`
   `truncated` finds text wider than its box, or ellipsised, in the card's header, the time chip, More, the entry row,
   the tiles, the tour's header and foot, the hunt and the gesture hint.

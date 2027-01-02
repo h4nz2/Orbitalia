@@ -600,6 +600,40 @@
 			"walk": "{bodyId, select, sun {Schrumpf die Sonne auf einen Basketball und lauf das Sonnensystem ab} other {Schrumpf die Sonne auf einen Basketball und lauf bis zu dieser Welt}}",
 			"walk@simple": "{bodyId, select, sun {Mach die Sonne zu einem Basketball und lauf zu den Planeten} other {Mach die Sonne zu einem Basketball und lauf zu dieser Welt}}"
 		},
+		"photos": {
+			"open": "{count, plural, one {Foto} other {Fotos}} von {subjectId, select, sun {der Sonne} moon {dem Mond} other {{name}}}: {count, number}",
+			"fold": "Fotos ausblenden",
+			"section": "Fotos: {name}",
+			"tabs": "Welche Fotos",
+			"of": "Fotos von {subjectId, select, sun {der Sonne} moon {dem Mond} other {{name}}} · {count, number}",
+			"from": "Blick von {subjectId, select, sun {der Sonne} moon {dem Mond} other {{name}}} aus · {count, number}",
+			"larger": "Foto größer zeigen",
+			"closeLarger": "Foto schließen",
+			"previous": "Vorheriges Foto",
+			"next": "Nächstes Foto",
+			"place": "{n, number} / {total, number}",
+			"dot": "Dieser Lichtpunkt ist das beste Bild, das es gibt: {subjectId, select, sun {die Sonne} moon {der Mond} other {{name}}}.",
+			"dot@simple": "Dieser kleine Punkt ist das beste Bild, das es gibt: {subjectId, select, sun {die Sonne} moon {der Mond} other {{name}}}.",
+			"licence": "Lizenz:",
+			"publicDomain": "Gemeinfrei",
+			"credit": "Foto: {credit}",
+			"page": "Auf der Website der {agency, select, nasa {NASA} other {ESA}} ansehen",
+			"failed": "Dieses Foto konnte nicht geladen werden.",
+			"failed@simple": "Dieses Bild ist nicht angekommen.",
+			"retry": "Erneut versuchen",
+			"none": {
+				"never": "Keine Fotos: {subjectId, select, sun {die Sonne} moon {den Mond} other {{name}}} hat noch niemand aus der Nähe fotografiert.",
+				"never@simple": "Keine Bilder: {subjectId, select, sun {die Sonne} moon {den Mond} other {{name}}} hat noch nie eine Kamera von Nahem gesehen.",
+				"notFree": "Keine Fotos: Kein Bild von {subjectId, select, sun {der Sonne} moon {dem Mond} other {{name}}} darf frei von allen gezeigt werden.",
+				"notFree@simple": "Keine Bilder: Es gibt welche von {subjectId, select, sun {der Sonne} moon {dem Mond} other {{name}}}, aber wir dürfen sie hier nicht zeigen."
+			},
+			"hint": {
+				"open": "Echte Bilder von Raumsonden und Teleskopen. Noch einmal drücken klappt sie wieder ein.",
+				"open@simple": "Echte Bilder, gemacht von Maschinen im All. Noch einmal drücken klappt sie zu.",
+				"larger": "Öffnet das Foto so groß, wie der Bildschirm es erlaubt, mit Bildnachweis und Herkunft.",
+				"larger@simple": "Macht das Bild so groß wie deinen Bildschirm."
+			}
+		},
 		"walkNudge": {
 			"title": "Wo sind die Planeten hin?",
 			"text": "Im echten Maßstab sind sie viel zu klein, um sie zu sehen, und sehr weit voneinander entfernt. Spür die Abstände zu Fuß:",

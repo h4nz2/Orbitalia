@@ -87,15 +87,29 @@ export function distinctHeights(
 	return out
 }
 
+/**
+ * Where `current` is among the heights that are really different; one that
+ * collapsed into another (a hunt's clue folded is taller than half of a small
+ * phone) counts as the one it collapsed into.
+ */
+function placeOf(
+	current: SheetHeight,
+	heights: readonly { height: SheetHeight; px: number }[],
+	px: Readonly<Record<SheetHeight, number>>,
+): number {
+	const at = heights.findIndex((entry) => entry.height === current)
+	if (at >= 0) return at
+	const collapsed = heights.findIndex((entry) => entry.px >= px[current] - 1)
+	return collapsed < 0 ? heights.length - 1 : collapsed
+}
+
 /** The handle's tap (Enter, Space): up a height, and from the top back to `small`. */
 export function nextHeight(
 	current: SheetHeight,
 	px: Readonly<Record<SheetHeight, number>>,
 ): SheetHeight {
 	const heights = distinctHeights(px)
-	const at = heights.findIndex((entry) => entry.height === current)
-	if (at < 0) return heights[0]?.height ?? "small"
-	return heights[(at + 1) % heights.length].height
+	return heights[(placeOf(current, heights, px) + 1) % heights.length].height
 }
 
 /** Up (1) or down (-1) one height (the arrow keys), staying at the ends. */
@@ -105,13 +119,7 @@ export function stepHeight(
 	px: Readonly<Record<SheetHeight, number>>,
 ): SheetHeight {
 	const heights = distinctHeights(px)
-	let at = heights.findIndex((entry) => entry.height === current)
-	if (at < 0) {
-		// a height that collapsed into a lower one: count from that one
-		const target = px[current]
-		at = heights.findIndex((entry) => entry.px >= target - 1)
-		if (at < 0) at = heights.length - 1
-	}
+	const at = placeOf(current, heights, px)
 	const next = Math.min(heights.length - 1, Math.max(0, at + direction))
 	return heights[next].height
 }
