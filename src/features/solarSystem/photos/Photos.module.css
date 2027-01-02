@@ -260,6 +260,35 @@
 	line-height: 1.5;
 }
 
+/*
+ * A spacecraft's name in the line, a way to it (#82). A finger's target is
+ * padding the margins take back: it reaches over the lines above and below,
+ * which nobody presses, and the line stays as tall as its words.
+ */
+.craft {
+	display: inline-block;
+	color: var(--mantine-color-anchor);
+	font: inherit;
+	line-height: inherit;
+	text-align: inherit;
+	text-decoration: underline;
+	text-decoration-color: rgba(255, 255, 255, 0.35);
+	text-underline-offset: 0.2em;
+
+	@media (hover: hover) {
+		&:hover {
+			text-decoration-color: currentcolor;
+		}
+	}
+
+	@media $touch {
+		--reach: calc((var(--touch-target) - 1.5em) / 2);
+
+		margin: calc(-1 * var(--reach)) -0.75rem;
+		padding: var(--reach) 0.75rem;
+	}
+}
+
 .caption {
 	margin: 0.25rem 0 0;
 	color: var(--mantine-color-gray-2);

@@ -294,8 +294,8 @@
 				"simple": "Fotos de verdad"
 			},
 			"what": {
-				"standard": "Fotografías reales del mundo que estás mirando, tomadas por naves, vehículos robot y telescopios, y también fotos hechas desde él: su suelo, su cielo y otros mundos vistos desde allí. Las naves espaciales también tienen fotografías.",
-				"simple": "Fotos de verdad del mundo que estás mirando, y fotos hechas por máquinas que están sobre él o vuelan a su alrededor."
+				"standard": "Fotografías reales del mundo que estás mirando, tomadas por naves, vehículos robot y telescopios, y también fotos hechas desde él: su suelo, su cielo y otros mundos vistos desde allí. Las naves espaciales también tienen fotografías: la máquina tal como la construyeron y las imágenes que tomó.",
+				"simple": "Fotos de verdad del mundo que estás mirando, y fotos hechas por máquinas que están sobre él o vuelan a su alrededor. Las naves espaciales también tienen fotos: cómo las construyeron las personas y qué vieron."
 			},
 			"why": {
 				"standard": "La escena la dibuja un ordenador; esto es lo que vio una cámara. Algunas lunas son solo un punto de luz, y entonces la ficha dice que no existe una imagen mejor.",
@@ -305,6 +305,7 @@
 				"standard": [
 					"Vuela a un mundo: la imagen pequeña de su ficha indica cuántas fotografías hay. Púlsala para abrirlas y púlsala otra vez para plegarlas. Se quedan abiertas para el siguiente mundo que tenga alguna.",
 					"«Fotografías de Marte» son imágenes del mundo, desde un telescopio, un orbitador o un sobrevuelo. «Visto desde Marte» son fotos hechas en él o junto a él, mirando su suelo o su cielo.",
+					"En la ficha de una nave, «Fotografías de Voyager 1» muestra la máquina en la Tierra y su lanzamiento, y «Tomadas por Voyager 1», las imágenes que tomó. Cuando una de estas naves tomó la fotografía de un mundo, su nombre bajo la imagen lleva a su ficha.",
 					"Elige otra fotografía en la fila de imágenes pequeñas; con las flechas del teclado te mueves por ella.",
 					"En un móvil en vertical, pasa las fotografías con los dos botones de flecha que hay sobre la imagen, y sube el panel para ver las frases y las imágenes pequeñas.",
 					"El botón de las cuatro flechas muestra la fotografía tan grande como permita la pantalla, con su crédito completo, su licencia y un enlace a su propia página. Escape la cierra.",
@@ -315,6 +316,7 @@
 					"Vuela a Marte.",
 					"Pulsa la imagen pequeña de su ficha.",
 					"Pulsa otra imagen pequeña para verla más grande.",
+					"¿Hay el nombre de una nave espacial debajo de la foto? Púlsalo para conocer la nave.",
 					"En un móvil, pulsa las flechas de la imagen para ver la siguiente.",
 					"Las fotos son de la NASA y la ESA, que viajan al espacio."
 				]

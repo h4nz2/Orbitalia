@@ -136,4 +136,14 @@ describe("the catalogue", () => {
 		expect(noPhotoReason("mars")).toBeUndefined()
 		expect(photosTakenBy("curiosity").length).toBeGreaterThanOrEqual(3)
 	})
+
+	it("stores the Pale Blue Dot once, for Earth's card and Voyager 1's (#82)", () => {
+		const dot = photoById.get("earth-pale-blue-dot")
+		expect(dot).toBeDefined()
+		expect(photosOf("earth")).toContain(dot)
+		expect(photosTakenBy("voyager1")).toContain(dot)
+		expect(
+			photos.filter(({ source }) => source.id === dot!.source.id),
+		).toHaveLength(1)
+	})
 })

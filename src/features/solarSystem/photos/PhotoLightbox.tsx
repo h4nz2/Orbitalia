@@ -21,6 +21,8 @@ import classes from "./Photos.module.css"
 export interface PhotoLightboxProps {
 	photo: Photo
 	text: PhotoText
+	/** The subject of the card it is opened from. */
+	card: string
 	opened: boolean
 	onClose: () => void
 }
@@ -28,6 +30,7 @@ export interface PhotoLightboxProps {
 const PhotoLightbox = ({
 	photo,
 	text,
+	card,
 	opened,
 	onClose,
 }: PhotoLightboxProps) => {
@@ -62,7 +65,7 @@ const PhotoLightbox = ({
 			/>
 			<div className={classes.lightboxText}>
 				<p className={classes.caption}>{text.caption}</p>
-				<PhotoOrigin photo={photo} />
+				<PhotoOrigin photo={photo} card={card} />
 				<p className={classes.credits}>
 					<span data-testid="photo-credit">
 						{t("solarSystem.photos.credit", { credit: photo.credit })}

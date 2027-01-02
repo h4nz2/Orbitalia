@@ -92,4 +92,19 @@ export const photoSearch = (
 ): string | undefined =>
 	wanted ?? (shown !== null && shown.card === card ? shown.photo : undefined)
 
+/**
+ * `craft` beside `photo` in the address (#82): the spacecraft whose card shows
+ * the photograph, which may be a world's too (`selectedCraftId`), or the one a
+ * link named (`named`) until its card is there.
+ */
+export const photoCraftSearch = (
+	{ wanted }: Pick<PhotosState, "wanted">,
+	photo: string | undefined,
+	selectedCraftId: string | null,
+	named: string | undefined,
+): string | undefined => {
+	if (photo === undefined) return undefined
+	return selectedCraftId ?? (wanted === null ? undefined : named)
+}
+
 export default usePhotosStore

@@ -601,12 +601,13 @@
 			"walk@simple": "{bodyId, select, sun {Mach die Sonne zu einem Basketball und lauf zu den Planeten} other {Mach die Sonne zu einem Basketball und lauf zu dieser Welt}}"
 		},
 		"photos": {
-			"open": "{count, plural, one {Foto} other {Fotos}} von {subjectId, select, sun {der Sonne} moon {dem Mond} other {{name}}}: {count, number}",
+			"open": "{count, plural, one {Foto} other {Fotos}} {subjectId, select, sun {von der Sonne} moon {von dem Mond} jwst {vom {name}} other {von {name}}}: {count, number}",
 			"fold": "Fotos ausblenden",
 			"section": "Fotos: {name}",
 			"tabs": "Welche Fotos",
-			"of": "Fotos von {subjectId, select, sun {der Sonne} moon {dem Mond} other {{name}}} · {count, number}",
+			"of": "Fotos {subjectId, select, sun {von der Sonne} moon {von dem Mond} jwst {vom {name}} other {von {name}}} · {count, number}",
 			"from": "Blick von {subjectId, select, sun {der Sonne} moon {dem Mond} other {{name}}} aus · {count, number}",
+			"by": "Aufgenommen {subjectId, select, jwst {vom {name}} other {von {name}}} · {count, number}",
 			"larger": "Foto größer zeigen",
 			"closeLarger": "Foto schließen",
 			"previous": "Vorheriges Foto",
@@ -631,7 +632,9 @@
 				"open": "Echte Bilder von Raumsonden und Teleskopen. Noch einmal drücken klappt sie wieder ein.",
 				"open@simple": "Echte Bilder, gemacht von Maschinen im All. Noch einmal drücken klappt sie zu.",
 				"larger": "Öffnet das Foto so groß, wie der Bildschirm es erlaubt, mit Bildnachweis und Herkunft.",
-				"larger@simple": "Macht das Bild so groß wie deinen Bildschirm."
+				"larger@simple": "Macht das Bild so groß wie deinen Bildschirm.",
+				"craft": "Führt zu der Raumsonde, die dieses Foto aufgenommen hat: zu ihrem Steckbrief und ihren anderen Bildern.",
+				"craft@simple": "Zeigt dir die Maschine im All, die dieses Bild gemacht hat."
 			}
 		},
 		"walkNudge": {
@@ -1179,7 +1182,7 @@
 			}
 		},
 		"light": {
-			"open": "Licht\u00adgeschwindigkeit",
+			"open": "Licht­geschwindigkeit",
 			"open@simple": "Wie schnell ist Licht?",
 			"openHint": "Schick einen Lichtblitz los und sieh zu, wie lange er durch das Sonnensystem braucht",
 			"title": "Das langsame Licht",

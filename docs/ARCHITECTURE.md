@@ -1062,8 +1062,18 @@ and under which licence; `src/data/photosSchema.ts` (zod) documents every field.
     photograph, and when that one picture fails or is blocked there is no small picture, no way to open the
     photographs, and the card is as it was; the card opened again tries a failed one again.
   - **Groups are the tabs** (`groups.ts`, pure): `photoGroups(subject, i18n)` lists `{ id, label, photographs }`, for a
-    world `of` and `from`, for a spacecraft `of`. Another kind of picture is another entry there and nothing else. An
-    empty group is left out, and one group draws no tabs. A photograph may be in two groups: it counts once.
+    world `of` and `from`, for a spacecraft `of` and `by` (#82, "Taken by Voyager 1": every photograph whose `taken.by`
+    it is, `photosTakenBy`, a world's and its own alike, in the catalogue's order; the very entries the worlds' cards
+    show, so nothing is stored twice). Each picture is there once: one of several worlds is an entry of each of them
+    (Webb's Uranus of nine), the first by `source.id` stands for it, and a link to another opens on that one
+    (`shownAs`). So the tab counts pictures. Another kind of picture is another entry there and nothing else. An empty group is
+    left out, and one group draws no tabs. A photograph may be in two groups: it counts once.
+  - **From a photograph to its spacecraft** (#82): in `PhotoOrigin` the name of one of the ten is `CraftName`, a button
+    that chooses it as the spacecraft list does (`showCraft`: the layer on, its card, a step for Back) and can stand in
+    any line that names a craft. Any other maker, and the craft on its own card (`card`), is plain text;
+    there the line names the photograph's world instead (`worldToName`: "Voyager 1 · Earth · February 14, 1990"). Under a
+    finger its 44 px are padding that its margins take back, so the line, a row of the sheet's grid at half, grows by
+    nothing.
   - **The section** (`PhotoSection`): the picture in a 16:9 box as wide as the card (`PhotoFrame`: `photoFit`'s crop or
     whole on black), the title, `PhotoOrigin` ("who · where · when", at whose end a button about the place belongs), the
     caption, for a `dot` the line that it is the best picture there is, and `PhotoRow`, 64×48 px pictures of the group as
@@ -1080,16 +1090,22 @@ and under which licence; `src/data/photosSchema.ts` (zod) documents every field.
     open), `last` (per card, so a card opens again where it was left) and `wanted`. To open a card on a photograph, go to
     its world and `want(id)`; `PhotoLink` unfolds it.
   - **In the address**: `photo=<id>` while one is shown, in place, no step for Back; it goes as the photographs fold or
-    the world changes. On arrival `connectSimUrl` only asks for it (`wanted`); `PhotoLink` judges it once the catalogue
-    is here: open on the card on screen, go to the photograph's world or spacecraft when the link names none, drop an id
-    nobody knows or one that is not on the card named. A spacecraft chosen over another view has no place of its own in
-    the address (`focus=jupiter&photo=<Juno's>`): its photograph brings its card back and leaves the camera
-    (`linkedPhotograph.ts`, pure). When the header's picture fails, the choice and the wish are both given up
-    (`giveUpPhotographs`), so no later world unfolds on nothing and the address is clean. Back to the start (#29) asks for the lesson's again.
+    the world changes. On a spacecraft's card `craft=<id>` goes with it (#82, `photoCraftSearch`): a world's photograph
+    is on two cards, and the address says which. On arrival `connectSimUrl` only asks for the photograph (`wanted`), and
+    `CraftLink` chooses the spacecraft, after a tour's stop has selected its own world. The camera stays when the link
+    says where it is: a view, `cam`, or a tour's stop (`craftOverView`), and every address the app writes does, so `cam`
+    is written over the overview even at its home shot (`keepShot`). Any other link flies to the spacecraft
+    (`craftFlownTo`), and `PhotoLink` waits for its card, or for whichever the viewer opens first. It judges the
+    photograph once the catalogue is here: open on the card on screen, go to its
+    world or spacecraft when the link names none, drop an id nobody knows or one that is not on the card named. A
+    spacecraft's own photograph over another view without `craft` (`focus=jupiter&photo=<Juno's>`) brings its card back
+    as well (`linkedPhotograph.ts`, pure). Back to an entry that names a photograph asks for it again, and so does Back
+    to the start (#29) for the lesson's. When the header's picture fails, the choice and the wish are both given up
+    (`giveUpPhotographs`), so no later world unfolds on nothing and the address is clean.
   - **No photograph**: `NoPhotographNote`, the last line of the facts beside where the surface comes from, says why
     (`noPhotoReason`).
   - Tests: `groups.test.ts`, `frame.test.ts`, `store/photos.test.ts`, `store/hud.test.ts`, `store/urlSyncPhoto.test.ts`,
-    `e2e/photoCard.spec.ts`.
+    `e2e/photoCard.spec.ts`, `e2e/craftPhotos.spec.ts`.
 - **Credits.** The catalogue holds credit, licence and page itself, and the help page lists every photograph from it (see
   Help page). They are not in `src/data/credits.json`, which the scene loads for its surface maps.
 - **`pnpm check:photos [id or world ...]`** asks the servers, by hand, now and then and after adding pictures. It reports
@@ -1263,7 +1279,7 @@ URL: `/solar_system?focus=io&sel=europa&cam=<az_el_dist>&t=<jd>&warp=<n>&moons=f
 Scale presets). `smallBodies=true` while the small bodies are shown (#23, off by default), and so is
 `spacecraft=true` (#70, the spacecraft layer of `useSpacecraftStore`, see Spacecraft). The layer switches `orbits`,
 `labels`, `moons`, `markers` (`LAYER_PARAMS` in `urlSync.ts`) are written as `=false` while off; the orbit names,
-off by default, as `orbitNames=true` while on, and so is `allMoons=true` (#17, the long tail of moons); `frame=<id>` while a body is held still (#31); `tour=<id>&stop=<n>` (and `autoplay=true`) while a guided tour runs (#28); `craft=<id>&follow=true` while a spacecraft is followed (#57, with `focus` naming the neighbourhood it is in); `photo=<id>` while the card shows a photograph (#78, see Photographs). Defaults (overview, home shot `0_45_1`, `warp=1`, a switch that is on)
+off by default, as `orbitNames=true` while on, and so is `allMoons=true` (#17, the long tail of moons); `frame=<id>` while a body is held still (#31); `tour=<id>&stop=<n>` (and `autoplay=true`) while a guided tour runs (#28); `craft=<id>&follow=true` while a spacecraft is followed (#57, with `focus` naming the neighbourhood it is in); `photo=<id>` while the card shows a photograph (#78, see Photographs), with `craft=<id>` when it is a spacecraft's card (#82). Defaults (overview, home shot `0_45_1`, `warp=1`, a switch that is on)
 are left out; a link without a switch turns it on. `simSearch.ts` drops invalid or blank values (never coerces them to
 0). `useSimUrlSync()` runs once, in `<UrlSync />` rendered before `<Scene />`: it seeds the store before the Canvas
 mounts (no `t` means the wall clock at mount), then writes back with `replace: true`, `t` at most once per second and
@@ -1644,7 +1660,8 @@ never invisible. Once on it stays on until it is turned off; turning it off clea
 layer is mirrored in the URL as `spacecraft=true` (only `true` is written, like `smallBodies`; read on arrival before
 a followed craft is chosen, so a link with a craft in it shows the layer either way and writes `spacecraft=true` from
 then on); `?craft=<id>` selects and shows one on arrival (#43, `CraftLink.tsx`); following one is the view itself
-(`craft=<id>&follow=true`, #57). A tour records the layer in its baseline (`TourBaseline.spacecraft`) and a tour that
+(`craft=<id>&follow=true`, #57), and with `photo` it is the card the photograph is on (#82, see Photographs). A tour
+records the layer in its baseline (`TourBaseline.spacecraft`) and a tour that
 returns on exit puts it back (`restoreLayers` in `tours/player.ts`, also the quick look's `leaveToExplore`). A tour
 stop can show it with `layers.spacecraft` (the grand tour's "Beyond Neptune", whose narration names Voyager 1).
 
@@ -1874,7 +1891,7 @@ the URL, so "save the lesson" is the link itself (plus `paused`, `present`, `con
 - **Back to the start** (`present/restoreStart.ts`): re-applies `startSearch` through the store actions (view,
   frame, camera, selection, speed, pause, time glide, layers, the spacecraft layer (#70: `spacecraft=true`, or a
   followed craft, which shows it; a craft chosen since is deselected first, so its card goes even when the link
-  shows the layer), animated scale); without a link that is the opening
+  shows the layer; the lesson's own, beside a photograph, is chosen again, #82), animated scale); without a link that is the opening
   state (overview, now, 1x), and a link taken while the clock showed the present (no `t`, #69) comes back to "now".
   Presentation settings are left alone: they belong to the room, not the lesson. A
   guided tour opened since ends (`exitTour`); a link that itself opened on a tour stop starts that tour on that stop
@@ -2698,7 +2715,8 @@ entry, in every locale and reading level, in the same change.
   with a flash already sent from the Sun: an instruction only, dropped from the URL like `birthday`.
   `?craft=<spacecraft id>` (`spacecraft/CraftLink.tsx`) selects a spacecraft (#35) and flies to it once its
   trajectory has loaded, the same kind of instruction; with `&follow=true` it is the follow view itself (#57, the
-  `rideAlong` entry's link opens Voyager 1 shortly before Jupiter at Watch's speed).
+  `rideAlong` entry's link opens Voyager 1 shortly before Jupiter at Watch's speed), and with `&photo=` the card a
+  photograph is on (#82).
 - Every image source is credited one by one under "Surface maps", read from `src/data/credits.json` (the Sun's and
   the planets' textures from `data/planet-textures.json`, the moons' from `data/moon-surfaces.json`); the ring models
   are credited under "Data", the spacecraft's 3D models (`kind: "model"`, #72) under "Spacecraft models".

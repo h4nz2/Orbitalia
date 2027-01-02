@@ -607,6 +607,7 @@
 			"tabs": "Které fotografie",
 			"of": "Fotografie: {subjectId, select, sun {Slunce} moon {Měsíc} other {{name}}} · {count, number}",
 			"from": "Pohled z místa: {subjectId, select, sun {Slunce} moon {Měsíc} other {{name}}} · {count, number}",
+			"by": "Autor snímků: {subjectId, select, jwst {{name}} other {{name}}} · {count, number}",
 			"larger": "Zobrazit fotografii větší",
 			"closeLarger": "Zavřít fotografii",
 			"previous": "Předchozí fotografie",
@@ -631,7 +632,9 @@
 				"open": "Skutečné snímky z kosmických sond a dalekohledů. Dalším stisknutím je zase sbalíš.",
 				"open@simple": "Skutečné obrázky od strojů ve vesmíru. Dalším stisknutím je schováš.",
 				"larger": "Otevře ji tak velkou, jak to obrazovka dovolí, s uvedením autora a odkud pochází.",
-				"larger@simple": "Udělá obrázek velký jako tvoje obrazovka."
+				"larger@simple": "Udělá obrázek velký jako tvoje obrazovka.",
+				"craft": "Přejde k sondě, která tuhle fotografii pořídila: na její kartu a k dalším snímkům od ní.",
+				"craft@simple": "Ukáže ti stroj ve vesmíru, který tenhle obrázek vyfotil."
 			}
 		},
 		"walkNudge": {

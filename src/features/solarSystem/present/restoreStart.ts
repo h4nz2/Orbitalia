@@ -27,6 +27,8 @@ import type { SimSearch } from "@/store/simSearch"
 import { useSpacecraftStore } from "@/store/spacecraft"
 import {
 	DEFAULT_TIME_WARP,
+	craftFlownTo,
+	craftOverView,
 	frameFromSearch,
 	layersFromSearch,
 	scaleFromSearch,
@@ -34,6 +36,7 @@ import {
 	viewFromSearch,
 } from "@/store/urlSync"
 
+import { showCraft } from "../spacecraft/facts"
 import { exitTour, startTour } from "../tours/player"
 import { switchScale } from "../ui/ScalePanel"
 
@@ -77,9 +80,6 @@ export function restoreStart(search: SimSearch, instant: boolean): void {
 	// a lesson that rides along with a spacecraft (#57) shows its card again
 	if (view.kind === "craft") useSpacecraftStore.getState().selectCraft(view.id)
 
-	// the photograph the lesson opened on (#78)
-	if (search.photo !== undefined) usePhotosStore.getState().want(search.photo)
-
 	useSimStore.setState(layersFromSearch(search))
 	const scale = scaleFromSearch(search)
 	if (useScaleStore.getState().targetId !== scale) {
@@ -95,4 +95,13 @@ export function restoreStart(search: SimSearch, instant: boolean): void {
 			jump: instant,
 		})
 	}
+
+	// the photograph the lesson opened on (#78), on its spacecraft's card (#82):
+	// chosen over the link's view or its tour's stop, or flown to, as the link did
+	const over = craftOverView(search)
+	if (over !== null) useSpacecraftStore.getState().selectCraft(over)
+	const flownTo = search.photo === undefined ? null : craftFlownTo(search)
+	if (flownTo !== null)
+		showCraft(flownTo, useScaleStore.getState().scale, instant)
+	if (search.photo !== undefined) usePhotosStore.getState().want(search.photo)
 }

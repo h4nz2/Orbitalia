@@ -601,12 +601,13 @@
 			"walk@simple": "{bodyId, select, sun {Make the Sun a basketball and walk to the planets} other {Make the Sun a basketball and walk to this world}}"
 		},
 		"photos": {
-			"open": "{count, plural, one {Photograph} other {Photographs}} of {subjectId, select, sun {the Sun} moon {the Moon} other {{name}}}: {count, number}",
+			"open": "{count, plural, one {Photograph} other {Photographs}} of {subjectId, select, sun {the Sun} moon {the Moon} jwst {the {name}} other {{name}}}: {count, number}",
 			"fold": "Hide photographs",
 			"section": "Photographs: {name}",
 			"tabs": "Which photographs",
-			"of": "Photographs of {subjectId, select, sun {the Sun} moon {the Moon} other {{name}}} · {count, number}",
+			"of": "Photographs of {subjectId, select, sun {the Sun} moon {the Moon} jwst {the {name}} other {{name}}} · {count, number}",
 			"from": "Seen from {subjectId, select, sun {the Sun} moon {the Moon} other {{name}}} · {count, number}",
+			"by": "Taken by {subjectId, select, jwst {the {name}} other {{name}}} · {count, number}",
 			"larger": "Show the photograph larger",
 			"closeLarger": "Close the photograph",
 			"previous": "Previous photograph",
@@ -631,7 +632,9 @@
 				"open": "Real pictures from spacecraft and telescopes. Press again to fold them away.",
 				"open@simple": "Real pictures, taken by machines in space. Press again to fold them away.",
 				"larger": "Opens it as large as the screen allows, with its credit and where it comes from.",
-				"larger@simple": "Makes the picture as big as your screen."
+				"larger@simple": "Makes the picture as big as your screen.",
+				"craft": "Goes to the spacecraft that took this photograph: its card, and the other pictures it took.",
+				"craft@simple": "Shows you the machine in space that took this picture."
 			}
 		},
 		"walkNudge": {

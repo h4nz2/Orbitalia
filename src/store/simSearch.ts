@@ -92,7 +92,11 @@ export const simSearchSchema = z.object({
 	// arrival (the help page's link, #43); only an instruction, never written
 	// back. With `follow=true` (#57) the camera follows it: that is the view
 	// itself, written while following (`focus` then names the neighbourhood it
-	// is in, so the scene opens there before the trajectories have loaded)
+	// is in, so the scene opens there before the trajectories have loaded).
+	// Beside `photo` it is the card the photograph is on (#82): written while a
+	// spacecraft's card shows one, and chosen on arrival, the camera staying
+	// where the link puts it (one with no view, `cam` or `tour` flies to the
+	// spacecraft)
 	craft: z.string().optional().catch(undefined),
 	follow: layerSwitch,
 	// the photograph on a world's or a spacecraft's card (#78), an id of

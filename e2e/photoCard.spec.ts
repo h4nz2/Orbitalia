@@ -49,6 +49,9 @@ const countOf = (id: string) =>
 	photoCatalogue.photos.filter(
 		({ subject, view }) => subject === id && view === "of",
 	).length
+/** How many one of the ten spacecraft took, which its card has as well (#82). */
+const takenBy = (craftId: string) =>
+	photoCatalogue.photos.filter(({ taken }) => taken.by === craftId).length
 const goTo = (page: Page, id: string) =>
 	page.evaluate((to) => window.__orbitalia!.store.getState().setFocus(to), id)
 const inAddress = (page: Page) => new URL(page.url()).searchParams.get("photo")
@@ -357,7 +360,7 @@ test.describe("on a laptop", () => {
 		await expect.poll(() => inAddress(page)).toBe(photo)
 		const { searchParams } = new URL(page.url())
 		expect(searchParams.get("focus")).toBe("jupiter")
-		expect(searchParams.has("craft")).toBe(false)
+		expect(searchParams.get("craft")).toBe("juno")
 		const before = await camera()
 
 		await page.reload()
@@ -502,7 +505,7 @@ test.describe("on a laptop", () => {
 		await ready(page, "craft=voyager1")
 		await expect(craftCard(page)).toHaveAttribute("data-craft", "voyager1")
 		await expect(opener(page)).toHaveAccessibleName(
-			`Photographs of Voyager 1: ${voyagers}`,
+			`Photographs of Voyager 1: ${voyagers + takenBy("voyager1")}`,
 		)
 		await expect(craftCard(page).locator("dl")).toBeVisible()
 		await opener(page).click()
@@ -524,7 +527,7 @@ test.describe("on a laptop", () => {
 		// the spacecraft Juno is not the asteroid Juno, which nobody may show
 		await ready(page, "craft=juno")
 		await expect(opener(page)).toHaveAccessibleName(
-			`Photographs of Juno: ${countOf("craft:juno")}`,
+			`Photographs of Juno: ${countOf("craft:juno") + takenBy("juno")}`,
 		)
 		await ready(page, "focus=juno")
 		await card(page).getByTestId("card-toggle").click()
@@ -802,7 +805,7 @@ test.describe("on a phone held upright", () => {
 		await opener(page).tap()
 		await restsAt(page, "half")
 		await expect(section(page).getByTestId("photo-place")).toHaveText(
-			`1 / ${countOf("voyager1")}`,
+			`1 / ${countOf("voyager1") + takenBy("voyager1")}`,
 		)
 		// the picture, its title and its line above the sheet's foot, as on a world's card
 		const foot = await page

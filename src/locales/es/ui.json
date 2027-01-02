@@ -601,12 +601,13 @@
 			"walk@simple": "{bodyId, select, sun {Convierte el Sol en un balón de baloncesto y camina hasta los planetas} other {Convierte el Sol en un balón de baloncesto y camina hasta este mundo}}"
 		},
 		"photos": {
-			"open": "{count, plural, one {Fotografía} many {Fotografías} other {Fotografías}} {subjectId, select, sun {del Sol} moon {de la Luna} other {de {name}}}: {count, number}",
+			"open": "{count, plural, one {Fotografía} many {Fotografías} other {Fotografías}} {subjectId, select, sun {del Sol} moon {de la Luna} jwst {del {name}} other {de {name}}}: {count, number}",
 			"fold": "Ocultar las fotografías",
 			"section": "Fotografías: {name}",
 			"tabs": "Qué fotografías",
-			"of": "Fotografías {subjectId, select, sun {del Sol} moon {de la Luna} other {de {name}}} · {count, number}",
+			"of": "Fotografías {subjectId, select, sun {del Sol} moon {de la Luna} jwst {del {name}} other {de {name}}} · {count, number}",
 			"from": "Visto desde {subjectId, select, sun {el Sol} moon {la Luna} other {{name}}} · {count, number}",
+			"by": "Tomadas por {subjectId, select, jwst {el {name}} other {{name}}} · {count, number}",
 			"larger": "Ver la fotografía más grande",
 			"closeLarger": "Cerrar la fotografía",
 			"previous": "Fotografía anterior",
@@ -631,7 +632,9 @@
 				"open": "Imágenes reales de naves y telescopios. Pulsa otra vez para plegarlas.",
 				"open@simple": "Fotos de verdad, hechas por máquinas en el espacio. Pulsa otra vez para plegarlas.",
 				"larger": "La abre tan grande como permita la pantalla, con su crédito y de dónde viene.",
-				"larger@simple": "Hace la imagen tan grande como tu pantalla."
+				"larger@simple": "Hace la imagen tan grande como tu pantalla.",
+				"craft": "Te lleva a la nave que tomó esta fotografía: a su ficha y a las demás imágenes que hizo.",
+				"craft@simple": "Te enseña la máquina del espacio que hizo esta foto."
 			}
 		},
 		"walkNudge": {

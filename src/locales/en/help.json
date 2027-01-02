@@ -294,8 +294,8 @@
 				"simple": "Real pictures"
 			},
 			"what": {
-				"standard": "Real photographs of the world you are looking at, taken by spacecraft, rovers and telescopes, and pictures taken from it: its ground, its sky, other worlds seen from there. Spacecraft have photographs too.",
-				"simple": "Real pictures of the world you are looking at, and pictures taken by machines that stand on it or fly around it."
+				"standard": "Real photographs of the world you are looking at, taken by spacecraft, rovers and telescopes, and pictures taken from it: its ground, its sky, other worlds seen from there. Spacecraft have photographs too: the machine as it was built, and the pictures it took.",
+				"simple": "Real pictures of the world you are looking at, and pictures taken by machines that stand on it or fly around it. Space probes have pictures too: how people built them, and what they saw."
 			},
 			"why": {
 				"standard": "The scene is drawn by a computer; this is what a camera saw. Some moons are only a point of light, and then the card says that this is the best picture there is.",
@@ -305,6 +305,7 @@
 				"standard": [
 					"Fly to a world: the small picture on its card shows how many photographs there are. Press it to open them, and press it again to fold them away. They stay open for the next world that has some.",
 					"“Photographs of Mars” are pictures of the world, from a telescope, an orbiter or a flyby. “Seen from Mars” are pictures taken on it or at it, looking at its ground or its sky.",
+					"On a spacecraft’s card, “Photographs of Voyager 1” show the machine on Earth and its launch, and “Taken by Voyager 1” the pictures it took. When one of these spacecraft took a world’s photograph, its name under the picture leads to its card.",
 					"Choose another photograph in the row of small pictures; the arrow keys move along it.",
 					"On a phone held upright, turn the photographs with the two arrow buttons on the picture, and pull the panel up for the sentences and the small pictures.",
 					"The button with the four arrows shows the photograph as large as the screen allows, with its full credit, its licence and a link to its own page. Escape closes it.",
@@ -315,6 +316,7 @@
 					"Fly to Mars.",
 					"Press the small picture on its card.",
 					"Press another small picture to see it bigger.",
+					"Does the name of a space probe stand under the picture? Press it to meet the probe.",
 					"On a phone, press the arrows on the picture to see the next one.",
 					"The pictures come from NASA and ESA, who fly to space."
 				]
