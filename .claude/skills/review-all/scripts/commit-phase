@@ -12,7 +12,9 @@
 #   standards  every change except agent-os/reviews/ · "style: fix coding-standards violations"
 #   tests      every change except agent-os/reviews/ · "test: align tests with testing standards"
 #   fixes      every change except agent-os/reviews/ · "fix: apply review findings"; once per
-#              fix round, so review-inputs can tell the rounds apart by their commits
+#              fix round, so review-inputs can tell the rounds apart by their commits. Refused
+#              after a tamper check of this run has failed: the commit would take the stray edits
+#              of an agent that should only read along
 #   fold       exactly the paths fold-ledgers wrote to <STATE_DIR>/fold-paths ·
 #              "chore: fold standards-violations ledgers for <branch>"; anything else, staged or
 #              not, is left as it is
@@ -21,9 +23,9 @@
 #
 # Prints COMMIT=<short sha> <subject as recorded, after any commit-msg hook> or COMMIT=none, then
 # HEAD_SHA=<short sha>.
-# Exit: 0 · 1 git refused the commit (a hook or signing): COMMIT=failed, git's output on stderr,
-# the phase's changes unstaged and left in the working tree · 2 usage error, or fold before
-# fold-ledgers.
+# Exit: 0 · 1 the commit was refused, by git (a hook or signing) or after a tamper mismatch:
+# COMMIT=failed, git's output or the reason on stderr, the phase's changes unstaged and left in the
+# working tree · 2 usage error, or fold before fold-ledgers.
 
 set -euo pipefail
 
@@ -48,18 +50,28 @@ done
 cd "$(git rev-parse --show-toplevel)"
 branch=$(git symbolic-ref -q --short HEAD || git rev-parse --short HEAD)
 
+ptr=$(git rev-parse --git-path review-all-state)
+if [ -s "$ptr" ]; then STATE_DIR=$(head -n 1 "$ptr"); else STATE_DIR=$(git rev-parse --git-path review-all); fi
+
 finish() { echo "COMMIT=$1"; echo "HEAD_SHA=$(git rev-parse --short HEAD)"; exit 0; }
+refuse() { # $1 why, for stderr
+  printf '%s\n' "$1" >&2
+  echo "COMMIT=failed"
+  echo "HEAD_SHA=$(git rev-parse --short HEAD)"
+  exit 1
+}
 
 verify=()
 case "$phase" in
   wip)       msg="wip: uncommitted work before review"; paths=(. ":(exclude)agent-os/reviews"); verify=(--no-verify) ;;
   standards) msg="style: fix coding-standards violations"; paths=(. ":(exclude)agent-os/reviews") ;;
   tests)     msg="test: align tests with testing standards"; paths=(. ":(exclude)agent-os/reviews") ;;
-  fixes)     msg="fix: apply review findings"; paths=(. ":(exclude)agent-os/reviews") ;;
+  fixes)
+    msg="fix: apply review findings"; paths=(. ":(exclude)agent-os/reviews")
+    [ ! -e "$STATE_DIR/tampered" ] ||
+      refuse "commit-phase: a tamper check of this run failed, and a fix commit would take the stray edits along" ;;
   fold)
     msg="chore: fold standards-violations ledgers for $branch"
-    ptr=$(git rev-parse --git-path review-all-state)
-    if [ -s "$ptr" ]; then STATE_DIR=$(head -n 1 "$ptr"); else STATE_DIR=$(git rev-parse --git-path review-all); fi
     [ -f "$STATE_DIR/fold-paths" ] ||
       { echo "commit-phase: no $STATE_DIR/fold-paths; run fold-ledgers first" >&2; exit 2; }
     # A path is committed when it exists (the ledger) or is in HEAD (a deleted run file that was
@@ -95,10 +107,7 @@ else
   set -- -m "$msg"
 fi
 if ! out=$(git commit -q ${verify[@]+"${verify[@]}"} "$@" -- "${paths[@]}" 2>&1); then
-  printf '%s\n' "$out" >&2
   git reset -q -- "${paths[@]}" >/dev/null 2>&1 || true
-  echo "COMMIT=failed"
-  echo "HEAD_SHA=$(git rev-parse --short HEAD)"
-  exit 1
+  refuse "$out"
 fi
 finish "$(git log -1 --format='%h %s')"

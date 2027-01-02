@@ -5,7 +5,9 @@
 # the fix commit of commit-phase, and check-lines --since; and, in a second one, what screens
 # decides without a browser: reading the plan, which shots get a before picture, which are taken
 # again after a fix commit, and what a build that fails leads to. There pnpm, Vite and the capture
-# tool are stand-ins that write empty pictures.
+# tool are stand-ins that write empty pictures. In a third one, two reviews side by side: the state
+# folder each has, what a later round reads of the ticket, a failed tamper check, the unit suite at
+# the end of a run, and the quotes check-lines takes.
 #
 # Usage: self-test
 #
@@ -83,9 +85,9 @@ want "round 2 leaves one fix round" 1 "$(val FIXES_LEFT "$out")"
 want "round 2 names the commit round 1 reviewed" "$r1" "$(val PREV_SHA "$out")"
 want "round 2 reads only the file the fix changed" 1 "$(val FILE_COUNT "$out")"
 want "round 2 counts only the fix's lines" 4 "$(val LINE_COUNT "$out")"
-grep -q "fix: apply review findings" "$tmp/state/inputs.md" || fail "inputs.md does not list the fix commit"
-! grep -q '^b.txt$' "$tmp/state/inputs.md" || fail "round 2 lists a file no fix changed"
-grep -q "git diff $r1 -- <path>" "$tmp/state/inputs.md" || fail "round 2 does not diff against round 1"
+grep -q "fix: apply review findings" "$tmp/state/feature/inputs.md" || fail "inputs.md does not list the fix commit"
+! grep -q '^b.txt$' "$tmp/state/feature/inputs.md" || fail "round 2 lists a file no fix changed"
+grep -q "git diff $r1 -- <path>" "$tmp/state/feature/inputs.md" || fail "round 2 does not diff against round 1"
 echo "ok round 2 inputs"
 
 carried=$(printf '%s\n' a.txt:1 a.txt:4 a.txt:5 a.txt:6 b.txt:1 a.txt:1-2 a.txt:2-4 a.txt:4-6 a.txt:1,6 |
@@ -220,20 +222,20 @@ FAILED=stuck.laptop · before · the scene never came to rest
 SHOTS_BEFORE=3/4" "$out"
 want "a state without devices gets the laptop in English and the phone in simple German" \
   "laptop en -, phone de simple, " \
-  "$(awk -F '\t' '$1 == "fresh" { printf "%s %s %s, ", $2, $3, $4 }' "$tmp/state2/screens-shots")"
+  "$(awk -F '\t' '$1 == "fresh" { printf "%s %s %s, ", $2, $3, $4 }' "$tmp/state2/feat-bar/screens-shots")"
 want "a new state gets no before shot" "bar.phone.png overview.laptop.png overview.phone.png" \
   "$(cd "$pics/before" && echo *.png)"
 want "after is this branch, before the merge base" "branch base " \
   "$(cat "$pics/after/bar.phone.png" "$pics/before/bar.phone.png" | tr '\n' ' ')"
 want "the merge base is built without pnpm" "build shots shots " "$(tr '\n' ' ' < "$tmp/calls")"
-[ ! -e "$tmp/state2/screens-export" ] || fail "the merge base's export is still there"
+[ ! -e "$tmp/state2/feat-bar/screens-export" ] || fail "the merge base's export is still there"
 [ -f node_modules/vite/bin/vite.js ] || fail "removing the export emptied the borrowed node_modules"
 echo "ok the export is removed, and the borrowed node_modules is whole"
 want "screens.md has one line per shot" \
 "bar.phone · /solar_system?focus=earth · then: openPanel layers · after: $at/after/bar.phone.png · before: $at/before/bar.phone.png · why: src/bar.css, T2 · errors: none · errors before: none
 fresh.laptop · /new · after: $at/after/fresh.laptop.png · before: none (the state is new) · why: T1 · errors: none
 stuck.laptop · /broken · after: none (failed: the scene never came to rest) · before: none (failed: the scene never came to rest) · why: src/app.txt · errors: boom" \
-  "$(grep -e '^bar\.' -e '^fresh\.laptop' -e '^stuck\.' "$tmp/state2/screens.md")"
+  "$(grep -e '^bar\.' -e '^fresh\.laptop' -e '^stuck\.' "$tmp/state2/feat-bar/screens.md")"
 want "the pictures leave the tree clean" "" "$(git status --porcelain)"
 
 s1=$(git rev-parse --short HEAD)
@@ -250,7 +252,7 @@ want "the shots of round 2 have a folder of their own" "bar.phone.png overview.l
   "$(cd "$pics/round-2" && echo *.png)"
 want "screens.md of round 2 names the picture before the fix" \
 "bar.phone · /solar_system?focus=earth · then: openPanel layers · after: $at/round-2/bar.phone.png · last round: $at/after/bar.phone.png · before: $at/before/bar.phone.png · why: src/bar.css, T2 · errors: none · errors before: none" \
-  "$(grep '^bar\.' "$tmp/state2/screens.md")"
+  "$(grep '^bar\.' "$tmp/state2/feat-bar/screens.md")"
 s2=$(git rev-parse --short HEAD)
 echo other > src/other.txt
 "$here/commit-phase" fixes > /dev/null
@@ -290,7 +292,110 @@ want "a merge base that does not build costs only the before shots" \
   "2/2 none the merge base does not build: [PARSE_ERROR] src/app.txt" \
   "$(val SHOTS_AFTER "$out") $(val SHOTS_BEFORE "$out") $(val BEFORE_MISSING "$out")"
 "$here/preflight" --state-dir "$tmp/state2" > /dev/null
-[ ! -e agent-os/reviews/feat-repair/screens ] && [ ! -e "$tmp/state2/screens.md" ] ||
+[ ! -e agent-os/reviews/feat-repair/screens ] && [ ! -e "$tmp/state2/feat-repair/screens.md" ] ||
   fail "preflight left the last run's pictures"
 echo "ok a new run starts without the last run's pictures"
+
+# Two reviews side by side, as orchestrate runs them: two work trees of one repository and one
+# --state-dir. Every git call names its directory.
+pair=$tmp/pair one=$tmp/one two=$tmp/two shared=$tmp/shared
+git init -q -b main "$pair"
+git -C "$pair" config user.email self-test@example.invalid
+git -C "$pair" config user.name self-test
+git -C "$pair" config commit.gpgsign false
+git -C "$pair" config core.hooksPath /dev/null
+echo base > "$pair/a.txt"
+git -C "$pair" add . && git -C "$pair" commit -q -m base
+git -C "$pair" worktree add -q -b issue-1-one "$one"
+git -C "$pair" worktree add -q -b feat/two "$two"
+for tree in "$one" "$two"; do
+  echo change > "$tree/a.txt"
+  git -C "$tree" add . && git -C "$tree" commit -q -m change
+done
+in_tree() { (cd "$1" && shift && "$here/$1" "${@:2}"); }   # work tree, script, its arguments
+
+want "a run keeps its state in a folder named after its branch" "$shared/issue-1-one" \
+  "$(val STATE_DIR "$(in_tree "$one" preflight --state-dir "$shared")")"
+in_tree "$one" review-inputs > /dev/null <<'EOF'
+Ticket: One · #1 · GitHub · OPEN
+Requirements:
+T1 · ui · the panel opens from Tools
+Non-goals:
+the phone
+EOF
+want "a second run with the same --state-dir has its own" "$shared/feat-two" \
+  "$(val STATE_DIR "$(in_tree "$two" preflight --state-dir "$shared")")"
+in_tree "$two" review-inputs < /dev/null > /dev/null
+echo fixed > "$one/a.txt"
+in_tree "$one" commit-phase fixes > /dev/null
+out=$(in_tree "$one" review-inputs < /dev/null)
+want "one review's second round leaves the other in its first" "2 1 2 1" \
+  "$(val ROUND "$out") $(val ROUND "$(in_tree "$two" review-inputs < /dev/null)") $(grep -c . "$shared/issue-1-one/rounds") $(grep -c . "$shared/feat-two/rounds")"
+
+want "round 2 still holds the ticket, for the decider" \
+"## Ticket — for the decider; reviewers: its coverage stands from round 1, return \`no ticket\`
+
+Ticket: One · #1 · GitHub · OPEN
+Requirements:
+T1 · ui · the panel opens from Tools
+Non-goals:
+the phone" "$(sed -n '/^## Ticket/,/^the phone$/p' "$shared/issue-1-one/inputs.md")"
+in_tree "$one" preflight --state-dir "$shared" > /dev/null
+[ ! -e "$shared/issue-1-one/ticket" ] || fail "preflight left the last run's ticket"
+in_tree "$one" review-inputs < /dev/null > /dev/null
+echo "fixed again" > "$one/a.txt"
+in_tree "$one" commit-phase fixes > /dev/null
+in_tree "$one" review-inputs < /dev/null > /dev/null
+want "without a ticket round 2 says so" "no ticket" \
+  "$(sed -n '/^## Ticket/{n;n;p;}' "$shared/issue-1-one/inputs.md")"
+
+# A reviewer that edits: the stray edit must not ride along in a fix commit.
+head=$(git -C "$two" rev-parse --short HEAD)
+in_tree "$two" fingerprint --save reviewers > /dev/null
+want "an untouched tree passes the tamper check" "tamper: ok" "$(in_tree "$two" fingerprint --check reviewers)"
+want "and keeps its fix rounds" 2 "$(val FIXES_LEFT "$(in_tree "$two" review-inputs < /dev/null)")"
+echo stray > "$two/stray.txt"
+rc=0; out=$(in_tree "$two" fingerprint --check reviewers) || rc=$?
+want "a failed tamper check ends the fix rounds" "1 tamper: MISMATCH 0" \
+  "$rc $(printf '%s\n' "$out" | head -n 1) $(val FIXES_LEFT "$out")"
+in_tree "$two" fingerprint --save verifier > /dev/null
+in_tree "$two" fingerprint --check verifier > /dev/null
+rc=0; out=$(in_tree "$two" commit-phase fixes 2> "$tmp/err") || rc=$?
+want "from then on a fix commit is refused, whatever a later check says" "1 failed $head ?? stray.txt" \
+  "$rc $(val COMMIT "$out") $(git -C "$two" rev-parse --short HEAD) $(git -C "$two" status --porcelain)"
+grep -q "stray edits" "$tmp/err" || fail "the refusal does not say why"
+rm "$two/stray.txt"
+want "not even with the edit gone" 0 "$(val FIXES_LEFT "$(in_tree "$two" review-inputs < /dev/null)")"
+in_tree "$two" preflight --state-dir "$shared" > /dev/null
+want "a new run has its fix rounds back" 2 "$(val FIXES_LEFT "$(in_tree "$two" review-inputs < /dev/null)")"
+
+mkdir "$tmp/bin-suite"
+printf '%s\n' '#!/usr/bin/env bash' 'echo "ran $*"; exit "$SELF_TEST_SUITE"' > "$tmp/bin-suite/pnpm"
+chmod +x "$tmp/bin-suite/pnpm"
+suite() { PATH="$tmp/bin-suite:$PATH" SELF_TEST_SUITE=$1 in_tree "$two" unit-suite; }   # pnpm test's exit code
+want "unit-suite without a test script" SUITE=none "$(suite 0)"
+echo '{ "scripts": { "test": "vitest run" } }' > "$two/package.json"
+want "unit-suite with a green suite" SUITE=green "$(suite 0)"
+want "a red suite is a result, with the end of its output" "SUITE=red
+pnpm test at $(git -C "$two" rev-parse HEAD)
+ran test" "$(suite 1)"
+
+# A quote as a reviewer writes it: typed with plain spaces, or wrapped in double quotes.
+printf '%s\n' $'"moon": "La Lune\u00a0: 384\u202f400 km"' '"name": "Mars"' > "$two/fr.json"
+want "check-lines takes a quote across no-break spaces and one in double quotes" \
+"ok fr.json:1
+ok fr.json:1
+ok fr.json:1
+ok fr.json:2
+stale fr.json:1 · quote not within 2 lines
+stale fr.json:1 · quote not within 2 lines" \
+  "$(in_tree "$two" check-lines <<'EOF'
+fr.json:1 · quote: La Lune : 384 400 km
+fr.json:1 · quote: "La Lune : 384 400 km"
+fr.json:1 · quote: La Lune : 384 400 km
+fr.json:2 · quote: "name": "Mars"
+fr.json:1 · quote: "La Lune : 384 401 km"
+fr.json:1 · quote: La Lune: 384 400 km
+EOF
+)"
 echo "all passed"

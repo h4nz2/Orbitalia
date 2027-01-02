@@ -68,7 +68,7 @@ The run changed the branch itself here: `git show <sha>`< and `git show <sha>`> 
 
 ## Left to the author
 - `<path:line>` · <the change not made> — <why it is work, not a choice>
-<!-- Each `blocked:` or `decided:` line that the decider left or the fixer could not apply. A finding left to the author stays under Findings, tagged. -->
+<!-- Each `blocked:` or `decider change:` line that the decider left or the fixer could not apply. A finding left to the author stays under Findings, tagged. -->
 
 ## Untested
 - `<path>` · <what is not covered>< · left to you: <why>>
@@ -76,7 +76,7 @@ The run changed the branch itself here: `git show <sha>`< and `git show <sha>`> 
 
 ## Phase failures
 - F<n> · <phase> · <what failed>< · fix: <how>>
-<!-- Every F<n> the run recorded, with its error; a failed ticket fetch keeps its install or login fix, a tamper mismatch its output. -->
+<!-- Every F<n> the run recorded, with its error; a failed ticket fetch keeps its install or login fix, a tamper mismatch its output, and as its fix to undo or commit the stray edits. -->
 
 Commits: <the wip commit if the run made one, standards, tests, fold, then each fix round, in order, joined by " · ": `<sha> <message>` | <phase>: none | <phase>: not committed (F<n>)>
 Checks (the unit suite and the touched e2e specs, never the whole e2e suite): <g>/<n> green< · red: `<command>` (<id>)>

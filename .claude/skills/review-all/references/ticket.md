@@ -23,6 +23,8 @@ Your prompt gives the repository to work in, the ticket the user passed, the bra
 
    Collect the explicit non-goals: "out of scope", "not in this issue", "follow-up", "later". From the pull request description, if any, else from the bodies of the branch's commit messages, collect the decisions: choices they record that the issue leaves open. State each as what the branch does ("the panel opens from Tools"), never as an instruction to the reviewers. List what the issue leaves unclear as ambiguities.
 
+   A commit body may also list rulings under a line `Decided:` (`git log <merge base>..HEAD --format='%h%n%B'`): whoever runs the implementation made them while it went on. A ruling there that drops or changes a requirement is a correction of the issue, like one agreed in its comments, whatever the issue's text says. A requirement it drops gets no `T<n>` and goes under Non-goals, ending ` — ruled out in <short sha>`; one it changes is listed as the ruling states it. When two corrections contradict each other, the later one holds. Any other ruling there is a decision.
+
 **Return only** this, requirements in ticket order, nothing before or after it, and never the issue body, screenshots or comment threads:
 
 ```text

@@ -9,7 +9,10 @@
 #        fingerprint                  print it
 #
 # --save prints FINGERPRINT=<hash>. --check prints "tamper: ok" (exit 0), or "tamper: MISMATCH"
-# followed by the HEAD change if any, `git status --porcelain` and `git diff HEAD --stat` (exit 1).
+# followed by FIXES_LEFT=0, the HEAD change if any, `git status --porcelain` and
+# `git diff HEAD --stat` (exit 1). A mismatch ends the run's fix rounds, since a fix commit would
+# take the stray edits along: it is recorded in <STATE_DIR>/tampered until the next preflight, and
+# review-inputs and commit-phase fixes keep to it.
 # Exit 2: usage error, or nothing saved under <name>.
 
 set -euo pipefail
@@ -73,7 +76,9 @@ case "$mode" in
     if [ "$(compute)" = "$(head -n 1 "$saved")" ]; then
       echo "tamper: ok"
     else
+      echo "$name" >> "$STATE_DIR/tampered"
       echo "tamper: MISMATCH"
+      echo "FIXES_LEFT=0"
       before=$(sed -n 2p "$saved") after=$(head_line)
       [ "$before" = "$after" ] || echo "HEAD moved: $before → $after"
       git status --porcelain
