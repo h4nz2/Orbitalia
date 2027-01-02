@@ -68,6 +68,7 @@ export function currentBaseline(
 		| "showMarkers"
 		| "showOrbitLabels"
 		| "showAllMoons"
+		| "showPhotoSpots"
 	> = useSimStore.getState(),
 	scale = useScaleStore.getState().targetId,
 	spacecraft = useSpacecraftStore.getState().showSpacecraft,
@@ -86,6 +87,7 @@ const LAYER_SETTERS = {
 	showMarkers: "setShowMarkers",
 	showOrbitLabels: "setShowOrbitLabels",
 	showAllMoons: "setShowAllMoons",
+	showPhotoSpots: "setShowPhotoSpots",
 } as const
 
 /**

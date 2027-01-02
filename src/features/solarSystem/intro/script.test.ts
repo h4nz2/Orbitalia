@@ -238,6 +238,7 @@ describe("hasExplicitView", () => {
 			showLabels: true,
 			showMoons: true,
 			showMarkers: true,
+			showPhotoSpots: true,
 			showOrbitLabels: false,
 		}
 		const address = {

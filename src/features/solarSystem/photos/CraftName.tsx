@@ -16,16 +16,21 @@ import classes from "./Photos.module.css"
 export interface CraftNameProps {
 	craftId: string
 	name: string
+	/** After the craft was chosen: for a line whose own panel would cover its card (#79). */
+	onChosen?: () => void
 }
 
-const CraftName = ({ craftId, name }: CraftNameProps) => {
+const CraftName = ({ craftId, name, onChosen }: CraftNameProps) => {
 	const { t } = useI18n()
 	return (
 		<Hint text={t("solarSystem.photos.hint.craft")}>
 			<UnstyledButton
 				className={classes.craft}
 				data-photo-craft={craftId}
-				onClick={() => showCraft(craftId, useScaleStore.getState().scale)}
+				onClick={() => {
+					showCraft(craftId, useScaleStore.getState().scale)
+					onChosen?.()
+				}}
 			>
 				{name}
 			</UnstyledButton>

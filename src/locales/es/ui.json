@@ -315,6 +315,9 @@
 				"spacecraft": "Muestra las naves espaciales reales que ha enviado la humanidad, como la Voyager 1 y el telescopio espacial James Webb, donde están en la fecha que se ve. Apagado por defecto para que los planetas se lean con claridad.",
 				"spacecraft@simple": "Muestra las sondas que la gente ha enviado al espacio.",
 				"spacecraft@advanced": "Añade las naves en sus posiciones medidas (datos de seguimiento de la NASA/JPL) en la fecha que se ve, con sus nombres y la trayectoria de la elegida. Elegir una nave en cualquier sitio lo activa.",
+				"photoSpots": "Marca en un mundo los lugares donde se tomaron fotografías reales, cuando vuelas cerca de él. Haz clic en un marcador para ver su fotografía.",
+				"photoSpots@simple": "Muestra pequeñas imágenes redondas sobre un mundo cuando vuelas cerca. Haz clic en una para ver una foto de verdad de ese lugar.",
+				"photoSpots@advanced": "Fija fotografías de la NASA y la ESA en los lugares que muestran o desde donde se tomaron, cuando el mundo ocupa suficiente pantalla. Se ocultan mientras gira rápido.",
 				"alwaysLit": "Ilumina cada cuerpo desde donde miras, para que el lado de noche no sea negro. Bueno para ver superficies; esconde la lección del día y la noche.",
 				"alwaysLit@simple": "Ilumina cada planeta desde tu lado, así nada está oscuro. ¡Pero entonces no ves el día y la noche!",
 				"alwaysLit@advanced": "Ilumina cada cuerpo desde el punto de vista en lugar del Sol: sin lados de noche, fases ni sombras de eclipse. Bueno para el detalle de la superficie, falso para la geometría de la luz solar."
@@ -326,7 +329,8 @@
 				"orbitNames": "{missing, select, orbits {Activa primero Órbitas.} labels {Activa primero Etiquetas.} other {Activa primero Órbitas y Etiquetas.}}"
 			},
 			"smallBodies": "Cuerpos menores",
-			"spacecraft": "Naves espaciales"
+			"spacecraft": "Naves espaciales",
+			"photoSpots": "Fotografías"
 		},
 		"scale": {
 			"label": "Escala",
@@ -1788,6 +1792,25 @@
 					"text@simple": "Hay muchas más cosas por descubrir. El botón Ayuda (en un móvil, dentro de Más) te lo cuenta todo. ¿Algo se ha roto o tienes una idea? Cuéntanoslo con «Dinos qué piensas», junto a Ayuda (en un móvil, dentro de Más). ¡Diviértete!"
 				}
 			}
+		},
+		"photoSpots": {
+			"group": "Fotografías: {body}",
+			"marker": "{place}, {count, plural, one {# fotografía} many {# de fotografías} other {# fotografías}}",
+			"marker@simple": "{place}, {count, plural, one {# foto} many {# de fotos} other {# fotos}}",
+			"hint": "Fotografías reales de este lugar o tomadas aquí. Haz clic para verlas.",
+			"hint@simple": "Fotos de verdad de este lugar. Haz clic para verlas.",
+			"coordinates": "{lat, number}° {ns, select, south {S} other {N}}, {lon, number}° {ew, select, west {O} other {E}}",
+			"position": "{index} / {count}",
+			"previous": "Fotografía anterior",
+			"previous@simple": "Foto de antes",
+			"next": "Fotografía siguiente",
+			"next@simple": "Foto siguiente",
+			"showWhere": "Ver dónde",
+			"showWhereHint": "Gira el mundo hasta este lugar y abre allí la fotografía.",
+			"showWhereHint@simple": "Gira el mundo para que veas este lugar.",
+			"failed": "No se ha podido cargar la fotografía.",
+			"failed@simple": "La foto no ha llegado.",
+			"retry": "Volver a intentar"
 		}
 	},
 	"solarWalk": {

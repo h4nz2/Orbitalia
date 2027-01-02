@@ -71,8 +71,8 @@ export const cameraAtRest = (page: Page, frames = 3): Promise<unknown> =>
 	)
 
 /**
- * Waits until the body and orbit labels (#20) have finished fading and
- * stand still: every label is fully shown or fully hidden, and none has moved
+ * Waits until the body and orbit labels (#20) and the photographs' markers
+ * (#79) have finished fading and stand still: every label is fully shown or fully hidden, and none has moved
  * or changed for `frames` consecutive frames. Labels fade over 0.2 s of frame
  * time, which a loaded machine may take several seconds to draw.
  */
@@ -90,7 +90,9 @@ export const labelsAtRest = (page: Page, frames = 3): Promise<unknown> =>
 				probe.labelsFor = 0
 			}
 			const labels = [
-				...document.querySelectorAll<HTMLElement>("[data-body], [data-orbit]"),
+				...document.querySelectorAll<HTMLElement>(
+					"[data-body], [data-orbit], [data-photo-spot]",
+				),
 			]
 			const fading = labels.some((label) => {
 				const opacity = label.style.opacity

@@ -1075,7 +1075,7 @@ and under which licence; `src/data/photosSchema.ts` (zod) documents every field.
     finger its 44 px are padding that its margins take back, so the line, a row of the sheet's grid at half, grows by
     nothing.
   - **The section** (`PhotoSection`): the picture in a 16:9 box as wide as the card (`PhotoFrame`: `photoFit`'s crop or
-    whole on black), the title, `PhotoOrigin` ("who · where · when", at whose end a button about the place belongs), the
+    whole on black), the title, `PhotoOrigin` ("who · where · when", with `ShowWhere` at its end for a photograph of a place, #79), the
     caption, for a `dot` the line that it is the best picture there is, and `PhotoRow`, 64×48 px pictures of the group as
     a radio group: the arrow keys move along it and go no further. `frame.ts` (pure) says where the picture and its
     `marks` lie in a box of any shape; a mark the crop cuts away is not drawn, one near the edge keeps its whole ring
@@ -1094,12 +1094,14 @@ and under which licence; `src/data/photosSchema.ts` (zod) documents every field.
     is on two cards, and the address says which. On arrival `connectSimUrl` only asks for the photograph (`wanted`), and
     `CraftLink` chooses the spacecraft, after a tour's stop has selected its own world. The camera stays when the link
     says where it is: a view, `cam`, or a tour's stop (`craftOverView`), and every address the app writes does, so `cam`
-    is written over the overview even at its home shot (`keepShot`). Any other link flies to the spacecraft
+    is written with a photograph even at the home shot a link leaves out otherwise (`keepShot`; not while it is only
+    wanted, as a link that flies to a spacecraft has no camera yet). Any other link flies to the spacecraft
     (`craftFlownTo`), and `PhotoLink` waits for its card, or for whichever the viewer opens first. It judges the
     photograph once the catalogue is here: open on the card on screen, go to its
     world or spacecraft when the link names none, drop an id nobody knows or one that is not on the card named. A
     spacecraft's own photograph over another view without `craft` (`focus=jupiter&photo=<Juno's>`) brings its card back
-    as well (`linkedPhotograph.ts`, pure). Back to an entry that names a photograph asks for it again, and so does Back
+    as well (`linkedPhotograph.ts`, pure). A photograph of a place turns its world there as well when the link has neither a
+    `cam` nor a spacecraft's card (#79, `turnsToPlace`, "Photographs on the worlds"). Back to an entry that names a photograph asks for it again (the camera is the entry's), and so does Back
     to the start (#29) for the lesson's. When the header's picture fails, the choice and the wish are both given up
     (`giveUpPhotographs`), so no later world unfolds on nothing and the address is clean.
   - **No photograph**: `NoPhotographNote`, the last line of the facts beside where the surface comes from, says why
@@ -1278,9 +1280,9 @@ React UI subscribes with selectors, and reads the clock only through `useThrottl
 URL: `/solar_system?focus=io&sel=europa&cam=<az_el_dist>&t=<jd>&warp=<n>&moons=false&scale=trueScale` (`scale`: see
 Scale presets). `smallBodies=true` while the small bodies are shown (#23, off by default), and so is
 `spacecraft=true` (#70, the spacecraft layer of `useSpacecraftStore`, see Spacecraft). The layer switches `orbits`,
-`labels`, `moons`, `markers` (`LAYER_PARAMS` in `urlSync.ts`) are written as `=false` while off; the orbit names,
+`labels`, `moons`, `markers`, `photoSpots` (#79) (`LAYER_PARAMS` in `urlSync.ts`) are written as `=false` while off; the orbit names,
 off by default, as `orbitNames=true` while on, and so is `allMoons=true` (#17, the long tail of moons); `frame=<id>` while a body is held still (#31); `tour=<id>&stop=<n>` (and `autoplay=true`) while a guided tour runs (#28); `craft=<id>&follow=true` while a spacecraft is followed (#57, with `focus` naming the neighbourhood it is in); `photo=<id>` while the card shows a photograph (#78, see Photographs), with `craft=<id>` when it is a spacecraft's card (#82). Defaults (overview, home shot `0_45_1`, `warp=1`, a switch that is on)
-are left out; a link without a switch turns it on. `simSearch.ts` drops invalid or blank values (never coerces them to
+are left out (the home shot not with a `photo`: #79, #82); a link without a switch turns it on. `simSearch.ts` drops invalid or blank values (never coerces them to
 0). `useSimUrlSync()` runs once, in `<UrlSync />` rendered before `<Scene />`: it seeds the store before the Canvas
 mounts (no `t` means the wall clock at mount), then writes back with `replace: true`, `t` at most once per second and
 only while paused or at |warp| <= 60, and never while a birth date is entered (#26, see Birthday). A clock that only
@@ -1383,7 +1385,8 @@ meshes and marker dots have no handlers. Its raycast asks `pickBody` (pure, unit
 body, or "empty space" at `CAMERA_FAR`, so other clickable scene objects (nearer) still win and stop propagation. The
 labels' own picking (#20) reports its hits at distance 0, so a label beats the body picker; a label tap goes through
 `<Labels onActivate={activateBody}>`, the same action as a tap on the body, and a hovered label sets `hoverId`, so the
-hover ring, name and cursor apply to labels too.
+hover ring, name and cursor apply to labels too. The photographs' markers (#79) are buttons over the canvas: a click on
+one never reaches the picker (see "Photographs on the worlds").
 
 - **Disc**: the ray passes through the drawn sphere of a body drawn at least as big as the target; the nearest wins.
 - **Generous target**: a body drawn smaller than `TARGET_RADIUS_PX` (mouse 12, pen 16, touch 24; by
@@ -1451,8 +1454,8 @@ activate.ts    what a tap on a label does (default: setFocus, the same as a tap 
 
 Slots: `0..n-1` are the bodies' names, `n..2n-1` their orbits' names (`orbitSlot`, `slotBody`), then one range per
 `LabelExtension` (`fillLabelLayout(..., extensions)`, `<Labels extensions>`): the spacecraft's names
-(`spacecraft/craftLabels.ts`, #35), the belts' (`smallBodies/beltLabels.ts`) and the light flash's label
-(`light/frontLabel.ts`). An extension projects its own anchors after the bodies, sets their geometry, rank and
+(`spacecraft/craftLabels.ts`, #35), the belts' (`smallBodies/beltLabels.ts`), the light flash's label
+(`light/frontLabel.ts`) and the photographs' markers (`photoSpots/photoSpots.ts`, #79, the next section). An extension projects its own anchors after the bodies, sets their geometry, rank and
 eligibility and appends them to the order; occlusion, sorting, placement, fading and the keep-out then treat them like
 any body's name. Its element attaches to the board like the bodies' (`attachLabel`; `measureLabel` for a text that
 changes by itself, such as the flash's clock, measured again only when the text's length changes: its digits are
@@ -1468,7 +1471,7 @@ own button); the scene's label picking answers only for bodies.
   (`isKeptOut`), and a moon of a planet that is still a dot (<= 24 px radius) at least 10 px clear of it
   (`isClearOfParent`): moons' names fade in as the camera approaches.
 - **Priority** (`labelRank`): the light flash's label while a flash is out (`frontLabelRank`, above everything: the
-  viewer just asked for it, and it holds the stop button), then hovered, selected, focus, then Sun, planets, the belts'
+  viewer just asked for it, and it holds the stop button), then the photographs' markers (`spotRank`, #79), then hovered, selected, focus, then Sun, planets, the belts'
   names (`beltLabelRank`), the other bodies (dwarf planets,
   comets, moons), larger first within each tier, then the spacecraft's names, then the orbits'.
 - **Placement** (`placeLabels`): greedy in priority order; 8 positions round the disc (right, left, below, above,
@@ -1481,6 +1484,7 @@ own button); the scene's label picking answers only for bodies.
   belt" on Haumea's, and both still show. The keep-out (`setKeepOut`, re-read every 0.25 s, `keepOutSelector`) is every HUD
   `.panel`, everything in the dock whatever its own class (`[data-dock] > *`: the birthday and sky-tonight panels
   bring their own styles; #74 found Neptune's name half under the birthday panel) and the whole of a phone's sheet.
+  Only a `pinned` label, the marker of the open photograph (#79), stays with a panel's edge over it.
   No free position: hidden. 2 px hysteresis against flicker (a shown label survives that much overlap where it is;
   one that appears or moves to another side needs that much clear space); 0.2 s fades (`fadeLabels`).
 - **Density:** at most `MOON_LABEL_BUDGET` (10) moon names at once (featured moons first, then largest; #17); the hovered, selected or focused
@@ -1504,7 +1508,8 @@ own button); the scene's label picking answers only for bodies.
   hover, cursor and tap (`isTapEvent`) handling. `<Labels onActivate>` is the hook for #16 (`activateBody`).
 - **Switches:** `showLabels` (the Labels switch; `setShowLabels(false)` hides every name at once, e.g. for #30/#33,
   the belts' names and the flash's label included since #74: the flash's clock and stop button stay in the light
-  chip and panel), `showOrbitLabels` (Orbit names; needs orbits and labels on).
+  chip and panel; the layout still runs for the photographs' markers, which are no names, with
+  `LabelFrameState.showLabels` false, and an extension that holds names shows none then), `showOrbitLabels` (Orbit names; needs orbits and labels on).
 - **Pictures** (#52): while an Easy hunt clue is on screen (`useHuntStore.assist`) the Sun, the planets and the
   featured moons of the planet in view carry their `ui/BodyPicture` before the name (`labelPicture`; the text in a
   `[data-label-text]` span, which the postcard reads), and the layer measures again.
@@ -1512,6 +1517,105 @@ own button); the scene's label picking answers only for bodies.
   needs a body named can select or hover it (top priority). A new text in the scene is a `LabelExtension` with slots of
   its own (`Scene.tsx`), never a free-floating element: e2e/sceneNames.spec.ts and the overlap guard (#76) check that
   no two names overlap on a phone.
+
+## Photographs on the worlds (`features/solarSystem/photoSpots`, `src/store/photoSpots.ts`; #79)
+
+Fly close to a world and its photographs stand on the ground: for each place of the catalogue (`placesOf`, see
+Photographs) a round thumbnail on a stem whose foot is the exact point. A click opens the photograph beside its place.
+
+```
+place.ts          pure: (body, latitude, east longitude, spin) -> direction; then through the camera -> screen point, facing
+rules.ts          pure: when markers show, with every number named; which worlds can have any (canHaveSpots)
+photoSpots.ts     per frame: the LabelExtension that stands the markers on their points, opens, moves and closes the panel
+panelPlace.ts     pure: where the panel stands beside its marker
+PhotoSpotLayer.tsx beside the Canvas: one button per place, in a label slot; loads the catalogue once a world is in focus
+PhotoPanel.tsx    the open photograph: PhotoFloat (beside its place) or PhotoDockSlot (the dock, a phone's sheet)
+panel.ts          which of the two (panelFloats: at least 700 x 560 px), and the floating panel's element and size
+passToScene.ts    a drag, a pinch or the wheel that starts on a marker goes on to the canvas
+showPlace.ts      showPhotoPlace(photoId, { open, instant }): turn the world to a photograph's place and open it; showLinkedPlace
+ShowWhere.tsx     "Show where", the button on a card's photograph (#78)
+```
+
+- **The point.** `placeDirection` goes through the same pole frame and spin angle `BodyMesh` turns the map by
+  (`bodies/orientation.ts`), read at the frame's `spinJD`, never at the clock's `jd`: a place stays on its spot of the
+  map in every spin mode. Longitude 0 (the centre of every map) is the sphere's local +X, 90° east is -Z, north +Y.
+  `place.test.ts` pins Olympus Mons and Gale Crater against Mars's map and the Apollo 11 site facing the Earth.
+  **Pluto** is published by the pole the app holds as its south (its map is turned by 180° to match,
+  `scripts/lib/iau.ts`): `onTheMap` converts. `placeOnScreen` also gives `facing`, the cosine between the ground's
+  "up" and the line to the viewer: 1 in the middle of the disc, 0 on its edge.
+  `window.__orbitalia.placeScreenOf(body, lat, lonEast)` is the same for the console and e2e.
+- **Which worlds** (`canHaveSpots`): one with ground (never the Sun or a giant planet, whatever the data says) whose
+  longitude 0 the app knows, from the IAU's pole and prime meridian or because it is locked to its planet
+  (`hasKnownMeridian`). **Eros, Bennu, 67P and Arrokoth get none**: their shape is drawn turned some way or other, so a
+  marker would stand on the wrong ground. Their photographs stay in the card. (Of the worlds with places in the
+  catalogue that is Eros alone; `rules.test.ts` holds the list.) Ceres has its markers: its pole and meridian are
+  published, so each stands in the right direction, though the ground drawn under it is a painted stand-in
+  (`asteroid.jpg`) and not its own. Titan's stands on its haze.
+- **When** (`rules.ts`): the switch is on and the world is the one in focus (`view.kind` is `body`), and
+  - its disc is at least `SPOT_MIN_DISC_SHARE` (0.26) of the canvas's height in radius, on a screen held upright
+    `SPOT_MIN_DISC_SHARE_UPRIGHT` (0.225), and never under `SPOT_MIN_DISC_PX` (120 px). A share, because the framing a
+    world opens with is one: 155 px on a 1366 x 768 laptop, where markers come from 200 px, and 170 px at 390 x 844,
+    where they come from 190. So they never show by themselves, and a modest zoom brings them;
+  - the place faces the viewer: gone below a `facing` of 0.15, whole from 0.4, fading between;
+  - it is drawn turning at most `SPOT_MAX_TURN_DEG_PER_S` (3°), measured on the drawn angle, so fast clocks, date
+    glides and the spin modes all count;
+  - nothing else has the screen: the opening, the quick look, a hunt's clue (a marker could give its answer away).
+    While the camera moves they dim with the rest of the interface. A moon passing in front hides them.
+- **Never a crowd:** `LabelDensity.photoSpots`, five at once and three on a small screen, by the catalogue's
+  `priority`, in a budget of their own (`BUDGET.photoSpots`), and never over each other or a name. They rank before
+  every body's name: a marker stands on one point, a name has eight sides. The one that is open comes first and is kept
+  while it is in sight. At most `PHOTO_SPOT_SLOTS` (16) places per world have a slot. The board owns a slot's opacity, so
+  the fade at the disc's edge is a CSS variable (`--spot-fade`) on an element inside it.
+- **The thumbnail** is the place's first picture that may be cropped (`thumbnailOf`: a share-alike one is only shown
+  whole), asked for once its marker has been on screen (`seen`), so nothing is requested from afar. Without one, or when
+  it cannot be loaded, the ring holds a camera.
+- **Clicks.** A marker is a button over the canvas: a click opens its photograph (the open one's closes it) and
+  reaches neither the picker nor the sky's tap. Only taps count (`isTapClick`). A drag, a pinch or the wheel that starts
+  on one moves the camera as it does beside it; the browser's own drag of a picture is prevented, which would end it.
+- **Beside its place** (`PhotoFloat`; laptops and tablets): a `DockPanel` 320 px wide on the side of the marker away
+  from the middle of the disc, on screen and clear of every panel of the interface (`placePanel`, the names'
+  `keepOutSelector`), moved with the place every frame. It is no dock panel: one of the dock's stays open beside it
+  unless it stands in the way, then it closes; one opened later that leaves no room closes the photograph. Names
+  make way for it (`setMovingKeepOut`, written every frame, as the other panels are only measured now and then).
+- **In the dock** (`PhotoDockSlot`; phones and small windows): one of the dock's panels (`DOCK_ENTRIES`, `photo`), on an
+  upright phone the sheet's, in the card's place; × brings the card back. There the arrows stand beside the
+  picture and its height follows the screen's, so picture, arrows, credit and count are in view at half height.
+- **It closes** with × and Escape (Escape closes it first and only then is the way out), by another marker, with the
+  switch or the world (`PhotoSpotLayer`, also when the names are off too and no frame looks after the markers), and once
+  its marker has been gone for `OPEN_GRACE_MS` (700 ms: turned away, a fast clock, a zoom out), the time the camera is on
+  its way not counted. A zoom out means a disc under `OPEN_SPOT_DISC_SHARE` (0.65) of the limit. In the dock it means the
+  camera's distance, over `OPEN_SPOT_DOCK_DISTANCE` (1.2) of the default framing: a phone's sheet pulled up makes the world
+  much smaller (#61) without the viewer having zoomed, so there the photograph stays and only its own marker with it.
+- **What it says:** the place and its coordinates (not at `simple`: figures past 100), the picture by its `fit`, the short
+  credit and, unless it is in the public domain, a link to the licence under it (never in the picture), the title, the whole
+  caption (its second sentence often says how the colours were made), who and when; "1 / 3" and arrows for several. One of
+  the app's spacecraft is a `CraftName` there (#82): pressed, it flies to the craft, which closes the photograph with its
+  world; in the dock it is closed at once, as the craft's card opens under it and not every craft can be flown to.
+- **State.** The switch is a layer like the others (`showPhotoSpots` in the sim store; Layers → Photographs; on by default,
+  `photoSpots=false` in a link; a tour records and restores it and a stop can set it, `layers.photoSpots`). What is
+  open, the wish to be shown a place and the thumbnails asked for are in `usePhotoSpotsStore`.
+- **Showing a place** (`showPhotoPlace`): switches the layer on, pauses a clock that spins the world too fast, turns
+  the camera to straight above the place (`shotOver`; at 0.55 of the default framing, where markers show on every
+  screen, or as near as it already is) and opens the photograph: beside its marker once the camera is there and the place
+  in sight, in the dock at once, so a phone's sheet goes to half and leaves the turn in view. It does not wait for the
+  layout to place the marker: on an upright tablet the place ends up 12 px beside the open card, whose edge drops the
+  marker's box. Open, it is `pinned` (`LabelLayout`): drawn while its point is in sight though a panel's edge lies over
+  its picture, there without its name, which the photograph's panel has. No step of the view history unless it goes to another
+  world. Two things ask for it:
+  - **"Show where"** on the card (`ShowWhere`, at the end of a photograph's line): for a photograph of a place on a world
+    that has markers, nothing otherwise (`spotOfPhoto`). On an upright phone only at the sheet's full height: at half the
+    line has no room for a finger's button. The photograph takes the sheet there, and × brings the card back.
+  - **A link** with `photo=<id>` (`showLinkedPlace`, called by `photos/PhotoLink.tsx` as the card opens on it; also a reload
+    and "Back to the start"), when the layer is on, its world is the one in view and no tour runs. **With a `cam`** for
+    that world, or with a spacecraft's card (`craft=<id>`, #82), the view comes back as it was shared, as it does on Back:
+    the camera and the clock stay as the link has them, and the photograph opens beside its marker only if its place is
+    in sight once they have arrived (facing, close, slow, not under a panel); if not, the wish is dropped, so it never
+    pops up later. **Without one** (`turnsToPlace`; `turns` in the photos store) the world turns to the place, in one
+    jump like the rest of a link, and the photograph opens. The address therefore has a `cam` with every photograph on
+    show, also the default framing it leaves out otherwise (`keepShot`): only a link made by hand turns the world. Where
+    the photograph would open in the dock the card keeps its place either way.
+- **Tests:** the pure files have theirs; `e2e/photoSpots.spec.ts` holds the markers to their places on a laptop and a
+  phone, after a turn by hand too.
 
 ## Time controls (`features/solarSystem/ui`; #14)
 
@@ -1961,7 +2065,7 @@ unobstructed (`e2e/quietHud.spec.ts` measures it). Every control is at most two 
     a panel of tiles in the sheet, #62, "Students first").
 - **The dock** (right column, above the entry points; on an upright phone the sheet, #60, "The phone's sheet") holds
   one panel at a time: Layers, Scale and the spacecraft list (`useHudStore.panel`) or a tool with its own store
-  (light, birthday, sky tonight, hunt). `dock/exclusive.ts` `keepOneOpen` closes the previous one whichever way the
+  (light, birthday, sky tonight, hunt), and on a phone a marker's photograph (#79; on a laptop it stands beside its place instead). `dock/exclusive.ts` `keepOneOpen` closes the previous one whichever way the
   next one opened (button, Tools menu, link, key; on an upright phone the time controls are one of them too); a new
   tool adds one `DockEntry` there. `DockPanel` is the shell
   (title, close, focus moves in on open and back to the opener on close). On a phone on its side the HUD's open row
@@ -2162,7 +2266,7 @@ took a second row of six bare icons. The phone keeps one quiet row instead, and 
 Map apps solved a phone's bottom long ago: one sheet that rests at a few heights, one thing at a time, with the
 content behind it still usable (Apple's sheets, Android's supporting pane, NASA's Eyes). On a phone held upright
 (`$uprightPhone`) the body card, a dock panel (Layers, Scale, the spacecraft list, the light, tonight's sky, the
-birthday, the hunt, and Tools as tiles since #62), the tour card (and a sky event's), the quick look and the time
+birthday, the hunt, a marker's photograph (#79), and Tools as tiles since #62), the tour card (and a sky event's), the quick look and the time
 controls share it; More stays a popover at the top. Laptops, tablets and a phone on its side keep the dock.
 
 - **One tree, two arrangements.** `index.tsx` always renders `Sheet` around the card's place, the dock and the
@@ -2248,7 +2352,7 @@ controls share it; More stays a popover at the top. Laptops, tablets and a phone
   finger or a mouse); at small it hides the controls, as before.
 - **Back and Escape** (decided): no sheet state is a step of the view history, so the phone's back gesture keeps
   stepping through views (#46). Escape keeps its one meaning on every screen, the way out to the whole system
-  (#45): it does not lower the sheet first. The sheet lowers and closes with its handle (keys included), its ×, a
+  (#45): it does not lower the sheet first (only a marker's photograph it closes first, as on a laptop, #79). The sheet lowers and closes with its handle (keys included), its ×, a
   drag and a tap on the sky; a phone rarely has a keyboard, and a keyboard user has the handle's arrows.
 - **Accessibility:** the handle is a real button with its height in its name; a `DockPanel` moves the focus to its
   title as it opens and back to its opener as it closes (the time controls give it back to the chip); every control
@@ -2369,7 +2473,7 @@ The solar system is the app: there is no start page or main menu.
   whatever is in view (`ui/dictionaryEntry.ts` `nearestDictionaryEntry`: the body, else the world it circles, else
   the Sun).
 - **Inside the solar system, the way back to the overview** is the overview button (top left, its hint says so)
-  and Escape, from anywhere; a click on empty space never moves the camera (#47, see Picking). One step back is
+  and Escape, from anywhere (a photograph open beside its place closes first, #79); a click on empty space never moves the camera (#47, see Picking). One step back is
   Back, the arrow beside it (#46, see "Back: the view history").
 - **Every other page leads back** (`hooks/useBackToSolarSystem.ts`; the dictionary, the walk, the comparison and
   help, each with the same left-arrow "Back" button): the browser's back when the visitor came from

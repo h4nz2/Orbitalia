@@ -346,13 +346,46 @@
 				]
 			}
 		},
+		"photoSpots": {
+			"title": {
+				"standard": "Fotografie na světech",
+				"simple": "Obrázky na planetách"
+			},
+			"what": {
+				"standard": "Přileť blízko k Marsu a na zemi se objeví malé kulaté obrázky: skutečné fotografie, každá na místě, které ukazuje nebo odkud byla pořízena. Mají je i další světy s pevným povrchem, na nichž fotografovaly sondy nebo lidé.",
+				"simple": "Když přiletíš blízko k Marsu, vyskočí malé kulaté obrázky. Jsou to skutečné fotky a každá stojí na místě, kde vznikla."
+			},
+			"why": {
+				"standard": "Fotografie řekne víc, když vidíš, kde vznikla: modrý západ slunce od vozítka patří k jednomu kráteru a největší sopka je místo, ke kterému můžeš planetu otočit.",
+				"simple": "Uvidíš, jaké to je stát na Marsu, a kde to místo je!"
+			},
+			"how": {
+				"standard": [
+					"Leť k nějakému světu a přibližuj, dokud se neobjeví kulaté obrázky. Číslo za názvem místa říká, kolik fotografií tam je.",
+					"Klikni na obrázek nebo na něj ťukni: fotografie se otevře vedle svého místa, na telefonu drženém na výšku v panelu dole, i s tím, kdo ji pořídil a kdy. Šipkami přejdeš na další z téhož místa.",
+					"Křížek × nebo klávesa Esc ji zavře. Zůstaneš u světa.",
+					"Z karty světa: otevři jeho fotografie a pod některou stiskni Ukázat kde. Svět se otočí k tomu místu a fotografie se otevře tam. Na telefonu drženém na výšku vytáhni panel úplně nahoru, abys tlačítko našel. Ne každá fotografie má své místo.",
+					"Otáčej světem a najdeš další místa. Na odvrácené straně a když se svět rychle otáčí, se obrázky schovají: zpomal čas a vrátí se.",
+					"Když je nechceš, vypni pod Vrstvami přepínač Fotografie."
+				],
+				"simple": [
+					"Leť k Marsu.",
+					"Přibližuj, dokud neuvidíš malé kulaté obrázky.",
+					"Klikni na některý a uvidíš fotku.",
+					"Otáčej Marsem a najdeš další.",
+					"Díváš se na fotku na kartě? Stiskni Ukázat kde a Mars se k tomu místu otočí. Na telefonu drženém na výšku nejdřív vytáhni panel úplně nahoru.",
+					"Když obrázky zmizí, zpomal čas.",
+					"Můžeš je vypnout: stiskni Vrstvy a pak Fotografie."
+				]
+			}
+		},
 		"layers": {
 			"title": {
 				"standard": "Názvy, dráhy a značky",
 				"simple": "Názvy, dráhy a tečky"
 			},
 			"what": {
-				"standard": "Přepínače určují, co se kreslí: dráhy, názvy, měsíce, všechny měsíce, značky (tečky), názvy drah, malá tělesa, kosmické sondy a „Vždy osvětlené“.",
+				"standard": "Přepínače určují, co se kreslí: dráhy, názvy, měsíce, všechny měsíce, značky (tečky), názvy drah, malá tělesa, kosmické sondy, fotografie na světech a „Vždy osvětlené“.",
 				"simple": "Přepínači zapneš a vypneš názvy, dráhy, tečky, malé světy jako Pluto a vesmírné sondy."
 			},
 			"why": {
@@ -1385,7 +1418,7 @@
 		},
 		"photos": {
 			"title": "Fotografie",
-			"intro": "Skutečné snímky světů a kosmických sond. Načítají se přímo ze serverů NASA a ESA, když si otevřeš fotografie některého světa. Orbitalia žádný z nich neukládá."
+			"intro": "Skutečné snímky světů a kosmických sond. Načítají se přímo ze serverů NASA a ESA, když přiletíš blízko k nějakému světu nebo otevřeš jeho fotografie. Orbitalia žádný z nich neukládá."
 		},
 		"models": {
 			"title": "Modely kosmických sond",

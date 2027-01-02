@@ -4,6 +4,7 @@ import { IconHome2 } from "@tabler/icons-react"
 
 import { useI18n } from "@/i18n"
 import { Hint } from "@/primitives/hint"
+import { usePhotoSpotsStore } from "@/store/photoSpots"
 import { useSimStore } from "@/store/sim"
 
 import { hasModifier, isEditableTarget } from "./keyboard"
@@ -16,8 +17,8 @@ export function wayOut(): void {
 }
 
 /**
- * Escape is the way out from anywhere; an open dropdown or a text field keeps
- * its own Escape. Listened to in the capture phase, so a widget that swallows
+ * Escape is the way out from anywhere, once the photograph open beside its
+ * place (#79) is closed; an open dropdown or a text field keeps its own Escape. Listened to in the capture phase, so a widget that swallows
  * Escape for itself (a tooltip or popover dismissing) cannot block it.
  */
 const handleKeyDown = (event: KeyboardEvent): void => {
@@ -31,6 +32,12 @@ const handleKeyDown = (event: KeyboardEvent): void => {
 		return
 	}
 	event.preventDefault()
+	// a photograph open beside its place (#79) closes first; the world stays
+	const photo = usePhotoSpotsStore.getState()
+	if (photo.open !== null) {
+		photo.close()
+		return
+	}
 	wayOut()
 }
 

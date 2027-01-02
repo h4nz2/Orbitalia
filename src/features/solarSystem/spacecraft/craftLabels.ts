@@ -124,6 +124,7 @@ export function createCraftLabels(
 				const selected = id === selectedCraftId || id === followed
 				const shown =
 					showSpacecraft &&
+					state.showLabels !== false &&
 					craftFrame.present[k] === 1 &&
 					craftOnScreen(
 						frame,

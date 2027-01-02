@@ -5,6 +5,7 @@ import { useBirthdayStore } from "@/store/birthday"
 import { useHudStore } from "@/store/hud"
 import { useHuntStore } from "@/store/hunt"
 import { useLightStore } from "@/store/light"
+import { usePhotoSpotsStore } from "@/store/photoSpots"
 import { useSkyTonightStore } from "@/store/skyTonight"
 
 import { keepDockToOnePanel, keepOneOpen, type DockEntry } from "./exclusive"
@@ -69,6 +70,17 @@ describe("the solar system's dock", () => {
 		useBirthdayStore.getState().setOpen(false)
 		useSkyTonightStore.getState().setOpen(false)
 		useHuntStore.getState().setOpen(false)
+		usePhotoSpotsStore.getState().close()
+	})
+
+	it("holds a marker's photograph (#79) as one of them where it opens in the dock", () => {
+		// no window here, as on a phone: no panel beside the marker
+		stop = keepDockToOnePanel()
+		useHudStore.getState().setPanel("layers")
+		usePhotoSpotsStore.getState().show("mars", "gale-crater")
+		expect(useHudStore.getState().panel).toBeNull()
+		useLightStore.getState().setOpen(true)
+		expect(usePhotoSpotsStore.getState().open).toBeNull()
 	})
 
 	it("holds one of Layers, Scale, spacecraft, light, birthday, sky and hunt", () => {

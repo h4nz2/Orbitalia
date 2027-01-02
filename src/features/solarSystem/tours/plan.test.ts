@@ -60,6 +60,7 @@ const baseline: TourBaseline = {
 		markers: true,
 		orbitNames: false,
 		allMoons: false,
+		photoSpots: true,
 	},
 	spacecraft: false,
 }
