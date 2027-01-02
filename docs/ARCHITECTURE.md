@@ -26,7 +26,8 @@ it, and if it must change, change it in the same change set.
   `eslint.config.js` adds and the project's own (`scripts/lint/projectRules.js`, see "Conventions"); Prettier (tabs, no
   semicolons). One rule set in two tiers, and every rule is an error:
   - `pnpm lint` is the whole truth: every rule, with type information, over the whole repository, without a cache. It
-    takes one to two minutes and close to 6 GB (three threads), so it runs before a pull request, not at every commit.
+    takes one minute on an idle machine, three on a busy one, and close to 6 GB (three threads), so it runs before a
+    pull request, not at every commit.
   - `pnpm lint:fast` is what the hook runs: `eslint.config.fast.js`, which is `eslint.config.js` without the rules that
     need type information, with a cache per file (`node_modules/.cache/`). So it holds only rules that look at one file
     at a time. A rule is added to `eslint.config.js`, never to the fast file.

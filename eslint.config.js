@@ -11,6 +11,7 @@ import react from "@eslint-react/eslint-plugin"
 import vitest from "@vitest/eslint-plugin"
 import jsxA11y from "eslint-plugin-jsx-a11y-x"
 import playwright from "eslint-plugin-playwright"
+
 import { projectRuleBlocks } from "./scripts/lint/projectRules.js"
 
 // The full tier (`pnpm lint`): every rule, with type information. The pre-commit hook
