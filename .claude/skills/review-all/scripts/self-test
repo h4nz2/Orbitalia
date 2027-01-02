@@ -2,7 +2,10 @@
 #
 # self-test: check the scripts the fix loop relies on, in a throwaway repository: preflight's stop
 # on a dirty tree and the wip commit that puts the work away, the round counter of review-inputs,
-# the fix commit of commit-phase, and check-lines --since.
+# the fix commit of commit-phase, and check-lines --since; and, in a second one, what screens
+# decides without a browser: reading the plan, which shots get a before picture, which are taken
+# again after a fix commit, and what a build that fails leads to. There pnpm, Vite and the capture
+# tool are stand-ins that write empty pictures.
 #
 # Usage: self-test
 #
@@ -128,4 +131,166 @@ ok a.txt:8" "$carried"
 out=$("$here/review-inputs" < /dev/null)
 want "a new run starts at round 1" 1 "$(val ROUND "$out")"
 want "--review-only leaves no fix round" 0 "$(val FIXES_LEFT "$out")"
+
+# The screen lane, in a repository of its own. The stand-in for Vite builds src/app.txt into dist/,
+# and the one for the capture tool copies that into every picture, so a picture tells which build it
+# was taken from. A shot whose URL holds "broken" fails.
+mkdir -p "$tmp/bin" "$tmp/shots/node_modules/vite/bin" "$tmp/shots/src"
+cat > "$tmp/shots/node_modules/vite/bin/vite.js" <<'EOF'
+const fs = require("fs")
+const text = fs.readFileSync("src/app.txt", "utf8")
+if (text.includes("syntax error")) {
+  console.error("error during build:\nBuild failed with 1 error:\n[PARSE_ERROR] src/app.txt")
+  process.exit(1)
+}
+fs.mkdirSync("dist", { recursive: true })
+fs.writeFileSync("dist/index.html", text)
+EOF
+cat > "$tmp/bin/pnpm" <<'EOF'
+#!/usr/bin/env bash
+echo "$1" >> "$SELF_TEST_CALLS"
+[ "$1" != build ] || exec node node_modules/vite/bin/vite.js build
+[ "$1" != install ] || exec cp -R "$SELF_TEST_MODULES" node_modules
+[ "$1" = shots ] || exit 9
+exec node -e '
+  const fs = require("fs")
+  const { SHOTS_LIST, SHOTS_OUT, SHOTS_DIST } = process.env
+  const page = fs.readFileSync(`${SHOTS_DIST}/index.html`, "utf8")
+  const shots = JSON.parse(fs.readFileSync(SHOTS_LIST, "utf8")).map((shot) => {
+    const file = `${shot.id}.${shot.device}.png`
+    if (shot.url.includes("broken"))
+      return { ...shot, ok: false, failure: "the scene never came to rest", errors: ["boom"] }
+    fs.writeFileSync(`${SHOTS_OUT}/${file}`, page)
+    return { ...shot, ok: true, file, errors: [] }
+  })
+  fs.writeFileSync(`${SHOTS_OUT}/manifest.json`, JSON.stringify({ shots }))'
+EOF
+chmod +x "$tmp/bin/pnpm"
+export PATH="$tmp/bin:$PATH" SELF_TEST_CALLS="$tmp/calls" SELF_TEST_MODULES="$tmp/shots/node_modules"
+: > "$tmp/calls"
+git init -q -b main "$tmp/shots"
+cd "$tmp/shots"
+git config user.email self-test@example.invalid
+git config user.name self-test
+git config commit.gpgsign false
+git config core.hooksPath /dev/null
+want "screens check without a package.json" SCREENS=none "$("$here/screens" check)"
+printf '%s\n' node_modules dist agent-os/reviews > .gitignore
+echo '{ "scripts": { "build": "vite build" } }' > package.json
+want "screens check without a capture tool" SCREENS=none "$("$here/screens" check)"
+echo '{ "scripts": { "build": "vite build", "shots": "playwright test" } }' > package.json
+want "screens check with one" SCREENS=ready "$("$here/screens" check)"
+echo lock > pnpm-lock.yaml
+echo base > src/app.txt
+printf '%s\n' 1 2 3 > src/bar.css
+git add . && git commit -q -m base
+git switch -q -c feat/bar
+echo branch > src/app.txt
+git add . && git commit -q -m change
+
+"$here/preflight" --state-dir "$tmp/state2" > /dev/null
+"$here/review-inputs" < /dev/null > /dev/null
+at=agent-os/reviews/feat-bar/screens
+pics=$PWD/$at
+out=$("$here/screens" take <<'EOF'
+```text
+overview · /solar_system · laptop:en, phone:de@simple · why: smoke
+- `bar` · `/solar_system?focus=earth` · phone:fr · then: openPanel("layers") · why: src/bar.css, T2
+fresh · /new · why: T1 · new
+stuck · /broken · laptop:en · why: src/app.txt
+```
+Here are the states I chose.
+bar · /again · laptop:en · why: T1
+two · /two · phone:de, phone:fr · why: T1
+tablet · /x · tablet:en · why: T1
+drag · /x · laptop:en · then: drag the sheet · why: T1
+EOF
+)
+want "screens take reads the plan and says what it left out" \
+"WARN=not a state: Here are the states I chose.
+WARN=the id is taken: bar · /again · laptop:en · why: T1
+WARN=the phone twice: another language is a state of its own: two · /two · phone:de, phone:fr · why: T1
+WARN=unknown device or language \"tablet:en\": tablet · /x · tablet:en · why: T1
+WARN=unknown action: drag · /x · laptop:en · then: drag the sheet · why: T1
+SCREENS=4
+SCREENS_DIR=$pics
+SHOTS_AFTER=5/6
+FAILED=stuck.laptop · after · the scene never came to rest
+FAILED=stuck.laptop · before · the scene never came to rest
+SHOTS_BEFORE=3/4" "$out"
+want "a state without devices gets the laptop in English and the phone in simple German" \
+  "laptop en -, phone de simple, " \
+  "$(awk -F '\t' '$1 == "fresh" { printf "%s %s %s, ", $2, $3, $4 }' "$tmp/state2/screens-shots")"
+want "a new state gets no before shot" "bar.phone.png overview.laptop.png overview.phone.png" \
+  "$(cd "$pics/before" && echo *.png)"
+want "after is this branch, before the merge base" "branch base " \
+  "$(cat "$pics/after/bar.phone.png" "$pics/before/bar.phone.png" | tr '\n' ' ')"
+want "the merge base is built without pnpm" "build shots shots " "$(tr '\n' ' ' < "$tmp/calls")"
+[ ! -e "$tmp/state2/screens-export" ] || fail "the merge base's export is still there"
+[ -f node_modules/vite/bin/vite.js ] || fail "removing the export emptied the borrowed node_modules"
+echo "ok the export is removed, and the borrowed node_modules is whole"
+want "screens.md has one line per shot" \
+"bar.phone · /solar_system?focus=earth · then: openPanel layers · after: $at/after/bar.phone.png · before: $at/before/bar.phone.png · why: src/bar.css, T2 · errors: none · errors before: none
+fresh.laptop · /new · after: $at/after/fresh.laptop.png · before: none (the state is new) · why: T1 · errors: none
+stuck.laptop · /broken · after: none (failed: the scene never came to rest) · before: none (failed: the scene never came to rest) · why: src/app.txt · errors: boom" \
+  "$(grep -e '^bar\.' -e '^fresh\.laptop' -e '^stuck\.' "$tmp/state2/screens.md")"
+want "the pictures leave the tree clean" "" "$(git status --porcelain)"
+
+s1=$(git rev-parse --short HEAD)
+printf '%s\n' 1 2 3 4 > src/bar.css
+"$here/commit-phase" fixes > /dev/null
+"$here/review-inputs" < /dev/null > /dev/null
+out=$(printf '%s\n' "$at/after/overview.laptop.png" gone.phone | "$here/screens" again --since "$s1")
+want "screens again takes what a finding names and what the fix changed" \
+"WARN=no such shot: gone.phone
+SCREENS=2
+SCREENS_DIR=$pics
+SHOTS_AFTER=2/2" "$out"
+want "the shots of round 2 have a folder of their own" "bar.phone.png overview.laptop.png" \
+  "$(cd "$pics/round-2" && echo *.png)"
+want "screens.md of round 2 names the picture before the fix" \
+"bar.phone · /solar_system?focus=earth · then: openPanel layers · after: $at/round-2/bar.phone.png · last round: $at/after/bar.phone.png · before: $at/before/bar.phone.png · why: src/bar.css, T2 · errors: none · errors before: none" \
+  "$(grep '^bar\.' "$tmp/state2/screens.md")"
+s2=$(git rev-parse --short HEAD)
+echo other > src/other.txt
+"$here/commit-phase" fixes > /dev/null
+"$here/review-inputs" < /dev/null > /dev/null
+: > "$tmp/calls"
+want "with nothing to take again nothing is built" "SCREENS=0
+SCREENS_DIR=$pics" "$("$here/screens" again --since "$s2" < /dev/null)$(cat "$tmp/calls")"
+
+plan='overview · /solar_system · why: smoke'
+echo "syntax error" > src/app.txt
+rc=0; out=$(echo "$plan" | "$here/screens" take 2> "$tmp/err") || rc=$?
+want "a branch that does not build has no picture" \
+  "1 0/2 screens: this branch does not build, so there is no picture: [PARSE_ERROR] src/app.txt" \
+  "$rc $(val SHOTS_AFTER "$out") $(cat "$tmp/err")"
+git checkout -q -- src/app.txt
+rc=0; "$here/screens" take < /dev/null > /dev/null 2>&1 || rc=$?
+want "a plan without a state is an error" 1 "$rc"
+out=$(for i in 1 2 3 4 5 6 7 8 9; do echo "s$i · /solar_system · laptop:en · why: T1"; done | "$here/screens" take)
+want "a plan has at most eight states" "8 more than 8 states: s9 · /solar_system · laptop:en · why: T1" \
+  "$(val SCREENS "$out") $(val WARN "$out")"
+echo "another lock" > pnpm-lock.yaml
+: > "$tmp/calls"
+out=$(echo "$plan" | "$here/screens" take)
+want "a merge base with another lockfile installs its own dependencies" "2/2 build shots install shots " \
+  "$(val SHOTS_BEFORE "$out") $(tr '\n' ' ' < "$tmp/calls")"
+git checkout -q -- pnpm-lock.yaml
+
+git switch -q main
+echo "syntax error" > src/app.txt
+git commit -q -a -m "a base that does not build"
+git switch -q -c feat/repair
+echo repaired > src/app.txt
+git commit -q -a -m repair
+"$here/preflight" --state-dir "$tmp/state2" > /dev/null
+out=$(echo "$plan" | "$here/screens" take)
+want "a merge base that does not build costs only the before shots" \
+  "2/2 none the merge base does not build: [PARSE_ERROR] src/app.txt" \
+  "$(val SHOTS_AFTER "$out") $(val SHOTS_BEFORE "$out") $(val BEFORE_MISSING "$out")"
+"$here/preflight" --state-dir "$tmp/state2" > /dev/null
+[ ! -e agent-os/reviews/feat-repair/screens ] && [ ! -e "$tmp/state2/screens.md" ] ||
+  fail "preflight left the last run's pictures"
+echo "ok a new run starts without the last run's pictures"
 echo "all passed"

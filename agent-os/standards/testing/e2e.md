@@ -31,6 +31,8 @@ Explained in `docs/ARCHITECTURE.md`: "Stack", "Conventions", "HUD layout", "Size
 
 - That a Mantine control works by itself, or a comparison with a stored screenshot (`toHaveScreenshot`). Pixels are read
   only for what exists nowhere but on the canvas (rings, lighting, spacecraft models).
+- `pnpm shots` (`e2e/shots/`) is a tool, not a test: its pictures are looked at, by a person or a reviewing agent, never
+  compared with stored ones and never committed.
 
 ### Isolation
 

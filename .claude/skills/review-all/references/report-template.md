@@ -18,7 +18,7 @@ Report file: every section below except the footer. Terminal: the title through 
 
 Next steps
 1. <step>
-<!-- In this order: blockers, the one that unblocks most first ("Fix H1 — turns `<test file>` green"; an F<n> gives its fix) · "Decide D1–D<n>", naming the findings each one settles; a finding tagged `left to you: D<n>` appears in no other step · "Open an issue for the pre-existing <ids>: not this branch's" · "Medium findings M1–M<n>: fix now or open an issue for them" · with no ticket found, "Re-run with --ticket <url> if the branch has one" · "Findings tagged `fixable`: fix them, or re-run without --review-only so the review looks again and applies what still qualifies" · with SECURITY_NOTE set, "Run /security-review: <the paths> changed, and this review has no security lane" · "Run `pnpm test:e2e` for what changed on screen: the review is static" when a `ux` finding or a `ui` requirement exists and no e2e command is in SUITES_RUN · when ready, last: "Land the branch", with "the run's own commits: <every commit the run made, in order>" when it made any. -->
+<!-- In this order: blockers, the one that unblocks most first ("Fix H1 — turns `<test file>` green"; an F<n> gives its fix) · "Decide D1–D<n>", naming the findings each one settles; a finding tagged `left to you: D<n>` appears in no other step · "Open an issue for the pre-existing <ids>: not this branch's" · "Medium findings M1–M<n>: fix now or open an issue for them" · with no ticket found, "Re-run with --ticket <url> if the branch has one" · "Findings tagged `fixable`: fix them, or re-run without --review-only so the review looks again and applies what still qualifies" · with SECURITY_NOTE set, "Run /security-review: <the paths> changed, and this review has no security lane" · when a `ux` finding or a `ui` requirement exists and no e2e command is in SUITES_RUN, "Run `pnpm test:e2e` for what changed on screen: the review is static", or, when the screen lane ran, "Run `pnpm test:e2e` for the flows that changed: the screen lane looked at <n> states and does not click through flows" · when ready, last: "Land the branch", with "the run's own commits: <every commit the run made, in order>" when it made any. -->
 
 ## Ticket coverage
 <title> · <source>
@@ -81,8 +81,9 @@ The run changed the branch itself here: `git show <sha>`< and `git show <sha>`> 
 Commits: <the wip commit if the run made one, standards, tests, fold, then each fix round, in order, joined by " · ": `<sha> <message>` | <phase>: none | <phase>: not committed (F<n>)>
 Checks (the unit suite and the touched e2e specs, never the whole e2e suite): <g>/<n> green< · red: `<command>` (<id>)>
 Full report: [<REPORT>](<REPORT>)
+Pictures: <SCREENS_DIR>
 Working tree: <n> uncommitted paths, listed in the full report
-<!-- Footer: terminal only. Full report: the one link in the report, so the editor opens the file on click. Commits under --review-only: the fold only. Checks: every suite and lint command in SUITES_RUN; no line when it is empty. Working tree: only when `git status --porcelain -- ':/' ':(top,exclude)agent-os/reviews'` prints anything. Everything below is file only. -->
+<!-- Footer: terminal only. Full report: the one link in the report, so the editor opens the file on click. Commits under --review-only: the fold only. Checks: every suite and lint command in SUITES_RUN; no line when it is empty. Pictures: only when the screen lane ran. Working tree: only when `git status --porcelain -- ':/' ':(top,exclude)agent-os/reviews'` prints anything. Everything below is file only. -->
 
 ## Since the last review
 - <previous id> · <its title> · <fixed | no longer applies: <why>>
@@ -105,9 +106,11 @@ Working tree: <n> uncommitted paths, listed in the full report
 
 ## Coverage
 - <lane>: <skipped — <reason from step 5> | all files | all files except: not in scope `<path|glob>` (<why>), unread `<path|glob>` (<why>) | uncovered (F<n>)>< · <s> suppressed>< · <net: -<N> lines, -<D> dependencies possible, as the lane counted before the verifier | Lean already.>>
+- screen: <n> states, <m> shots · before: <<k> | missing (<BEFORE_MISSING>)>< · failed: `<shot>` (<why>), …>< · unread: `<shot>` (<why>), …>< · not pictured: <plan line> (<why>), …>< · round <r>: <m> shots again>
 - decider: <<k> points · <a> apply, <kp> keep, <lv> leave, <q> ask | skipped — nothing open>
 - verifier: <k> checked · <c> confirmed, <d> downgraded, <r> refuted, <u> unverified< · <p> unverified candidates confirmed> | skipped — no findings
 - rounds: <n> reviews< · round <k> re-read <f> files, via <lanes>>
+<!-- screen: this line takes the place of the lane's line when the lane ran, alone or in the combined review. n, m and k: SCREENS and the succeeded shots of SHOTS_AFTER and SHOTS_BEFORE; failed: the after shots of the FAILED lines; not pictured: the WARN lines. -->
 
 ## Dropped
 - `<path:line>` (<lane>) · <merged into `<path:line>` | merged with the <lane> finding on the same line | overruled by `<path:line>` | no path:line | no evidence | unknown severity <x> | unknown kind <x> | stale line | quote not at line | refuted: <reason>>

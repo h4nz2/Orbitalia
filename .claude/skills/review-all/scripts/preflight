@@ -23,8 +23,8 @@
 # run starts there) BRANCH SLUG BASE BASE_REF MERGE_BASE HEAD_SHA REMOTE (or none) REVIEW_ONLY
 # (0|1) TICKET SPECS (space-separated, a path with whitespace in single quotes; or none) CHANGED
 # STATE_DIR (as the caller spelled it, symlinks kept) REPORT (absolute path of the report file,
-# its name the slug with every shell-special character turned into "-"; its directory is created),
-# then one WARN line per warning.
+# its name the slug with every shell-special character turned into "-"; its directory is created,
+# and the pictures an earlier run left beside it are removed), then one WARN line per warning.
 # CHANGED counts changed and untracked files outside agent-os/reviews/ and
 # agent-os/standards-violations/. agent-os/reviews/ never counts as dirt.
 #
@@ -121,6 +121,7 @@ else
 fi
 printf '%s\n' "$STATE_DIR" > "$(git rev-parse --git-path review-all-state)"
 rm -f "$STATE_DIR/env" "$STATE_DIR/inputs.md" "$STATE_DIR/fold-paths" "$STATE_DIR/rounds" "$STATE_DIR"/fingerprint-*
+rm -rf "$STATE_DIR/screens.md" "$STATE_DIR"/screens-*
 
 BRANCH=$(git symbolic-ref -q --short HEAD || true)
 [ -n "$BRANCH" ] ||
@@ -198,6 +199,7 @@ fi
 
 mkdir -p "$REPORT_DIR"
 REPORT=$ROOT/$REPORT_DIR/$(printf '%s' "$SLUG" | tr -c 'A-Za-z0-9._+@=-' '-').md
+rm -rf "${REPORT%.md}/screens"   # the last run's pictures: this run takes its own, or none
 
 {
   echo "ROOT=$ROOT"
