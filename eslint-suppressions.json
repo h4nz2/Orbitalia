@@ -65,6 +65,11 @@
       "count": 6
     }
   },
+  "src/features/compare/Pickers.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "src/features/compare/Stage.tsx": {
     "@typescript-eslint/strict-boolean-expressions": {
       "count": 1
@@ -79,6 +84,11 @@
     },
     "no-nested-ternary": {
       "count": 3
+    }
+  },
+  "src/features/compare/index.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
     }
   },
   "src/features/compare/picture.ts": {
@@ -135,6 +145,12 @@
   "src/features/solarSystem/birthday/BirthdayPanel.tsx": {
     "no-nested-ternary": {
       "count": 3
+    },
+    "no-restricted-imports": {
+      "count": 1
+    },
+    "no-restricted-syntax": {
+      "count": 1
     }
   },
   "src/features/solarSystem/bodies/BodyMesh.tsx": {
@@ -170,6 +186,9 @@
   "src/features/solarSystem/hunt/HuntPanel.tsx": {
     "no-nested-ternary": {
       "count": 3
+    },
+    "no-restricted-imports": {
+      "count": 1
     }
   },
   "src/features/solarSystem/hunt/spot.ts": {
@@ -271,6 +290,11 @@
       "count": 2
     }
   },
+  "src/features/solarSystem/spacecraft/SpacecraftInfo.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
   "src/features/solarSystem/spacecraft/SpacecraftMenu.tsx": {
     "no-nested-ternary": {
       "count": 1
@@ -289,6 +313,9 @@
   "src/features/solarSystem/ui/BodyInfo.tsx": {
     "no-nested-ternary": {
       "count": 1
+    },
+    "no-restricted-syntax": {
+      "count": 2
     }
   },
   "src/features/solarSystem/ui/FocusPicker.tsx": {
@@ -299,8 +326,18 @@
       "count": 1
     }
   },
+  "src/features/solarSystem/ui/MoonSystem.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
   "src/features/solarSystem/ui/SceneToggles.tsx": {
     "no-nested-ternary": {
+      "count": 1
+    }
+  },
+  "src/features/solarSystem/ui/TimeTravel.tsx": {
+    "no-restricted-syntax": {
       "count": 1
     }
   },
@@ -324,6 +361,11 @@
   },
   "src/features/solarSystem/ui/scaleStatement.ts": {
     "no-nested-ternary": {
+      "count": 1
+    }
+  },
+  "src/features/solarWalk/index.tsx": {
+    "no-restricted-syntax": {
       "count": 1
     }
   },

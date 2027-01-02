@@ -451,6 +451,7 @@ export function everydaySize(
 	return i18n.t("quantity.everyday", {
 		earth: thingName(earthAs, i18n),
 		bodyId: body.id,
+		// eslint-disable-next-line no-restricted-syntax -- the caller hands the name over in the reader's language
 		body: body.name,
 		thing: thingName(thing, i18n),
 		fit,

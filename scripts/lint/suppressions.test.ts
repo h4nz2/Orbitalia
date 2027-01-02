@@ -20,8 +20,22 @@ const CEILINGS: Record<string, number> = {
  * hold them only in these files, each with the reports it has left.
  */
 const FILES: Record<string, Record<string, number>> = {
-	"no-restricted-imports": {},
-	"no-restricted-syntax": {},
+	// a Tooltip that explains a control: the `<Hint>` in its place needs words in every locale
+	"no-restricted-imports": {
+		"src/features/compare/Pickers.tsx": 1,
+		"src/features/solarSystem/birthday/BirthdayPanel.tsx": 1,
+		"src/features/solarSystem/hunt/HuntPanel.tsx": 1,
+	},
+	// a `title=`, and in SpacecraftInfo a disabled control without a `reason`: words again
+	"no-restricted-syntax": {
+		"src/features/compare/index.tsx": 1,
+		"src/features/solarSystem/birthday/BirthdayPanel.tsx": 1,
+		"src/features/solarSystem/spacecraft/SpacecraftInfo.tsx": 2,
+		"src/features/solarSystem/ui/BodyInfo.tsx": 2,
+		"src/features/solarSystem/ui/MoonSystem.tsx": 1,
+		"src/features/solarSystem/ui/TimeTravel.tsx": 1,
+		"src/features/solarWalk/index.tsx": 1,
+	},
 }
 
 interface Entry {

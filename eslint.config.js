@@ -5,6 +5,8 @@ import reactHooks from "eslint-plugin-react-hooks"
 import globals from "globals"
 import tseslint from "typescript-eslint"
 
+import { projectRuleBlocks } from "./scripts/lint/projectRules.js"
+
 // The full tier (`pnpm lint`): every rule, with type information. The pre-commit hook
 // runs eslint.config.fast.js, which is this list without the typed rules: a rule is
 // written here, once (docs/ARCHITECTURE.md, "Stack").
@@ -133,60 +135,9 @@ export default defineConfig(
 		files: E2E,
 		rules: { "@typescript-eslint/no-shadow": "off" },
 	},
-	// the solar system's camera has one owner (docs/ARCHITECTURE.md, "Navigation"):
-	// features ask the store for a view instead of creating controls of their own
-	{
-		files: ["src/features/solarSystem/**/*.{ts,tsx}"],
-		ignores: ["src/features/solarSystem/camera/**"],
-		rules: {
-			"no-restricted-imports": [
-				"error",
-				{
-					paths: [
-						{
-							name: "@react-three/drei",
-							importNames: [
-								"CameraControls",
-								"CameraControlsImpl",
-								"OrbitControls",
-								"MapControls",
-								"TrackballControls",
-								"ArcballControls",
-								"FlyControls",
-								"FirstPersonControls",
-								"PointerLockControls",
-								"PresentationControls",
-								"Bounds",
-							],
-							message:
-								"The camera has one owner (features/solarSystem/camera). Ask the store for a view instead: focus(id), overview(), goTo(view).",
-						},
-					],
-				},
-			],
-		},
-	},
-	// every spec has the agencies' image servers answered for it (docs/ARCHITECTURE.md,
-	// "Photographs"): no test may depend on NASA or ESA being up
-	{
-		files: E2E,
-		ignores: ["e2e/support/test.ts"],
-		rules: {
-			"no-restricted-imports": [
-				"error",
-				{
-					paths: [
-						{
-							name: "@playwright/test",
-							importNames: ["test", "expect"],
-							message:
-								"Import test and expect from ./support/test, which answers NASA's and ESA's image servers with placeholders.",
-						},
-					],
-				},
-			],
-		},
-	},
+	// the project's own rules (agent-os/standards/): every `no-restricted-…` entry is there,
+	// because for one file the last block that sets such a rule replaces the ones before it
+	projectRuleBlocks(),
 	// keep last: turns off every rule that would fight prettier
 	prettier,
 )

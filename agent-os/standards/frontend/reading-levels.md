@@ -15,7 +15,8 @@ Explained in `docs/ARCHITECTURE.md`: "Quantities at each reading level", "Resour
   m/s² or scientific notation (enforced by `src/i18n/simpleLevel.test.ts`).
 - A simple text gives no big distance in km: it uses a word ("hotter than an oven") or a shared yardstick (Earth, an
   80-year human life, "if Earth were an orange").
-- A plain text that breaks these rules gets a `simple` variant in every locale.
+- A plain text that breaks these rules gets a `simple` variant in every locale (enforced by
+  `src/i18n/simpleLevel.test.ts`).
 - A size, distance, duration, temperature, weight or count shown to the reader goes through a helper of
   `src/i18n/quantities.ts` (`formatCount`, `formatTemperature`, `formatSize`, `sizeVsEarth`, `formatDistance`,
   `durationInWords`, `formatWeight`, `formatSpeed`, …), not through `number` or `quantity` alone.

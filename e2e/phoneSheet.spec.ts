@@ -1092,8 +1092,9 @@ test("on a laptop a panel's body still scrolls for itself", async ({
 }) => {
 	await page.setViewportSize({ width: 1366, height: 768 })
 	await ready(page, "/solar_system?lang=en")
+	// a panel is its header and, last, its body
 	const body = (panel: string) =>
-		page.locator(`${panel} > [class*="_body_"]`).evaluate((element) => {
+		page.locator(`${panel} > :last-child`).evaluate((element) => {
 			const style = getComputedStyle(element)
 			return `${style.overflowY} ${style.overscrollBehaviorY}`
 		})

@@ -9,12 +9,13 @@ Explained in `docs/ARCHITECTURE.md`: "Navigation", "Flights", "Re-centring and f
 ## Rules
 
 - Under `src/features/solarSystem`, only `camera/` imports drei's camera controls (enforced by `eslint.config.js`).
-- Only `camera/` writes the camera (position, `fov`, view offset), the controls or `SimFrame.originKm`.
+- Only `camera/` writes the camera (position, `fov`, view offset), the controls or `SimFrame.originKm`
+  (enforced by `eslint.config.js`).
 - A feature asks `useSimStore` for a view: `setFocus(id)` (select and focus), `focus(id, request?)`,
   `overview(request?)`, `goTo(view, request?)`, `jumpTo(view, shot?)`, `reset()` (the way out).
 - `select(id)` never moves the camera; a feature that wants both calls `setFocus`.
 - `settle`, `userInput`, `publishShot`, `settleAt`, `setPanning` and `tickSequence` are the camera rig's callbacks; no
-  feature calls them.
+  feature calls them (enforced by `eslint.config.js`).
 - A scripted series of views is a sequence of the store (`playSequence`, `goToStep`, `nextStep`, `stopSequence`).
 - A shot's `distance` is a multiple of the default framing, never kilometres or scene units. To frame a region, pass
   `fit: { km, around }` in true km.
@@ -24,13 +25,14 @@ Explained in `docs/ARCHITECTURE.md`: "Navigation", "Flights", "Re-centring and f
 - The overview's home shot is `homeShot()` or `defaultShotOf(view)`, which follow the screen's shape; `HOME_SHOT` alone
   is the home of body views.
 - A flight is `setFocus`, or a request with `profile: FLIGHT_PROFILE`; `useFlightStore` is written only by the
-  director.
+  director (enforced by `eslint.config.js`).
 - A viewer's choice that changes what is in view calls `markStep()` before it changes anything. `setFocus`,
   `anchorFrame` and `releaseFrame` mark themselves (enforced by `src/store/navigation.test.ts`).
 - A view change that is no step (arriving on a link) runs inside `withoutSteps` (`src/store/viewHistory.ts`).
-- `useFreeAreaStore` is written only by what covers the screen: `dock/FreeArea.tsx` and `sheet/Sheet.tsx`.
-- App code never uses `window.__orbitalia`; it is for the console and e2e tests, which read the camera through it and
-  never write it.
+- `useFreeAreaStore` is written only by what covers the screen: `dock/FreeArea.tsx` and `sheet/Sheet.tsx`
+  (enforced by `eslint.config.js`).
+- App code never uses `window.__orbitalia` (enforced by `eslint.config.js`); it is for the console and e2e tests, which
+  read the camera through it and never write it.
 
 ## Example
 

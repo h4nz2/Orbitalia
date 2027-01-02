@@ -13,7 +13,8 @@ Explained in `docs/ARCHITECTURE.md`: "Stack", "Conventions", "HUD layout", "Size
   phone", "a first visit") and holds the matching `test.use(...)`.
 - A title is a present-tense sentence about what the viewer sees or does, never "should".
 - One test walks a whole flow with several `expect`s, because every test loads a scene; do not split it by assertion.
-- Find elements by role and accessible name, test id or `data-` attribute, not by CSS class.
+- Find elements by role and accessible name, test id or `data-` attribute, not by CSS class (enforced by
+  `eslint.config.js`).
 
 ### Required coverage
 
@@ -22,15 +23,16 @@ Explained in `docs/ARCHITECTURE.md`: "Stack", "Conventions", "HUD layout", "Size
   spec for that part (`phoneSheet`, `phoneTop`, `phonePanels`, `phoneFraming`, `studentsFirst`, `devices`).
 - A new help entry needs no spec change for its link: `e2e/help.spec.ts` clicks every "try it" and `e2e/overlap.spec.ts`
   looks at every link's screen, both read from `src/data/help.json`.
-- `e2e/overlap.spec.ts` fails on any overlap not in `e2e/overlap.allow.ts`. A fixed overlap leaves the allow-list in the
-  same change; a new one is fixed, not listed.
+- An overlap that is not in `e2e/overlap.allow.ts` fails (enforced by `e2e/overlap.spec.ts`). A fixed overlap leaves the
+  allow-list in the same change; a new one is fixed, not listed.
 - Controls on a touch screen are checked with `smallControls` (`e2e/support/touch.ts`): at least 44 px a side.
 - Cases of a pure helper belong in its unit test; the spec shows that the result reaches the screen.
 
 ### Not worth a test
 
-- That a Mantine control works by itself, or a comparison with a stored screenshot (`toHaveScreenshot`). Pixels are read
-  only for what exists nowhere but on the canvas (rings, lighting, spacecraft models).
+- That a Mantine control works by itself, or a comparison with a stored screenshot (`toHaveScreenshot`; enforced by
+  `eslint.config.js`). Pixels are read only for what exists nowhere but on the canvas (rings, lighting, spacecraft
+  models).
 
 ### Isolation
 
@@ -45,7 +47,9 @@ Explained in `docs/ARCHITECTURE.md`: "Stack", "Conventions", "HUD layout", "Size
   nothing happens meanwhile, or for pacing a dispatched gesture.
 - Compare the boxes of several elements through `boxesAtOnce`, not separate `boundingBox()` calls: the page slides in.
 - Heavy specs raise their limit with `test.slow()` or `test.describe.configure({ timeout })`, not with retries.
-- No outside service: Turnstile and `/api/feedback` are stubbed with `page.route` (`e2e/support/feedback.ts`).
+- No outside service: Turnstile and `/api/feedback` are stubbed with `page.route` (`e2e/support/feedback.ts`), and
+  `test` and `expect` come from `./support/test`, which answers NASA's and ESA's image servers (enforced by
+  `eslint.config.js`).
 - `skipDrawing` (`e2e/support/noDrawing.ts`) is only for a spec that never looks at pixels.
 
 ### Placement and naming

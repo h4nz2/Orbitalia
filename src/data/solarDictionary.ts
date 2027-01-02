@@ -180,6 +180,7 @@ export const getSolarDictionaryItems = ({
 		/sun/i.test(name)
 			? [sun]
 			: planets.filter((planet) =>
+					// eslint-disable-next-line no-restricted-syntax -- a search by the dictionary's own names, nothing a reader sees
 					planet.name.toLowerCase().includes(name.toLowerCase()),
 				),
 	)

@@ -31,6 +31,7 @@ import {
 	type Locale,
 	type ReadingLevel,
 } from "@/i18n"
+// eslint-disable-next-line no-restricted-imports -- @/data would load every body's data with the help page
 import imageCreditData from "@/data/credits.json"
 import helpData from "@/data/help.json"
 

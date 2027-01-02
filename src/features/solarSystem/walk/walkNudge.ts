@@ -60,6 +60,7 @@ export function mayNudge(): boolean {
  * scale the tip appears (once), and is remembered. Returns whether it did.
  */
 export function nudgeTowardsWalk(presetId: ScalePresetId): boolean {
+	// eslint-disable-next-line no-restricted-syntax -- the tip is about True scale alone: the walk is that scale outdoors
 	if (presetId !== "trueScale" || !mayNudge()) return false
 	shownThisVisit = true
 	writePreference(WALK_NUDGE_KEY, "1")
@@ -91,6 +92,7 @@ export function watchWalkNudge(): () => void {
 			if (state.showing) timer = setTimeout(dismissWalkNudge, NUDGE_TIMEOUT_MS)
 		}),
 		useScaleStore.subscribe((state) => {
+			// eslint-disable-next-line no-restricted-syntax -- the tip goes with True scale, the one it came for
 			if (state.targetId !== "trueScale") dismissWalkNudge()
 		}),
 		usePresentationStore.subscribe((state) => {

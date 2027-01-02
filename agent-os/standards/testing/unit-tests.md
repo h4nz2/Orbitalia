@@ -36,28 +36,31 @@ Explained in `docs/ARCHITECTURE.md`: "Stack", "Conventions", "Simulation", "Reso
 
 ### Not worth a test
 
-- Rendering a component, snapshots, or assertions about Mantine, three, zustand or router behaviour alone.
+- Rendering a component, snapshots (both enforced by `eslint.config.js`), or assertions about Mantine, three, zustand
+  or router behaviour alone.
 - Keep these, however short: shipped JSON matches its schema, a search schema drops invalid values, a store's defaults
   (`src/store/lighting.test.ts`), and a JavaScript twin of a shader's maths.
 
 ### Isolation
 
 - A `src/sim` test passes the instant in: `J2000_JD + n` or `dateToJD(new Date("2026-09-25T12:00:00Z"))`. It never calls
-  `Date.now()` or `new Date()` without an argument.
+  `Date.now()` or `new Date()` without an argument (enforced by `eslint.config.js`).
 - Elsewhere the wall clock is read only when "now" is the subject, within a tolerance or pinned with
   `vi.useFakeTimers({ toFake: ["Date"], now })`. Delays use fake timers, never a real wait.
 - A test that changes a store puts it back in `afterEach` or `beforeEach`, normally with
   `useXStore.setState(useXStore.getInitialState(), true)`.
 - Fake timers and globals stubbed in a test or hook are undone in `afterEach` (`vi.useRealTimers()`,
   `vi.unstubAllGlobals()`).
-- Use the real stores, data and simulation. `vi.mock` only replaces single exports and spreads `importOriginal`.
+- Use the real stores, data and simulation. `vi.mock` only replaces single exports and spreads `importOriginal`
+  (enforced by `eslint.config.js`).
 - No network: outside calls are handed in as arguments (`worker/feedback.test.ts` passes its own verifier and mailer).
 
 ### Placement and naming
 
 - `x.ts` has `x.test.ts` beside it; a further topic is `x.<topic>.test.ts` (`director.flight.test.ts`). A contract over
   several modules is named after the feature or data file (`hunts.test.ts`). `.test.tsx` files are not collected.
-- Helpers shared by tests of the simulation live in `src/sim/testing/`, which the app never imports.
+- Helpers shared by tests of the simulation live in `src/sim/testing/`, which the app never imports
+  (enforced by `eslint.config.js`).
 
 ### Commands
 

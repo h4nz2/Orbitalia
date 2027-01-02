@@ -406,6 +406,7 @@ export function updateCraftModels(
 	const followed = followedCraftId(sim.view)
 	const scale = useScaleStore.getState()
 	// true scale stays true: diamonds only, from the click on
+	// eslint-disable-next-line no-restricted-syntax -- the scale the viewer is on the way to has only its id
 	const markersOnly = isTrueScale(frame.scale) || scale.targetId === "trueScale"
 	const focalPx = pixelsPerUnit(camera, heightPx)
 	const shortSidePx = Math.min(widthPx, heightPx)

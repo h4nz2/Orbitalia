@@ -26,7 +26,8 @@ Explained in `docs/ARCHITECTURE.md`: "Stack", "Directory layout", "Conventions",
 - Done means `pnpm typecheck && pnpm lint && pnpm test && pnpm build` pass, plus `pnpm test:e2e` when the UI changed.
   There is no CI: the hook does not run the tests, so run them yourself.
 - After a change to `data/`, `scripts/` or the textures, `pnpm check:data` passes too.
-- A fixed overlap leaves the allow-list `e2e/overlap.allow.ts` in the same change.
+- A fixed overlap leaves the allow-list `e2e/overlap.allow.ts` in the same change (enforced by
+  `e2e/overlap.spec.ts`).
 - A rule that changes in `docs/ARCHITECTURE.md` changes in its standard under `agent-os/standards/` in the same change
   set, and a new convention gets its line in both; a new standard is listed in `agent-os/standards/index.yml`.
 - An agent does not commit; the orchestrator commits. The one exception is `/review-all`, which commits its own phases

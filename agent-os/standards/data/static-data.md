@@ -23,14 +23,15 @@ Explained in `docs/ARCHITECTURE.md`: "Data model", "Directory layout", "Stack", 
   `src/data/schema.ts` (`z.infer`), never declared a second time.
 - An unknown id, a missing texture or an incomplete record stops the build with a `BuildError`; it is not replaced by a
   made-up value.
-- In `src`, only `src/data/solarDictionary.ts` imports `data/ourDB.json`. Corrections to the source are made in
-  `data/ourDB.json` itself, not in a script or the app.
+- In `src`, only `src/data/solarDictionary.ts` imports `data/ourDB.json` (enforced by `eslint.config.js`). Corrections to
+  the source are made in `data/ourDB.json` itself, not in a script or the app.
 - App code gets bodies, belts and image credits from `@/data` (`bodyById`, `getBody`, `childrenOf`, `moonsOf`,
-  `planets`, `creditById`), not by importing the JSON or searching `bodies` again.
+  `planets`, `creditById`), not by importing the JSON (enforced by `eslint.config.js`) or searching `bodies` again.
 - `bodies.json` lists parents before their children, with unique ids (enforced by `src/data/bodies.test.ts`).
 - `bodies.json` holds physics and presentation hints only. Names, descriptions and stories go to `src/locales`, keyed
   by the body's `id`.
-- Retrograde spin has one encoding: a negative `periodHours` with `axialTiltDeg` between 0 and 90.
+- Retrograde spin has one encoding: a negative `periodHours` with `axialTiltDeg` between 0 and 90 (enforced by
+  `src/data/schema.ts`).
 - A small body without real orbital elements is left out, never placed at an invented phase. A moon's spread phase is
   flagged `phaseSynthetic`, an estimated radius `radiusEstimated`.
 
