@@ -9,7 +9,7 @@
  * Saturn and Neptune at opposition, Venus low in the evening twilight) and the
  * browser to Zurich's time zone, so the sky is known.
  */
-import { expect, test, type Page } from "@playwright/test"
+import { expect, test, type Page } from "./support/test"
 import { openTool } from "./support/hud"
 
 // every test drives the software-rendered scene and opens a lazy panel: slow under a full parallel run
@@ -37,7 +37,7 @@ async function setup(page: Page, answer: "grant" | "deny" = "grant") {
 				if (args.length === 0) super(RealDate.now() + offset)
 				else super(...(args as [string | number | Date]))
 			}
-			static now() {
+			static override now() {
 				return RealDate.now() + offset
 			}
 		}
@@ -114,7 +114,7 @@ test("asks first, then lists tonight's sky over Zurich with local times", async 
 
 	// the place never reaches the URL or storage
 	expect(page.url()).not.toContain("zurich")
-	const stored = await page.evaluate(() => JSON.stringify({ ...localStorage }))
+	const stored = await page.evaluate(() => JSON.stringify(localStorage))
 	expect(stored.toLowerCase()).not.toContain("zurich")
 	expect(await geoCalls(page)).toBe(0)
 })

@@ -164,8 +164,8 @@ const SightingDetails = ({
 			<Text size="sm" c="gray.1" data-part="when">
 				{whenText(sighting, timeZone, i18n)}
 			</Text>
-			{whereLines(sighting, timeZone, i18n).map((line, k) => (
-				<Text key={k} size="xs" c="gray.4" lh={1.45} data-part="where">
+			{whereLines(sighting, timeZone, i18n).map((line) => (
+				<Text key={line} size="xs" c="gray.4" lh={1.45} data-part="where">
 					{line}
 				</Text>
 			))}
@@ -571,6 +571,7 @@ const SkyTonightPanel = () => {
 	useEffect(() => titleRef.current?.focus(), [])
 
 	return (
+		// eslint-disable-next-line jsx-a11y-x/no-noninteractive-element-interactions -- nothing to press here: it only keeps the keys used inside it from the scene
 		<section
 			id="sky-tonight-panel"
 			className={classes.panel}

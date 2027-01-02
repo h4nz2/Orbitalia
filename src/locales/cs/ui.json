@@ -162,6 +162,15 @@
 			"moonDescription@advanced": "{name} obíhá kolem {parentId, select, sun {Slunce} mercury {Merkuru} venus {Venuše} earth {Země} mars {Marsu} jupiter {Jupiteru} saturn {Saturnu} uranus {Uranu} neptune {Neptunu} moon {Měsíce} pluto {Pluta} eris {Eridy} haumea {Haumey} makemake {Makemaka} other {planety {parent}}} ve střední vzdálenosti {distance} s oběžnou dobou {period}. Střední průměr je asi {diameter}."
 		}
 	},
+	"photos": {
+		"dot": {
+			"title": "{name}, tečka světla",
+			"caption": "Na tomto snímku je {name} jen svítící bod: při tak malé velikosti a na takovou dálku se tvar nedá rozeznat. Snímek: {instrument}{year, select, none {} other {, {year}}}.",
+			"caption@simple": "Na tomto obrázku je {name} jen tečka. Je to tak malé a tak daleko, že tvar není vidět.",
+			"alt": "{name} jako malý bod světla. Snímek: {instrument}{year, select, none {} other {, {year}}}.",
+			"alt@simple": "{name} jako maličká tečka světla."
+		}
+	},
 	"dictionary": {
 		"pick": "Zobrazit: {name}",
 		"back": "Zpět",
@@ -306,6 +315,9 @@
 				"spacecraft": "Ukáže skutečné kosmické sondy, které lidé vyslali, třeba Voyager 1 a Vesmírný dalekohled Jamese Webba, tam, kde jsou k zobrazenému datu. Ve výchozím stavu je vypnutý, aby planety zůstaly přehledné.",
 				"spacecraft@simple": "Ukáže sondy, které lidé poslali do vesmíru.",
 				"spacecraft@advanced": "Přidá sondy na jejich změřených polohách (data sledování NASA/JPL) k zobrazenému datu, s jejich názvy a dráhou vybrané sondy. Když kdekoli vybereš sondu, zapne se sám.",
+				"photoSpots": "Jakmile se k světu přiblížíš, označí na něm místa, kde vznikly skutečné fotografie. Klikni na značku a fotografii uvidíš.",
+				"photoSpots@simple": "Když přiletíš blízko, ukáže na světě malé kulaté obrázky. Klikni na některý a uvidíš skutečnou fotku z toho místa.",
+				"photoSpots@advanced": "Připne fotografie NASA a ESA k místům, která zachycují nebo odkud byly pořízeny, jakmile svět zabere dost velkou část obrazovky. Když se rychle otáčí, schovají se.",
 				"alwaysLit": "Osvětlí každé těleso z místa, odkud se díváš, takže noční strana není černá. Dobré pro prohlížení povrchů; skryje ale den a noc.",
 				"alwaysLit@simple": "Osvětlí každou planetu z tvé strany, takže nic není tmavé. Pak ale neuvidíš den a noc!",
 				"alwaysLit@advanced": "Osvětluje každé těleso z místa pozorovatele místo ze Slunce: žádné noční strany, fáze ani stíny zatmění. Dobré pro detaily povrchu, špatné pro geometrii slunečního světla."
@@ -317,7 +329,8 @@
 				"orbitNames": "{missing, select, orbits {Nejdřív zapni Dráhy.} labels {Nejdřív zapni Názvy.} other {Nejdřív zapni Dráhy a Názvy.}}"
 			},
 			"smallBodies": "Malá tělesa",
-			"spacecraft": "Kosmické sondy"
+			"spacecraft": "Kosmické sondy",
+			"photoSpots": "Fotografie"
 		},
 		"scale": {
 			"label": "Měřítko",
@@ -590,6 +603,43 @@
 			"compareShort": "Porovnat",
 			"walk": "{bodyId, select, sun {Zmenši Slunce na basketbalový míč a projdi sluneční soustavu} other {Zmenši Slunce na basketbalový míč a dojdi až k tomuto světu}}",
 			"walk@simple": "{bodyId, select, sun {Udělej ze Slunce basketbalový míč a dojdi k planetám} other {Udělej ze Slunce basketbalový míč a dojdi k tomuto světu}}"
+		},
+		"photos": {
+			"open": "{count, plural, one {Fotografie} few {Fotografie} many {Fotografie} other {Fotografie}}: {subjectId, select, sun {Slunce} moon {Měsíc} other {{name}}}, počet: {count, number}",
+			"fold": "Skrýt fotografie",
+			"section": "Fotografie: {name}",
+			"tabs": "Které fotografie",
+			"of": "Fotografie: {subjectId, select, sun {Slunce} moon {Měsíc} other {{name}}} · {count, number}",
+			"from": "Pohled z místa: {subjectId, select, sun {Slunce} moon {Měsíc} other {{name}}} · {count, number}",
+			"by": "Autor snímků: {subjectId, select, jwst {{name}} other {{name}}} · {count, number}",
+			"larger": "Zobrazit fotografii větší",
+			"closeLarger": "Zavřít fotografii",
+			"previous": "Předchozí fotografie",
+			"next": "Další fotografie",
+			"place": "{n, number} / {total, number}",
+			"dot": "Tahle tečka světla je nejlepší snímek, jaký existuje: {subjectId, select, sun {Slunce} moon {Měsíc} other {{name}}}.",
+			"dot@simple": "Tahle tečka je nejlepší obrázek, jaký vůbec máme: {subjectId, select, sun {Slunce} moon {Měsíc} other {{name}}}.",
+			"licence": "Licence:",
+			"publicDomain": "Volné dílo",
+			"credit": "Foto: {credit}",
+			"page": "Zobrazit na webu {agency, select, nasa {NASA} other {ESA}}",
+			"failed": "Tuto fotografii se nepodařilo načíst.",
+			"failed@simple": "Tenhle obrázek nedorazil.",
+			"retry": "Zkusit znovu",
+			"none": {
+				"never": "Žádné fotografie: {subjectId, select, sun {Slunce} moon {Měsíc} other {těleso {name}}} zatím nikdo zblízka nevyfotografoval.",
+				"never@simple": "Žádné obrázky: blízko u světa jménem {subjectId, select, sun {Slunce} moon {Měsíc} other {{name}}} ještě nikdy nebyl žádný foťák.",
+				"notFree": "Žádné fotografie: žádný snímek {subjectId, select, sun {Slunce} moon {Měsíce} other {světa {name}}} není volný k tomu, aby ho směl ukazovat každý.",
+				"notFree@simple": "Žádné obrázky: nějaké obrázky {subjectId, select, sun {Slunce} moon {Měsíce} other {světa {name}}} existují, ale tady je ukázat nesmíme."
+			},
+			"hint": {
+				"open": "Skutečné snímky z kosmických sond a dalekohledů. Dalším stisknutím je zase sbalíš.",
+				"open@simple": "Skutečné obrázky od strojů ve vesmíru. Dalším stisknutím je schováš.",
+				"larger": "Otevře ji tak velkou, jak to obrazovka dovolí, s uvedením autora a odkud pochází.",
+				"larger@simple": "Udělá obrázek velký jako tvoje obrazovka.",
+				"craft": "Přejde k sondě, která tuhle fotografii pořídila: na její kartu a k dalším snímkům od ní.",
+				"craft@simple": "Ukáže ti stroj ve vesmíru, který tenhle obrázek vyfotil."
+			}
 		},
 		"walkNudge": {
 			"title": "Kam se poděly planety?",
@@ -1742,6 +1792,25 @@
 					"text@simple": "Je tu ještě spousta dalších věcí. Tlačítko Nápověda (na telefonu pod Více) ti poví o všem. Něco se rozbilo, nebo máš nápad? Napiš nám přes „Napiš nám, co si myslíš“ vedle Nápovědy (na telefonu pod Více). Hodně zábavy!"
 				}
 			}
+		},
+		"photoSpots": {
+			"group": "Fotografie: {body}",
+			"marker": "{place}, {count, plural, one {# fotografie} few {# fotografie} many {# fotografie} other {# fotografií}}",
+			"marker@simple": "{place}, {count, plural, one {# obrázek} few {# obrázky} many {# obrázku} other {# obrázků}}",
+			"hint": "Skutečné fotografie tohoto místa nebo pořízené tady. Kliknutím si je prohlédneš.",
+			"hint@simple": "Skutečné obrázky z tohoto místa. Klikni a uvidíš je.",
+			"coordinates": "{lat, number}° {ns, select, south {j. š.} other {s. š.}}, {lon, number}° {ew, select, west {z. d.} other {v. d.}}",
+			"position": "{index} / {count}",
+			"previous": "Předchozí fotografie",
+			"previous@simple": "Obrázek zpátky",
+			"next": "Další fotografie",
+			"next@simple": "Další obrázek",
+			"showWhere": "Ukázat kde",
+			"showWhereHint": "Otočí svět k tomuto místu a fotografii tam otevře.",
+			"showWhereHint@simple": "Otočí svět, aby bylo to místo vidět.",
+			"failed": "Fotografii se nepodařilo načíst.",
+			"failed@simple": "Obrázek nedorazil.",
+			"retry": "Zkusit znovu"
 		}
 	},
 	"solarWalk": {
@@ -2054,7 +2123,8 @@
 		},
 		"credits": {
 			"title": "Poděkování a zdroje",
-			"licence": "Licence: {licence}"
+			"licence": "Licence: {licence}",
+			"allPhotos": "Zobrazit všechny fotografie"
 		},
 		"about": {
 			"title": "O aplikaci Orbitalia",

@@ -124,6 +124,7 @@ export function createCraftLabels(
 				const selected = id === selectedCraftId || id === followed
 				const shown =
 					showSpacecraft &&
+					state.showLabels !== false &&
 					craftFrame.present[k] === 1 &&
 					craftOnScreen(
 						frame,
@@ -202,10 +203,12 @@ function focusPoint(
 	focusId: string,
 	followed: string | null,
 ): void {
-	for (let k = 0; followed !== null && k < craftFrame.craft.length; k++) {
-		if (craftFrame.craft[k].id !== followed) continue
-		reference.set(craftFrame.states[k].displayKm)
-		return
+	if (followed !== null) {
+		for (let k = 0; k < craftFrame.craft.length; k++) {
+			if (craftFrame.craft[k].id !== followed) continue
+			reference.set(craftFrame.states[k].displayKm)
+			return
+		}
 	}
 	const i = frame.index.get(focusId) ?? 0
 	reference[0] = frame.displayKm[i * 3]

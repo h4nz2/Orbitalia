@@ -1,0 +1,1985 @@
+{
+	"photos": {
+		"sun-sunspots": {
+			"title": "The Sun and a giant sunspot",
+			"caption": {
+				"simple": "This is the Sun. The dark marks are sunspots, places that are cooler than the rest. The biggest group is as wide as 10 Earths.",
+				"standard": "The Sun in visible light, tinted orange. The large dark group below the centre was a sunspot region about ten Earths across, the largest of that 11-year solar cycle."
+			},
+			"alt": "An orange disc with a large cluster of dark spots just below its centre and a few small spots elsewhere."
+		},
+		"sun-ultraviolet-face": {
+			"title": "The Sun pulls a face",
+			"caption": {
+				"simple": "A camera saw light that our eyes cannot see, and colour was added. The bright patches are very busy, hot places. Together they look like a pumpkin face!",
+				"standard": "Extreme ultraviolet light in false colour shows the Sun’s hot outer air. Bright active regions, where strong magnetism heats the gas, happened to form a face like a Halloween pumpkin."
+			},
+			"alt": "A dark orange Sun with bright glowing patches placed like the eyes, nose and grinning mouth of a carved pumpkin."
+		},
+		"sun-three-colours": {
+			"title": "Three kinds of ultraviolet",
+			"caption": {
+				"simple": "Three strips of the Sun, each seen with a different invisible light. Colour was added. The middle strip shows a big dark patch that hides in the others.",
+				"standard": "Three slices of the Sun, each in a different extreme ultraviolet light and false colour. The middle one reveals a large dark coronal hole that is hard to see in the other two."
+			},
+			"alt": "The Sun cut into three upright strips coloured red, brown and gold; the brown middle strip has a large black patch."
+		},
+		"sun-prominence": {
+			"title": "A loop of glowing gas",
+			"caption": {
+				"simple": "A huge loop of glowing gas leaps off the edge of the Sun. It is much bigger than Earth. Colour was added to light our eyes cannot see.",
+				"standard": "A prominence erupts from the Sun’s edge, seen in extreme ultraviolet light and false colour. The arch of glowing gas is held and flung by magnetism and is far bigger than Earth."
+			},
+			"alt": "A large red and orange arch of gas reaching out into black space from the edge of the Sun."
+		},
+		"sun-corona-eclipse": {
+			"title": "The crown of the Sun",
+			"caption": {
+				"simple": "Here the Moon is right in front of the Sun. Now you can see the soft white glow around the Sun, called the corona. Never look at the Sun without safe glasses.",
+				"standard": "During a total solar eclipse the Moon covers the bright disc, and the Sun’s faint outer air, the corona, appears as a white crown. Photographed from Madras, Oregon."
+			},
+			"alt": "A black disc surrounded by a glowing white halo with soft streamers on a black sky."
+		},
+		"sun-south-pole": {
+			"title": "The Sun’s south pole",
+			"caption": {
+				"simple": "From Earth we hardly see the bottom of the Sun. A spacecraft flew to a new angle and took a look. The lines and colour were added.",
+				"standard": "Solar Orbiter tilted its path to look down on a part of the Sun hidden from Earth’s usual view: the south pole. Extreme ultraviolet light in false colour, with grid lines added by ESA."
+			},
+			"alt": "The lower half of a golden Sun with thin grid lines drawn over it and a small marked square at the south pole."
+		},
+		"sun-parker-streamer": {
+			"title": "Inside the Sun’s outer air",
+			"caption": {
+				"simple": "A spacecraft flying close to the Sun saw this bright ray coming from it. The small bright dot is the planet Mercury.",
+				"standard": "Parker Solar Probe looks past the edge of the Sun at a streamer, a long ray of material in the Sun’s thin outer atmosphere. The bright dot is the planet Mercury; the dark spots come from processing the picture."
+			},
+			"alt": "Orange picture with bright rays fanning out from the left edge and one bright dot near the middle."
+		},
+		"mercury-globe": {
+			"title": "Mercury and its bright rays",
+			"caption": {
+				"simple": "This is Mercury, the smallest planet. The bright lines are dust and rock thrown out when space rocks hit it.",
+				"standard": "MESSENGER looked back as it flew away from Mercury. Long bright rays, splashed out when young craters were blasted open, stretch across much of the planet."
+			},
+			"alt": "A grey cratered planet with a bright rayed crater near the centre and long pale streaks crossing it."
+		},
+		"mercury-caloris": {
+			"title": "The Caloris basin",
+			"caption": {
+				"simple": "A giant space rock hit Mercury long ago and made this huge round hollow. Then lava filled it. Later, smaller rocks made the little craters.",
+				"standard": "A mosaic of Caloris, a vast bowl left by a giant impact. Lava later filled it, and its floor is cracked and dotted with younger craters; it is about the size of Alaska."
+			},
+			"alt": "Grey ground seen from above, with a very large round basin ringed by mountains and covered in small craters and cracks."
+		},
+		"mercury-hokusai": {
+			"title": "Inside Hokusai crater",
+			"caption": {
+				"simple": "Look inside a big crater on Mercury. The hit was so hard that rock melted. It cooled into a flat floor with small mountains in the middle.",
+				"standard": "A mosaic of slanted views into Hokusai crater, 114 km wide. It has central peaks, terraced walls and a floor of rock that was melted by the impact and then froze solid."
+			},
+			"alt": "A crater floor with a cluster of peaks in the middle and stepped walls, made of pictures with a jagged outline."
+		},
+		"mercury-mariner10": {
+			"title": "The first spacecraft’s view",
+			"caption": {
+				"simple": "The first spacecraft to visit Mercury took this long ago. Many small pictures were put together to make one.",
+				"standard": "Mariner 10 was the first craft to visit Mercury. This mosaic of more than 140 frames was taken as it sped away, about two hours after its closest pass."
+			},
+			"alt": "Half of a grey cratered planet lit from the right."
+		},
+		"mercury-lunar-eclipse": {
+			"title": "An eclipse seen from Mercury",
+			"caption": {
+				"simple": "A spacecraft at Mercury looked home. At first it saw two dots, Earth and the Moon. Then the Moon went into Earth’s shadow and seemed to disappear.",
+				"standard": "From its path around Mercury, MESSENGER saw Earth and the Moon as two dots. An hour later the Moon had slipped into Earth’s shadow and vanished: a lunar eclipse."
+			},
+			"alt": "Two black squares side by side. The left one shows two small dots; the right one, an hour later, shows only one."
+		},
+		"venus-mariner10": {
+			"title": "Venus wrapped in cloud",
+			"caption": {
+				"simple": "Venus is covered in thick clouds, so we cannot see the ground. Here you see the same view twice. The one on the right is made stronger to show the swirls.",
+				"standard": "Two versions of one Mariner 10 view, newly processed: on the right the contrast is raised to show the patterns. Thick clouds of sulphuric acid hide the ground completely."
+			},
+			"alt": "Two views of the same creamy white planet side by side; the right one shows swirling bands more clearly."
+		},
+		"venus-violet-clouds": {
+			"title": "Cloud patterns in violet light",
+			"caption": {
+				"simple": "Seen in violet light, the clouds of Venus show stripes and swirls. Very strong winds push them round the planet. The blue colour was added.",
+				"standard": "Galileo photographed Venus through a violet filter, where the cloud markings stand out. The picture is coloured blue and sharpened to show bands and swirls blown by fierce winds."
+			},
+			"alt": "A blue planet, partly in shadow, covered with streaks and swirling white clouds."
+		},
+		"venus-transit": {
+			"title": "Venus crosses the Sun",
+			"caption": {
+				"simple": "The small black dot is the planet Venus, passing in front of the huge Sun. The other tiny marks are sunspots. It will not happen again for a very long time.",
+				"standard": "The small black circle is Venus passing between us and the Sun, seen by the Solar Dynamics Observatory. The next such crossing is not until 2117."
+			},
+			"alt": "The orange Sun with a few tiny sunspots and one round black dot near its edge, high on the left."
+		},
+		"venus-bepicolombo": {
+			"title": "Skimming past Venus",
+			"caption": {
+				"simple": "A spacecraft going to Mercury flew close by Venus. It saw the bright planet and a bit of itself. Venus pulled on it and helped turn it the right way.",
+				"standard": "A monitoring camera on BepiColombo, on its way to Mercury, caught Venus from 1,573 km away, with the spacecraft’s own antenna in front. The planet’s pull helped steer it."
+			},
+			"alt": "A black and white view: a huge glowing curve of a planet behind parts of a spacecraft and a dish antenna."
+		},
+		"venus-parker-nightside": {
+			"title": "The night side of Venus",
+			"caption": {
+				"simple": "This is the dark side of Venus. The hot ground glows a little, so we can see a high land as a dark patch.",
+				"standard": "Parker Solar Probe saw Venus’s night side glowing faintly. The dark patch is Aphrodite Terra, a highland showing through the clouds; the streaks are specks and particles, and the dark spot low down is a camera fault."
+			},
+			"alt": "Black and white: part of a dimly glowing planet with a bright rim and a darker patch, among stars and thin streaks."
+		},
+		"earth-blue-marble": {
+			"title": "The Blue Marble",
+			"caption": {
+				"simple": "Astronauts on the way to the Moon took this. You can see Africa, the blue sea, white clouds and the ice at the bottom.",
+				"standard": "The Apollo 17 crew took this on their way to the Moon. It reaches from the Mediterranean Sea to the ice of Antarctica, with almost all of Africa’s coast in view."
+			},
+			"alt": "The whole round Earth: blue oceans, brown Africa, swirling white clouds and a white cap of ice at the bottom."
+		},
+		"earth-moon-crossing": {
+			"title": "The Moon passes by Earth",
+			"caption": {
+				"simple": "A satellite very far away saw the Moon pass in front of Earth. The side of the Moon you see here always faces away from us on Earth.",
+				"standard": "The DSCOVR satellite, about 1.6 million km away, watched the Moon cross in front of Earth. This is the side of the Moon we never see from home."
+			},
+			"alt": "A cloudy blue Earth with the darker grey round Moon in front of it."
+		},
+		"earth-pale-blue-dot": {
+			"title": "The Pale Blue Dot",
+			"caption": {
+				"simple": "The tiny dot is Earth! Voyager 1 took this from very, very far away. Everyone you know lives on that dot. The stripes are sunlight scattered in the camera.",
+				"standard": "Voyager 1 looked back from more than 6 billion km and saw Earth as a mere point of light, by chance right in a ray of sunlight scattered in the camera. The picture is greatly enlarged, so it looks grainy."
+			},
+			"alt": "A grainy dark grey picture crossed by slanting bands of faint light; a single tiny pale dot sits in the brightest band."
+		},
+		"earth-hurricane": {
+			"title": "The eye of a hurricane",
+			"caption": {
+				"simple": "From the Space Station you can see a giant storm called a hurricane. The clouds spin around a hole in the middle, called the eye.",
+				"standard": "Cameras outside the Space Station look down on Hurricane Florence over the Atlantic. The clouds spiral round a clear eye, with winds of about 210 km per hour."
+			},
+			"alt": "A huge white spiral of cloud with a small round hole at its centre, seen from above past parts of the Space Station."
+		},
+		"earth-aurora": {
+			"title": "Southern lights from above",
+			"caption": {
+				"simple": "These green lights are called the southern lights. Tiny bits thrown out by the Sun hit the air high up and make it glow.",
+				"standard": "Green curtains of the aurora australis arc over the Indian Ocean, seen from the Space Station. Particles from the Sun make the high air glow."
+			},
+			"alt": "Green waving light above a dark cloudy ocean, with parts of the Space Station and a docked spacecraft in front."
+		},
+		"earth-nile-night": {
+			"title": "The Nile at night",
+			"caption": {
+				"simple": "At night the lights show where people live. Here they follow a long river, the Nile, to the big city of Cairo in Egypt.",
+				"standard": "City lights trace the River Nile through Egypt to the huge city of Cairo, where the river’s delta begins. Seen from the Space Station after one in the morning."
+			},
+			"alt": "A winding line of golden and white lights on black ground, widening into a very bright city."
+		},
+		"earth-sky-eclipse": {
+			"title": "Day turns to dusk",
+			"caption": {
+				"simple": "The Moon covers the Sun, and day turns dark for a short time. People look up at the white ring in the sky.",
+				"standard": "People in Madras, Oregon, watch a total solar eclipse. For a couple of minutes the sky darkens, a glow like sunset circles the horizon and the Sun’s corona shines overhead."
+			},
+			"alt": "A deep blue evening-like sky with a small bright ring high up, above a crowd on a sports field and an orange horizon."
+		},
+		"earth-sky-meteor": {
+			"title": "The night sky from the ground",
+			"caption": {
+				"simple": "This is the night sky from the ground. The thin bright line is a shooting star. The cloudy band of stars is the Milky Way, our home in space.",
+				"standard": "A meteor streaks past the Milky Way over Spruce Knob, West Virginia. The camera gathered light for 30 seconds, so it shows more stars than the eye would catch at once."
+			},
+			"alt": "A starry night above dark pine trees, with the hazy band of the Milky Way and one short bright streak."
+		},
+		"mars-hubble": {
+			"title": "Mars through a telescope",
+			"caption": {
+				"simple": "This is Mars, seen by a telescope that flies high above Earth. The white and pale blue parts are clouds and frost. The orange parts are dry, dusty land.",
+				"standard": "Mars as the Hubble Space Telescope saw it, about 80 million kilometres away. Clouds and frost shine white and pale blue at its edges, and the orange land in the middle may be some of the oldest on the planet."
+			},
+			"alt": "The whole round face of Mars on black: orange land in the middle, dark brown patches below it, and white and pale blue clouds around the edge."
+		},
+		"mars-valles-marineris": {
+			"title": "The great canyon of Mars",
+			"caption": {
+				"simple": "The long scar across the middle is a giant canyon, a very deep valley. It is longer than many countries. The three dark spots on the left are volcanoes. Many small pictures were put together to make this big one, and the colours were made stronger.",
+				"standard": "The long scar across the middle is Valles Marineris, a system of canyons more than 3,000 km long; the three dark spots on the left are volcanoes. This is a mosaic of 102 pictures, with the colours made stronger."
+			},
+			"alt": "One side of Mars with jagged edges where the pictures end: brown and orange land, a long dark canyon across the middle and three round dark spots on the left."
+		},
+		"mars-olympus-mons": {
+			"title": "Olympus Mons from above",
+			"caption": {
+				"simple": "This is the biggest volcano we know of, seen from high above. It is as wide as a whole country. The small hole in the middle is the top of the volcano, and tall cliffs run around its foot.",
+				"standard": "Olympus Mons is the largest known volcano in the Solar System, more than 600 km wide. Its top has sunk into a pit, and the cliffs around its foot are up to 6 km high. This is a mosaic of several pictures."
+			},
+			"alt": "A huge round volcano seen from straight above, dark and ribbed, with a pit at its centre and a bright ring of cliffs around it, on a smooth pink plain."
+		},
+		"mars-blue-sunset": {
+			"title": "A blue sunset on Mars",
+			"caption": "On Mars the sky around the setting Sun is blue. The fine dust in the air lets blue light through better than red and yellow light.",
+			"alt": "A small white Sun just above dark hills, with a pale blue glow around it in a grey sky."
+		},
+		"mars-earth-evening-star": {
+			"title": "Earth in the evening sky of Mars",
+			"caption": {
+				"simple": "The tiny dot in the sky is Earth, our home. This is what it looks like from Mars after sunset: a bright evening star.",
+				"standard": "About 80 minutes after sunset, Earth is the brightest point in the sky of Mars. The Moon is just below it, much fainter."
+			},
+			"alt": "A dark grey evening sky over a black line of hills, with one tiny point of light: Earth."
+		},
+		"mars-curiosity-selfie": {
+			"title": "A rover’s self-portrait",
+			"caption": {
+				"simple": "The Curiosity rover took this picture of itself. A camera on its long arm took many small pictures, and people on Earth put them together. The rock behind the rover is as tall as a house.",
+				"standard": "The Curiosity rover in front of Mont Mercou, a rock about 6 metres tall. The camera at the end of its robotic arm took 60 pictures, and 11 more from the camera on its mast complete this mosaic."
+			},
+			"alt": "A six-wheeled rover covered in dust stands on cracked, pale rock, with sand ripples, a small cliff and hills behind it under a tan sky."
+		},
+		"mars-phobos-crossing-the-sun": {
+			"title": "Phobos crosses the Sun",
+			"caption": {
+				"simple": "The dark shape is Phobos, a small moon of Mars. It is moving in front of the Sun. Phobos is too small to cover the whole Sun, so it never gets dark.",
+				"standard": "Phobos, the larger of the two moons of Mars, passes in front of the Sun. It is too small and too lumpy to cover it, and it is gone in less than a minute."
+			},
+			"alt": "The Sun as an orange disc on black, with the dark, lumpy shape of a moon covering part of it."
+		},
+		"mars-frost": {
+			"title": "Frost on the ground of Mars",
+			"caption": {
+				"simple": "The white parts on the ground are frost, like the frost on a cold winter morning. It is so thin that you could not build a snowman. Part of the lander that took the picture shows at the bottom.",
+				"standard": "A very thin layer of water ice lies on the rocks and the soil around the Viking 2 lander, on the plain Utopia Planitia. It stayed for about 100 days."
+			},
+			"alt": "A flat, reddish plain full of stones with thin white frost between them, under a pale orange sky; a piece of the lander is at the bottom."
+		},
+		"mars-gusev-sunset": {
+			"title": "Sunset over Gusev Crater",
+			"caption": {
+				"simple": "The Sun goes down behind the edge of a huge crater, a big round hole from a crash. Mars is farther from the Sun than we are, so the Sun looks smaller there.",
+				"standard": "The Sun sinks behind the rim of Gusev Crater, seen by the Spirit rover on its 489th Martian day. Mars is farther from the Sun than Earth is, so the Sun looks smaller there. This is a mosaic."
+			},
+			"alt": "A tiny white Sun low over a dark horizon, with a wide blue glow around it that fades into a brownish-grey sky."
+		},
+		"jupiter-cassini-portrait": {
+			"title": "Jupiter, the giant planet",
+			"caption": {
+				"simple": "This is the biggest planet. A spacecraft took this picture on its way to Saturn. The stripes are clouds. Look for the big red oval. It is a giant storm.",
+				"standard": "Cassini’s most detailed portrait of Jupiter, a true-colour mosaic made on its way to Saturn. The stripes are bands of cloud, and the Great Red Spot sits towards the bottom."
+			},
+			"alt": "Jupiter with cream and brown stripes of cloud and a reddish oval in the south, its right edge fading into night."
+		},
+		"jupiter-red-spot-voyager1": {
+			"title": "The Great Red Spot",
+			"caption": {
+				"simple": "The Great Red Spot is a storm. It is so big that Earth could fit inside it. The wavy clouds next to it show the wind swirling.",
+				"standard": "Voyager 1 looked closely at the Great Red Spot, a storm wider than Earth. The wavy clouds to its left show how wildly the air churns around it."
+			},
+			"alt": "A large orange-red oval storm among swirling cream, brown and white clouds."
+		},
+		"jupiter-io-voyager2": {
+			"title": "A moon in front of Jupiter",
+			"caption": {
+				"simple": "The small ball is Io, a moon of Jupiter. Io is about as big as our Moon. See how small it looks next to Jupiter!",
+				"standard": "Voyager 2 caught the moon Io passing in front of Jupiter’s southern clouds. Io is about as big as our Moon, yet it looks tiny here."
+			},
+			"alt": "The small yellow moon Io in front of the pale, banded clouds of Jupiter’s southern half."
+		},
+		"jupiter-pole-juno": {
+			"title": "Jupiter’s south pole",
+			"caption": {
+				"simple": "A spacecraft called Juno flew over the bottom of Jupiter. There are no stripes here. There are lots of round storms instead.",
+				"standard": "Juno flew over Jupiter’s poles and saw what we cannot see from Earth: no stripes here, but many swirling storms."
+			},
+			"alt": "Half of Jupiter seen from below its south pole, greyish and dotted with oval storms, the other half in darkness."
+		},
+		"jupiter-webb-auroras": {
+			"title": "Rings and auroras in infrared",
+			"caption": {
+				"simple": "This telescope sees heat-like light that our eyes cannot. The colours are added. Jupiter glows at the top and bottom. It also has very thin rings!",
+				"standard": "Webb’s infrared view, a false-colour composite of pictures through two filters: auroras glow at both poles and Jupiter’s very faint rings show, with two tiny moons. The fuzzy spots below are probably distant galaxies."
+			},
+			"alt": "Jupiter with glowing poles, a bright Great Red Spot that looks white, faint rings to both sides and small points of light on a dark background."
+		},
+		"jupiter-pioneer10": {
+			"title": "Pioneer 10 arrives",
+			"caption": {
+				"simple": "This picture is old. It is from the first spacecraft that ever flew past Jupiter. The black dot is the shadow of a moon.",
+				"standard": "Pioneer 10 was the first spacecraft to fly past Jupiter, and this is one of its pictures. A moon is high on the right, and the black dot is a moon’s shadow."
+			},
+			"alt": "Jupiter with reddish-brown stripes, a round black shadow on its clouds and a tiny moon high on the right."
+		},
+		"jupiter-clouds-new-horizons": {
+			"title": "High clouds of Jupiter",
+			"caption": {
+				"simple": "A spacecraft on its way to Pluto took this picture. It used a special kind of light. The bright parts are the highest clouds.",
+				"standard": "On its way to Pluto, New Horizons photographed Jupiter through a filter for a red light our eyes cannot see. The bright parts are the highest clouds."
+			},
+			"alt": "A black and white view of Jupiter, banded with bright and dark clouds, its right side in darkness."
+		},
+		"jupiter-pioneer11": {
+			"title": "Jupiter seen by Pioneer 11",
+			"caption": {
+				"simple": "Jupiter has stripes made of clouds. One of the first spacecraft to visit it took this picture, long ago.",
+				"standard": "A soft colour picture of Jupiter’s cloud bands from Pioneer 11, which passed in December 1974, only the second spacecraft to see Jupiter close up."
+			},
+			"alt": "A slightly blurred globe of Jupiter with yellow, brown and greenish bands, darker towards the bottom."
+		},
+		"jupiter-ring-from-juno": {
+			"title": "Jupiter’s ring from the inside",
+			"caption": {
+				"simple": "Jupiter has a thin ring. Juno looked at it from the inside, close to the planet. Behind the ring you can see stars.",
+				"standard": "Juno’s star camera looked outwards from between Jupiter and its ring: the first picture of the ring taken from inside. Behind it shine the stars of Orion."
+			},
+			"alt": "A black and white starry sky crossed by a thin bright band, with one very bright star just above it.",
+			"marks": {
+				"betelgeuse": "Betelgeuse, a star"
+			}
+		},
+		"saturn-cassini-portrait": {
+			"title": "Saturn and its rings",
+			"caption": {
+				"simple": "Saturn has wide, bright rings. This picture is made from many small ones. Look for the dark shadow that Saturn throws on its rings.",
+				"standard": "A natural-colour mosaic of 126 Cassini images. The planet casts its shadow on the rings, and the rings cast theirs on the planet."
+			},
+			"alt": "Pale gold Saturn with its wide rings seen at a slant, partly hidden in the planet’s shadow."
+		},
+		"saturn-backlit-cassini": {
+			"title": "In Saturn’s shadow",
+			"caption": {
+				"simple": "The Sun is hiding behind Saturn. Now very thin, faint rings glow. We can hardly see them at other times.",
+				"standard": "With the Sun hidden behind Saturn, faint rings light up that are hard to see otherwise. This mosaic’s colours were adjusted to look natural."
+			},
+			"alt": "Saturn as a dark ball ringed by light, surrounded by many bright and very faint rings."
+		},
+		"saturn-equinox-cassini": {
+			"title": "Equinox on Saturn",
+			"caption": {
+				"simple": "Twice on each trip round the Sun, sunlight hits the rings from the side. Then the rings look dark. Their shadow becomes a thin line.",
+				"standard": "At equinox the Sun shines edge-on at the rings, so they turn dim and their shadow on the planet shrinks to a narrow line. Cassini was the first to see this up close, in this mosaic."
+			},
+			"alt": "Half-lit Saturn with unusually dim rings and a thin shadow line across the planet."
+		},
+		"saturn-earth-smiled": {
+			"title": "Earth seen from Saturn",
+			"caption": {
+				"simple": "Cassini hid in Saturn’s shadow and looked back home. The tiny blue dot is Earth! Every person was on that dot.",
+				"standard": "Cassini slipped into Saturn’s shadow and looked back towards the Sun. In this mosaic, the tiny blue dot below the rings is Earth with its Moon, and everyone who was alive then."
+			},
+			"alt": "Dark Saturn edged with light and circled by glowing rings; a tiny blue dot shines below the rings to the right."
+		},
+		"saturn-hexagon-cassini": {
+			"title": "A six-sided storm pattern",
+			"caption": {
+				"simple": "At the top of Saturn the wind blows in a shape with six sides. In the middle is a storm like a giant hurricane.",
+				"standard": "A jet stream around Saturn’s north pole makes a hexagon, with a hurricane-like storm in the middle. Natural colour."
+			},
+			"alt": "The top of Saturn with a six-sided band of cloud around a small swirl at the pole."
+		},
+		"saturn-rings-cassini": {
+			"title": "Looking through the rings",
+			"caption": {
+				"simple": "The rings are made of lots of pieces of ice. Some are tiny, some are huge. The rings are very wide but very thin.",
+				"standard": "The rings are made mostly of pieces of water ice, from grains to mountain-sized lumps, yet are only about 10 metres thick in most places. Natural-colour mosaic."
+			},
+			"alt": "Curved bands of tan and grey rings with dark gaps, thin enough in places to see through."
+		},
+		"saturn-voyager2": {
+			"title": "Saturn and four icy moons",
+			"caption": {
+				"simple": "Voyager 2 saw Saturn with four of its icy moons. The small dots are moons. Some moons throw little shadows on Saturn.",
+				"standard": "Voyager 2’s view in approximate natural colour: Tethys, Dione and Rhea in the dark, Mimas against the clouds, and moon shadows on Saturn."
+			},
+			"alt": "Saturn tilted with its rings, with small dots of moons beside it and dark moon shadows on its clouds."
+		},
+		"saturn-webb": {
+			"title": "Saturn in infrared",
+			"caption": {
+				"simple": "This telescope sees light our eyes cannot. The colour is added. Saturn looks dark, but its icy rings shine brightly.",
+				"standard": "Webb sees in infrared, shown here in false colour. Methane gas soaks up that light, so the planet looks dark while the icy rings stay bright. Three moons are at the left."
+			},
+			"alt": "A dim orange-brown Saturn with brilliant rings and three small moons to the left."
+		},
+		"saturn-pioneer11": {
+			"title": "The first close visit to Saturn",
+			"caption": {
+				"simple": "The first spacecraft to visit Saturn took this picture. The small dot below is Titan, its biggest moon.",
+				"standard": "Pioneer 11 saw Saturn, its rings and its largest moon Titan from about 2.8 million km. The uneven edges of the rings are faults in the early data."
+			},
+			"alt": "Pale Saturn with thin brown rings tilted across it, and a small reddish dot below."
+		},
+		"uranus-voyager2": {
+			"title": "Uranus",
+			"caption": {
+				"simple": "Only one spacecraft has ever flown to Uranus. It saw a smooth, pale blue-green ball.",
+				"standard": "Voyager 2 is the only spacecraft to have visited Uranus. To a camera using ordinary light it looked like a smooth, pale blue-green ball."
+			},
+			"alt": "A smooth pale blue-green planet on black."
+		},
+		"uranus-webb-rings": {
+			"title": "The rings of Uranus",
+			"caption": {
+				"simple": "Uranus has rings too! It lies tipped on its side, so we look down on one end. The small dots are moons. The colours are added.",
+				"standard": "Webb’s infrared view in false colour shows the rings, a bright cap over the north pole and nine of the moons as blue dots. Uranus is tipped on its side."
+			},
+			"alt": "A blue planet with a large white polar cap, circled by nested rings, with small points of light around it."
+		},
+		"uranus-hubble-aurora": {
+			"title": "Auroras on Uranus",
+			"caption": {
+				"simple": "The purple patches are glowing lights, like the northern lights on Earth. The colours are partly added, because our eyes cannot see all of this light.",
+				"standard": "Hubble combined visible and ultraviolet light: the purple patches are auroras, glows made when charged particles hit the upper air. A faint ring circles the planet."
+			},
+			"alt": "A blue planet with a white cap, fuzzy purple glows at its edges and a thin ring around it."
+		},
+		"uranus-crescent-voyager2": {
+			"title": "Goodbye, Uranus",
+			"caption": {
+				"simple": "Voyager 2 flew past and looked back. It saw only a thin curve of light. We can never see this from Earth.",
+				"standard": "After passing Uranus, Voyager 2 looked back and saw a thin crescent. Nobody on Earth can ever see the planet like this."
+			},
+			"alt": "A thin bright crescent of a planet on black."
+		},
+		"neptune-voyager2": {
+			"title": "Neptune and its Great Dark Spot",
+			"caption": {
+				"simple": "This blue planet is Neptune. The dark oval was a giant storm. It is gone now. The camera looked through green and orange glass to make the colours.",
+				"standard": "Voyager 2’s view, its colour put together from pictures taken through green and orange filters, shows the Great Dark Spot, a huge storm, with bright clouds beside it. This storm has since disappeared."
+			},
+			"alt": "A deep blue planet with a dark oval storm and streaks of white cloud."
+		},
+		"neptune-clouds-voyager2": {
+			"title": "Clouds that cast shadows",
+			"caption": {
+				"simple": "These long white clouds float very high. They are so high that they throw shadows on the blue below.",
+				"standard": "Two hours before its closest pass, Voyager 2 saw long bright clouds high above the blue deck below, high enough to cast shadows."
+			},
+			"alt": "Long white streaks of cloud across a blue planet, with darker shadows along one side."
+		},
+		"neptune-webb": {
+			"title": "Neptune’s rings in infrared",
+			"caption": {
+				"simple": "This telescope sees light our eyes cannot. It shows Neptune’s thin rings. The very bright dot with spikes is a moon called Triton.",
+				"standard": "Webb’s infrared view in false colour shows Neptune’s thin rings clearly. The bright spiky “star” is not a star but its largest moon, Triton."
+			},
+			"alt": "A small glowing planet circled by thin rings, with a much brighter spiked point of light above it."
+		},
+		"neptune-crescent-voyager2": {
+			"title": "Neptune and Triton as crescents",
+			"caption": {
+				"simple": "Voyager 2 looked back as it flew away. It saw Neptune and its moon Triton as two thin curves of light.",
+				"standard": "Looking back about three days after its closest pass, Voyager 2 saw Neptune and its moon Triton both as thin crescents."
+			},
+			"alt": "A large thin crescent of Neptune and a small crescent of Triton below it on black."
+		},
+		"moon-near-side": {
+			"title": "The near side of the Moon",
+			"caption": {
+				"simple": "This is the side of the Moon we always see. It was made from many pictures. The dark patches are old lava that cooled and became hard.",
+				"standard": "The face of the Moon that is always turned towards Earth, stitched from about 1,300 pictures by the Lunar Reconnaissance Orbiter. The dark patches are old plains of frozen lava."
+			},
+			"alt": "The full round Moon, grey, with large dark plains and many craters, on black."
+		},
+		"moon-far-side": {
+			"title": "The far side of the Moon",
+			"caption": {
+				"simple": "We never see this side of the Moon from Earth. It is full of round holes called craters. It has only a few dark patches. Many pictures were put together to show it.",
+				"standard": "The side we never see from Earth, in a mosaic of many pictures by the Clementine spacecraft. It has many craters and very few dark lava plains."
+			},
+			"alt": "The round far side of the Moon, grey and covered in craters, with only a few small dark spots."
+		},
+		"moon-tycho-peak": {
+			"title": "The mountain inside Tycho crater",
+			"caption": {
+				"simple": "The Sun is rising on a mountain in the middle of a big crater. The mountain is taller than many skyscrapers piled up.",
+				"standard": "Sunrise lights the peak in the middle of Tycho crater. The summit stands about 2 km above the crater floor."
+			},
+			"alt": "A rugged grey mountain on a crater floor, casting a long black shadow."
+		},
+		"moon-apollo11-site": {
+			"title": "Where Apollo 11 landed",
+			"caption": {
+				"simple": "This is where people first landed on the Moon. The words on the picture show the spot. There were rocks all around a big crater, so the pilot flew past them to land on smooth ground.",
+				"standard": "The Lunar Reconnaissance Orbiter looks down on the first landing site; the labels are NASA’s. The astronauts steered past the rocky ground around West crater, on the right."
+			},
+			"alt": "A grey view from above with a label marking a tiny bright spot, the Apollo 11 site, and a bright rocky crater to the right."
+		},
+		"moon-earthrise": {
+			"title": "Earthrise",
+			"caption": {
+				"simple": "Astronauts flying round the Moon saw our Earth come up over it. Earth looks like a blue and white ball far away.",
+				"standard": "Apollo 8 astronauts were circling the Moon when they saw the Earth rise over its edge. This picture from 24 December 1968 became one of the most famous ever taken."
+			},
+			"alt": "The half-lit blue and white Earth in a black sky above the grey horizon of the Moon."
+		},
+		"moon-apollo11-astronaut": {
+			"title": "Walking on the Moon",
+			"caption": {
+				"simple": "An astronaut walks on the Moon next to the landing ship. Another astronaut took the picture. The gold visor keeps the Sun out of the eyes.",
+				"standard": "Buzz Aldrin walks near the leg of the lander Eagle in July 1969. Neil Armstrong took the picture."
+			},
+			"alt": "An astronaut in a white spacesuit with a gold visor standing on grey dusty ground under a black sky."
+		},
+		"moon-apollo11-bootprint": {
+			"title": "A bootprint in Moon dust",
+			"caption": {
+				"simple": "This is a footprint on the Moon. The dust is as fine as flour. There is no wind or rain, so the print can stay for a very long time.",
+				"standard": "An astronaut’s bootprint in the fine, powdery soil, photographed during the first Moon walk. There is no wind or rain to wipe such a print away."
+			},
+			"alt": "A sharp ridged bootprint pressed into grey dust."
+		},
+		"moon-apollo17-rover": {
+			"title": "Driving on the Moon",
+			"caption": {
+				"simple": "An astronaut drives a car on the Moon. Behind the car are the landing ship and a big mountain.",
+				"standard": "Eugene Cernan tries out the lunar rover during Apollo 17, with the lander and a mountain behind."
+			},
+			"alt": "An astronaut in an open wheeled rover on grey ground, with the gold-wrapped lander and a mountain behind, under a black sky."
+		},
+		"phobos-global": {
+			"title": "Phobos, the larger moon of Mars",
+			"caption": {
+				"simple": "This little moon of Mars is shaped like a potato. A big round hole on it is called Stickney.",
+				"standard": "A small, lumpy moon seen by Mars Reconnaissance Orbiter, in enhanced colour. The biggest crater, Stickney, is on the right."
+			},
+			"alt": "A lumpy brownish moon with many craters and grooves, and a large crater with bluish edges on its right side."
+		},
+		"phobos-stickney-wall": {
+			"title": "Inside Stickney crater",
+			"caption": {
+				"simple": "This is the inside wall of a big hole on Phobos. Loose dust and rocks have slid down it and left stripes.",
+				"standard": "A close-up of the far wall of the largest crater on Phobos. Streaks show where loose material has slid downhill, even though the pull there is tiny."
+			},
+			"alt": "A grey slope seen from above with light and dark streaks running down it."
+		},
+		"phobos-eclipse": {
+			"title": "Phobos crosses the Sun",
+			"caption": {
+				"simple": "A robot car on Mars saw a moon pass in front of the Sun. The dark potato shape is the moon.",
+				"standard": "The Perseverance rover on Mars filmed Phobos passing in front of the Sun. The moon is the lumpy black shape; the small dots are sunspots."
+			},
+			"alt": "An orange disc of the Sun with a large lumpy black shape in front of it and a few small dark spots."
+		},
+		"deimos-two-views": {
+			"title": "Deimos, the smaller moon of Mars",
+			"caption": {
+				"simple": "Here are two pictures of the small moon of Mars. It looks smooth because dust and broken rock cover it.",
+				"standard": "Two views of Deimos in enhanced colour. A blanket of loose rock and dust makes it look much smoother than Phobos."
+			},
+			"alt": "Two views of a small, smooth, cream-coloured lumpy moon on black, with a few craters and a scale bar."
+		},
+		"metis-closeup": {
+			"title": "Three small moons up close",
+			"caption": {
+				"simple": "Here are three small moons of Jupiter. From left to right: Thebe, Amalthea and Metis. The one in the middle is the biggest.",
+				"standard": "Galileo’s sharpest pictures of Thebe, Amalthea and Metis, from left to right, shown at their correct relative sizes."
+			},
+			"alt": "Three irregular grey moons side by side on black, the middle one the largest."
+		},
+		"metis-family": {
+			"title": "The small inner moons",
+			"caption": {
+				"simple": "Four small moons that circle close to Jupiter. From left to right: Metis, Adrastea, Amalthea and Thebe.",
+				"standard": "A family portrait from left to right: Metis, Adrastea, Amalthea and Thebe, at their correct relative sizes."
+			},
+			"alt": "Four small irregular grey moons in a row on black, of different sizes."
+		},
+		"adrastea-family": {
+			"title": "The small inner moons",
+			"caption": {
+				"simple": "Four small moons that circle close to Jupiter. From left to right: Metis, Adrastea, Amalthea and Thebe.",
+				"standard": "A family portrait from left to right: Metis, Adrastea, Amalthea and Thebe, at their correct relative sizes."
+			},
+			"alt": "Four small irregular grey moons in a row on black, of different sizes."
+		},
+		"amalthea-craters": {
+			"title": "Amalthea’s craters and ridges",
+			"caption": {
+				"simple": "Two pictures of a lumpy moon. It has big round holes and a bright stripe.",
+				"standard": "Two Galileo views of the lumpy moon, with a large crater near the right edge and a bright streak near the top."
+			},
+			"alt": "Two close views of an irregular grey moon with large craters and bright patches."
+		},
+		"amalthea-closeup": {
+			"title": "Three small moons up close",
+			"caption": {
+				"simple": "Here are three small moons of Jupiter. From left to right: Thebe, Amalthea and Metis. The one in the middle is the biggest.",
+				"standard": "Galileo’s sharpest pictures of Thebe, Amalthea and Metis, from left to right, shown at their correct relative sizes."
+			},
+			"alt": "Three irregular grey moons side by side on black, the middle one the largest."
+		},
+		"thebe-closeup": {
+			"title": "Three small moons up close",
+			"caption": {
+				"simple": "Here are three small moons of Jupiter. From left to right: Thebe, Amalthea and Metis. The one in the middle is the biggest.",
+				"standard": "Galileo’s sharpest pictures of Thebe, Amalthea and Metis, from left to right, shown at their correct relative sizes."
+			},
+			"alt": "Three irregular grey moons side by side on black, the middle one the largest."
+		},
+		"thebe-two-sides": {
+			"title": "Two sides of Thebe",
+			"caption": {
+				"simple": "Two pictures of the same small moon. It has very big holes for such a little world.",
+				"standard": "The same small moon from two directions, showing very large craters for its size."
+			},
+			"alt": "Two blurry grey views of a roundish, cratered small moon."
+		},
+		"io-global": {
+			"title": "Io, world of volcanoes",
+			"caption": {
+				"simple": "Io is a moon of Jupiter with many volcanoes. It is yellow and has dark spots where lava comes out.",
+				"standard": "Galileo’s mosaic of Io in colours close to what your eyes would see. The yellows come from sulphur and the dark spots are volcanic centres."
+			},
+			"alt": "A round yellow moon speckled with black, orange and white patches."
+		},
+		"io-tvashtar-plume": {
+			"title": "A giant volcanic plume",
+			"caption": {
+				"simple": "A volcano on Io is throwing stuff very high into space. You can see it as a pale cloud at the top.",
+				"standard": "New Horizons caught the volcano Tvashtar, at the top, blasting a plume about 330 km high. The day side is deliberately overexposed to show it."
+			},
+			"alt": "A thin bright crescent of Io with a large wispy fountain rising from its upper edge."
+		},
+		"io-tvashtar-lava": {
+			"title": "Hot lava at Tvashtar",
+			"caption": {
+				"simple": "This is a close look at volcanoes on Io. The bright orange lines are very hot lava. The colours are changed so you can see the heat.",
+				"standard": "Galileo looks into a chain of huge volcanic craters. The orange and white areas are hot or cooling lava, shown in this false-colour mosaic."
+			},
+			"alt": "A yellow plain with dark pits and a glowing orange and white ribbon of lava on the left."
+		},
+		"io-loki-plume": {
+			"title": "The eruption Voyager saw",
+			"caption": {
+				"simple": "A spacecraft saw a volcano on Io shooting a cloud into space. The big ring on the ground fell from another volcano.",
+				"standard": "In this mosaic, Voyager 1 saw the volcano Loki shooting a plume above Io’s edge. The heart-shaped ring nearby is fallout from another volcano, Pele."
+			},
+			"alt": "Part of orange and white Io with a bluish plume on the left edge and a large ring marking on the surface."
+		},
+		"io-zal-juno": {
+			"title": "Fresh lava by Jupiter’s light",
+			"caption": {
+				"simple": "Juno took this at night on Io, lit by light shining from Jupiter. You see mountains and new lava. The picture is shown twice, one of them turned.",
+				"standard": "Juno’s star camera photographed Io’s night side, lit by light from Jupiter: mountains and fresh lava at Zal Patera. The same view is shown twice, as taken and redrawn with north up."
+			},
+			"alt": "Two black and white panels showing the same mountains, dark lava-filled hollow and plains from above, with the label Juno SRU."
+		},
+		"europa-juno": {
+			"title": "Europa, the icy moon",
+			"caption": {
+				"simple": "Europa is a moon covered in ice. Lines and cracks run all over it. The colours were made stronger.",
+				"standard": "A mosaic of Juno’s pictures of Europa, with colour and contrast enhanced by Kevin M. Gill. Long cracks and ridges cross its shell of ice."
+			},
+			"alt": "A pale round moon of ice crossed by many thin brownish lines."
+		},
+		"europa-ridges": {
+			"title": "A cracked shell of ice",
+			"caption": {
+				"simple": "The ice on Europa has cracked and frozen again many times. The lines are long ridges. Some gaps in the picture were filled in with matching colours.",
+				"standard": "A mosaic of Galileo pictures in natural-looking colour; gaps in them were filled with simulated colour, based on similar ground nearby. Ridges and broken blocks show that the ice crust has cracked and frozen again."
+			},
+			"alt": "Part of Europa’s curved surface, white and tan, criss-crossed by reddish-brown lines."
+		},
+		"europa-thera-thrace": {
+			"title": "Broken ice: Thera and Thrace",
+			"caption": {
+				"simple": "Two brown patches show where the ice broke up. Maybe the water under the ice melted it. The colours are made stronger.",
+				"standard": "Two reddish patches of jumbled ice, Thera on the left and Thrace on the right, break up older ridged plains. One idea is that an ocean below melted through. A mosaic in enhanced colour."
+			},
+			"alt": "A pale icy plain with thin lines and two large reddish-brown rough patches."
+		},
+		"europa-conamara-cliffs": {
+			"title": "Ice cliffs in Conamara Chaos",
+			"caption": {
+				"simple": "Here are cliffs made of ice. Broken bits have piled up at the bottom. This is a very small part of Europa.",
+				"standard": "A very close view of the edges of raised plates of ice, with fallen debris at their feet. The picture covers only about 1.5 by 4 km."
+			},
+			"alt": "A black and white close-up of rough ice cliffs, ridges and rubble."
+		},
+		"ganymede-global": {
+			"title": "Ganymede, the largest moon",
+			"caption": {
+				"simple": "Ganymede is the biggest moon of all. The dark parts are old. The light stripes are newer ground.",
+				"standard": "Galileo’s natural-colour view. The dark regions are old and full of craters; the lighter bands are younger ground that has been stretched and broken."
+			},
+			"alt": "A round brown and grey moon with dark areas, light bands and bright spots."
+		},
+		"ganymede-juno": {
+			"title": "Juno flies past Ganymede",
+			"caption": {
+				"simple": "Juno flew close to this moon. The bright lines spread out from new craters, like splashes.",
+				"standard": "Juno took this through a green filter, so it is black and white. Bright rays spread out from young craters."
+			},
+			"alt": "A grey moon, partly in shadow, with a crater that has long bright rays."
+		},
+		"ganymede-uruk-sulcus": {
+			"title": "Grooves of Uruk Sulcus",
+			"caption": {
+				"simple": "Look at the long ridges on this moon. The small square is a close look. The round moon shows where it is.",
+				"standard": "A mosaic of sharp Galileo pictures of ridges and troughs, placed inside wider views from Voyager 2 and a view of the whole moon."
+			},
+			"alt": "A close-up of grey ridged ground inside a frame, with lines leading to a spot on the whole moon at the right."
+		},
+		"callisto-global": {
+			"title": "Callisto, covered in craters",
+			"caption": {
+				"simple": "Callisto is covered in round holes made by space rocks. The bright spots are mostly ice.",
+				"standard": "Galileo’s only complete colour view of Callisto. The bright spots are scars of impacts, probably mostly clean ice."
+			},
+			"alt": "A round dark brown moon dotted all over with bright spots."
+		},
+		"callisto-valhalla": {
+			"title": "Valhalla, a giant bull’s-eye",
+			"caption": {
+				"simple": "A very big space rock hit here and made rings, like a target. One picture shows the whole moon. The other looks closer.",
+				"standard": "A huge impact left rings around a bright centre, seen on the whole moon in the small picture. The larger grey one shows part of it closer up."
+			},
+			"alt": "A small brown moon with a bright round patch, linked by lines to a larger grey close-up of cratered ground."
+		},
+		"callisto-crater-chain": {
+			"title": "A chain of craters",
+			"caption": {
+				"simple": "Several craters sit in a row. A space rock probably broke into bits first, and the bits hit one after another.",
+				"standard": "A row of craters, probably made by an object that broke into pieces before it hit."
+			},
+			"alt": "A black and white close-up with a line of overlapping craters across rough ground."
+		},
+		"himalia-cassini": {
+			"title": "Himalia, an outer moon",
+			"caption": {
+				"simple": "A spacecraft saw this small far-off moon of Jupiter. The arrow points to it. The box shows it bigger. It is just a blurry blob. The small drawn globe is not part of the photo.",
+				"standard": "Cassini’s near-infrared view of Himalia on its way past Jupiter. NASA added the arrow and the enlarged view; the small drawn globe is a diagram of the moon’s size and lighting, not part of the photograph. It was the first time an outer moon of Jupiter showed as more than a single point."
+			},
+			"alt": "A black star field with an arrow at a tiny dot. One box shows the dot enlarged as a blurry patch; the small drawn globe in another box is a diagram, not part of the photograph."
+		},
+		"pan-saucer": {
+			"title": "A moon like a flying saucer",
+			"caption": {
+				"simple": "Pan looks like a ravioli! It has a thin rim around its middle, probably made of dust from Saturn’s rings.",
+				"standard": "Two views of Pan. The ridge around its middle probably grew from ring material that settled on it, as Pan travels inside a gap in the rings."
+			},
+			"alt": "Two views of a small round moon with a thin flat rim around its middle."
+		},
+		"daphnis-close": {
+			"title": "The wave maker",
+			"caption": {
+				"simple": "Tiny Daphnis flies in a gap in Saturn’s rings. It pulls on the ring and makes waves.",
+				"standard": "Daphnis, only 8 kilometres across, travels in a narrow gap in the rings. Its pull raises waves along the gap’s edge."
+			},
+			"alt": "A tiny moon in a dark gap between ring bands, with a wavy edge beside it."
+		},
+		"daphnis-waves": {
+			"title": "Waves in the rings",
+			"caption": {
+				"simple": "Daphnis leaves waves behind it in the rings, like a boat on water.",
+				"standard": "A mosaic shows three wave crests trailing behind Daphnis in the Keeler gap, each one smaller and more broken than the last."
+			},
+			"alt": "A long dark gap in the rings with waves along its edge behind a tiny moon."
+		},
+		"atlas-with-neighbours": {
+			"title": "Three little ring moons",
+			"caption": {
+				"simple": "Three small moons side by side. Atlas is at the top, little Daphnis in the middle and Pan at the bottom.",
+				"standard": "A montage at the same scale, in enhanced colour: Atlas at the top, tiny Daphnis in the middle and Pan at the bottom."
+			},
+			"alt": "Three small pale moons one above another; the middle one is much smaller."
+		},
+		"atlas-equator": {
+			"title": "Atlas and its ridge",
+			"caption": {
+				"simple": "Atlas is a tiny moon with a smooth rim around its middle. Saturn’s rings are at the bottom.",
+				"standard": "Atlas, about 30 kilometres wide, with the smooth ridge around its equator. The rings lie below."
+			},
+			"alt": "A small flattened moon near the left edge, with ring bands along the bottom."
+		},
+		"prometheus-potato": {
+			"title": "Potato-shaped Prometheus",
+			"caption": {
+				"simple": "Prometheus is shaped like a potato. Its pull helps to shape one of Saturn’s thin rings.",
+				"standard": "A close-up mosaic of Prometheus, a long moon whose pull helps shape Saturn’s thin F ring."
+			},
+			"alt": "A long, smooth, potato-shaped moon lying diagonally."
+		},
+		"prometheus-craters": {
+			"title": "Eyes on a potato",
+			"caption": {
+				"simple": "In this dim light, the craters on Prometheus look like the eyes on a potato.",
+				"standard": "Craters show on the dimly lit face of Prometheus in one of Cassini’s sharpest pictures of it."
+			},
+			"alt": "A dark elongated moon with a thin bright edge and faint craters."
+		},
+		"pandora-close": {
+			"title": "Pandora up close",
+			"caption": {
+				"simple": "Pandora is a small moon. It goes around Saturn just outside a thin ring.",
+				"standard": "One of the sharpest views of Pandora, 84 kilometres across, which circles just outside Saturn’s thin F ring."
+			},
+			"alt": "An irregular moon with a large round crater and deep shadows."
+		},
+		"epimetheus-south": {
+			"title": "Epimetheus revealed",
+			"caption": {
+				"simple": "This small moon is flat at the bottom. A very big crash long ago may have done that. The colours are made stronger.",
+				"standard": "An enhanced-colour view of the south of Epimetheus. A huge old crater may cover most of this face and explain its flattened shape."
+			},
+			"alt": "A lumpy cratered moon with grey and slightly yellow patches."
+		},
+		"epimetheus-close": {
+			"title": "A battered little moon",
+			"caption": {
+				"simple": "This is a sharp picture of the little moon Epimetheus. It is covered in craters big and small.",
+				"standard": "One of Cassini’s sharpest views of Epimetheus, 116 kilometres across and covered in craters of many sizes."
+			},
+			"alt": "A cratered, irregular moon lit from the right."
+		},
+		"janus-craters": {
+			"title": "Lumpy Janus",
+			"caption": {
+				"simple": "Janus is a small, lumpy moon with craters. It goes around Saturn almost on the same path as another moon.",
+				"standard": "Janus shows light and dark craters. It shares almost the same path around Saturn with its neighbour Epimetheus."
+			},
+			"alt": "A rounded but lumpy grey moon with craters."
+		},
+		"aegaeon-g-ring": {
+			"title": "Aegaeon, a speck in a ring",
+			"caption": {
+				"simple": "See the little bright streak on the curved ring? That is the tiny moon Aegaeon. It was seen 3 times in 10 minutes, a bit further along each time. The other little lines are stars.",
+				"standard": "Three pictures Cassini took within about ten minutes. The short bright streak that moves along Saturn’s faint G ring is Aegaeon, a moon less than a kilometre wide; the other streaks are stars."
+			},
+			"alt": "Three dark panels side by side, each with the same faint curved ring; a tiny bright streak on the ring sits a little higher in each panel, and short star streaks lie around it."
+		},
+		"mimas-herschel": {
+			"title": "The giant crater",
+			"caption": {
+				"simple": "Mimas has one giant crater, a hole made by a crash. It is so big that the moon nearly broke into pieces.",
+				"standard": "A mosaic of Mimas with the huge crater Herschel, 130 kilometres wide. The blow that made it came close to breaking the moon apart."
+			},
+			"alt": "A grey cratered ball with one very large round crater on its right side."
+		},
+		"mimas-herschel-colour": {
+			"title": "Herschel in false colour",
+			"caption": {
+				"simple": "The colours here are not real. They help us see that the ground in the big crater is different from the rest.",
+				"standard": "A false-colour mosaic brings out differences in the ground: bluish material in and around Herschel crater, greener older terrain elsewhere."
+			},
+			"alt": "Close view of a large crater with a central peak, tinted blue against greenish surroundings."
+		},
+		"mimas-blue-saturn": {
+			"title": "A tiny moon against blue Saturn",
+			"caption": {
+				"simple": "Little Mimas floats in front of huge Saturn. The dark stripes are shadows of Saturn’s rings.",
+				"standard": "Mimas drifts before Saturn’s northern clouds, which look blue here in true colour. The dark lines are shadows of the rings."
+			},
+			"alt": "A small grey moon low in front of a blue planet striped with curved dark shadows."
+		},
+		"methone-egg": {
+			"title": "An egg in space",
+			"caption": {
+				"simple": "Methone is a very small moon. It is smooth and shaped like an egg.",
+				"standard": "Methone is only about 3 kilometres across, with a surface so smooth that it looks like an egg."
+			},
+			"alt": "A smooth grey egg-shaped moon."
+		},
+		"anthe-arc": {
+			"title": "Anthe and its arc",
+			"caption": {
+				"simple": "The bright dot is the tiny moon Anthe. Dust from it makes a thin curved line. The little dashes are stars.",
+				"standard": "The bright point is Anthe, about 2 kilometres wide. Dust knocked off it forms a faint arc along its path; the short streaks are stars."
+			},
+			"alt": "A grainy grey frame with a faint curved line, one bright point on it and many short star streaks."
+		},
+		"enceladus-icy-face": {
+			"title": "A moon of ice",
+			"caption": {
+				"simple": "Enceladus is covered in bright ice. The top has round holes called craters. The bottom is full of cracks.",
+				"standard": "Enceladus as Cassini approached: old cratered ground in the north gives way to young, cracked ice in the south."
+			},
+			"alt": "A bright white-grey globe, cratered at the top and wrinkled with cracks lower down."
+		},
+		"enceladus-tiger-stripes": {
+			"title": "The tiger stripes",
+			"caption": {
+				"simple": "The long blue lines near the bottom are big cracks. Their nickname is tiger stripes. Water sprays out of them. The colours are made stronger.",
+				"standard": "An enhanced-colour mosaic of the south of Enceladus. The long bluish cracks nicknamed tiger stripes are where water sprays out into space."
+			},
+			"alt": "A half-lit pale moon with long blue-green cracks across its lower part."
+		},
+		"enceladus-geysers": {
+			"title": "Fountains of ice",
+			"caption": {
+				"simple": "Enceladus squirts water and ice into space. It comes from a sea hidden under the ice.",
+				"standard": "A two-picture mosaic shows jets of water vapour and ice erupting from the tiger stripes. They come from an ocean hidden under the ice."
+			},
+			"alt": "Several bright jets rising from the dim curved edge of a moon into a black sky."
+		},
+		"enceladus-backlit-plume": {
+			"title": "Lit from behind",
+			"caption": {
+				"simple": "The Sun is behind Enceladus here. The spray of ice under the moon lights up.",
+				"standard": "With the Sun almost behind it, Enceladus is a thin crescent and the icy plume below its south pole glows."
+			},
+			"alt": "A thin bright ring outlining a dark moon, with a faint glowing spray below it."
+		},
+		"enceladus-voyager": {
+			"title": "Enceladus before Cassini",
+			"caption": {
+				"simple": "A spacecraft called Voyager 2 took this picture long ago. People could see the bright ice. They did not yet know that water sprays out.",
+				"standard": "A colour mosaic from Voyager 2, which flew past long ago. It showed a very bright, partly smooth moon, but nobody yet knew about the water jets."
+			},
+			"alt": "A pale globe with craters on the upper part and smoother grooved ground below."
+		},
+		"telesto-smooth": {
+			"title": "Smooth Telesto",
+			"caption": {
+				"simple": "Telesto is a tiny, smooth moon. It goes around Saturn on the same path as the bigger moon Tethys.",
+				"standard": "Tiny Telesto, which shares the path of the larger moon Tethys, looks smooth, probably under a blanket of fine icy dust."
+			},
+			"alt": "A small smooth oval moon with a few dark dents."
+		},
+		"tethys-scarred": {
+			"title": "The scarred moon",
+			"caption": {
+				"simple": "Tethys has a giant crater near the top and a very long valley near the bottom.",
+				"standard": "Tethys with its two great marks: the huge crater Odysseus near the top and the long canyon system Ithaca Chasma near the bottom."
+			},
+			"alt": "A bright globe with a very large crater near the top and long grooves near the bottom."
+		},
+		"tethys-ithaca-chasma": {
+			"title": "A canyon around a moon",
+			"caption": {
+				"simple": "A huge valley runs most of the way around Tethys. Low sunlight makes it easy to see.",
+				"standard": "Low sunlight picks out Ithaca Chasma, a canyon up to 100 kilometres wide that runs nearly three quarters of the way round Tethys."
+			},
+			"alt": "A half-lit moon with a deep broad trench near the line between day and night."
+		},
+		"tethys-odysseus": {
+			"title": "The crater Odysseus",
+			"caption": {
+				"simple": "The big round mark is a crater. If a crater covered as much of Earth, it would be as big as Russia, the biggest country.",
+				"standard": "Odysseus, on the right, is 450 kilometres wide, on a moon only 1,062 kilometres across. A crater covering as big a share of Earth would be as large as Russia."
+			},
+			"alt": "A grey cratered globe with a very wide, smooth-looking round basin on the right."
+		},
+		"calypso-close": {
+			"title": "Calypso close up",
+			"caption": {
+				"simple": "Calypso is a tiny moon. It follows the bigger moon Tethys around Saturn.",
+				"standard": "Irregular Calypso trails the larger moon Tethys on the same path around Saturn."
+			},
+			"alt": "A small elongated, pointed moon with craters."
+		},
+		"polydeuces-magnified": {
+			"title": "Tiny Polydeuces",
+			"caption": {
+				"simple": "This blurry blob is a tiny moon called Polydeuces. The Cassini spacecraft found it.",
+				"standard": "A magnified view of Polydeuces, about 3 kilometres across. Cassini discovered it; it shares the path of Dione."
+			},
+			"alt": "A small blurred white oval on black."
+		},
+		"dione-and-saturn": {
+			"title": "Dione up close",
+			"caption": {
+				"simple": "This is the moon Dione. Behind it is the planet Saturn with its rings. This view is made of 9 pictures put together.",
+				"standard": "A mosaic of Dione with Saturn and its rings behind, just before Cassini’s last close pass. Low on the right is the big basin Evander."
+			},
+			"alt": "A large cratered grey moon filling the view, with pale Saturn behind it."
+		},
+		"dione-bright-cliffs": {
+			"title": "Cliffs of ice",
+			"caption": {
+				"simple": "The white lines on Dione are tall cliffs made of ice.",
+				"standard": "Bright streaks across Dione are tall cliffs of ice along cracks. Voyager saw them only as wispy marks."
+			},
+			"alt": "A grey moon crossed by a tangle of bright thin lines."
+		},
+		"dione-before-saturn": {
+			"title": "Dione before Saturn",
+			"caption": {
+				"simple": "White Dione flies in front of yellow and blue Saturn. The rings look like thin lines.",
+				"standard": "Pale Dione in front of golden and blue Saturn, in a colour view close to what eyes would see. The rings appear as thin stripes."
+			},
+			"alt": "A white moon in front of the soft colours of Saturn, with ring shadows above and rings below."
+		},
+		"helene-close": {
+			"title": "Streaks on Helene",
+			"caption": {
+				"simple": "Helene is a small moon that goes around Saturn in front of the moon Dione. It has long streaks on it.",
+				"standard": "Helene travels around Saturn ahead of the larger moon Dione. Fine material seems to have slid downhill, leaving streaks."
+			},
+			"alt": "A half-lit irregular moon covered in fine branching streaks."
+		},
+		"helene-flyby": {
+			"title": "A crumpled little moon",
+			"caption": {
+				"simple": "Here is another side of little Helene, seen as Cassini flew by.",
+				"standard": "Another side of Helene, about 35 kilometres across, seen as Cassini flew past."
+			},
+			"alt": "A small rough, many-cornered moon."
+		},
+		"rhea-full-disc": {
+			"title": "Rhea, full of craters",
+			"caption": {
+				"simple": "Rhea is Saturn’s second biggest moon. It is covered in round holes made by space rocks crashing into it.",
+				"standard": "A mosaic of 21 images shows Rhea, Saturn’s second largest moon, covered in craters from countless old impacts."
+			},
+			"alt": "A full grey disc crowded with craters."
+		},
+		"rhea-bright-splat": {
+			"title": "A fresh splash",
+			"caption": {
+				"simple": "A space rock hit Rhea. It splashed bright, clean ice all around.",
+				"standard": "A young crater on Rhea has thrown bright ice far across the darker surface around it."
+			},
+			"alt": "A grey moon with a bright star-shaped splash of rays near the bottom."
+		},
+		"titan-orange-globe": {
+			"title": "The orange moon",
+			"caption": {
+				"simple": "This is Titan as your eyes would see it. Thick orange air hides the ground.",
+				"standard": "Titan in natural colour. A thick orange haze hides the whole surface, and a faint blue layer shows above the south pole."
+			},
+			"alt": "A fuzzy orange ball with a thin bluish edge on a black sky."
+		},
+		"titan-haze-layers": {
+			"title": "Layers in the sky",
+			"caption": {
+				"simple": "This is the edge of Titan’s sky. Thin blue layers float above the thick orange haze.",
+				"standard": "The edge of Titan in natural colour. High above the orange smog lie thin bluish layers of haze, made when sunlight breaks up methane gas."
+			},
+			"alt": "The curved edge of Titan, orange below, with stacked blue and purple haze layers against black."
+		},
+		"titan-sea-glint": {
+			"title": "Sunlight flashes off a lake",
+			"caption": {
+				"simple": "Sunlight sparkles on a lake on Titan. The lake is not water. It is full of something that would be a gas on Earth, like the gas people cook with. Titan is so cold that it is a liquid there.",
+				"standard": "Seen in infrared light, the Sun glints off a smooth lake near Titan’s north pole. The lake holds liquid hydrocarbons such as methane, not water."
+			},
+			"alt": "A dark disc with an orange rim and one bright spot of reflected light near the top."
+		},
+		"titan-infrared-surface": {
+			"title": "Seeing through the haze",
+			"caption": {
+				"simple": "Our eyes cannot see through Titan’s haze. A special camera can, and it shows dark sandy plains and bright high land. The colours are not real.",
+				"standard": "An infrared mosaic in false colour looks through the haze to Titan’s surface, with dark dune fields and bright highlands."
+			},
+			"alt": "A greenish globe with dark patches and bright areas, pieced together from several strips."
+		},
+		"titan-before-saturn": {
+			"title": "Titan in front of Saturn",
+			"caption": {
+				"simple": "Titan floats in front of the giant planet Saturn and its rings. Titan is a moon bigger than the planet Mercury.",
+				"standard": "Titan passes in front of Saturn and its thin line of rings, in true colour. The moon is about 5,150 kilometres across."
+			},
+			"alt": "An orange moon in front of the thin line of the rings, with part of the pale yellow globe of Saturn on the right."
+		},
+		"titan-ground-huygens": {
+			"title": "The ground on Titan",
+			"caption": {
+				"simple": "A small probe landed on Titan and took this picture. The round stones are probably made of ice, frozen as hard as rock.",
+				"standard": "The surface of Titan seen by the Huygens probe, colour added from its measurements. The rounded pebbles are probably made of water ice."
+			},
+			"alt": "Rounded pale stones on flat ground under a hazy orange sky."
+		},
+		"hyperion-sponge": {
+			"title": "The sponge moon",
+			"caption": {
+				"simple": "Hyperion looks like a sponge. It is full of holes inside, so space rocks make deep dents in it.",
+				"standard": "A mosaic of Hyperion, which looks like a sponge. It is so light and full of holes that crashes squash dents into it."
+			},
+			"alt": "An irregular grey body covered in deep, sharp-edged pits."
+		},
+		"hyperion-portrait": {
+			"title": "A lumpy, tumbling world",
+			"caption": {
+				"simple": "Hyperion is not round. It tumbles over and over as it goes around Saturn.",
+				"standard": "Hyperion is not round, and it tumbles unpredictably as it orbits. Its dark-floored pits stand out here."
+			},
+			"alt": "A potato-shaped, pitted moon against black."
+		},
+		"iapetus-bright-side": {
+			"title": "The two-toned moon",
+			"caption": {
+				"simple": "Iapetus has two colours. One side is bright like snow. The other side is dark. The colours here are changed a little.",
+				"standard": "A false-colour mosaic of Iapetus: one side is bright ice, while dark material covers the other and spills round the edge."
+			},
+			"alt": "A bright cratered globe with a dark patch along its right side."
+		},
+		"iapetus-dark-side-ridge": {
+			"title": "The dark side and its ridge",
+			"caption": {
+				"simple": "This is the dark side of Iapetus. A long line of mountains runs round its middle, like the seam on a ball.",
+				"standard": "The dark half of Iapetus, called Cassini Regio, in a mosaic of four pictures. A narrow mountain ridge runs almost exactly along the equator."
+			},
+			"alt": "A dark cratered globe with a thin straight ridge across it, low on the left."
+		},
+		"iapetus-ridge-profile": {
+			"title": "Mountains on the edge",
+			"caption": {
+				"simple": "We see only a thin slice of Iapetus here. The bump on the edge is a row of very tall mountains.",
+				"standard": "A false-colour mosaic of a crescent of Iapetus. Against the black sky its equatorial ridge stands out as a small pointed bump on the outer edge."
+			},
+			"alt": "A thin curved crescent with a pointed bump on its outer edge."
+		},
+		"phoebe-face": {
+			"title": "The dark outsider",
+			"caption": {
+				"simple": "Phoebe is dark and full of craters. Where space rocks hit it, bright ice shows from below.",
+				"standard": "A mosaic of Phoebe, a dark, battered moon that may be a body captured from far out. Fresh craters show brighter ice underneath."
+			},
+			"alt": "A lumpy dark moon full of craters, with bright patches on some crater walls."
+		},
+		"phoebe-two-sides": {
+			"title": "Coming and going",
+			"caption": {
+				"simple": "Cassini flew past Phoebe. These two pictures show it before and after, from two sides.",
+				"standard": "Two views of Phoebe from Cassini’s only close flyby: one on the way in and one on the way out, showing different sides."
+			},
+			"alt": "Two views side by side of a lumpy cratered moon, each lit from a different side."
+		},
+		"cordelia-voyager2": {
+			"title": "Cordelia, a shepherd of the ring",
+			"caption": {
+				"simple": "Two tiny moons travel beside a bright ring of Uranus. Scientists drew a circle around each one. Cordelia is the speck in the lower circle. The other one is Ophelia.",
+				"standard": "Voyager 2 discovered two small moons, one on each side of the brightest ring of Uranus. Cordelia is the speck in the circle labelled 1986U7, its first name; the other is Ophelia. Moons like these are thought to keep a ring narrow."
+			},
+			"alt": "A grainy grey frame crossed by one bright curved ring and several thin ones; on either side of the bright ring a speck sits in a drawn circle with a label."
+		},
+		"ophelia-webb": {
+			"title": "Ophelia, a dot near the rings",
+			"caption": {
+				"simple": "Ophelia is the little smudge at the bottom of the rings. The big round thing is the planet Uranus with its rings. Scientists wrote the names of the moons on the picture.",
+				"standard": "Webb’s infrared view of Uranus, its rings and 14 of its moons: Ophelia is the small smudge on the lower edge of the outermost ring. The scientists wrote the names on the picture and put it together from three versions of the data."
+			},
+			"alt": "Uranus and its rings in blue and white on black, with points of light around them, each with a name; a small smudge at the lower edge of the outermost ring is labelled Ophelia."
+		},
+		"cupid-webb": {
+			"title": "Cupid, a dot near the rings",
+			"caption": {
+				"simple": "Cupid is the small dot on the left, below the middle. The big round thing is the planet Uranus with its rings. Scientists wrote the names of the moons on the picture.",
+				"standard": "Webb’s infrared view of Uranus, its rings and 14 of its moons: Cupid is the faint dot on the left, below the middle. The scientists wrote the names on the picture and put it together from three versions of the data."
+			},
+			"alt": "Uranus and its rings in blue and white on black, with points of light around them, each with a name; a faint dot on the left, below the middle, is labelled Cupid."
+		},
+		"puck-voyager": {
+			"title": "Puck from Voyager 2",
+			"caption": {
+				"simple": "Puck is a small moon of Uranus. A spacecraft took this picture as it flew by.",
+				"standard": "Puck was found in Voyager 2’s pictures as it approached Uranus. This view shows it as a small, rounded world."
+			},
+			"alt": "A small rounded grey shape on black."
+		},
+		"mab-hubble": {
+			"title": "Mab, a streak in its own ring",
+			"caption": {
+				"simple": "The tiny moon Mab moved while the telescope was looking, so it shows as a short line. Dust from Mab makes a faint ring.",
+				"standard": "Hubble’s long exposures smeared the moon Mab into a short bright streak at the top of a faint outer ring of Uranus. Dust knocked off Mab probably feeds that ring."
+			},
+			"alt": "Uranus with thin rings; a short bright streak sits at the top of a very faint outer ring."
+		},
+		"miranda-south-mosaic": {
+			"title": "Miranda, the patchwork moon",
+			"caption": {
+				"simple": "Miranda is a small moon of Uranus. It looks like a patchwork. Smooth, bumpy and striped pieces sit side by side.",
+				"standard": "Several Voyager 2 pictures joined into one view of Miranda’s south. Old cratered ground lies next to strange grooved patches, as if the moon had been stitched together."
+			},
+			"alt": "A grey round moon with craters and large patches of curved and angled grooves."
+		},
+		"miranda-verona-rupes": {
+			"title": "The great cliff Verona Rupes",
+			"caption": {
+				"simple": "This is a giant cliff on a moon of Uranus. It is taller than the walls of the Grand Canyon on Earth.",
+				"standard": "Ridges and valleys on Miranda are cut by faults. Below and right of the centre stands a huge cliff, higher than the walls of the Grand Canyon."
+			},
+			"alt": "Rugged grey ground with ridges, and a bright steep cliff low on the right next to black shadow."
+		},
+		"miranda-close-mosaic": {
+			"title": "Where Miranda’s patches meet",
+			"caption": {
+				"simple": "These pictures were taken up close and joined together. Lines of hills stop suddenly where a new piece of ground starts.",
+				"standard": "A mosaic from Voyager 2’s close pass. Ridges and valleys in one region stop sharply where the next region begins."
+			},
+			"alt": "A sharp grey view of a moon with craters, long curved ridges and a bright angled patch."
+		},
+		"miranda-terrains": {
+			"title": "Old ground and new ground",
+			"caption": {
+				"simple": "Old ground is full of round holes called craters. The striped ground has fewer holes, so it is younger.",
+				"standard": "At least three kinds of ground of different ages meet here: old, crater-covered land on one side and bands of ridges and grooves on the other."
+			},
+			"alt": "The edge of a moon with cratered ground beside wide curved bands of grooves."
+		},
+		"miranda-icy-face": {
+			"title": "Miranda’s icy face",
+			"caption": {
+				"simple": "Only one spacecraft has ever been to Miranda: Voyager 2. Can you find the bright, pointed patch, and the stripes near the edge?",
+				"standard": "Miranda as Voyager 2 saw it on 24 January 1986, the only visit a spacecraft has ever paid it. Old ground with small craters lies next to bands of grooves and a bright patch that ends in a sharp point."
+			},
+			"alt": "A round grey moon, almost fully lit, with small craters, bands of grooves near its edges and a bright, pointed patch."
+		},
+		"ariel-crescent": {
+			"title": "Ariel’s cracked face",
+			"caption": {
+				"simple": "Ariel is a moon of Uranus. It has many craters. It also has long valleys, like big cracks.",
+				"standard": "In this mosaic of Voyager 2’s sharpest pictures, Ariel is densely pitted with craters, and long valleys and cliffs crisscross the surface. The crust has been pulled apart in the past."
+			},
+			"alt": "A partly lit grey moon with small craters and long branching valleys."
+		},
+		"ariel-colour": {
+			"title": "Valleys on Ariel in colour",
+			"caption": {
+				"simple": "Long valleys run across Ariel. The ground broke apart and some pieces sank.",
+				"standard": "A colour view of cratered ground cut by cliffs and by valleys with flat floors, made when blocks of the crust dropped down."
+			},
+			"alt": "Part of a brownish-grey moon with bright spots and long dark valleys."
+		},
+		"umbriel-closest": {
+			"title": "Dark Umbriel",
+			"caption": {
+				"simple": "Umbriel is the darkest big moon of Uranus. It is covered in craters. Near the top there is a bright ring.",
+				"standard": "Voyager 2’s most detailed picture of Umbriel, the darkest of the big moons of Uranus, shows a southern half covered in craters and a bright ring near the top."
+			},
+			"alt": "A dim grey moon full of craters with a small bright ring at its upper edge."
+		},
+		"titania-colour": {
+			"title": "Titania, the largest moon of Uranus",
+			"caption": {
+				"simple": "Titania is the biggest moon of Uranus. Near its edge there is a long deep ditch.",
+				"standard": "A colour picture built from Voyager 2 images. A long trench-like feature can be seen near the line between day and night."
+			},
+			"alt": "A greyish-brown round moon with craters and a long trench near its right edge."
+		},
+		"titania-highest": {
+			"title": "Fault valleys on Titania",
+			"caption": {
+				"simple": "This is the sharpest picture of Titania. It shows many craters and long cracks.",
+				"standard": "Voyager 2’s sharpest picture of Titania. Craters of many sizes cover the old surface, and long fault valleys stretch across it."
+			},
+			"alt": "A partly lit grey moon with many craters and bright-edged valleys."
+		},
+		"oberon-closest": {
+			"title": "Oberon’s bright craters",
+			"caption": {
+				"simple": "Oberon is an icy moon of Uranus. Bright streaks spread out around its big craters.",
+				"standard": "Oberon is the outermost of the big moons of Uranus. Large craters in its icy surface are surrounded by bright rays of thrown-out material."
+			},
+			"alt": "A round greyish moon with bright star-shaped splashes and dark spots."
+		},
+		"larissa-voyager": {
+			"title": "Two looks at Larissa",
+			"caption": {
+				"simple": "Larissa is a small, dark moon of Neptune. It is lumpy and has some craters.",
+				"standard": "Voyager 2’s pictures show Larissa as an irregular, dark little moon that seems to have several craters."
+			},
+			"alt": "Two grainy views of an irregular grey moon side by side."
+		},
+		"hippocamp-hubble": {
+			"title": "Hippocamp, found in old pictures",
+			"caption": {
+				"simple": "The tiny moon Hippocamp is the faint dot inside the circle. The blue ball in the middle is its planet, Neptune. Scientists wrote the names on the picture.",
+				"standard": "Hippocamp is the faint dot inside the circle. It was discovered in 2013 in pictures Hubble had taken years before. The names are written on the picture, and a colour view of Neptune was placed in the middle."
+			},
+			"alt": "Two grainy grey panels with a blue Neptune between them; white dots and parts of rings are labelled, and a faint dot in a circle on the right is labelled Hippocamp."
+		},
+		"proteus-voyager": {
+			"title": "Proteus, a dark lumpy moon",
+			"caption": {
+				"simple": "Proteus is a moon of Neptune. It is not round like a ball. It is lumpy and dark.",
+				"standard": "Voyager 2 took this picture of Proteus during its flyby. The moon is not a ball: it has a boxy shape and a battered surface."
+			},
+			"alt": "A dark grey, rough, somewhat square-shaped moon."
+		},
+		"triton-global": {
+			"title": "Triton’s pink ice cap",
+			"caption": {
+				"simple": "Triton is Neptune’s biggest moon. It is very, very cold. The pink ice has dark streaks, made by gas that shot out of the ground. Part of the colour comes from light our eyes cannot see.",
+				"standard": "A mosaic of Neptune’s largest moon. Its colour was made from pictures taken through orange, violet and ultraviolet filters, so it is not quite what eyes would see. The pinkish ice at the bottom is the south polar cap; the dark streaks on it are thought to come from plumes like geysers."
+			},
+			"alt": "A moon with a pinkish lower part marked by dark streaks and a bluish-green upper part."
+		},
+		"triton-cantaloupe": {
+			"title": "The “cantaloupe” ground",
+			"caption": {
+				"simple": "The bumpy ground in the middle looks like the skin of a melon. This view is made of pictures laid out flat like a map. The colours were changed to show differences.",
+				"standard": "A false-colour mosaic of a strip of Triton, laid out flat like a map. The grey-blue area in the middle is called cantaloupe terrain because its bumpy texture looks like the skin of a melon."
+			},
+			"alt": "A long strip of pink and blue-grey ground with pits, cracks and dark streaks."
+		},
+		"triton-south-streaks": {
+			"title": "Dark streaks on the south cap",
+			"caption": {
+				"simple": "Dark smudges lie on Triton’s bright ice. The colours were changed to make them easier to see.",
+				"standard": "A false-colour close view of Triton’s bright southern ice, scattered with dark streaks. It is a composite of pictures taken through three filters."
+			},
+			"alt": "Pinkish-purple ground with many short dark streaks and a wavy bright edge."
+		},
+		"triton-flooded-basins": {
+			"title": "Flooded basins on Triton",
+			"caption": {
+				"simple": "These flat places on Triton look like frozen lakes. Long ago something wet came up from inside the moon, filled the hollows and froze hard.",
+				"standard": "Two wide hollows on Triton, perhaps old impact basins, have been flooded, melted and refrozen several times. So few craters dot this view, about 500 km across, that the ground must have been renewed from inside."
+			},
+			"alt": "Grey ground seen from above: a large, smooth basin with a wavy edge in the middle and rough, wrinkled land around it."
+		},
+		"triton-neptune-crescents": {
+			"title": "Two crescents",
+			"caption": {
+				"simple": "The spacecraft looked back as it flew away. The big curve is Neptune. The tiny curve below is its moon Triton.",
+				"standard": "As Voyager 2 left, it looked back at the thin crescent of Neptune and, below it, the small crescent of Triton."
+			},
+			"alt": "A large thin bright crescent above a tiny crescent on black."
+		},
+		"nereid-voyager": {
+			"title": "Nereid, from far away",
+			"caption": {
+				"simple": "Nereid is a small moon of Neptune. The spacecraft was very far away, so the picture is blurry.",
+				"standard": "Voyager 2’s only view of Nereid, from about 4.7 million kilometres. It is blurry, but shows the moon’s size and how much light it reflects."
+			},
+			"alt": "A small blurry bright blob on black."
+		},
+		"ceres-color": {
+			"title": "Ceres in its own colours",
+			"caption": {
+				"simple": "This is Ceres, a small round world between Mars and Jupiter. It is grey-brown and covered in round holes called craters.",
+				"standard": "Ceres about as your eyes would see it: a grey-brown, cratered dwarf planet, the largest object between Mars and Jupiter. The picture combines Dawn’s images taken through red, green and blue filters, with the colour calculated by scientists."
+			},
+			"alt": "A grey-brown ball covered in craters, lit from the right, on black."
+		},
+		"ceres-occator": {
+			"title": "The bright spots of Occator",
+			"caption": {
+				"simple": "Inside this crater are very bright patches. They look like snow, but they are salty stuff left behind on the ground.",
+				"standard": "Occator crater holds the brightest ground on Ceres. This mosaic from Dawn’s lowest orbits shows a dome in a smooth-walled pit at the centre of the bright patch."
+			},
+			"alt": "A large crater with gleaming white patches in its middle, in a grey cratered landscape pieced together from many frames."
+		},
+		"ceres-ahuna-mons": {
+			"title": "Ahuna Mons, a lonely mountain",
+			"caption": {
+				"simple": "This mountain stands all alone on Ceres. One of its steep sides has bright stripes.",
+				"standard": "Ahuna Mons rises on its own from the cratered ground of Ceres, with bright streaks down one steep side. This is a mosaic of pictures taken by Dawn."
+			},
+			"alt": "Seen from above, a steep mountain with one bright streaked side next to a round crater, on grey ground."
+		},
+		"ceres-occator-and-ahuna": {
+			"title": "Bright spots and a mountain together",
+			"caption": {
+				"simple": "Here you can see two famous places on Ceres at once. One is a crater with bright spots. The other is a mountain that sticks out at the edge.",
+				"standard": "Occator crater with its bright spots and the mountain Ahuna Mons, which shows as a bump on the edge of Ceres, appear in one view. Both are young features that hint at recent activity inside the dwarf planet."
+			},
+			"alt": "Part of cratered Ceres with small white spots near the bottom and a little bump on the right edge.",
+			"marks": {
+				"occator": "Occator",
+				"ahuna": "Ahuna Mons"
+			}
+		},
+		"pluto-enhanced-color": {
+			"title": "Pluto in enhanced colour",
+			"caption": {
+				"simple": "This is Pluto, photographed by a spacecraft that flew past it. The colours are made stronger so you can tell the different kinds of ground apart.",
+				"standard": "New Horizons saw Pluto up close for the first time. The colours are enhanced to bring out differences: pale blues, yellows and deep reds mark different kinds of ground."
+			},
+			"alt": "Pluto’s globe with a pale heart-shaped area, dark red ground on the left and bluish white ground at the top."
+		},
+		"pluto-heart": {
+			"title": "The heart of Pluto",
+			"caption": {
+				"simple": "Pluto has a giant light patch shaped like a heart. A spacecraft took this picture just before it flew past.",
+				"standard": "A huge, pale heart-shaped region faces New Horizons the day before its closest pass. This was the last and sharpest picture sent home before the flyby."
+			},
+			"alt": "A tan globe with a large light heart-shaped patch in the lower half."
+		},
+		"pluto-sputnik-planitia": {
+			"title": "Sputnik Planitia, a plain of ice",
+			"caption": {
+				"simple": "The left side of Pluto’s heart is a very smooth plain made of ice. The ground around it is bumpy.",
+				"standard": "The smooth left half of the heart is Sputnik Planitia, an icy plain with rougher, cratered ground around it. Several New Horizons pictures are put together here."
+			},
+			"alt": "A black and white close view of a very smooth light plain surrounded by rough hills and pitted ground."
+		},
+		"pluto-mountains": {
+			"title": "Mountains of ice at sunset",
+			"caption": {
+				"simple": "Pluto has tall mountains made of ice next to a flat icy plain. Thin layers of haze float in the sky above them.",
+				"standard": "Looking back towards the Sun, New Horizons saw rugged mountains of ice up to 3,500 metres high beside a flat icy plain, with layers of haze above the horizon."
+			},
+			"alt": "A black and white view across rough mountains and a smooth plain to a curved horizon with thin bands of haze."
+		},
+		"pluto-shoreline-close": {
+			"title": "The shore of Pluto’s heart",
+			"caption": {
+				"simple": "This long, thin picture shows Pluto’s ground very close up: rough land, mountains, and then the edge of a smooth icy plain. The colours are made stronger.",
+				"standard": "A strip of some of the sharpest pictures of Pluto crosses badlands and mountains and reaches the edge of the icy plain. This mosaic is in enhanced colour."
+			},
+			"alt": "A long narrow strip of ground: pitted land, jagged reddish mountains and smooth pale ice divided into cells."
+		},
+		"pluto-blue-haze": {
+			"title": "Pluto’s blue sky",
+			"caption": {
+				"simple": "The Sun is hiding behind Pluto. Its light makes the thin air around Pluto glow blue, like a ring.",
+				"standard": "With the Sun behind Pluto, its haze glows as a blue ring. Software combined blue, red and infrared images to come close to what a human eye would see."
+			},
+			"alt": "A black disc surrounded by a thin glowing blue ring."
+		},
+		"makemake-hubble": {
+			"title": "Makemake and its tiny moon",
+			"caption": {
+				"simple": "Makemake is a small world very far from the Sun. Even a space telescope sees just a bright dot. The faint speck above it is its little moon.",
+				"standard": "Makemake is so far away that even Hubble sees it only as a bright point with rays. Just above it is the faint speck of its small moon."
+			},
+			"alt": "A bright white point with four rays on black, with a very faint dot just above it.",
+			"marks": {
+				"moon": "Makemake’s moon"
+			}
+		},
+		"eris-hubble": {
+			"title": "Eris and its moon Dysnomia",
+			"caption": {
+				"simple": "The big bright dot is Eris, a small world very far away. The tiny dot next to it is its moon. The red colour was added.",
+				"standard": "Eris is the bright point in the middle, and its moon Dysnomia is the small dot to its left. Eris is about as big as Pluto but much farther from the Sun. The red is not its real colour."
+			},
+			"alt": "A bright dot with a much smaller dot to its left on a dark red background."
+		},
+		"bennu-whole": {
+			"title": "Asteroid Bennu",
+			"caption": {
+				"simple": "This is Bennu, a small asteroid. A spacecraft took many pictures, and they were joined into one. Bennu is covered in rocks.",
+				"standard": "Twelve pictures from the OSIRIS-REx spacecraft, joined into one view of Bennu from 24 km away. The small asteroid is covered all over in rocks and boulders."
+			},
+			"alt": "A grey, roughly diamond-shaped asteroid covered in boulders, against black space."
+		},
+		"bennu-boulder-horizon": {
+			"title": "Boulders on the edge of Bennu",
+			"caption": {
+				"simple": "Big rocks lie all over Bennu. Behind them is the black sky. The picture shows a patch about as wide as a swimming pool is long.",
+				"standard": "A close view from 3.4 km shows Bennu’s surface piled with boulders, with black space beyond. The picture is about 50 metres across."
+			},
+			"alt": "A slope heaped with grey rocks and boulders, ending at a ragged edge against black space."
+		},
+		"bennu-boulders-south": {
+			"title": "A carpet of boulders",
+			"caption": {
+				"simple": "Bennu is made of lots of rocks held loosely together. Here you can see big ones and small ones.",
+				"standard": "A view across Bennu’s southern half and out into space, taken from about 5 km. It shows how many boulders there are, of every size."
+			},
+			"alt": "Countless dark grey rocks cover the curved surface of the asteroid, with black space on two sides."
+		},
+		"eros-six-views": {
+			"title": "Eros turning",
+			"caption": {
+				"simple": "This is the space rock Eros, seen six times as it turns. It is long, lumpy and light brown all over.",
+				"standard": "Six views taken as NEAR Shoemaker approached show how strange Eros’s shape is from different sides, and its even, butterscotch-like colour."
+			},
+			"alt": "Six pictures of a light brown elongated asteroid, each from a different side."
+		},
+		"eros-before-landing": {
+			"title": "Moments before landing",
+			"caption": {
+				"simple": "A spacecraft took this just before it landed on Eros. You can see stones and big rocks on the ground.",
+				"standard": "NEAR Shoemaker took this from 250 metres up on its way down to Eros. The picture is only 12 metres across: every stone and boulder shows."
+			},
+			"alt": "Grey dusty ground strewn with stones and boulders casting shadows."
+		},
+		"vesta-full": {
+			"title": "Vesta",
+			"caption": {
+				"simple": "This is Vesta, one of the biggest rocks between Mars and Jupiter. Can you find the three craters that look like a snowman?",
+				"standard": "A mosaic of Dawn’s best views of the giant asteroid Vesta. Near the top, on the left, are three craters stacked like a snowman."
+			},
+			"alt": "A lumpy grey asteroid with many craters, three of them in a row near the top, on the left."
+		},
+		"vesta-south-pole-mountain": {
+			"title": "A giant mountain at Vesta’s south pole",
+			"caption": {
+				"simple": "At the bottom of Vesta stands a giant mountain inside a huge crater. It is much taller than the tallest mountain on Earth.",
+				"standard": "Seen against black space, a mountain rises about 15 kilometres above the floor of a huge crater at Vesta’s south pole, far taller than Mount Everest."
+			},
+			"alt": "The grooved, cratered lower part of an asteroid with a broad peak sticking out against black."
+		},
+		"vesta-snowman": {
+			"title": "The Snowman craters",
+			"caption": {
+				"simple": "These round holes were made by space rocks hitting Vesta. Together they look like a snowman.",
+				"standard": "Dawn’s closer view of the craters its team nicknamed Snowman. The picture has a small scale bar."
+			},
+			"alt": "Large overlapping craters on bright and dark grey ground, with a small yellow scale bar."
+		},
+		"arrokoth-closest": {
+			"title": "Arrokoth, two worlds joined",
+			"caption": {
+				"simple": "Arrokoth is a small, icy world very far away. It looks like two lumps stuck together, a bit like a snowman.",
+				"standard": "New Horizons took this 6,700 km from Arrokoth, minutes before passing closest. Two rounded lumps are stuck together; the picture has been sharpened to bring out pits and hills."
+			},
+			"alt": "A grey object made of two rounded lobes, one smaller, joined at a bright neck, with shallow pits."
+		},
+		"encke-trail": {
+			"title": "Encke and its trail of crumbs",
+			"caption": {
+				"simple": "This picture shows heat, which our eyes cannot see. The comet is the bright spot. The long line is a trail of little stones it left behind. Some of them make shooting stars on Earth.",
+				"standard": "An infrared picture from the Spitzer Space Telescope: Comet Encke rides along the long trail of gravel it has left on its path. Earth passes through it every year, which gives us the Taurid meteor shower."
+			},
+			"alt": "A glowing orange-white dot with a long faint diagonal streak across a dark red sky."
+		},
+		"67p-two-lobes": {
+			"title": "A comet shaped like a duck",
+			"caption": {
+				"simple": "This comet has a big part and a small part, joined like a duck’s body and head. Gas and dust are puffing off it.",
+				"standard": "Comet 67P is made of two lumps joined by a narrow neck. Jets of gas and dust stream off it, brought out by image processing."
+			},
+			"alt": "A grey comet nucleus of two rounded lumps joined by a thin neck, with faint jets around it."
+		},
+		"67p-jet": {
+			"title": "A jet from the comet",
+			"caption": {
+				"simple": "The Sun warms the ice in the comet. The ice turns to gas and blows out, carrying dust with it.",
+				"standard": "A bright jet of gas and dust shoots out from the comet’s neck as the Sun warms its ice. Rosetta was 124 kilometres away."
+			},
+			"alt": "A two-lobed comet far off with a bright fan of material shooting upwards from its middle."
+		},
+		"67p-close-up": {
+			"title": "Cliffs and smooth ground",
+			"caption": {
+				"simple": "Seen from close by, the comet has cliffs, rocks and smooth dusty places.",
+				"standard": "A mosaic of four pictures from 28 kilometres away shows rocky cliffs, boulders and smooth dusty patches on the comet."
+			},
+			"alt": "A rugged grey mass with cliffs and flat patches, half in shadow."
+		},
+		"67p-perihelion": {
+			"title": "Closest to the Sun",
+			"caption": {
+				"simple": "Here the comet is as close to the Sun as it gets. It is very warm for a comet, so lots of gas and dust stream out.",
+				"standard": "Taken an hour before the comet’s closest point to the Sun, when it was very active. Rosetta was then about 327 kilometres from the comet."
+			},
+			"alt": "A small comet nucleus in the distance with many faint jets fanning out from it."
+		},
+		"halebopp-over-city-lights": {
+			"title": "Hale-Bopp from a Space Shuttle",
+			"caption": {
+				"simple": "Astronauts took this from space. The comet shines above the edge of Earth. The orange streaks are lights of cities below.",
+				"standard": "Astronauts aboard Columbia photographed Comet Hale-Bopp at sunset. Because the shutter stayed open a while, stars show, and city lights below are smeared into streaks."
+			},
+			"alt": "A comet with a wide tail above the thin coloured edge of Earth at night, with orange streaks of light below."
+		},
+		"halebopp-at-sunset": {
+			"title": "A comet at sunset",
+			"caption": {
+				"simple": "The comet shines in the dark above the glowing edge of Earth. Astronauts saw it like this.",
+				"standard": "Comet Hale-Bopp hangs above the bright rim of Earth as the Sun sets, seen by the Columbia crew with a long exposure."
+			},
+			"alt": "A comet with a short fan-shaped tail above a brilliant blue and green band along the edge of Earth."
+		},
+		"neowise-and-space-station": {
+			"title": "A comet and the Space Station",
+			"caption": {
+				"simple": "The fuzzy thing with a tail is the comet. The straight line is a space station with people inside, flying past.",
+				"standard": "Comet NEOWISE seen from West Virginia. The straight line above it is the International Space Station crossing the sky during a 10-second exposure."
+			},
+			"alt": "A comet with a long fan-shaped tail in a starry blue sky, with a thin straight streak above it.",
+			"marks": {
+				"station": "Space Station"
+			}
+		},
+		"neowise-over-washington": {
+			"title": "NEOWISE before sunrise",
+			"caption": {
+				"simple": "People could see this comet from the ground without a telescope. This is how it looked early one morning.",
+				"standard": "Comet NEOWISE in the sky over Washington before dawn, seen through the glow of a big city."
+			},
+			"alt": "A comet with a long faint tail pointing up in a dim brownish-grey sky."
+		},
+		"neowise-from-space-station": {
+			"title": "NEOWISE from orbit",
+			"caption": {
+				"simple": "Astronauts saw the comet from their space station. Below it glows the thin blue air around Earth.",
+				"standard": "Astronauts on the International Space Station saw the comet above the blue edge of Earth’s atmosphere, over the Mediterranean Sea."
+			},
+			"alt": "A small comet with a tail in black sky above the bright blue rim of Earth."
+		},
+		"charon-enhanced": {
+			"title": "Charon in enhanced colour",
+			"caption": {
+				"simple": "Charon is Pluto’s biggest moon. Its top is reddish. Long deep valleys cross its middle.",
+				"standard": "Pluto’s largest moon, with stretched colours to show differences in the surface. A reddish cap covers the north pole, and a belt of canyons runs across the middle."
+			},
+			"alt": "A grey round moon with a red-brown top and long cracks across the middle."
+		},
+		"charon-canyons": {
+			"title": "Canyons and plains",
+			"caption": {
+				"simple": "Up close, Charon has deep valleys at the top and smoother land below. The small ball shows where we are looking.",
+				"standard": "A mosaic of close views of Charon in enhanced colour: cratered highlands at the top are broken by canyons, and smoother rolling plains lie below. A small globe shows where this is."
+			},
+			"alt": "A tall strip of pale ground with craters and canyons, beside a small picture of the whole moon."
+		},
+		"charon-young-terrain": {
+			"title": "A young face",
+			"caption": {
+				"simple": "Long cliffs run across Charon. There are not many craters, so the ground was changed later on.",
+				"standard": "A band of cliffs and troughs stretches across Charon. Few craters show, which means the surface was reshaped more recently than expected."
+			},
+			"alt": "A pale brown moon with a dark top and a line of cliffs across the middle."
+		},
+		"charon-landslides": {
+			"title": "Landslides in a canyon",
+			"caption": {
+				"simple": "This is a huge valley on Charon. Rock and ice once slid down its sides.",
+				"standard": "Serenity Chasma is a great canyon on Charon. Scientists spotted signs of long landslides here, where rock and ice slid far across the floor."
+			},
+			"alt": "Grey ground with steep canyon walls and fan-shaped slide marks."
+		},
+		"charon-plutoshine": {
+			"title": "Charon by the light of Pluto",
+			"caption": {
+				"simple": "It is night on this side of Charon. The soft light comes from Pluto, just as moonlight comes to us from the Moon. The bright curve on the right is in the sunshine.",
+				"standard": "The night side of Charon, lit only by the faint sunlight that Pluto reflects. The crescent on the right is in direct sunlight, which was too bright for this picture. New Horizons had already passed Pluto."
+			},
+			"alt": "A dim round moon with a bright white crescent on its right side, in front of a grainy dark sky with blurry white stars."
+		},
+		"styx-family": {
+			"title": "Pluto’s small moons side by side",
+			"caption": {
+				"simple": "Here are four little moons of Pluto. Styx is one of the smallest. The big curve below is Charon.",
+				"standard": "Styx, Nix, Kerberos and Hydra at the same scale, with the edge of the big moon Charon below. Styx is among the smallest."
+			},
+			"alt": "Four small lumpy moons in a row with their names, above the curved edge of a large moon."
+		},
+		"nix-new-horizons": {
+			"title": "Nix and its reddish spot",
+			"caption": {
+				"simple": "Nix is a tiny moon of Pluto, on the left. It has a reddish spot. Hydra is on the right.",
+				"standard": "Nix is on the left, in enhanced colour, with a reddish patch that caught scientists’ attention. Hydra is on the right in black and white."
+			},
+			"alt": "Two small lumpy moons on black: a pinkish oval and a grey irregular shape."
+		},
+		"kerberos-new-horizons": {
+			"title": "Kerberos, two lumps in one",
+			"caption": {
+				"simple": "Kerberos is a very small moon of Pluto. It looks like two lumps stuck together.",
+				"standard": "Four New Horizons pictures combined and sharpened. Tiny Kerberos seems to be made of two joined lobes."
+			},
+			"alt": "A blurry shape made of a large bright lobe and a smaller dim one."
+		},
+		"hydra-new-horizons": {
+			"title": "Hydra, an uneven little moon",
+			"caption": {
+				"simple": "Hydra is a tiny moon of Pluto, on the right. It has a lumpy shape.",
+				"standard": "Hydra, on the right, is small and irregularly shaped. Nix is on the left in enhanced colour."
+			},
+			"alt": "Two small lumpy moons on black: a pinkish oval and a grey irregular shape."
+		},
+		"makemake-moon-hubble": {
+			"title": "A moon hiding in the glare",
+			"caption": {
+				"simple": "The tiny dot above the bright one is a moon. The bright one is the dwarf planet Makemake.",
+				"standard": "The faint dot just above the dwarf planet Makemake is its moon. It is more than a thousand times fainter than Makemake, so it was hard to find."
+			},
+			"alt": "A very bright point with long rays and a faint dot just above it."
+		},
+		"dysnomia-hubble": {
+			"title": "Eris and its moon",
+			"caption": {
+				"simple": "The big bright spot is the dwarf planet Eris. The small dot beside it is its moon. The moon helped to find how heavy Eris is.",
+				"standard": "Hubble’s picture shows the dwarf planet Eris in the middle and its moon Dysnomia as a small dot to the left. Watching the moon’s path helped to weigh Eris."
+			},
+			"alt": "A bright orange-red blob with a small dot to its left on a dark red background."
+		},
+		"voyager1-launch": {
+			"title": "Voyager 1 lifts off",
+			"caption": {
+				"simple": "A big rocket takes Voyager 1 up into space. Fire and smoke pour out below it.",
+				"standard": "A Titan/Centaur rocket carries Voyager 1 into space from Florida on 5 September 1977."
+			},
+			"alt": "A black and white view of a tall rocket climbing on a bright flame, above clouds of smoke and dark bushes."
+		},
+		"voyager1-golden-record": {
+			"title": "Voyager 1’s Golden Record",
+			"caption": {
+				"simple": "This golden disc rides on Voyager 1. It holds sounds and pictures from Earth, for anyone far away who might find it.",
+				"standard": "The Golden Record is made ready for Voyager 1. It holds sounds and pictures from Earth, in case someone out there finds the spacecraft one day."
+			},
+			"alt": "Gloved hands hold a shiny record above a table, beside its round cover. Only the person’s body and arms are in view."
+		},
+		"voyager1-family-portrait": {
+			"title": "The family portrait",
+			"caption": {
+				"simple": "Voyager 1 looked back from very far away and took many pictures. Put together, they show our family of the Sun and planets. Each planet is only a tiny dot.",
+				"standard": "On 14 February 1990 Voyager 1 looked back and took 60 pictures of the Sun and planets. Laid together in this mosaic, they were the first portrait of the solar system seen from outside."
+			},
+			"alt": "A curving chain of grey picture frames on black, with six small squares marked with the names of planets."
+		},
+		"voyager2-before-launch": {
+			"title": "Voyager 2 before its journey",
+			"caption": {
+				"simple": "This is Voyager 2 before it went to space. The big white dish on top is for talking with Earth. The cone above it kept it safe on the way up.",
+				"standard": "Voyager 2 at the Kennedy Space Center in August 1977, with its wide white dish on top. The cone hanging above it closed around it and protected it on the way up through the air."
+			},
+			"alt": "A spacecraft with a wide white dish stands in a tall hall full of white scaffolding; a huge open cone hangs above it, and a worker in white stands in front, seen from behind."
+		},
+		"voyager2-launch": {
+			"title": "Voyager 2 lifts off",
+			"caption": {
+				"simple": "A big rocket takes Voyager 2 up into space. It left a little before its twin, Voyager 1.",
+				"standard": "Voyager 2 leaves Cape Canaveral on a Titan/Centaur rocket on 20 August 1977. It set off a little before its twin, Voyager 1."
+			},
+			"alt": "A white rocket with two side boosters rising beside its launch tower, over orange clouds of smoke."
+		},
+		"pioneer10-launch": {
+			"title": "Pioneer 10 sets off for Jupiter",
+			"caption": {
+				"simple": "At night, a rocket takes Pioneer 10 up into space. It is going to the giant planet Jupiter.",
+				"standard": "An Atlas-Centaur rocket lifts Pioneer 10 into the night sky on 2 March 1972, on the way to Jupiter."
+			},
+			"alt": "A slim rocket beside a launch tower at night, lit by the fire of lifting off."
+		},
+		"pioneer11-launch": {
+			"title": "Pioneer 11 lifts off",
+			"caption": {
+				"simple": "A rocket takes Pioneer 11 into the night sky. It is going to see the giant planet Jupiter.",
+				"standard": "An Atlas-Centaur rocket carries Pioneer 11 away on 5 April 1973 to explore Jupiter and the space around it."
+			},
+			"alt": "A rocket rising from its pad at night, with big lit clouds of smoke reflected in water."
+		},
+		"newhorizons-clean-room": {
+			"title": "New Horizons before launch",
+			"caption": {
+				"simple": "This is New Horizons before it went to space. It is about as big as a piano. The gold wrap helps to keep it warm.",
+				"standard": "New Horizons, about as big as a piano and wrapped in gold-coloured insulation, sits on a work stand in Florida before its trip to Pluto."
+			},
+			"alt": "A gold-wrapped spacecraft with a round dish on top, standing on a metal stand in a white hall."
+		},
+		"newhorizons-launch": {
+			"title": "New Horizons lifts off",
+			"caption": {
+				"simple": "A rocket takes New Horizons up into a blue sky. It is on its way to Pluto.",
+				"standard": "An Atlas V rocket launches New Horizons from Florida on 19 January 2006, towards Pluto."
+			},
+			"alt": "A rocket lifting off between tall lightning masts under a blue sky with white clouds."
+		},
+		"newhorizons-star-cluster": {
+			"title": "Testing the camera on stars",
+			"caption": {
+				"simple": "New Horizons took this picture of a group of stars on its long way to Pluto. It was a test. The camera still worked well!",
+				"standard": "On its long way to Pluto, New Horizons pointed its telescope camera at the star cluster M7. Compared with a picture from 2008, this one showed that the camera still worked as well as before."
+			},
+			"alt": "A black sky with a few dozen small white stars; a line of text at the top names the camera, the star cluster and the date."
+		},
+		"cassini-assembly-room": {
+			"title": "Cassini before its journey",
+			"caption": {
+				"simple": "This is Cassini before it went to space. It is as tall as a house with two floors! The white dish on top is for talking to Earth. The round golden shell on its side is a small probe that landed on the moon Titan.",
+				"standard": "Cassini stands in an assembly room at NASA’s Jet Propulsion Laboratory, before its launch in 1997. It is two storeys tall. The white dish on top is its antenna; the golden disc on its side is the Huygens probe, which later landed on Saturn’s moon Titan."
+			},
+			"alt": "A tall spacecraft wrapped in gold foil stands on metal legs in a white room, with a huge white dish on top and a round golden shell on its right side."
+		},
+		"cassini-launch": {
+			"title": "Cassini sets off for Saturn",
+			"caption": {
+				"simple": "A big rocket takes Cassini up into the dark sky. The trip to Saturn took seven years.",
+				"standard": "A Titan IVB/Centaur rocket lifts off with Cassini and its Huygens probe in October 1997, at the start of a seven-year journey to Saturn."
+			},
+			"alt": "A tall rocket with two side boosters lifting off at night on a very bright flame."
+		},
+		"parker-clean-room": {
+			"title": "Parker Solar Probe on the ground",
+			"caption": {
+				"simple": "This is Parker Solar Probe before it went to space. It was built to fly closer to the Sun than anything before.",
+				"standard": "Parker Solar Probe in a clean room in Florida, during a test of its solar panels. It was built to fly through the Sun’s outer atmosphere."
+			},
+			"alt": "A silver and black spacecraft standing on a platform in a white hall."
+		},
+		"parker-launch": {
+			"title": "Parker lifts off to the Sun",
+			"caption": {
+				"simple": "In the night, a very strong rocket takes Parker Solar Probe up. It is on its way to the Sun.",
+				"standard": "A Delta IV Heavy rocket launches Parker Solar Probe before dawn on 12 August 2018."
+			},
+			"alt": "An orange and white rocket rising at night from a cloud of glowing smoke, next to its launch tower."
+		},
+		"jwst-mirror": {
+			"title": "Webb’s golden mirror",
+			"caption": {
+				"simple": "This is the big golden mirror of the Webb telescope. It is made of 18 pieces that fit together like tiles.",
+				"standard": "The James Webb Space Telescope’s fully assembled mirror in a clean room. Its 18 gold-coated pieces work together as one mirror."
+			},
+			"alt": "A large golden mirror made of six-sided tiles, with a smaller mirror held in front of it on thin arms."
+		},
+		"jwst-mirror-engineers": {
+			"title": "Checking the golden mirror",
+			"caption": {
+				"simple": "Two people in white suits check the golden mirror of the Webb telescope. One stands at the left. The other one is only a reflection: you see them in the mirror!",
+				"standard": "Engineers measured Webb’s mirror before the tests that imitated the shaking and the noise of a rocket launch. One of them stands at the left; the other is seen as a reflection in the gold."
+			},
+			"alt": "A huge mirror of golden six-sided tiles; a person in a white suit and mask stands on a lift at the left, and another with a bright lamp is reflected in the gold."
+		},
+		"jwst-launch": {
+			"title": "Webb leaves Earth",
+			"caption": {
+				"simple": "A rocket takes the Webb telescope up into space. It left on Christmas Day.",
+				"standard": "An Ariane 5 rocket carries the Webb telescope into space from French Guiana on 25 December 2021."
+			},
+			"alt": "A rocket climbing through thin clouds on a long, bright tail of flame."
+		},
+		"jwst-deep-field": {
+			"title": "Webb’s first deep field",
+			"caption": {
+				"simple": "Almost every dot and smudge here is a galaxy, a huge family of stars. All of them fit in a tiny piece of the sky.",
+				"standard": "Thousands of galaxies in one tiny patch of sky, seen in infrared light and shown in visible colours. The cluster SMACS 0723 in the middle bends the light of galaxies far behind it."
+			},
+			"alt": "A black sky crowded with galaxies of many shapes and colours, some stretched into thin arcs, and a few bright stars with long spikes."
+		},
+		"jwst-cosmic-cliffs": {
+			"title": "The Cosmic Cliffs",
+			"caption": {
+				"simple": "They look like mountains, but these are huge clouds of gas and dust. Bright young stars above them have blown a giant hollow into the cloud.",
+				"standard": "These mountains are the edge of a giant hollow in the Carina Nebula, about 7,600 light-years away, carved into gas and dust by hot young stars. This is infrared light, shown in visible colours."
+			},
+			"alt": "Rust-coloured clouds shaped like craggy mountains under a deep blue sky full of bright stars with spikes."
+		},
+		"jwst-pillars": {
+			"title": "The Pillars of Creation",
+			"caption": {
+				"simple": "These giant towers are clouds of gas and dust. New stars are being born inside them.",
+				"standard": "Towers of gas and dust in the Eagle Nebula, 6,500 light-years away, where new stars are forming. This is infrared light, shown in visible colours."
+			},
+			"alt": "Three tall brown and orange clouds reaching up into a blue sky full of stars."
+		},
+		"jwst-southern-ring": {
+			"title": "The Southern Ring Nebula",
+			"caption": {
+				"simple": "An old star has puffed out big rings of gas and dust. They glow around it like a bubble.",
+				"standard": "A dying star has thrown off shells of gas and dust, about 2,500 light-years away. This is infrared light, shown in visible colours."
+			},
+			"alt": "A glowing oval ring, pale blue inside and orange at the edge, with a bright star in the middle, on black."
+		},
+		"juno-clean-room": {
+			"title": "Juno on the scales",
+			"caption": {
+				"simple": "This is Juno before it went to space. People check how heavy it is. Its wide panels, which make power from sunlight, are folded up.",
+				"standard": "Juno is tipped on a test stand in Florida to check its weight and balance. Its long solar panels are folded for launch."
+			},
+			"alt": "A spacecraft with folded dark panels and a dish, tilted on a white stand, with people in white suits below."
+		},
+		"juno-launch": {
+			"title": "Juno lifts off",
+			"caption": {
+				"simple": "A rocket takes Juno up into space. It took five years to get to Jupiter.",
+				"standard": "An Atlas V rocket launches Juno from Cape Canaveral on 5 August 2011, on a five-year journey to Jupiter."
+			},
+			"alt": "A rocket lifting off from a pad among four tall masts, with green land and the blue sea behind."
+		},
+		"juno-solar-panels": {
+			"title": "Juno’s huge solar panels",
+			"caption": {
+				"simple": "People in white suits fold up one of Juno’s long wings. The wings make power from sunlight.",
+				"standard": "Technicians fold one of Juno’s three solar arrays for launch. Sunlight is weak at Jupiter, so the panels have to be very large."
+			},
+			"alt": "A very long row of dark solar panels, higher than the people in white suits working along it."
+		},
+		"europaclipper-clean-room": {
+			"title": "Europa Clipper before launch",
+			"caption": {
+				"simple": "This is Europa Clipper before it went to space. The silver disc is its antenna. The red covers keep its folded panels safe.",
+				"standard": "Europa Clipper in Florida, a few weeks before launch. The silver disc is its main antenna, and red covers protect the folded solar panels."
+			},
+			"alt": "A spacecraft with a large silver disc and tall red covers on a trolley, with people in dark blue clean suits nearby."
+		},
+		"europaclipper-test-chamber": {
+			"title": "Testing for space",
+			"caption": {
+				"simple": "Europa Clipper hangs inside a giant test room. The air is pumped out, to see if it is ready for space.",
+				"standard": "Europa Clipper hangs inside a huge vacuum chamber, where engineers tested that it can stand the cold and heat of airless space."
+			},
+			"alt": "A spacecraft hanging on gold-wrapped struts inside a tall dark round chamber."
+		},
+		"europaclipper-launch": {
+			"title": "Europa Clipper lifts off",
+			"caption": {
+				"simple": "A rocket takes Europa Clipper up into space. It is going to Europa, an icy moon of Jupiter.",
+				"standard": "A Falcon Heavy rocket launches Europa Clipper from Florida on 14 October 2024, on its way to Jupiter’s moon Europa."
+			},
+			"alt": "A rocket rising from a cloud of smoke into a clear sky, above green land."
+		},
+		"europaclipper-first-stars": {
+			"title": "Europa Clipper’s first stars",
+			"caption": {
+				"simple": "Europa Clipper took this in space. It shows stars as tiny dots. The spacecraft looks at stars to know which way it is facing.",
+				"standard": "The first picture from Europa Clipper in space: a mosaic of three shots of stars from the cameras it uses to find which way it is pointing."
+			},
+			"alt": "A dark grey square sprinkled with a few tiny white points of light."
+		}
+	},
+	"places": {
+		"caloris-planitia": "Caloris basin",
+		"hokusai": "Hokusai crater",
+		"cairo": "Cairo and the Nile",
+		"madras-oregon": "Madras, Oregon",
+		"spruce-knob": "Spruce Knob",
+		"gale-crater": "Gale Crater",
+		"olympus-mons": "Olympus Mons",
+		"utopia-planitia": "Utopia Planitia",
+		"jezero-crater": "Jezero Crater",
+		"gusev-crater": "Gusev Crater",
+		"apollo11-site": "Apollo 11 landing site",
+		"apollo17-site": "Apollo 17 landing site",
+		"tycho": "Tycho crater",
+		"stickney": "Stickney crater",
+		"loki-patera": "Loki Patera",
+		"tvashtar": "Tvashtar Paterae",
+		"zal-patera": "Zal Patera",
+		"conamara-chaos": "Conamara Chaos",
+		"thera-macula": "Thera Macula",
+		"uruk-sulcus": "Uruk Sulcus",
+		"valhalla": "Valhalla",
+		"herschel-crater": "Herschel crater",
+		"enceladus-south-pole": "South pole geysers",
+		"huygens-landing-site": "Huygens landing site",
+		"verona-rupes": "Verona Rupes",
+		"occator": "Occator crater",
+		"ahuna-mons": "Ahuna Mons",
+		"sputnik-planitia": "Sputnik Planitia",
+		"tenzing-montes": "Tenzing Montes",
+		"al-idrisi-montes": "Al-Idrisi Montes",
+		"near-landing-site": "NEAR Shoemaker landing site",
+		"rheasilvia": "Rheasilvia crater",
+		"marcia": "Marcia crater"
+	},
+	"makers": {
+		"sdo": "Solar Dynamics Observatory",
+		"nasa-photographer": "NASA photographer",
+		"solar-orbiter": "Solar Orbiter",
+		"messenger": "MESSENGER",
+		"mariner10": "Mariner 10",
+		"galileo": "Galileo spacecraft",
+		"bepicolombo": "BepiColombo",
+		"apollo17": "Apollo 17 crew",
+		"dscovr": "DSCOVR",
+		"iss": "International Space Station",
+		"iss-crew": "Space Station crew",
+		"hubble": "Hubble Space Telescope",
+		"viking1-orbiter": "Viking 1 orbiter",
+		"curiosity": "Curiosity rover",
+		"perseverance": "Perseverance rover",
+		"viking2-lander": "Viking 2 lander",
+		"spirit": "Spirit rover",
+		"lro": "Lunar Reconnaissance Orbiter",
+		"clementine": "Clementine spacecraft",
+		"apollo8": "Apollo 8 crew",
+		"apollo11": "Apollo 11 crew",
+		"mro": "Mars Reconnaissance Orbiter",
+		"mars-global-surveyor": "Mars Global Surveyor",
+		"huygens": "Huygens probe",
+		"dawn": "Dawn spacecraft",
+		"osiris-rex": "OSIRIS-REx",
+		"near-shoemaker": "NEAR Shoemaker",
+		"spitzer": "Spitzer Space Telescope",
+		"rosetta": "Rosetta spacecraft",
+		"shuttle-crew": "Space Shuttle crew"
+	}
+}

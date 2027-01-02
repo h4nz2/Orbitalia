@@ -3,7 +3,9 @@
  * the HUD's own panels (Layers, Scale, the spacecraft list; `src/store/hud.ts`)
  * and the tools that keep their open flag in their own store (the light, the
  * birthday, tonight's sky, the scavenger hunt), and on a phone held upright
- * the time controls in the sheet (#60). Opening one closes the one
+ * the time controls in the sheet (#60). A marker's photograph (#79) is one of
+ * them where it opens in the dock (`panelFloats` is false: a phone); beside its
+ * place on a laptop it is not. Opening one closes the one
  * before, whichever way it was opened: a button, the Tools menu, a link
  * (`?sky=true`, `?hunt=…`) or a key.
  *
@@ -13,15 +15,18 @@ import { useBirthdayStore } from "@/store/birthday"
 import { useHudStore } from "@/store/hud"
 import { useHuntStore } from "@/store/hunt"
 import { useLightStore } from "@/store/light"
+import { usePhotoSpotsStore } from "@/store/photoSpots"
 import { useSheetStore } from "@/store/sheet"
 import { useSkyTonightStore } from "@/store/skyTonight"
+
+import { panelFloats } from "../photoSpots/panel"
 
 /** A panel that shares the dock: whether it is open, how to close it, and when to look again. */
 export interface DockEntry {
 	readonly id: string
-	isOpen(): boolean
-	close(): void
-	subscribe(listener: () => void): () => void
+	isOpen: () => boolean
+	close: () => void
+	subscribe: (listener: () => void) => () => void
 }
 
 /**
@@ -44,8 +49,8 @@ export function keepOneOpen(entries: readonly DockEntry[]): () => void {
 }
 
 interface OpenStore {
-	getState(): { open: boolean; setOpen(open: boolean): void }
-	subscribe(listener: () => void): () => void
+	getState: () => { open: boolean; setOpen: (open: boolean) => void }
+	subscribe: (listener: () => void) => () => void
 }
 
 const toolEntry = (id: string, store: OpenStore): DockEntry => ({
@@ -67,6 +72,12 @@ export const DOCK_ENTRIES: readonly DockEntry[] = [
 	toolEntry("birthday", useBirthdayStore),
 	toolEntry("sky", useSkyTonightStore),
 	toolEntry("hunt", useHuntStore),
+	{
+		id: "photo",
+		isOpen: () => usePhotoSpotsStore.getState().open !== null && !panelFloats(),
+		close: () => usePhotoSpotsStore.getState().close(),
+		subscribe: (listener) => usePhotoSpotsStore.subscribe(listener),
+	},
 	{
 		id: "time",
 		isOpen: () => useSheetStore.getState().timeOpen,

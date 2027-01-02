@@ -129,7 +129,7 @@ export const FREE_AREA_EASE_S = 0.12
 export const FREE_AREA_SETTLE_MS = 1000
 
 export interface StoreLike {
-	getState(): SimState
+	getState: () => SimState
 }
 
 /**
@@ -143,22 +143,22 @@ export interface CraftLocator {
 	 * returns the index of the body whose neighbourhood it is in; -1 while it
 	 * is not drawn (its data still loading, before launch, after its end).
 	 */
-	locate(id: string, out: Float64Array): number
+	locate: (id: string, out: Float64Array) => number
 	/**
 	 * How many drawn km a true km round it is drawn as under the frame's
 	 * scale (`craftLengthScale`, src/sim/follow.ts); NaN while it is not drawn.
 	 */
-	lengthScale(id: string): number
+	lengthScale: (id: string) => number
 }
 
 /** Where the director reads the free part of the screen (#61). */
 export interface FreeAreaLike {
-	getState(): Pick<FreeAreaState, "area">
+	getState: () => Pick<FreeAreaState, "area">
 }
 
 /** Where the director records flights for the sound (#18). */
 export interface FlightLogLike {
-	getState(): Pick<FlightState, "depart" | "transitionStarted" | "arrive">
+	getState: () => Pick<FlightState, "depart" | "transitionStarted" | "arrive">
 }
 
 /** Polar angle (from +Y) the camera rises to during a flight's lift. */
@@ -357,7 +357,7 @@ export class CameraDirector {
 
 		if (this.runningId !== null) {
 			const current = this.store.getState().transition
-			if (current === null || current.id !== this.runningId) {
+			if (current?.id !== this.runningId) {
 				// replaced from outside without passing through begin (store reset)
 				this.runningId = null
 				this.follow(this.store.getState().view)

@@ -18,7 +18,7 @@ import Names from "./Names"
 import Weather from "./Weather"
 import classes from "./Stories.module.css"
 
-export type WorldStoriesProps = {
+export interface WorldStoriesProps {
 	bodyId: string
 	/** The open section (URL state), or null when all are closed. */
 	section: DictionarySection | null

@@ -58,7 +58,10 @@ export function pulseArrivals(pulse: LightPulse): Arrival[] {
 	)
 	return pulseTargetIds(pulse.emitterId)
 		.map((id) => {
-			const jd = arrivalJD(bodies, index, index.get(id)!, origin, pulse.emitJD)
+			const target = index.get(id)
+			if (target === undefined)
+				throw new Error(`pulseArrivals: unknown body "${id}"`)
+			const jd = arrivalJD(bodies, index, target, origin, pulse.emitJD)
 			return { id, jd, seconds: (jd - pulse.emitJD) * 86400 }
 		})
 		.sort((a, b) => a.jd - b.jd)

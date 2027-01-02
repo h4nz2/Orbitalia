@@ -7,6 +7,7 @@ import {
 	clockWidths,
 	formatClockUTC,
 	formatDateTimeUTC,
+	formatDateUTC,
 	formatNumber,
 	formatQuantity,
 	formatSignificant,
@@ -65,6 +66,24 @@ describe("formatQuantity", () => {
 	})
 })
 
+describe("formatDateUTC", () => {
+	it("writes a day, a month or a year, as precisely as it is known", () => {
+		const date = new Date("2015-04-15")
+		expect(formatDateUTC(date, "en")).toBe("April 15, 2015")
+		expect(formatDateUTC(date, "de")).toBe("15. April 2015")
+		expect(formatDateUTC(date, "fr", "month")).toBe("avril 2015")
+		expect(formatDateUTC(date, "cs", "month")).toBe("duben 2015")
+		expect(formatDateUTC(date, "es", "year")).toBe("2015")
+	})
+
+	it("stays on the day in UTC, and makes a dash of an invalid date", () => {
+		expect(formatDateUTC(new Date("2014-01-31T23:59Z"), "en")).toBe(
+			"January 31, 2014",
+		)
+		expect(formatDateUTC(new Date(Number.NaN), "en")).toBe("—")
+	})
+})
+
 describe("formatDateTimeUTC", () => {
 	const date = new Date(Date.UTC(2026, 8, 24, 10, 35, 59))
 
@@ -89,8 +108,8 @@ describe("formatDateTimeUTC", () => {
 
 describe("formatClockUTC", () => {
 	const date = new Date(Date.UTC(2026, 8, 24, 10, 35, 59))
-	const whole = ({ date, separator, time }: DateTimeParts) =>
-		date + separator + time
+	const whole = (parts: DateTimeParts) =>
+		parts.date + parts.separator + parts.time
 
 	it("splits before the hour, and the halves read as the whole", () => {
 		expect(formatClockUTC(date, "en")).toEqual({
@@ -126,7 +145,7 @@ describe("formatClockUTC", () => {
 })
 
 describe("clockWidths", () => {
-	const length = (text: string) => [...text].length
+	const length = (text: string) => Array.from(text).length
 
 	it("covers every month of the year in every language (#71)", () => {
 		for (const locale of [...LOCALES, "de-CH", "en-GB", "fr-CA", "es-MX"]) {

@@ -6,7 +6,8 @@
  * (../lighting, docs/ARCHITECTURE.md, "Lighting"). The body labels are DOM
  * beside the Canvas (labels/LabelLayer.tsx), laid out by labels/Labels.tsx
  * inside it; both share one label board, and so does every other text in the
- * scene (#74): the spacecraft's, the belts' and the light flash's names.
+ * scene (#74): the spacecraft's, the belts' and the light flash's names, and
+ * the photographs' markers on the world in focus (#79).
  */
 import { Suspense, useMemo } from "react"
 import { Canvas } from "@react-three/fiber"
@@ -24,11 +25,14 @@ import ReferenceFrameSync from "../frame/ReferenceFrameSync"
 import Trails from "../frame/Trails"
 import HuntSpotTracker from "../hunt/HuntSpotTracker"
 import IntroPulseTracker from "../intro/IntroPulseTracker"
-import { createLabelBoard } from "../labels/board"
+import { createLabelBoard, keepOutSelector } from "../labels/board"
 import LabelLayer from "../labels/LabelLayer"
 import Labels from "../labels/Labels"
 import { createFrontLabel, createFrontLabelAnchor } from "../light/frontLabel"
 import LightFront, { FrontLabelLayer } from "../light/LightFront"
+import { createPhotoSpots } from "../photoSpots/photoSpots"
+import PhotoSpotLayer from "../photoSpots/PhotoSpotLayer"
+import { PHOTO_SPOT_SLOTS } from "../photoSpots/rules"
 import SceneCapture from "../postcard/SceneCapture"
 import DprSync from "../present/DprSync"
 import SoundProbe from "../sound/SoundProbe"
@@ -50,6 +54,8 @@ import SimClock from "./SimClock"
 import SpinClock from "./SpinClock"
 import { SimFrameContext, createSimFrame } from "./simFrame"
 
+import hudClasses from "../SolarSystem.module.css"
+
 export const SCENE_BACKGROUND = "#0b0d12"
 
 function Scene() {
@@ -63,20 +69,35 @@ function Scene() {
 		[],
 	)
 	// spacecraft (#35): their own frame, and their names after the bodies' label slots;
-	// then the belts' names and the light flash's (#74)
+	// then the belts' names and the light flash's (#74), and the photographs' markers (#79)
 	const craftFrame = useMemo(() => createCraftFrame(frame), [frame])
 	const craftSlot = labelSlotCount(bodies.length)
 	const beltSlot = craftSlot + craftFrame.craft.length
 	const frontSlot = beltSlot + belts.length
-	const labels = useMemo(() => createLabelBoard(frontSlot + 1), [frontSlot])
+	const photoSlot = frontSlot + 1
+	const labels = useMemo(
+		() => createLabelBoard(photoSlot + PHOTO_SPOT_SLOTS),
+		[photoSlot],
+	)
+	const photoSpots = useMemo(
+		() =>
+			createPhotoSpots(
+				frame,
+				labels.elements,
+				photoSlot,
+				keepOutSelector(hudClasses.panel),
+			),
+		[frame, labels, photoSlot],
+	)
 	const frontLabel = useMemo(() => createFrontLabelAnchor(), [])
 	const labelExtensions = useMemo(
 		() => [
 			createCraftLabels(frame, craftFrame, craftSlot),
 			createBeltLabels(frame, belts, beltSlot),
 			createFrontLabel(frontLabel, bodies.length, frontSlot),
+			photoSpots,
 		],
-		[frame, craftFrame, craftSlot, beltSlot, frontLabel, frontSlot],
+		[frame, craftFrame, craftSlot, beltSlot, frontLabel, frontSlot, photoSpots],
 	)
 	const beltLabels = useMemo(
 		() => ({ board: labels, firstSlot: beltSlot }),
@@ -98,7 +119,7 @@ function Scene() {
 			>
 				<color attach="background" args={[SCENE_BACKGROUND]} />
 				<DprSync />
-				<SimFrameContext.Provider value={frame}>
+				<SimFrameContext value={frame}>
 					<ScaleSync />
 					<ScaleTransition />
 					<ReferenceFrameSync />
@@ -132,7 +153,7 @@ function Scene() {
 					<HuntSpotTracker />
 					<SceneCapture />
 					<SoundProbe />
-				</SimFrameContext.Provider>
+				</SimFrameContext>
 			</Canvas>
 			<LabelLayer board={labels} />
 			<SpacecraftLabelLayer board={labels} firstSlot={craftSlot} />
@@ -142,6 +163,7 @@ function Scene() {
 				anchor={frontLabel}
 				frame={frame}
 			/>
+			<PhotoSpotLayer board={labels} spots={photoSpots} firstSlot={photoSlot} />
 		</>
 	)
 }

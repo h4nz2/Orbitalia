@@ -2,10 +2,13 @@ import { describe, expect, it } from "vitest"
 import type { z } from "zod"
 
 import { bodyById } from "@/data"
+import { photos } from "@/data/photos"
+import { PHOTO_LICENCES } from "@/data/photosSchema"
 import { spacecraftById } from "@/data/spacecraft"
 import { eventOfTourId } from "@/data/skyEvents"
 import { tourById } from "@/data/tours"
 import { DEFAULT_LOCALE, LOCALES, READING_LEVELS, createI18n } from "@/i18n"
+import { loadPhotos } from "@/i18n/photos"
 import { isScalePresetId } from "@/sim"
 import { parseOffset, parseShot } from "@/store/navigation"
 import { simSearchSchema } from "@/store/simSearch"
@@ -36,6 +39,7 @@ import {
 	searchEntries,
 } from "./content"
 import { parseTryLink, type TryRoute } from "./links"
+import { photoCreditRows } from "./photoCreditRows"
 import { helpSearchSchema } from "./search"
 
 const english = helpText.get(DEFAULT_LOCALE)!
@@ -102,13 +106,15 @@ describe("the help page's words (src/locales/<locale>/help.json)", () => {
 				]),
 			].sort(),
 		)
-		// the image sources of src/data/credits.json are listed under "maps", its 3D models under "models"
+		// the image sources of src/data/credits.json are listed under "maps", its 3D models under
+		// "models", the photographs of src/data/photos.json under "photos"
 		expect(Object.keys(english.creditSections).sort()).toEqual(
 			[
 				...new Set([
 					...HELP_CREDITS.map((credit) => credit.section),
 					"maps",
 					"models",
+					"photos",
 				]),
 			].sort(),
 		)
@@ -221,10 +227,11 @@ function linkProblems(path: string): string[] {
 			problems.push(`${key}=${String(value)} is invalid`)
 	}
 	// and every param means something real
+	// (as text: a list or an object is already reported above)
+	const text = (key: string) => String(search[key])
 	const body = (key: string) => {
-		const id = search[key]
-		if (id !== undefined && !bodyById.has(String(id))) {
-			problems.push(`${key}: no body "${String(id)}"`)
+		if (search[key] !== undefined && !bodyById.has(text(key))) {
+			problems.push(`${key}: no body "${text(key)}"`)
 		}
 	}
 	if (link.to === "/solar_system") {
@@ -232,32 +239,29 @@ function linkProblems(path: string): string[] {
 		body("sel")
 		body("frame")
 		if (search.scale !== undefined && !isScalePresetId(search.scale)) {
-			problems.push(`scale: no preset "${String(search.scale)}"`)
+			problems.push(`scale: no preset "${text("scale")}"`)
 		}
-		if (search.cam !== undefined && parseShot(String(search.cam)) === null) {
+		if (search.cam !== undefined && parseShot(text("cam")) === null) {
 			problems.push("cam does not parse")
 		}
 		if (search.at !== undefined) {
-			const anchor = bodyById.get(String(search.focus))
+			const anchor = bodyById.get(text("focus"))
 			if (
 				anchor === undefined ||
-				parseOffset(String(search.at), anchor.radiusKm) === null
+				parseOffset(text("at"), anchor.radiusKm) === null
 			) {
 				problems.push("at does not parse, or has no focus")
 			}
 		}
 		if (
 			search.tour !== undefined &&
-			!tourById.has(String(search.tour)) &&
-			eventOfTourId(String(search.tour)) === null
+			!tourById.has(text("tour")) &&
+			eventOfTourId(text("tour")) === null
 		) {
-			problems.push(`tour: no tour "${String(search.tour)}"`)
+			problems.push(`tour: no tour "${text("tour")}"`)
 		}
-		if (
-			search.craft !== undefined &&
-			!spacecraftById.has(String(search.craft))
-		) {
-			problems.push(`craft: no spacecraft "${String(search.craft)}"`)
+		if (search.craft !== undefined && !spacecraftById.has(text("craft"))) {
+			problems.push(`craft: no spacecraft "${text("craft")}"`)
 		}
 		if (
 			typeof search.hunt === "string" &&
@@ -267,8 +271,8 @@ function linkProblems(path: string): string[] {
 		}
 	}
 	if (link.to === "/compare" && search.bodies !== undefined) {
-		const listed = String(search.bodies).split(",")
-		if (parseBodies(String(search.bodies)).length !== listed.length) {
+		const listed = text("bodies").split(",")
+		if (parseBodies(text("bodies")).length !== listed.length) {
 			problems.push("bodies lists an unknown or repeated body")
 		}
 	}
@@ -300,6 +304,32 @@ describe("credits", () => {
 		expect(rows.every((row) => row.licence !== "Quelle unbekannt")).toBe(true)
 	})
 
+	it("lists every photograph with its title, credit, licence and links (#77)", async () => {
+		await loadPhotos(["en"])
+		expect(photos.length).toBeGreaterThan(0)
+		const rows = photoCreditRows(createI18n({ locale: "en" }))
+		expect(rows.map((row) => row.id)).toEqual(
+			photos.map((photo) => `photo-${photo.id}`),
+		)
+		expect(rows.find((row) => row.id === "photo-mars-hubble")).toEqual({
+			id: "photo-mars-hubble",
+			name: "Mars through a telescope",
+			url: "https://esahubble.org/images/heic1609a/",
+			what: "NASA, ESA, the Hubble Heritage Team (STScI/AURA), J. Bell (ASU), and M. Wolff (Space Science Institute)",
+			licence: "CC BY 4.0 (name the source)",
+			licenceUrl: "https://esahubble.org/copyright/",
+		})
+		for (const row of rows) {
+			expect(row.what, row.id).not.toBe("")
+			expect(row.licenceUrl, row.id).toMatch(/^https:/)
+		}
+	})
+
+	it("has a name for every licence a photograph may have", () => {
+		for (const licence of PHOTO_LICENCES)
+			expect(IMAGE_LICENCE_IDS[licence], licence).toBeDefined()
+	})
+
 	it("lists the spacecraft's 3D models apart from the pictures (#72)", () => {
 		const models = IMAGE_CREDITS.filter((credit) => credit.kind === "model")
 		expect(models.length).toBeGreaterThan(0)
@@ -318,9 +348,9 @@ describe("credits", () => {
 describe("try it links", () => {
 	it("every entry's link opens a real page with only valid, meaningful params", () => {
 		const problems = Object.fromEntries(
-			HELP_ENTRIES.map((entry) => [entry.id, linkProblems(entry.try)]).filter(
-				([, list]) => list.length > 0,
-			),
+			HELP_ENTRIES.map(
+				(entry) => [entry.id, linkProblems(entry.try)] as const,
+			).filter(([, list]) => list.length > 0),
 		)
 		expect(problems).toEqual({})
 	})

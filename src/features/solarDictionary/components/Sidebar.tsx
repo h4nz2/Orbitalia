@@ -1,11 +1,11 @@
-import { FC, useEffect, useRef } from "react"
+import { type FC, useEffect, useRef } from "react"
 import { Box, Text } from "@mantine/core"
 import gsap from "gsap"
 import { blurUpIn } from "../keyframes/blurUpIn"
 import type { SidebarFact } from "../utils/getSidebarLabels"
 import classes from "./Sidebar.module.css"
 
-export type StageLabelProps = {
+export interface StageLabelProps {
 	/** Translated, locale-formatted facts (utils/getSidebarLabels.ts). */
 	facts: SidebarFact[]
 }

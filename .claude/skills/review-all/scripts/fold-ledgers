@@ -1,0 +1,245 @@
+#!/usr/bin/env bash
+#
+# fold-ledgers: fold the branch's standards-violations run files into one ledger per branch,
+# <dir>/<slug>.md, and delete the folded run files.
+#
+# Usage: fold-ledgers [--dedupe entries|lines] [--slug <slug>] [--branch <name>] [--base <branch>]
+#                     [--dir <dir>] [--stdout]
+#
+#   --dedupe entries  (default) drop an entry, a "- " line with its indented continuation lines,
+#                     that repeats one already in the same section; sub-headings, table rows and
+#                     other lines are kept
+#   --dedupe lines    drop every repeated line within a section, as the prose fold did
+#   --slug, --branch  default: from HEAD (slug = branch with "/" turned into "-")
+#   --base            default: BASE from preflight's env, else the newest run file's base branch
+#   --dir             default: agent-os/standards-violations
+#   --stdout          print the folded ledger and change no file
+#
+# Run files are <dir>/<slug>-YYYYMMDDTHHMMSSZ.md, matched by glob, so a sibling branch with a
+# longer name never matches. Input order: the existing <slug>.md, then the run files oldest first.
+# Sections keep their first-seen order, blank lines are dropped and "## Notes" goes last. The
+# metadata block keeps the run list an earlier fold recorded and adds one bullet per new run file.
+# Without run files nothing is written.
+#
+# Prints LEDGER=<path> or LEDGER=none and FOLDED=<run files folded>; after a fold also ENTRIES
+# (entry lines outside Notes) and DUPLICATES (dropped by this fold); whenever a ledger exists,
+# SIGNALS=slip=<n> ambiguous=<n> gap=<n> contradicts=<n> over the whole ledger.
+# Writes the paths it changed, the ledger and the deleted run files, one per line, to
+# <STATE_DIR>/fold-paths (empty when nothing was folded), where `commit-phase fold` reads them.
+# Exit: 0 · 1 a run file has entries outside a "## " section: nothing changed · 2 usage error.
+
+set -euo pipefail
+export LC_ALL=C
+shopt -s nullglob
+
+usage() { awk 'NR <= 2 { next } /^#/ { sub(/^# ?/, ""); print; next } { exit }' "$0"; }
+need() { [ "$1" -ge 2 ] && [ -n "$2" ] || { usage >&2; exit 2; }; }
+
+slug="" branch="" base="" dir="agent-os/standards-violations" to_stdout=0 dedupe=entries
+while [ "$#" -gt 0 ]; do
+  case "$1" in
+    --dedupe) need "$#" "${2:-}"; dedupe=$2; shift 2
+              case "$dedupe" in lines|entries) ;; *) usage >&2; exit 2 ;; esac ;;
+    --slug) need "$#" "${2:-}"; slug=$2; shift 2 ;;
+    --branch) need "$#" "${2:-}"; branch=$2; shift 2 ;;
+    --base) need "$#" "${2:-}"; base=$2; shift 2 ;;
+    --dir) need "$#" "${2:-}"; dir=${2%/}; shift 2 ;;
+    --stdout) to_stdout=1; shift ;;
+    -h|--help) usage; exit 0 ;;
+    *) usage >&2; exit 2 ;;
+  esac
+done
+
+cd "$(git rev-parse --show-toplevel)"
+ptr=$(git rev-parse --git-path review-all-state)
+if [ -s "$ptr" ]; then STATE_DIR=$(head -n 1 "$ptr"); else STATE_DIR=$(git rev-parse --git-path review-all); fi
+env_get() { [ -f "$STATE_DIR/env" ] && sed -n "s/^$1=//p" "$STATE_DIR/env" | head -n 1 || true; }
+
+[ -n "$branch" ] || branch=$(git symbolic-ref -q --short HEAD || true)
+[ -n "$branch" ] || { echo "fold-ledgers: detached HEAD; pass --slug and --branch" >&2; exit 2; }
+[ -n "$slug" ] || slug=$(printf '%s' "$branch" | tr / -)
+
+target="$dir/$slug.md"
+runs=("$dir/$slug"-????????T??????Z.md)
+
+signals() { # entries per signal: a " · "-separated field that is exactly the signal word
+  awk '
+    FNR == 1 { sec = "" }
+    /^## / { sec = $0; next }
+    sec != "" && sec != "## Notes" && NF {
+      n = split($0, p, / · /)
+      for (i = 1; i <= n; i++) {
+        x = p[i]; gsub(/`/, "", x); gsub(/^[ \t-]+|[ \t]+$/, "", x)
+        if (x == "slip" || x == "ambiguous" || x == "gap" || x == "contradicts") { c[x]++; break }
+      }
+    }
+    END { printf "slip=%d ambiguous=%d gap=%d contradicts=%d\n", c["slip"], c["ambiguous"], c["gap"], c["contradicts"] }
+  ' "$@"
+}
+
+record_paths() { # the paths this call changed, for commit-phase fold
+  [ "$to_stdout" = 1 ] && return 0
+  mkdir -p "$STATE_DIR"
+  printf '%s\n' "$@" | grep . > "$STATE_DIR/fold-paths" || true
+}
+
+if [ "${#runs[@]}" -eq 0 ]; then
+  [ "$to_stdout" = 1 ] && { [ -f "$target" ] && cat "$target"; exit 0; }
+  record_paths ""
+  if [ -f "$target" ]; then
+    echo "LEDGER=$target"; echo "FOLDED=0"; echo "SIGNALS=$(signals "$target")"
+  else
+    echo "LEDGER=none"; echo "FOLDED=0"
+  fi
+  exit 0
+fi
+
+files=()
+[ -f "$target" ] && files+=("$target")
+files+=("${runs[@]}")
+
+[ -n "$base" ] || base=$(env_get BASE)
+if [ -z "$base" ]; then
+  last=$((${#runs[@]} - 1))
+  base=$(sed -n '1,/^## /p' "${runs[$last]}" |
+         sed -n 's/^- *\**[Bb]ase branch\** *: *\**//p' | head -n 1 | sed 's/`//g; s/ (.*//; s/ *$//')
+fi
+[ -n "$base" ] || base="unknown"
+head_sha=$(git rev-parse --short HEAD)
+now=${REVIEW_ALL_NOW:-$(date -u +%Y-%m-%dT%H:%M:%SZ)}
+
+# One bullet per input file. The existing ledger contributes the run list it recorded; a run file
+# contributes "`name` · HEAD · timestamp · skill · files reviewed" and, when it was itself a merge
+# of several runs, that list nested under its bullet. Values come in through ENVIRON, which,
+# unlike awk -v, leaves backslashes alone.
+meta_awk='
+  function trim(s) { gsub(/^[ \t]+|[ \t]+$/, "", s); return s }
+  BEGIN { mode = ENVIRON["FL_MODE"]; name = ENVIRON["FL_NAME"]; ts = ENVIRON["FL_TS"]; notes = ENVIRON["FL_NOTES"] }
+  NR == 1 { title = $0; next }
+  /^## / { exit }
+  /^- / {
+    inlist = 0; flist = 0
+    line = substr($0, 3); gsub(/\*\*/, "", line)
+    k = index(line, ":"); if (k == 0) next
+    key = trim(substr(line, 1, k - 1)); val = trim(substr(line, k + 1)); lkey = tolower(key)
+    if (lkey ~ /^(runs (folded|merged)|folded runs)/) { inlist = 1; next }
+    if (lkey == "head" && headv == "") { headv = val; gsub(/`/, "", headv); sub(/[ ,(].*/, "", headv) }
+    if (lkey == "run" && skill == "") { skill = val; gsub(/`/, "", skill) }
+    if ((lkey == "scope" || lkey ~ /^spec files/) && guess == "") guess = "/review-and-fix-tests"
+    if (lkey ~ /files reviewed/ && fkey == "") { fkey = key; files = val; flist = (val == "") }
+    next
+  }
+  /^[ \t]+- / {
+    if (inlist) { nested[++nn] = $0; next }
+    if (flist) fcount++
+    next
+  }
+  END {
+    if (mode == "target") {
+      if (nn == 0) printf "  - `%s` · an earlier fold that recorded no run list\n", name
+      for (i = 1; i <= nn; i++) print nested[i]
+      exit
+    }
+    if (skill == "" && nn > 0) skill = "a merge of " nn " runs"
+    if (skill == "") skill = guess
+    if (skill == "" && (tolower(title) ~ /test/ || notes == "1")) skill = "/review-and-fix-tests"
+    if (skill == "") skill = "/review-and-fix-standards"
+    if (headv == "") headv = "?"
+    if (fkey == "") fdesc = "files reviewed: not recorded"
+    else if (files == "") fdesc = fkey ": " fcount " listed"
+    else {
+      if (length(files) > 90) { files = substr(files, 1, 89); sub(/[\200-\377]+$/, "", files); files = files "…" }
+      fdesc = fkey ": " files
+    }
+    printf "  - `%s` · HEAD `%s` · %s · %s · %s\n", name, headv, ts, skill, fdesc
+    for (i = 1; i <= nn; i++) print "  " nested[i]
+  }
+'
+
+# Sections in first-seen order, "## Notes" last. "lines" drops any repeated line in a section;
+# "entries" drops a repeated entry (a "- " line plus its indented continuation lines) and keeps
+# every other line, so sub-headings, table rows and continuations stay where they were.
+body_awk='
+  function keep(text) { cnt[sec]++; line[sec, cnt[sec]] = text; if (sec != "## Notes" && text ~ /^- /) entries++ }
+  function flush() {
+    if (ent == "") return
+    if ((sec SUBSEP ent) in seen) dups++
+    else { seen[sec SUBSEP ent] = 1; keep(ent) }
+    ent = ""
+  }
+  BEGIN { dedupe = ENVIRON["FL_DEDUPE"] }
+  FNR == 1 { flush(); sec = "" }
+  /^## / {
+    flush(); sec = $0
+    if (!(sec in known)) { known[sec] = 1; order[++ns] = sec }
+    next
+  }
+  sec == "" || NF == 0 { next }
+  dedupe == "lines" {
+    if ((sec SUBSEP $0) in seen) { dups++; next }
+    seen[sec SUBSEP $0] = 1; keep($0); next
+  }
+  /^- / { flush(); ent = $0; next }
+  /^[ \t]/ && ent != "" { ent = ent "\n" $0; next }
+  { flush(); keep($0) }
+  END {
+    flush()
+    for (i = 1; i <= ns; i++) {
+      s = order[i]; if (s == "## Notes") continue
+      print ""; print s; print ""
+      for (j = 1; j <= cnt[s]; j++) print line[s, j]
+    }
+    print ""; print "## Notes"; print ""
+    for (j = 1; j <= cnt["## Notes"]; j++) print line["## Notes", j]
+    printf "%d %d\n", entries, dups > ENVIRON["FL_STATS"]
+  }
+'
+
+work=$(mktemp -d "${TMPDIR:-/tmp}/fold-ledgers.XXXXXX")
+trap 'rm -rf "$work"' EXIT
+
+{
+  echo "# Standards violations — $branch"
+  echo
+  echo "- Branch: \`$branch\`"
+  echo "- Base branch: \`$base\`"
+  echo "- HEAD: \`$head_sha\`"
+  echo "- Folded: $now by /review-all"
+  echo "- Runs folded:"
+  for f in "${files[@]}"; do
+    name=${f##*/}
+    if [ "$f" = "$target" ]; then
+      FL_MODE=target FL_NAME=$name FL_TS="" FL_NOTES=0 awk "$meta_awk" "$f"
+    else
+      stamp=${name%.md}; stamp=${stamp##*-}
+      ts="${stamp:0:4}-${stamp:4:2}-${stamp:6:2}T${stamp:9:2}:${stamp:11:2}:${stamp:13:2}Z"
+      notes=0; grep -q '^## Notes' "$f" && notes=1
+      FL_MODE=run FL_NAME=$name FL_TS=$ts FL_NOTES=$notes awk "$meta_awk" "$f"
+    fi
+  done
+  FL_DEDUPE=$dedupe FL_STATS="$work/stats" awk "$body_awk" "${files[@]}"
+} > "$work/ledger.md"
+
+read -r n_entries n_dups < "$work/stats"
+
+# Never delete a run file whose entry lines did not reach the ledger (no "## " section above them).
+for f in "${runs[@]}"; do
+  lost=$(grep -E ' · `?(slip|ambiguous|gap|contradicts)`?( · |$)' "$f" | grep -cvxFf "$work/ledger.md" || true)
+  [ "$lost" -eq 0 ] || { echo "fold-ledgers: $f: $lost entries sit outside a '## ' section; nothing folded" >&2; exit 1; }
+done
+
+if [ "$to_stdout" = 1 ]; then
+  cat "$work/ledger.md"
+  exit 0
+fi
+
+cp "$work/ledger.md" "$target.tmp.$$"
+mv "$target.tmp.$$" "$target"
+rm -f "${runs[@]}"
+record_paths "$target" "${runs[@]}"
+
+echo "LEDGER=$target"
+echo "FOLDED=${#runs[@]}"
+echo "ENTRIES=$n_entries"
+echo "DUPLICATES=$n_dups"
+echo "SIGNALS=$(signals "$target")"

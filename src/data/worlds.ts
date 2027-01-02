@@ -101,8 +101,8 @@ export const World = z
 					.refine(
 						(layers) =>
 							layers.every(
-								(layer, i) => i === 0 || layer.outer > layers[i - 1]!.outer,
-							) && layers.at(-1)!.outer === 1,
+								(layer, i) => i === 0 || layer.outer > layers[i - 1].outer,
+							) && layers.at(-1)?.outer === 1,
 						"layers grow outwards and the last one ends at the surface (1)",
 					),
 				sources,
@@ -126,7 +126,7 @@ export const World = z
 						(gases) =>
 							gases.every(
 								(gas, i) =>
-									i === 0 || (gas.percent ?? 0) <= (gases[i - 1]!.percent ?? 0),
+									i === 0 || (gas.percent ?? 0) <= (gases[i - 1].percent ?? 0),
 							),
 						"largest share first",
 					),

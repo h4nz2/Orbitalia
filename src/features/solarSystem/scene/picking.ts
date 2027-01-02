@@ -17,7 +17,7 @@
  *
  * Pure: no React and no store, so all of it is unit-tested.
  */
-import { PerspectiveCamera, Vector3 } from "three"
+import { type PerspectiveCamera, Vector3 } from "three"
 
 import type { Body } from "@/data"
 import { degToRad } from "@/sim"

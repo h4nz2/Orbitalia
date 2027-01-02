@@ -288,6 +288,40 @@
 				]
 			}
 		},
+		"photographs": {
+			"title": {
+				"standard": "Photographs",
+				"simple": "Real pictures"
+			},
+			"what": {
+				"standard": "Real photographs of the world you are looking at, taken by spacecraft, rovers and telescopes, and pictures taken from it: its ground, its sky, other worlds seen from there. Spacecraft have photographs too: the machine as it was built, and the pictures it took.",
+				"simple": "Real pictures of the world you are looking at, and pictures taken by machines that stand on it or fly around it. Space probes have pictures too: how people built them, and what they saw."
+			},
+			"why": {
+				"standard": "The scene is drawn by a computer; this is what a camera saw. Some moons are only a point of light, and then the card says that this is the best picture there is.",
+				"simple": "The planets here are drawn by a computer. These pictures show what they really look like!"
+			},
+			"how": {
+				"standard": [
+					"Fly to a world: the small picture on its card shows how many photographs there are. Press it to open them, and press it again to fold them away. They stay open for the next world that has some.",
+					"“Photographs of Mars” are pictures of the world, from a telescope, an orbiter or a flyby. “Seen from Mars” are pictures taken on it or at it, looking at its ground or its sky.",
+					"On a spacecraft’s card, “Photographs of Voyager 1” show the machine on Earth and its launch, and “Taken by Voyager 1” the pictures it took. When one of these spacecraft took a world’s photograph, its name under the picture leads to its card.",
+					"Choose another photograph in the row of small pictures; the arrow keys move along it.",
+					"On a phone held upright, turn the photographs with the two arrow buttons on the picture, and pull the panel up for the sentences and the small pictures.",
+					"The button with the four arrows shows the photograph as large as the screen allows, with its full credit, its licence and a link to its own page. Escape closes it.",
+					"Share copies a link that opens the card on the same photograph.",
+					"The pictures come straight from NASA’s and ESA’s servers. Where a school’s network blocks those, the cards show no photographs."
+				],
+				"simple": [
+					"Fly to Mars.",
+					"Press the small picture on its card.",
+					"Press another small picture to see it bigger.",
+					"Does the name of a space probe stand under the picture? Press it to meet the probe.",
+					"On a phone, press the arrows on the picture to see the next one.",
+					"The pictures come from NASA and ESA, who fly to space."
+				]
+			}
+		},
 		"moons": {
 			"title": "Moons",
 			"what": {
@@ -312,13 +346,46 @@
 				]
 			}
 		},
+		"photoSpots": {
+			"title": {
+				"standard": "Photographs on the worlds",
+				"simple": "Photos on the planets"
+			},
+			"what": {
+				"standard": "Fly close to Mars and small round pictures appear on the ground: real photographs, each standing on the spot it shows or was taken from. Other worlds with ground have them too, where spacecraft or people took pictures.",
+				"simple": "Fly close to Mars and little round pictures pop up. They are real photos, and each one stands on the place where it was taken."
+			},
+			"why": {
+				"standard": "A photograph says more when you see where it was taken: a rover’s blue sunset belongs to one crater, and the biggest volcano is a place you can turn the planet to.",
+				"simple": "You can see what it looks like to stand on Mars, and where that place is!"
+			},
+			"how": {
+				"standard": [
+					"Fly to a world and zoom in until the round pictures appear. A number after a place’s name says how many photographs it has.",
+					"Click a picture, or tap it: the photograph opens beside its place, on a phone held upright in the panel at the bottom, with who took it and when. The arrows step to the next one from the same place.",
+					"The × or Escape closes it. You stay at the world.",
+					"From a world’s card: open its photographs and press Show where under one. The world turns to the place and the photograph opens there. On a phone held upright, pull the panel all the way up to find the button. Not every photograph has a place.",
+					"Turn the world to find more places. The pictures hide on the far side and while the world spins fast: slow down time to bring them back.",
+					"To keep them off, turn off Photographs under Layers."
+				],
+				"simple": [
+					"Fly to Mars.",
+					"Zoom in until you see little round pictures.",
+					"Click one to see the photo.",
+					"Turn Mars to find more of them.",
+					"Looking at a photo on the card? Press Show where, and Mars turns to the place. On a phone held upright, first pull the panel all the way up.",
+					"If they are gone, make time go slower.",
+					"You can turn them off: press Layers, then Photographs."
+				]
+			}
+		},
 		"layers": {
 			"title": {
 				"standard": "Names, orbits and markers",
 				"simple": "Names, paths and dots"
 			},
 			"what": {
-				"standard": "Switches decide what is drawn: orbits, names, moons, all moons, dot markers, the names of the orbits, small bodies, the spacecraft and “Always lit”.",
+				"standard": "Switches decide what is drawn: orbits, names, moons, all moons, dot markers, the names of the orbits, small bodies, the spacecraft, the photographs on the worlds and “Always lit”.",
 				"simple": "Switches turn the names, the paths, the dots, small worlds like Pluto and the space probes on and off."
 			},
 			"why": {
@@ -1349,6 +1416,10 @@
 			"title": "Surface maps",
 			"intro": "The pictures wrapped around the globes."
 		},
+		"photos": {
+			"title": "Photographs",
+			"intro": "Real pictures of worlds and spacecraft. They come straight from NASA’s and ESA’s servers when you fly close to a world or open its photographs. Orbitalia stores none of them."
+		},
 		"models": {
 			"title": "Spacecraft models",
 			"intro": "The 3D models of the real spacecraft, made by NASA."
@@ -1396,6 +1467,11 @@
 		"gsap": "GSAP standard licence (no charge)",
 		"ccBy": "CC BY 4.0 (Saturn: CC BY 3.0)",
 		"publicDomainPlain": "public domain",
-		"noKnownRestrictions": "no known restrictions (check before commercial use)"
+		"noKnownRestrictions": "no known restrictions (check before commercial use)",
+		"cc0": "CC0 (no rights reserved)",
+		"ccBy3": "CC BY 3.0 (name the source)",
+		"ccBy4": "CC BY 4.0 (name the source)",
+		"ccBySaIgo3": "CC BY-SA 3.0 IGO (name the source, share alike)",
+		"ccBySa4": "CC BY-SA 4.0 (name the source, share alike)"
 	}
 }

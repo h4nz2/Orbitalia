@@ -63,6 +63,12 @@ describe("the sheet's heights (#60)", () => {
 		expect(nextHeight("full", heights)).toBe("small")
 		// no full of its own: from half back to small
 		expect(nextHeight("half", px({ ...list, natural: 200 }))).toBe("small")
+		// folded taller than half (a hunt's clue on a small phone): on up to full, then down
+		const clue = { small: 225, half: 197, full: 365 }
+		expect(nextHeight("half", clue)).toBe("full")
+		expect(nextHeight("full", clue)).toBe("small")
+		expect(stepHeight("half", 1, clue)).toBe("full")
+		expect(stepHeight("half", -1, clue)).toBe("small")
 	})
 
 	it("raises and lowers with the arrow keys, staying at the ends", () => {
@@ -125,13 +131,13 @@ describe("a sticky foot never rests across a control (#60)", () => {
 
 	it("keeps no room where the room would cut the control right above it", () => {
 		// a list of buttons one under the other: the cut one waits, the one above stays whole
-		const list = Array.from({ length: 10 }, (_, i) => ({
+		const buttons = Array.from({ length: 10 }, (_, i) => ({
 			top: 20 + 48 * i,
 			bottom: 68 + 48 * i,
 		}))
-		const height = clearOfFoot(300 + foot, foot, list, 0)
+		const height = clearOfFoot(300 + foot, foot, buttons, 0)
 		expect(height).toBe(260 + foot)
-		expect(clearOfFoot(height, foot, list, 0)).toBe(height)
+		expect(clearOfFoot(height, foot, buttons, 0)).toBe(height)
 		// with a gap above, the room is kept
 		const link = { top: 180, bottom: 210 }
 		expect(clearOfFoot(294, foot, [link, tools], 0)).toBe(

@@ -1,0 +1,88 @@
+#!/usr/bin/env bash
+#
+# fingerprint: detect whether a read-only agent changed the repository. Hashes HEAD, the branch
+# HEAD points to, the index, the working tree (binary-safe) and the names and contents of the
+# untracked files, with git alone (no sha256sum).
+#
+# Usage: fingerprint --save <name>    store it as <STATE_DIR>/fingerprint-<name>
+#        fingerprint --check <name>   compare with the stored one
+#        fingerprint                  print it
+#
+# --save prints FINGERPRINT=<hash>. --check prints "tamper: ok" (exit 0), or "tamper: MISMATCH"
+# followed by FIXES_LEFT=0, the HEAD change if any, `git status --porcelain` and
+# `git diff HEAD --stat` (exit 1). A mismatch ends the run's fix rounds, since a fix commit would
+# take the stray edits along: it is recorded in <STATE_DIR>/tampered until the next preflight, and
+# review-inputs and commit-phase fixes keep to it.
+# Exit 2: usage error, or nothing saved under <name>.
+
+set -euo pipefail
+export LC_ALL=C
+
+usage() { awk 'NR <= 2 { next } /^#/ { sub(/^# ?/, ""); print; next } { exit }' "$0"; }
+
+mode=${1:-} name=${2:-}
+case "$mode" in
+  ""|--save|--check) ;;
+  -h|--help) usage; exit 0 ;;
+  *) usage >&2; exit 2 ;;
+esac
+if [ -n "$mode" ]; then
+  case "$name" in ""|*/*) usage >&2; exit 2 ;; esac
+  [ "$#" -eq 2 ] || { usage >&2; exit 2; }
+elif [ "$#" -ne 0 ]; then
+  usage >&2; exit 2
+fi
+
+cd "$(git rev-parse --show-toplevel)"
+ptr=$(git rev-parse --git-path review-all-state)
+if [ -s "$ptr" ]; then STATE_DIR=$(head -n 1 "$ptr"); else STATE_DIR=$(git rev-parse --git-path review-all); fi
+
+head_line() { echo "$(git rev-parse -q --verify HEAD || echo none) $(git symbolic-ref -q HEAD || echo detached)"; }
+
+compute() {
+  local list; list=$(mktemp "${TMPDIR:-/tmp}/fingerprint.XXXXXX")
+  {
+    head_line
+    echo "== index"
+    git diff --cached --binary --no-color --no-ext-diff --no-textconv
+    echo "== worktree"
+    git diff --binary --no-color --no-ext-diff --no-textconv
+    echo "== untracked"
+    git ls-files -z --others --exclude-standard |
+      while IFS= read -r -d '' p; do
+        if [ -L "$p" ]; then
+          printf '%s -> %s\n' "$p" "$(readlink "$p")"
+        elif [ -f "$p" ]; then
+          printf '%s\n' "$p"; printf '%s\0' "$p" >> "$list"
+        else
+          printf '%s (not a file)\n' "$p"
+        fi
+      done
+    [ ! -s "$list" ] || xargs -0 git hash-object --no-filters -- < "$list"
+  } | git hash-object --stdin
+  rm -f "$list"
+}
+
+case "$mode" in
+  "") compute ;;
+  --save)
+    mkdir -p "$STATE_DIR"
+    fp=$(compute)
+    { echo "$fp"; head_line; } > "$STATE_DIR/fingerprint-$name"
+    echo "FINGERPRINT=$fp" ;;
+  --check)
+    saved="$STATE_DIR/fingerprint-$name"
+    [ -f "$saved" ] || { echo "fingerprint: nothing saved as '$name' in $STATE_DIR" >&2; exit 2; }
+    if [ "$(compute)" = "$(head -n 1 "$saved")" ]; then
+      echo "tamper: ok"
+    else
+      echo "$name" >> "$STATE_DIR/tampered"
+      echo "tamper: MISMATCH"
+      echo "FIXES_LEFT=0"
+      before=$(sed -n 2p "$saved") after=$(head_line)
+      [ "$before" = "$after" ] || echo "HEAD moved: $before → $after"
+      git status --porcelain
+      git diff HEAD --stat
+      exit 1
+    fi ;;
+esac

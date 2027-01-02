@@ -31,6 +31,7 @@ import {
 	type Locale,
 	type ReadingLevel,
 } from "@/i18n"
+// eslint-disable-next-line no-restricted-imports -- @/data would load every body's data with the help page
 import imageCreditData from "@/data/credits.json"
 import helpData from "@/data/help.json"
 
@@ -74,6 +75,7 @@ export const STANDARD_ONLY_GROUPS: readonly HelpGroupId[] = ["teachers"]
 export const CREDIT_SECTIONS = [
 	"data",
 	"maps",
+	"photos",
 	"models",
 	"sounds",
 	"software",
@@ -277,6 +279,8 @@ export const creditName = (credit: HelpCredit, i18n: Reader): string =>
  * every map with its credit and licence, listed under "Surface maps", and the
  * spacecraft's 3D models (`kind: "model"`, #72), listed under "Spacecraft models".
  * Read as JSON, not through `@/data`, so the help page does not load the body data.
+ * The photographs (#77) have a catalogue of their own, loaded after the page
+ * (PhotoCredits.tsx).
  */
 interface ImageCreditLike {
 	id: string
@@ -286,14 +290,18 @@ interface ImageCreditLike {
 	url: string
 	licence: string
 }
-export const IMAGE_CREDITS: readonly ImageCreditLike[] =
-	imageCreditData as ImageCreditLike[]
+export const IMAGE_CREDITS: readonly ImageCreditLike[] = imageCreditData
 
-/** credits.json licence names -> `licences.<id>` in the help locales (a new licence needs a line here). */
+/** Licence names of credits.json and the photographs -> `licences.<id>` in the help locales (a new licence needs a line here). */
 export const IMAGE_LICENCE_IDS: Readonly<Record<string, string>> = {
 	"Public domain": "publicDomainPlain",
 	"No known restrictions": "noKnownRestrictions",
 	MIT: "mit",
+	CC0: "cc0",
+	"CC BY 3.0": "ccBy3",
+	"CC BY 4.0": "ccBy4",
+	"CC BY-SA 3.0 IGO": "ccBySaIgo3",
+	"CC BY-SA 4.0": "ccBySa4",
 }
 
 export interface CreditRow {
@@ -302,7 +310,15 @@ export interface CreditRow {
 	url?: string
 	what: string
 	licence: string
+	/** Where the licence can be read (photographs: some licences ask for the link). */
+	licenceUrl?: string
 }
+
+/** A licence by its name in credits.json or the photographs' catalogue, in the reader's language. */
+export const imageLicence = (licence: string, i18n: Reader): string =>
+	IMAGE_LICENCE_IDS[licence] === undefined
+		? licence
+		: licenceText(IMAGE_LICENCE_IDS[licence], i18n)
 
 /** The credits.json entries a section lists: the 3D models under "models", every picture under "maps". */
 const imageCreditsOf = (section: CreditSection): readonly ImageCreditLike[] =>
@@ -330,10 +346,7 @@ export function creditRows(section: CreditSection, i18n: Reader): CreditRow[] {
 			name: credit.title,
 			url: credit.url,
 			what: credit.credit,
-			licence:
-				IMAGE_LICENCE_IDS[credit.licence] === undefined
-					? credit.licence
-					: licenceText(IMAGE_LICENCE_IDS[credit.licence], i18n),
+			licence: imageLicence(credit.licence, i18n),
 		})),
 	]
 }

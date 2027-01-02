@@ -155,7 +155,7 @@ describe("the words (src/locales/<locale>/worlds.json)", () => {
 			expect(Object.keys(file.gases).sort()).toEqual(gasIds)
 			expect(Object.keys(file.worlds)).toEqual(WORLDS.map((world) => world.id))
 			for (const world of WORLDS) {
-				expect(Object.keys(file.worlds[world.id]!.nicknames), world.id).toEqual(
+				expect(Object.keys(file.worlds[world.id].nicknames), world.id).toEqual(
 					world.nicknames.map((nickname) => nickname.id),
 				)
 			}
@@ -163,7 +163,7 @@ describe("the words (src/locales/<locale>/worlds.json)", () => {
 
 		it("writes every story for every reading level", () => {
 			for (const world of WORLDS) {
-				const words = file.worlds[world.id]!
+				const words = file.worlds[world.id]
 				for (const field of [
 					"madeOf",
 					"air",
@@ -191,7 +191,7 @@ describe("the words (src/locales/<locale>/worlds.json)", () => {
 		it("tells its own name's story exactly where the facts record one", () => {
 			for (const world of WORLDS) {
 				expect(
-					file.worlds[world.id]!.localName !== undefined,
+					file.worlds[world.id].localName !== undefined,
 					`${world.id}.localName`,
 				).toBe(world.localNames?.[locale] !== undefined)
 			}
@@ -203,8 +203,9 @@ describe("the words (src/locales/<locale>/worlds.json)", () => {
 				...(["madeOf", "air", "weather", "name", "discovery"] as const).map(
 					(field) => worldStory(world.id, field, i18n),
 				),
+				// spread first: of an interface, Object.values only gives any[]
 				...world.nicknames.flatMap((nickname) =>
-					Object.values(nicknameStory(world.id, nickname.id, i18n)),
+					Object.values({ ...nicknameStory(world.id, nickname.id, i18n) }),
 				),
 				localNameStory(world.id, i18n) ?? "",
 				...world.madeOf.layers.map((layer) => layerName(layer.id, i18n)),
@@ -281,17 +282,15 @@ describe("every world's sections, at every level in every locale", () => {
 				worldStory(world.id, "weather", i18n),
 				// Names
 				...world.nicknames.flatMap((nickname) =>
-					Object.values(nicknameStory(world.id, nickname.id, i18n)),
+					Object.values({ ...nicknameStory(world.id, nickname.id, i18n) }),
 				),
 				worldStory(world.id, "name", i18n),
 				worldStory(world.id, "discovery", i18n),
 			]
 			for (const text of shown) {
-				expect(text, `${world.id}`).toBeTruthy()
+				expect(text, world.id).toBeTruthy()
 				// a missing translation shows its key or id instead
-				expect(text, `${world.id}`).not.toMatch(
-					/^dictionary\.|^[a-z]+[A-Z]\w*$/,
-				)
+				expect(text, world.id).not.toMatch(/^dictionary\.|^[a-z]+[A-Z]\w*$/)
 			}
 		}
 	})

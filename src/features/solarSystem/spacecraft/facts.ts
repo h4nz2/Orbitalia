@@ -31,7 +31,7 @@ import {
 	type CraftPhase,
 	type CraftState,
 } from "@/sim/spacecraft"
-import { type CameraShot } from "@/store/navigation"
+import type { CameraShot } from "@/store/navigation"
 import { useSimStore } from "@/store/sim"
 import { useSpacecraftStore } from "@/store/spacecraft"
 
@@ -123,6 +123,7 @@ export function craftFacts(
 	let nearest = planets[0]
 	let nearestKm = Infinity
 	for (const planet of planets) {
+		// eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- the index is built from the bodies the planets are picked from
 		const km = distanceKm(state.trueKm, at(index.get(planet.id)!))
 		if (km < nearestKm) {
 			nearest = planet
@@ -195,9 +196,13 @@ const stillChosen = (id: string): boolean =>
 /**
  * Selects the craft and flies the view to where it is now: a step of the
  * view history (#46). Chosen before the trajectories are in (the layer was
- * hidden, #73), it flies once they have arrived.
+ * hidden, #73), it flies once they have arrived. `instant`: it jumps.
  */
-export function showCraft(id: string, scale: ScaleSettings): void {
+export function showCraft(
+	id: string,
+	scale: ScaleSettings,
+	instant = false,
+): void {
 	const craft = spacecraftById.get(id)
 	if (craft === undefined) return
 	useSimStore.getState().markStep()
@@ -206,19 +211,20 @@ export function showCraft(id: string, scale: ScaleSettings): void {
 		if (!stillChosen(id)) return
 		const view = craftView(craft, useSimStore.getState().simTimeJD, scale)
 		if (view === null) return
-		useSimStore
-			.getState()
-			.goTo(
-				{ kind: "point", anchorId: view.anchorId, offsetKm: view.offsetKm },
-				{ shot: { distance: view.distance } },
-			)
+		useSimStore.getState().goTo(
+			{ kind: "point", anchorId: view.anchorId, offsetKm: view.offsetKm },
+			{
+				shot: { distance: view.distance },
+				durationMs: instant ? 0 : undefined,
+			},
+		)
 	})
 }
 
 /** The planet to watch an event from: the target planet, or a moon's planet. */
 const eventPlanet = (target: string | undefined): Body | null => {
 	const body = target === undefined ? undefined : bodyById.get(target)
-	if (body === undefined || body.parentId === null) return null
+	if (body?.parentId == null) return null
 	if (body.kind === "moon") return bodyById.get(body.parentId) ?? null
 	return body
 }
@@ -384,7 +390,8 @@ export function watchEvent(
 	const shot: Partial<CameraShot> = {
 		...(plan.encounter === null
 			? {}
-			: watchDirection(plan.encounter.flyby!.hyperbola)),
+			: // eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- `watchPlan` only names an encounter drawn as a hyperbola
+				watchDirection(plan.encounter.flyby!.hyperbola)),
 		distance: toUnits(km) / CRAFT_FRAMING_DISTANCE,
 	}
 	const instant = prefersReducedMotion()

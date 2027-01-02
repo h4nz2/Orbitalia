@@ -19,13 +19,13 @@ import {
 
 /** The parts of Cloudflare's `send_email` binding this Worker uses. */
 export interface SendEmail {
-	send(message: {
+	send: (message: {
 		to: string
 		from: { email: string; name?: string }
 		replyTo?: string
 		subject: string
 		text: string
-	}): Promise<{ messageId: string }>
+	}) => Promise<{ messageId: string }>
 }
 
 export interface FeedbackEnv {

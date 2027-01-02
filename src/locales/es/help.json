@@ -288,6 +288,40 @@
 				]
 			}
 		},
+		"photographs": {
+			"title": {
+				"standard": "Fotografías",
+				"simple": "Fotos de verdad"
+			},
+			"what": {
+				"standard": "Fotografías reales del mundo que estás mirando, tomadas por naves, vehículos robot y telescopios, y también fotos hechas desde él: su suelo, su cielo y otros mundos vistos desde allí. Las naves espaciales también tienen fotografías: la máquina tal como la construyeron y las imágenes que tomó.",
+				"simple": "Fotos de verdad del mundo que estás mirando, y fotos hechas por máquinas que están sobre él o vuelan a su alrededor. Las naves espaciales también tienen fotos: cómo las construyeron las personas y qué vieron."
+			},
+			"why": {
+				"standard": "La escena la dibuja un ordenador; esto es lo que vio una cámara. Algunas lunas son solo un punto de luz, y entonces la ficha dice que no existe una imagen mejor.",
+				"simple": "Aquí los planetas los dibuja un ordenador. ¡Estas fotos muestran cómo son de verdad!"
+			},
+			"how": {
+				"standard": [
+					"Vuela a un mundo: la imagen pequeña de su ficha indica cuántas fotografías hay. Púlsala para abrirlas y púlsala otra vez para plegarlas. Se quedan abiertas para el siguiente mundo que tenga alguna.",
+					"«Fotografías de Marte» son imágenes del mundo, desde un telescopio, un orbitador o un sobrevuelo. «Visto desde Marte» son fotos hechas en él o junto a él, mirando su suelo o su cielo.",
+					"En la ficha de una nave, «Fotografías de Voyager 1» muestra la máquina en la Tierra y su lanzamiento, y «Tomadas por Voyager 1», las imágenes que tomó. Cuando una de estas naves tomó la fotografía de un mundo, su nombre bajo la imagen lleva a su ficha.",
+					"Elige otra fotografía en la fila de imágenes pequeñas; con las flechas del teclado te mueves por ella.",
+					"En un móvil en vertical, pasa las fotografías con los dos botones de flecha que hay sobre la imagen, y sube el panel para ver las frases y las imágenes pequeñas.",
+					"El botón de las cuatro flechas muestra la fotografía tan grande como permita la pantalla, con su crédito completo, su licencia y un enlace a su propia página. Escape la cierra.",
+					"«Compartir» copia un enlace que abre la ficha en la misma fotografía.",
+					"Las imágenes llegan directamente de los servidores de la NASA y la ESA. Donde la red de un colegio los bloquea, las fichas no muestran fotografías."
+				],
+				"simple": [
+					"Vuela a Marte.",
+					"Pulsa la imagen pequeña de su ficha.",
+					"Pulsa otra imagen pequeña para verla más grande.",
+					"¿Hay el nombre de una nave espacial debajo de la foto? Púlsalo para conocer la nave.",
+					"En un móvil, pulsa las flechas de la imagen para ver la siguiente.",
+					"Las fotos son de la NASA y la ESA, que viajan al espacio."
+				]
+			}
+		},
 		"moons": {
 			"title": "Lunas",
 			"what": {
@@ -312,13 +346,46 @@
 				]
 			}
 		},
+		"photoSpots": {
+			"title": {
+				"standard": "Fotografías sobre los mundos",
+				"simple": "Fotos en los planetas"
+			},
+			"what": {
+				"standard": "Vuela cerca de Marte y en el suelo aparecen pequeñas imágenes redondas: fotografías reales, cada una en el punto que muestra o desde donde se tomó. Otros mundos con suelo también las tienen, allí donde naves o personas hicieron fotos.",
+				"simple": "Vuela cerca de Marte y aparecen imágenes redondas y pequeñas. Son fotos de verdad, y cada una está en el lugar donde se hizo."
+			},
+			"why": {
+				"standard": "Una fotografía dice más cuando ves dónde se tomó: el atardecer azul de un vehículo robot pertenece a un cráter concreto, y el volcán más grande es un lugar hacia el que puedes girar el planeta.",
+				"simple": "¡Puedes ver cómo es estar en Marte, y dónde está ese lugar!"
+			},
+			"how": {
+				"standard": [
+					"Vuela a un mundo y acerca la vista hasta que aparezcan las imágenes redondas. Un número detrás del nombre de un lugar dice cuántas fotografías tiene.",
+					"Haz clic en una imagen, o tócala: la fotografía se abre junto a su lugar, en un móvil en vertical en el panel de abajo, con quién la tomó y cuándo. Las flechas pasan a la siguiente del mismo lugar.",
+					"La × o Escape la cierran. Te quedas en el mundo.",
+					"Desde la ficha de un mundo: abre sus fotografías y pulsa Ver dónde debajo de una. El mundo gira hasta el lugar y la fotografía se abre allí. En un móvil en vertical, sube el panel del todo para encontrar el botón. No todas las fotografías tienen un lugar.",
+					"Gira el mundo para encontrar más lugares. Las imágenes se ocultan en la cara de atrás y mientras el mundo gira rápido: haz que el tiempo vaya más despacio para recuperarlas.",
+					"Para no verlas, desactiva Fotografías en Capas."
+				],
+				"simple": [
+					"Vuela a Marte.",
+					"Acércate hasta que veas imágenes redondas y pequeñas.",
+					"Haz clic en una para ver la foto.",
+					"Gira Marte para encontrar más.",
+					"¿Estás mirando una foto en la ficha? Pulsa Ver dónde y Marte gira hasta el lugar. En un móvil en vertical, sube antes el panel del todo.",
+					"Si han desaparecido, haz que el tiempo vaya más despacio.",
+					"Puedes apagarlas: pulsa Capas y luego Fotografías."
+				]
+			}
+		},
 		"layers": {
 			"title": {
 				"standard": "Nombres, órbitas y marcadores",
 				"simple": "Nombres, caminos y puntos"
 			},
 			"what": {
-				"standard": "Unos interruptores deciden qué se dibuja: órbitas, nombres, lunas, todas las lunas, marcadores en forma de punto, nombres de las órbitas, cuerpos menores, naves espaciales y «Siempre iluminado».",
+				"standard": "Unos interruptores deciden qué se dibuja: órbitas, nombres, lunas, todas las lunas, marcadores en forma de punto, nombres de las órbitas, cuerpos menores, naves espaciales, las fotografías sobre los mundos y «Siempre iluminado».",
 				"simple": "Unos interruptores encienden y apagan los nombres, los caminos, los puntos, los mundos pequeños como Plutón y las sondas espaciales."
 			},
 			"why": {
@@ -1349,6 +1416,10 @@
 			"title": "Mapas de superficie",
 			"intro": "Las imágenes que envuelven los globos."
 		},
+		"photos": {
+			"title": "Fotografías",
+			"intro": "Imágenes reales de mundos y naves espaciales. Llegan directamente de los servidores de la NASA y la ESA cuando vuelas cerca de un mundo o abres sus fotografías. Orbitalia no guarda ninguna."
+		},
 		"models": {
 			"title": "Modelos de naves espaciales",
 			"intro": "Los modelos 3D de las naves espaciales reales, hechos por la NASA."
@@ -1396,6 +1467,11 @@
 		"gsap": "licencia estándar de GSAP (gratuita)",
 		"ccBy": "CC BY 4.0 (Saturno: CC BY 3.0)",
 		"publicDomainPlain": "dominio público",
-		"noKnownRestrictions": "sin restricciones conocidas (compruébalo antes de un uso comercial)"
+		"noKnownRestrictions": "sin restricciones conocidas (compruébalo antes de un uso comercial)",
+		"cc0": "CC0 (sin derechos reservados)",
+		"ccBy3": "CC BY 3.0 (cita la fuente)",
+		"ccBy4": "CC BY 4.0 (cita la fuente)",
+		"ccBySaIgo3": "CC BY-SA 3.0 IGO (cita la fuente, comparte igual)",
+		"ccBySa4": "CC BY-SA 4.0 (cita la fuente, comparte igual)"
 	}
 }

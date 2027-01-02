@@ -8,7 +8,8 @@
  * simulation time, except in the slow motion of a planet passage (#56);
  * while following, the card adds the nearest planet and how far it is. It
  * says honestly how much bigger than it is the craft is drawn, or that it is
- * shown as a marker (#73, ./drawnSize.ts).
+ * shown as a marker (#73, ./drawnSize.ts). A craft with photographs has one
+ * beside its name (#78), which shows them in place of all that.
  */
 import { useMemo, type ReactNode } from "react"
 import {
@@ -22,11 +23,13 @@ import {
 } from "@mantine/core"
 import { IconCurrentLocation, IconEye, IconFocus2 } from "@tabler/icons-react"
 
+import { craftSubject } from "@/data/photos"
 import {
 	spacecraftAsOf,
 	spacecraftById,
 	type Spacecraft,
 } from "@/data/spacecraft"
+import { useUprightPhone } from "@/hooks/useSizeClass"
 import { Hint } from "@/primitives/hint"
 import {
 	distanceInWords,
@@ -45,6 +48,9 @@ import { useSimStore } from "@/store/sim"
 import { useSpacecraftStore } from "@/store/spacecraft"
 
 import useThrottledSimTime from "../scene/useThrottledSimTime"
+import PhotoSection from "../photos/PhotoSection"
+import PhotoThumb from "../photos/PhotoThumb"
+import { useCardPhotographs } from "../photos/useCardPhotographs"
 import { formatDayUTC } from "../ui/timeTravel"
 import {
 	craftFacts,
@@ -223,6 +229,12 @@ const CraftPanel = ({ craft }: { craft: Spacecraft }) => {
 		[craft, jd, ready, scale],
 	)
 	const following = useFollowing(craft.id)
+	const subject = craftSubject(craft.id)
+	// no arrow unfolds the facts here: in a phone's sheet the small picture goes back to them
+	const photographs = useCardPhotographs(
+		subject,
+		useUprightPhone() ? "facts" : null,
+	)
 	const day = (iso: string) => formatDayUTC(new Date(iso), formatLocale)
 	const phase =
 		facts?.phase ?? (jd < isoToJD(craft.launch) ? "planned" : "active")
@@ -250,8 +262,10 @@ const CraftPanel = ({ craft }: { craft: Spacecraft }) => {
 			className={classes.panel}
 			aria-label={t("solarSystem.spacecraft.panel")}
 			data-craft={craft.id}
+			data-card-section={photographs.section ?? undefined}
 		>
 			<header className={classes.header}>
+				<PhotoThumb subject={subject} {...photographs} />
 				<div className={classes.title}>
 					<h2 className={classes.name}>{text.name}</h2>
 					<p className={classes.tagline}>
@@ -268,117 +282,135 @@ const CraftPanel = ({ craft }: { craft: Spacecraft }) => {
 					onClick={() => useSpacecraftStore.getState().selectCraft(null)}
 				/>
 			</header>
-			<p className={classes.status} data-phase={phase}>
-				{status}
-			</p>
-			{/* what you see first: how much bigger than it is it is drawn (#73) */}
-			{known && <DrawnStatement craftId={craft.id} />}
-			<dl className={classes.facts}>
-				<Fact label={t("solarSystem.spacecraft.launched")} id="launch">
-					{day(craft.launch)}
-				</Fact>
-				{known && (
-					<>
-						<Fact
-							label={t("solarSystem.spacecraft.distanceSun")}
-							id="sun"
-							detail={
-								isSimple(i18n)
+			{photographs.section === "photographs" ? (
+				<PhotoSection subject={subject} groups={photographs.groups} />
+			) : (
+				<>
+					<p className={classes.status} data-phase={phase}>
+						{status}
+					</p>
+					{/* what you see first: how much bigger than it is it is drawn (#73) */}
+					{known && <DrawnStatement craftId={craft.id} />}
+					<dl className={classes.facts}>
+						<Fact label={t("solarSystem.spacecraft.launched")} id="launch">
+							{day(craft.launch)}
+						</Fact>
+						{known && (
+							<>
+								<Fact
+									label={t("solarSystem.spacecraft.distanceSun")}
+									id="sun"
+									detail={
+										isSimple(i18n)
+											? undefined
+											: t("units.au", {
+													value: i18n.significant(kmToAu(facts.sunDistanceKm)),
+												})
+									}
+								>
+									{formatDistance(facts.sunDistanceKm, i18n)}
+								</Fact>
+								<Fact
+									label={t("solarSystem.spacecraft.distanceEarth")}
+									id="earth"
+								>
+									{formatDistance(facts.earthDistanceKm, i18n)}
+								</Fact>
+								<Fact
+									label={t("solarSystem.spacecraft.signal")}
+									id="signal"
+									detail={t("solarSystem.spacecraft.signalNote")}
+								>
+									{formatDuration(facts.signalSeconds, i18n)}
+								</Fact>
+								<Fact
+									label={t("solarSystem.spacecraft.speed", {
+										centreId: facts.anchorId,
+										centre: bodyName(facts.anchorId),
+									})}
+									id="speed"
+								>
+									{formatSpeed(facts.speedKmS, i18n)}
+								</Fact>
+								{following && (
+									<Fact
+										label={t("solarSystem.spacecraft.nearest")}
+										id="nearest"
+									>
+										{t("solarSystem.spacecraft.nearestValue", {
+											planet: bodyName(facts.nearestPlanetId),
+											distance: formatDistance(facts.nearestPlanetKm, i18n),
+										})}
+									</Fact>
+								)}
+							</>
+						)}
+					</dl>
+					{facts !== null && !facts.available && inSpace && (
+						<p className={classes.note}>
+							{t("solarSystem.spacecraft.noData", {
+								from: day(craft.dataFrom),
+								to: day(craft.dataTo),
+							})}
+						</p>
+					)}
+					{known && facts.predicted && (
+						<p className={classes.note}>
+							{t("solarSystem.spacecraft.predicted")}
+						</p>
+					)}
+					<Group gap="xs" mt={6}>
+						<Hint
+							text={t("solarSystem.spacecraft.showHint", { name: text.name })}
+						>
+							<Button
+								size="compact-sm"
+								variant="light"
+								color="cyan"
+								leftSection={<IconFocus2 size={14} />}
+								disabled={!known}
+								onClick={() => showCraft(craft.id, scale)}
+							>
+								{t("solarSystem.spacecraft.show")}
+							</Button>
+						</Hint>
+						<Hint
+							text={t("solarSystem.spacecraft.hint.follow", {
+								name: text.name,
+							})}
+							reason={
+								known || following
 									? undefined
-									: t("units.au", {
-											value: i18n.significant(kmToAu(facts.sunDistanceKm)),
-										})
+									: t("solarSystem.spacecraft.reason.follow")
 							}
 						>
-							{formatDistance(facts.sunDistanceKm, i18n)}
-						</Fact>
-						<Fact label={t("solarSystem.spacecraft.distanceEarth")} id="earth">
-							{formatDistance(facts.earthDistanceKm, i18n)}
-						</Fact>
-						<Fact
-							label={t("solarSystem.spacecraft.signal")}
-							id="signal"
-							detail={t("solarSystem.spacecraft.signalNote")}
-						>
-							{formatDuration(facts.signalSeconds, i18n)}
-						</Fact>
-						<Fact
-							label={t("solarSystem.spacecraft.speed", {
-								centreId: facts.anchorId,
-								centre: bodyName(facts.anchorId),
-							})}
-							id="speed"
-						>
-							{formatSpeed(facts.speedKmS, i18n)}
-						</Fact>
-						{following && (
-							<Fact label={t("solarSystem.spacecraft.nearest")} id="nearest">
-								{t("solarSystem.spacecraft.nearestValue", {
-									planet: bodyName(facts.nearestPlanetId),
-									distance: formatDistance(facts.nearestPlanetKm, i18n),
-								})}
-							</Fact>
-						)}
-					</>
-				)}
-			</dl>
-			{facts !== null && !facts.available && inSpace && (
-				<p className={classes.note}>
-					{t("solarSystem.spacecraft.noData", {
-						from: day(craft.dataFrom),
-						to: day(craft.dataTo),
-					})}
-				</p>
-			)}
-			{known && facts.predicted && (
-				<p className={classes.note}>{t("solarSystem.spacecraft.predicted")}</p>
-			)}
-			<Group gap="xs" mt={6}>
-				<Hint text={t("solarSystem.spacecraft.showHint", { name: text.name })}>
-					<Button
-						size="compact-sm"
-						variant="light"
-						color="cyan"
-						leftSection={<IconFocus2 size={14} />}
-						disabled={!known}
-						onClick={() => showCraft(craft.id, scale)}
+							<Button
+								size="compact-sm"
+								variant={following ? "filled" : "light"}
+								color="cyan"
+								leftSection={<IconCurrentLocation size={14} />}
+								aria-pressed={following}
+								data-follow={craft.id}
+								disabled={!known && !following}
+								onClick={() => followCraft(craft.id, scale)}
+							>
+								{following
+									? t("solarSystem.spacecraft.following")
+									: t("solarSystem.spacecraft.follow")}
+							</Button>
+						</Hint>
+					</Group>
+					<ScrollArea.Autosize
+						mah="min(9rem, 20dvh)"
+						type="auto"
+						offsetScrollbars
+						mt={6}
 					>
-						{t("solarSystem.spacecraft.show")}
-					</Button>
-				</Hint>
-				<Hint
-					text={t("solarSystem.spacecraft.hint.follow", { name: text.name })}
-					reason={
-						known || following
-							? undefined
-							: t("solarSystem.spacecraft.reason.follow")
-					}
-				>
-					<Button
-						size="compact-sm"
-						variant={following ? "filled" : "light"}
-						color="cyan"
-						leftSection={<IconCurrentLocation size={14} />}
-						aria-pressed={following}
-						data-follow={craft.id}
-						disabled={!known && !following}
-						onClick={() => followCraft(craft.id, scale)}
-					>
-						{following
-							? t("solarSystem.spacecraft.following")
-							: t("solarSystem.spacecraft.follow")}
-					</Button>
-				</Hint>
-			</Group>
-			<ScrollArea.Autosize
-				mah="min(9rem, 20dvh)"
-				type="auto"
-				offsetScrollbars
-				mt={6}
-			>
-				<p className={classes.description}>{text.description}</p>
-				<Milestones craft={craft} />
-			</ScrollArea.Autosize>
+						<p className={classes.description}>{text.description}</p>
+						<Milestones craft={craft} />
+					</ScrollArea.Autosize>
+				</>
+			)}
 		</section>
 	)
 }

@@ -20,6 +20,7 @@ import type {
 	Rings,
 	Rotation,
 } from "../../src/data/schema"
+import type { PhotosFile } from "../../src/data/photosSchema"
 import type { CraftModelsFile } from "../../src/data/spacecraftModelsSchema"
 import type { Vec3 } from "../../src/sim/kepler"
 import { eclipticDirection } from "../../src/sim/rotation"
@@ -34,6 +35,7 @@ import { normalizeName } from "./names"
 import { parseMass, parseNumber } from "./numbers"
 import { creditsOf, resolveSurfaces, surfacePath } from "./surfaces"
 import { applyPlanetTextures } from "./planetTextures"
+import { buildPhotos } from "./photos"
 import { craftModelRanges, modelCredits } from "./spacecraftModels"
 import { densityKgPerM3, laplaceRadiusKm, periodDaysFromKepler } from "./orbit"
 import {
@@ -158,6 +160,13 @@ export interface BuildOptions {
 	 * (unit fixtures).
 	 */
 	spacecraftModels?: unknown
+	/**
+	 * parsed data/photos.json (#77): the photographs; the app's copy of them is `photos` of the
+	 * result. Absent: none (unit fixtures).
+	 */
+	photos?: unknown
+	/** the craft ids of data/spacecraft.json: a photograph may be of one of them */
+	craftIds?: readonly string[]
 }
 
 export interface BuildStats {
@@ -185,6 +194,8 @@ export interface BuildResult {
 	warnings: string[]
 	/** image sources and 3D models in use, with credit and licence (src/data/credits.json; #37, #72) */
 	credits: ImageCredit[]
+	/** src/data/photos.json (#77); absent without `photos` in the options */
+	photos?: PhotosFile
 	/**
 	 * which model each craft wears when (src/data/spacecraftModels.json, #72); absent without
 	 * `spacecraftModels` in the options
@@ -209,6 +220,8 @@ interface Context {
 }
 
 interface MoonRecord {
+	/** as the planet's list names it */
+	name: string
 	raw: Raw
 	fromSatellites: boolean
 }
@@ -746,7 +759,8 @@ const collectMoonGroups = (
 	ctx: Context,
 ): MoonRecord[][] => {
 	const groups = new Map<string, MoonRecord[]>()
-	const add = (key: string, record: MoonRecord): void => {
+	const add = (record: MoonRecord): void => {
+		const key = normalizeName(record.name)
 		const group = groups.get(key)
 		if (group === undefined) {
 			groups.set(key, [record])
@@ -754,7 +768,7 @@ const collectMoonGroups = (
 		}
 		if (record.fromSatellites && group.some((g) => g.fromSatellites)) {
 			ctx.warnings.push(
-				`${planet.name}: duplicate satellites entry "${str(record.raw.name)}", the first one wins`,
+				`${planet.name}: duplicate satellites entry "${record.name}", the first one wins`,
 			)
 		}
 		group.push(record)
@@ -767,7 +781,7 @@ const collectMoonGroups = (
 			ctx.warnings.push(`${planet.name}: skipping a moons entry without a name`)
 			continue
 		}
-		add(normalizeName(name), { raw, fromSatellites: false })
+		add({ name, raw, fromSatellites: false })
 	}
 	for (const raw of records(planetRaw.satellites)) {
 		const name = str(raw.name)
@@ -777,13 +791,13 @@ const collectMoonGroups = (
 			)
 			continue
 		}
-		add(normalizeName(name), { raw, fromSatellites: true })
+		add({ name, raw, fromSatellites: true })
 	}
 
 	for (const group of groups.values()) {
 		if (!group.some((g) => !g.fromSatellites)) {
 			ctx.warnings.push(
-				`${planet.name}: satellites entry "${str(group[0].raw.name)}" has no API partner in moons[], using its curated fields`,
+				`${planet.name}: satellites entry "${group[0].name}" has no API partner in moons[], using its curated fields`,
 			)
 		}
 	}
@@ -1022,17 +1036,17 @@ export const markFeatured = (bodies: Body[], source: unknown): void => {
 		for (const moonId of Object.keys(moons)) {
 			const i = index.get(moonId)
 			const moon = i === undefined ? undefined : bodies[i]
-			if (moon === undefined || moon.kind !== "moon") {
+			if (i === undefined || moon?.kind !== "moon") {
 				throw new BuildError(
 					`featured moon "${moonId}" is not a moon in the data`,
 				)
 			}
 			if (moon.parentId !== planetId) {
 				throw new BuildError(
-					`featured moon "${moonId}" orbits "${moon.parentId}", not "${planetId}"`,
+					`featured moon "${moonId}" orbits "${String(moon.parentId)}", not "${planetId}"`,
 				)
 			}
-			bodies[i as number] = { ...moon, featured: true }
+			bodies[i] = { ...moon, featured: true }
 		}
 	}
 }
@@ -1072,6 +1086,22 @@ const withSpacecraftModels = (
 			credits: modelCredits(options.spacecraftModels, options.fileExists),
 			craft: craftModelRanges(options.spacecraftModels),
 		}
+	} catch (error) {
+		throw new BuildError(error instanceof Error ? error.message : String(error))
+	}
+}
+
+/** The photographs (data/photos.json, #77), checked, as the app reads them. */
+const withPhotos = (
+	bodies: readonly Body[],
+	options: Pick<BuildOptions, "photos" | "craftIds">,
+): PhotosFile | undefined => {
+	if (options.photos === undefined) return undefined
+	try {
+		return buildPhotos(options.photos, {
+			bodyIds: bodies.map((body) => body.id),
+			craftIds: options.craftIds ?? [],
+		})
 	} catch (error) {
 		throw new BuildError(error instanceof Error ? error.message : String(error))
 	}
@@ -1118,7 +1148,7 @@ export const applySurfaces = (
 		}
 		if (surface.planet !== body.parentId) {
 			throw new BuildError(
-				`data/moon-surfaces.json puts "${body.id}" under "${surface.planet}", but it orbits "${body.parentId}"`,
+				`data/moon-surfaces.json puts "${body.id}" under "${surface.planet}", but it orbits "${String(body.parentId)}"`,
 			)
 		}
 		const base = surfacePath(surface.planet, body.id)
@@ -1213,6 +1243,7 @@ export const buildBodies = (
 
 	markFeatured(bodies, options.featuredMoons)
 	const models = withSpacecraftModels(options)
+	const photos = withPhotos(bodies, options)
 	const credits = [
 		...withPlanetTextures(bodies, options, applySurfaces(bodies, options)),
 		...models.credits,
@@ -1231,6 +1262,7 @@ export const buildBodies = (
 		warnings: ctx.warnings,
 		credits,
 		...(models.craft === undefined ? {} : { spacecraftModels: models.craft }),
+		...(photos === undefined ? {} : { photos }),
 	}
 }
 

@@ -45,6 +45,7 @@ export default defineConfig({
 			"src/**/*.test.ts",
 			"scripts/**/*.test.ts",
 			"worker/**/*.test.ts",
+			"e2e/support/**/*.test.ts",
 		],
 	},
 })

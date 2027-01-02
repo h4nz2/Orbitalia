@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test"
+import { expect, test, type Page } from "./support/test"
 
 import { openTool } from "./support/hud"
 import { cameraAtRest, nextFrames } from "./support/scene"
@@ -94,6 +94,7 @@ test("a followed craft stays centred while time runs, and the view still turns a
 	// and stays in the middle of the screen the whole time
 	const start = (await state(page)).simTimeJD
 	for (let i = 0; i < 6; i++) {
+		// eslint-disable-next-line playwright/no-wait-for-timeout -- shows that nothing happens: the craft never leaves the middle while time runs
 		await page.waitForTimeout(500)
 		expect(await offCentre(page)).toBeLessThan(2)
 	}

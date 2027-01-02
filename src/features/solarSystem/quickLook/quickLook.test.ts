@@ -66,7 +66,10 @@ afterEach(() => {
 })
 
 /** Lets the watcher's microtasks run. */
-const flush = () => new Promise<void>((resolve) => queueMicrotask(resolve))
+const flush = () =>
+	new Promise<void>((resolve) => {
+		queueMicrotask(resolve)
+	})
 
 describe("the script (src/data/quickLook.json)", () => {
 	it("has five features, a step for teachers and one for the help page", () => {
@@ -255,6 +258,17 @@ describe("the quick look", () => {
 		await flush()
 		expect(tour().tour).toBeNull()
 		expect(useSpacecraftStore.getState().showSpacecraft).toBe(false)
+	})
+
+	it("and the photographs on the worlds (#79)", async () => {
+		sim().setShowPhotoSpots(false)
+		startQuickLook()
+		nextStop()
+		sim().setShowPhotoSpots(true)
+		sim().setFocus("jupiter")
+		await flush()
+		expect(sim().showPhotoSpots).toBe(false)
+		sim().setShowPhotoSpots(true)
 	})
 
 	it("a spacecraft picked mid-way stays drawn when it ends there", async () => {

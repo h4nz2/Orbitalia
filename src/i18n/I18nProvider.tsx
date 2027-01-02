@@ -31,7 +31,9 @@ import {
 	writePreference,
 } from "./storage"
 
-export type I18nProviderProps = { children: ReactNode }
+export interface I18nProviderProps {
+	children: ReactNode
+}
 
 /**
  * Resolves the active language and reading level (URL > remembered choice >
@@ -118,7 +120,7 @@ function I18nProvider({ children }: I18nProviderProps) {
 		})
 	}, [value])
 
-	return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>
+	return <I18nContext value={value}>{children}</I18nContext>
 }
 
 export default I18nProvider

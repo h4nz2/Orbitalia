@@ -6,7 +6,7 @@
 import { handleFeedback, type FeedbackEnv } from "./feedback"
 
 interface Env extends FeedbackEnv {
-	ASSETS: { fetch(request: Request): Promise<Response> }
+	ASSETS: { fetch: (request: Request) => Promise<Response> }
 }
 
 export default {

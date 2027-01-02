@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test"
+import { expect, test, type Page } from "./support/test"
 
 import { cameraAtRest } from "./support/scene"
 
@@ -169,7 +169,7 @@ test("a screen reader hears each destination once, from a flight or from a prese
 			"Now showing Jupiter",
 		])
 	await cameraAtRest(page)
-	expect((await heard(page)).length).toBe(4)
+	expect(await heard(page)).toHaveLength(4)
 })
 
 test("a flight can be retargeted and abandoned", async ({ page }) => {

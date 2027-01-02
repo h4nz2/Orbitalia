@@ -799,8 +799,8 @@ export function prepareFlyby(
 			)
 		}
 	}
-	const mixed = (side: 0 | 1, k: number) =>
-		(1 - compact) * lags[side][0][k] + compact * lags[side][1][k]
+	const mixed = (side: 0 | 1, part: number) =>
+		(1 - compact) * lags[side][0][part] + compact * lags[side][1][part]
 	const lagOf = (side: 0 | 1, cut: number) =>
 		cut * Math.abs(natural[0] * mixed(side, 0) + natural[1] * mixed(side, 1))
 	// the catch-up undoes the lag (per unit, the opposite sign on either side)

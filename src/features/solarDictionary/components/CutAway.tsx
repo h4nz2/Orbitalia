@@ -17,21 +17,21 @@ export const MIN_BAND = 0.045
 export function drawnRadii(layers: World["madeOf"]["layers"]): number[] {
 	const radii = layers.map((layer) => layer.outer)
 	for (let i = radii.length - 2; i >= 0; i--) {
-		radii[i] = Math.min(radii[i]!, radii[i + 1]! - MIN_BAND)
+		radii[i] = Math.min(radii[i], radii[i + 1] - MIN_BAND)
 	}
 	return radii
 }
 
 /** Whether the picture draws some layer thicker than it is. */
 export const thickened = (layers: World["madeOf"]["layers"]): boolean =>
-	drawnRadii(layers).some((radius, i) => radius < layers[i]!.outer)
+	drawnRadii(layers).some((radius, i) => radius < layers[i].outer)
 
 const R = 94
 
 /** A quarter of a disc of radius `r`, from twelve to three o'clock. */
 const wedge = (r: number) => `M0 0L0 ${-r}A${r} ${r} 0 0 1 ${r} 0Z`
 
-export type CutAwayProps = {
+export interface CutAwayProps {
 	world: World
 	/** The world's display name. */
 	name: string
@@ -83,7 +83,7 @@ const CutAway: FC<CutAwayProps> = ({ world, name, radiusKm }) => {
 					.map((layer, i) => (
 						<path
 							key={layer.id}
-							d={wedge(radii[i]! * R)}
+							d={wedge(radii[i] * R)}
 							fill={layer.color}
 							stroke="rgba(0, 0, 0, 0.35)"
 							strokeWidth={0.6}
@@ -101,7 +101,7 @@ const CutAway: FC<CutAwayProps> = ({ world, name, radiusKm }) => {
 			</svg>
 			<ul className={classes.legend}>
 				{layers.map((layer, i) => {
-					const inner = i === 0 ? 0 : layers[i - 1]!.outer
+					const inner = i === 0 ? 0 : layers[i - 1].outer
 					const size = levelQuantity(
 						{ kind: "length", km: (layer.outer - inner) * radiusKm },
 						i18n,

@@ -148,7 +148,7 @@ describe("belt dots as drawn", () => {
 							drawn.y - units[1],
 							drawn.z - units[2],
 						) / size,
-						`${presetId} ${anchored} dot ${k}`,
+						`${presetId} ${String(anchored)} dot ${k}`,
 					).toBeLessThan(1e-9)
 				}
 			}

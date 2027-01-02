@@ -20,19 +20,24 @@
  */
 import { tourById } from "@/data/tours"
 import { isFrameAnchored } from "@/store/navigation"
+import { usePhotosStore } from "@/store/photos"
 import { useScaleStore } from "@/store/scale"
 import { useSimStore } from "@/store/sim"
 import type { SimSearch } from "@/store/simSearch"
 import { useSpacecraftStore } from "@/store/spacecraft"
 import {
 	DEFAULT_TIME_WARP,
+	craftFlownTo,
+	craftOverView,
 	frameFromSearch,
 	layersFromSearch,
 	scaleFromSearch,
 	spacecraftFromSearch,
+	turnsToPlace,
 	viewFromSearch,
 } from "@/store/urlSync"
 
+import { showCraft } from "../spacecraft/facts"
 import { exitTour, startTour } from "../tours/player"
 import { switchScale } from "../ui/ScalePanel"
 
@@ -91,4 +96,14 @@ export function restoreStart(search: SimSearch, instant: boolean): void {
 			jump: instant,
 		})
 	}
+
+	// the photograph the lesson opened on (#78), on its spacecraft's card (#82):
+	// chosen over the link's view or its tour's stop, or flown to, as the link did
+	const over = craftOverView(search)
+	if (over !== null) useSpacecraftStore.getState().selectCraft(over)
+	const flownTo = search.photo === undefined ? null : craftFlownTo(search)
+	if (flownTo !== null)
+		showCraft(flownTo, useScaleStore.getState().scale, instant)
+	if (search.photo !== undefined)
+		usePhotosStore.getState().want(search.photo, turnsToPlace(search))
 }

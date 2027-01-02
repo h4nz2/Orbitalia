@@ -7,7 +7,7 @@
  * on a phone held upright the time chip (play, then the speed with the short
  * date) and the time controls it opens in the sheet (the date over the time).
  */
-import { expect, test, type Locator, type Page } from "@playwright/test"
+import { expect, test, type Locator, type Page } from "./support/test"
 
 import { boxesAtOnce } from "./support/hud"
 

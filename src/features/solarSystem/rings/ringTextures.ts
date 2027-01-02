@@ -216,6 +216,7 @@ const readStrips = (
 const cache = new Map<string, Promise<RingTextures>>()
 
 /** The baked textures of a ring system, loaded once and shared. */
+// eslint-disable-next-line @typescript-eslint/promise-function-async -- use() needs the cached promise itself: an async function returns a new one at every render
 export function loadRingTextures(rings: RingData): Promise<RingTextures> {
 	const key = `${rings.textures.alpha}|${rings.textures.color}`
 	let promise = cache.get(key)

@@ -11,7 +11,7 @@
  * Draco), in a chunk of its own fetched with the first model, so a visit
  * that never shows a craft downloads neither.
  */
-import { Mesh, Vector3, type Group } from "three"
+import { Mesh, Vector3, type BufferGeometry, type Group } from "three"
 
 import { DEFAULT_CORE_SHARE, coreShareOf } from "./modelSize"
 
@@ -27,7 +27,9 @@ export interface ModelFile {
 
 const files = new Map<string, ModelFile>()
 
-type Loader = { loadAsync: (url: string) => Promise<{ scene: Group }> }
+interface Loader {
+	loadAsync: (url: string) => Promise<{ scene: Group }>
+}
 let loader: Promise<Loader> | null = null
 
 const loadLoader = (): Promise<Loader> =>
@@ -51,8 +53,10 @@ function measure(scene: Group, sizeM: number): number {
 	const areas: number[] = []
 	scene.traverse((object) => {
 		if (!(object instanceof Mesh)) return
-		const position = object.geometry.getAttribute("position")
-		const index = object.geometry.getIndex()
+		// `instanceof` leaves a mesh's geometry untyped
+		const geometry = object.geometry as BufferGeometry
+		const position = geometry.getAttribute("position")
+		const index = geometry.getIndex()
 		const count = index === null ? position.count : index.count
 		const vertex = (k: number, out: Vector3) =>
 			out

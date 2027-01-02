@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test"
+import { expect, test, type Page } from "./support/test"
 
 import { menuAtRest } from "./support/scene"
 
@@ -13,7 +13,7 @@ const drawnRadii = (page: Page) =>
 	page.evaluate(() =>
 		Object.fromEntries(
 			[...document.querySelectorAll<HTMLElement>("[data-radius-px]")].map(
-				(slot) => [slot.dataset.body, Number(slot.dataset.radiusPx)],
+				(slot) => [slot.dataset.body!, Number(slot.dataset.radiusPx)],
 			),
 		),
 	)
@@ -65,7 +65,9 @@ test("the scene changing while the comparison loads does not bring the solar sys
 	// the comparison's code is held back, so the solar system is still on screen
 	// under the new address, as on a slow network or a busy machine
 	let release!: () => void
-	const held = new Promise<void>((resolve) => (release = resolve))
+	const held = new Promise<void>((resolve) => {
+		release = resolve
+	})
 	await page.route(/\/assets\/compare-[\w-]+\.js$/, async (route) => {
 		await held
 		await route.continue()

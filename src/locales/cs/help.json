@@ -288,6 +288,40 @@
 				]
 			}
 		},
+		"photographs": {
+			"title": {
+				"standard": "Fotografie",
+				"simple": "Skutečné obrázky"
+			},
+			"what": {
+				"standard": "Skutečné fotografie světa, na který se díváš, pořízené sondami, vozítky a dalekohledy, a také snímky pořízené přímo na něm: jeho povrch, obloha a jiné světy viděné odtamtud. Fotografie mají i kosmické sondy: jak stroj vypadal, když ho postavili, a snímky, které sám pořídil.",
+				"simple": "Skutečné obrázky světa, na který se díváš, a obrázky od strojů, které na něm stojí nebo kolem něj létají. I kosmické sondy mají obrázky: jak je lidé stavěli a co viděly."
+			},
+			"why": {
+				"standard": "Scénu kreslí počítač; tohle je to, co viděl fotoaparát. Některé měsíce jsou jen tečka světla, a karta pak řekne, že lepší snímek neexistuje.",
+				"simple": "Planety tady kreslí počítač. Tyhle obrázky ukazují, jak vypadají doopravdy!"
+			},
+			"how": {
+				"standard": [
+					"Leť k nějakému světu: malý obrázek na jeho kartě ukazuje, kolik fotografií tu je. Stisknutím je otevřeš a dalším stisknutím zase sbalíš. Zůstanou otevřené i u dalšího světa, který nějaké má.",
+					"„Fotografie: Mars“ jsou snímky samotného světa z dalekohledu, z oběžné dráhy nebo z průletu. „Pohled z místa: Mars“ jsou snímky pořízené na něm nebo přímo u něj, které se dívají na jeho povrch nebo oblohu.",
+					"Na kartě sondy ukazuje „Fotografie: Voyager 1“ stroj na Zemi a jeho start a „Autor snímků: Voyager 1“ snímky, které sám pořídil. Když fotografii nějakého světa pořídila některá z těchto sond, její jméno pod obrázkem vede na její kartu.",
+					"Jinou fotografii vybereš v řadě malých obrázků; po řadě se dá pohybovat šipkami na klávesnici.",
+					"Na telefonu drženém na výšku přepínáš fotografie dvěma tlačítky se šipkami na obrázku a popisky a malé obrázky uvidíš, když vytáhneš panel nahoru.",
+					"Tlačítko se čtyřmi šipkami ukáže fotografii tak velkou, jak to obrazovka dovolí, s úplným uvedením autora, licencí a odkazem na její vlastní stránku. Klávesa Esc ji zavře.",
+					"„Sdílet“ zkopíruje odkaz, který otevře kartu na stejné fotografii.",
+					"Snímky se načítají přímo ze serverů NASA a ESA. Tam, kde je školní síť blokuje, karty žádné fotografie neukazují."
+				],
+				"simple": [
+					"Leť k Marsu.",
+					"Ťukni na malý obrázek na jeho kartě.",
+					"Ťukni na jiný malý obrázek a uvidíš ho větší.",
+					"Je pod obrázkem jméno kosmické sondy? Ťukni na něj a seznámíš se s ní.",
+					"Na telefonu ťukej na šipky na obrázku a uvidíš další.",
+					"Obrázky jsou od NASA a ESA. Ty létají do vesmíru."
+				]
+			}
+		},
 		"moons": {
 			"title": "Měsíce",
 			"what": {
@@ -312,13 +346,46 @@
 				]
 			}
 		},
+		"photoSpots": {
+			"title": {
+				"standard": "Fotografie na světech",
+				"simple": "Obrázky na planetách"
+			},
+			"what": {
+				"standard": "Přileť blízko k Marsu a na zemi se objeví malé kulaté obrázky: skutečné fotografie, každá na místě, které ukazuje nebo odkud byla pořízena. Mají je i další světy s pevným povrchem, na nichž fotografovaly sondy nebo lidé.",
+				"simple": "Když přiletíš blízko k Marsu, vyskočí malé kulaté obrázky. Jsou to skutečné fotky a každá stojí na místě, kde vznikla."
+			},
+			"why": {
+				"standard": "Fotografie řekne víc, když vidíš, kde vznikla: modrý západ slunce od vozítka patří k jednomu kráteru a největší sopka je místo, ke kterému můžeš planetu otočit.",
+				"simple": "Uvidíš, jaké to je stát na Marsu, a kde to místo je!"
+			},
+			"how": {
+				"standard": [
+					"Leť k nějakému světu a přibližuj, dokud se neobjeví kulaté obrázky. Číslo za názvem místa říká, kolik fotografií tam je.",
+					"Klikni na obrázek nebo na něj ťukni: fotografie se otevře vedle svého místa, na telefonu drženém na výšku v panelu dole, i s tím, kdo ji pořídil a kdy. Šipkami přejdeš na další z téhož místa.",
+					"Křížek × nebo klávesa Esc ji zavře. Zůstaneš u světa.",
+					"Z karty světa: otevři jeho fotografie a pod některou stiskni Ukázat kde. Svět se otočí k tomu místu a fotografie se otevře tam. Na telefonu drženém na výšku vytáhni panel úplně nahoru, abys tlačítko našel. Ne každá fotografie má své místo.",
+					"Otáčej světem a najdeš další místa. Na odvrácené straně a když se svět rychle otáčí, se obrázky schovají: zpomal čas a vrátí se.",
+					"Když je nechceš, vypni pod Vrstvami přepínač Fotografie."
+				],
+				"simple": [
+					"Leť k Marsu.",
+					"Přibližuj, dokud neuvidíš malé kulaté obrázky.",
+					"Klikni na některý a uvidíš fotku.",
+					"Otáčej Marsem a najdeš další.",
+					"Díváš se na fotku na kartě? Stiskni Ukázat kde a Mars se k tomu místu otočí. Na telefonu drženém na výšku nejdřív vytáhni panel úplně nahoru.",
+					"Když obrázky zmizí, zpomal čas.",
+					"Můžeš je vypnout: stiskni Vrstvy a pak Fotografie."
+				]
+			}
+		},
 		"layers": {
 			"title": {
 				"standard": "Názvy, dráhy a značky",
 				"simple": "Názvy, dráhy a tečky"
 			},
 			"what": {
-				"standard": "Přepínače určují, co se kreslí: dráhy, názvy, měsíce, všechny měsíce, značky (tečky), názvy drah, malá tělesa, kosmické sondy a „Vždy osvětlené“.",
+				"standard": "Přepínače určují, co se kreslí: dráhy, názvy, měsíce, všechny měsíce, značky (tečky), názvy drah, malá tělesa, kosmické sondy, fotografie na světech a „Vždy osvětlené“.",
 				"simple": "Přepínači zapneš a vypneš názvy, dráhy, tečky, malé světy jako Pluto a vesmírné sondy."
 			},
 			"why": {
@@ -1349,6 +1416,10 @@
 			"title": "Mapy povrchu",
 			"intro": "Obrázky obtočené kolem glóbů."
 		},
+		"photos": {
+			"title": "Fotografie",
+			"intro": "Skutečné snímky světů a kosmických sond. Načítají se přímo ze serverů NASA a ESA, když přiletíš blízko k nějakému světu nebo otevřeš jeho fotografie. Orbitalia žádný z nich neukládá."
+		},
 		"models": {
 			"title": "Modely kosmických sond",
 			"intro": "3D modely skutečných kosmických sond od NASA."
@@ -1396,6 +1467,11 @@
 		"gsap": "standardní licence GSAP (zdarma)",
 		"ccBy": "CC BY 4.0 (Saturn: CC BY 3.0)",
 		"publicDomainPlain": "volné dílo",
-		"noKnownRestrictions": "žádná známá omezení (před komerčním použitím ověř)"
+		"noKnownRestrictions": "žádná známá omezení (před komerčním použitím ověř)",
+		"cc0": "CC0 (bez vyhrazených práv)",
+		"ccBy3": "CC BY 3.0 (uveď zdroj)",
+		"ccBy4": "CC BY 4.0 (uveď zdroj)",
+		"ccBySaIgo3": "CC BY-SA 3.0 IGO (uveď zdroj, sdílej pod stejnou licencí)",
+		"ccBySa4": "CC BY-SA 4.0 (uveď zdroj, sdílej pod stejnou licencí)"
 	}
 }

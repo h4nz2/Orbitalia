@@ -17,9 +17,11 @@ import IntroController from "./intro/IntroController"
 import IntroMenu from "./intro/IntroMenu"
 import IntroOverlay from "./intro/IntroOverlay"
 import IntroPulse from "./intro/IntroPulse"
+import PhotoLink from "./photos/PhotoLink"
 import { PostcardSlot } from "./postcard/Postcard"
 import LightLink from "./light/LightLink"
 import { LightSlot } from "./light/LightPanel"
+import { PhotoFloat } from "./photoSpots/PhotoPanel"
 import { MoreMenu } from "./present/MoreMenu"
 import { TeacherBar } from "./present/TeacherBar"
 import PresentationLayer from "./present/PresentationLayer"
@@ -224,7 +226,10 @@ const SolarSystem = () => {
 					}
 				/>
 			</div>
+			{/* a marker's photograph beside its place (#79); outside the HUD, so it opens with the controls hidden too */}
+			<PhotoFloat />
 			<CraftLink />
+			<PhotoLink />
 			<LightLink />
 			<PostcardSlot />
 			<PresentationLayer />

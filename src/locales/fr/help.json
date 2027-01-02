@@ -288,6 +288,40 @@
 				]
 			}
 		},
+		"photographs": {
+			"title": {
+				"standard": "Photographies",
+				"simple": "De vraies images"
+			},
+			"what": {
+				"standard": "De vraies photographies du monde que tu regardes, prises par des sondes, des rovers et des télescopes, et des images prises depuis ce monde : son sol, son ciel, d’autres mondes vus de là-bas. Les sondes spatiales ont aussi des photographies : la machine telle qu’on l’a construite et les images qu’elle a prises.",
+				"simple": "De vraies images du monde que tu regardes, et des images prises par des machines posées dessus ou qui volent autour. Les sondes spatiales ont aussi des images : comment des gens les ont construites, et ce qu’elles ont vu."
+			},
+			"why": {
+				"standard": "La scène est dessinée par un ordinateur ; ici, c’est ce qu’un appareil photo a vu. Certaines lunes ne sont qu’un point de lumière, et la fiche dit alors qu’il n’existe pas de meilleure image.",
+				"simple": "Ici, les planètes sont dessinées par un ordinateur. Ces images montrent à quoi elles ressemblent vraiment !"
+			},
+			"how": {
+				"standard": [
+					"Vole vers un monde : la petite image sur sa fiche indique combien il y a de photographies. Appuie dessus pour les ouvrir, et encore pour les replier. Elles restent ouvertes pour le prochain monde qui en a.",
+					"« Photographies : Mars » rassemble des images du monde, prises par un télescope, un orbiteur ou lors d’un survol. « Vu depuis Mars » rassemble des images prises sur ce monde ou près de lui, qui regardent son sol ou son ciel.",
+					"Sur la fiche d’une sonde, « Photographies : Voyager 1 » montre la machine sur Terre et son lancement, et « Prises par Voyager 1 » les images qu’elle a prises. Quand l’une de ces sondes a pris la photographie d’un monde, son nom sous l’image mène à sa fiche.",
+					"Choisis une autre photographie dans la rangée de petites images ; les flèches du clavier permettent de la parcourir.",
+					"Sur un téléphone tenu droit, fais défiler les photographies avec les deux boutons fléchés sur l’image, et tire le panneau vers le haut pour les phrases et les petites images.",
+					"Le bouton aux quatre flèches affiche la photographie aussi grande que l’écran le permet, avec son crédit complet, sa licence et un lien vers sa propre page. Échap la ferme.",
+					"« Partager » copie un lien qui ouvre la fiche sur la même photographie.",
+					"Les images viennent directement des serveurs de la NASA et de l’ESA. Là où le réseau d’une école les bloque, les fiches ne montrent aucune photographie."
+				],
+				"simple": [
+					"Vole vers Mars.",
+					"Appuie sur la petite image de sa fiche.",
+					"Appuie sur une autre petite image pour la voir en plus grand.",
+					"Le nom d’une sonde est écrit sous l’image ? Appuie dessus pour faire sa connaissance.",
+					"Sur un téléphone, appuie sur les flèches de l’image pour voir la suivante.",
+					"Les images viennent de la NASA et de l’ESA, qui vont dans l’espace."
+				]
+			}
+		},
 		"moons": {
 			"title": "Les lunes",
 			"what": {
@@ -312,13 +346,46 @@
 				]
 			}
 		},
+		"photoSpots": {
+			"title": {
+				"standard": "Des photographies sur les mondes",
+				"simple": "Des photos sur les planètes"
+			},
+			"what": {
+				"standard": "Vole près de Mars et de petites images rondes apparaissent sur le sol : de vraies photographies, chacune posée à l’endroit qu’elle montre ou d’où elle a été prise. D’autres mondes au sol solide en ont aussi, là où des sondes ou des gens ont pris des images.",
+				"simple": "Vole près de Mars et de petites images rondes apparaissent. Ce sont de vraies photos, et chacune est posée à l’endroit où on l’a prise."
+			},
+			"why": {
+				"standard": "Une photographie en dit plus quand on voit où elle a été prise : le coucher de soleil bleu d’un rover appartient à un cratère précis, et le plus grand volcan est un lieu vers lequel tu peux tourner la planète.",
+				"simple": "Tu peux voir ce que ça fait d’être debout sur Mars, et où se trouve cet endroit !"
+			},
+			"how": {
+				"standard": [
+					"Vole vers un monde et zoome jusqu’à ce que les images rondes apparaissent. Un nombre après le nom d’un lieu indique combien il a de photographies.",
+					"Clique sur une image, ou touche-la : la photographie s’ouvre à côté de son lieu, sur un téléphone tenu droit dans le panneau du bas, avec qui l’a prise et quand. Les flèches passent à la suivante du même lieu.",
+					"Le × ou Échap la ferme. Tu restes près du monde.",
+					"Depuis la fiche d’un monde : ouvre ses photographies et appuie sur Montrer où sous l’une d’elles. Le monde tourne jusqu’au lieu et la photographie s’y ouvre. Sur un téléphone tenu droit, tire le panneau tout en haut pour trouver le bouton. Toutes les photographies n’ont pas de lieu.",
+					"Fais tourner le monde pour trouver d’autres lieux. Les images se cachent sur la face opposée et pendant que le monde tourne vite : ralentis le temps pour les faire revenir.",
+					"Pour ne plus les voir, désactive Photographies dans Calques."
+				],
+				"simple": [
+					"Vole vers Mars.",
+					"Zoome jusqu’à voir de petites images rondes.",
+					"Clique sur une image pour voir la photo.",
+					"Fais tourner Mars pour en trouver d’autres.",
+					"Tu regardes une photo sur la fiche ? Appuie sur Montrer où, et Mars tourne jusqu’à l’endroit. Sur un téléphone tenu droit, tire d’abord le panneau tout en haut.",
+					"Si elles ont disparu, ralentis le temps.",
+					"Tu peux les éteindre : appuie sur Calques, puis sur Photographies."
+				]
+			}
+		},
 		"layers": {
 			"title": {
 				"standard": "Noms, orbites et repères",
 				"simple": "Noms, chemins et points"
 			},
 			"what": {
-				"standard": "Des interrupteurs décident de ce qui est dessiné : les orbites, les noms, les lunes, toutes les lunes, les points de repère, les noms des orbites, les petits corps, les sondes spatiales et « Toujours éclairé ».",
+				"standard": "Des interrupteurs décident de ce qui est dessiné : les orbites, les noms, les lunes, toutes les lunes, les points de repère, les noms des orbites, les petits corps, les sondes spatiales, les photographies sur les mondes et « Toujours éclairé ».",
 				"simple": "Des interrupteurs montrent ou cachent les noms, les chemins, les points, les petits mondes comme Pluton et les sondes spatiales."
 			},
 			"why": {
@@ -1349,6 +1416,10 @@
 			"title": "Cartes de surface",
 			"intro": "Les images enroulées autour des globes."
 		},
+		"photos": {
+			"title": "Photographies",
+			"intro": "De vraies images de mondes et de sondes spatiales. Elles arrivent directement des serveurs de la NASA et de l’ESA quand tu voles près d’un monde ou ouvres ses photographies. Orbitalia n’en conserve aucune."
+		},
 		"models": {
 			"title": "Modèles des sondes spatiales",
 			"intro": "Les modèles 3D des vraies sondes spatiales, réalisés par la NASA."
@@ -1396,6 +1467,11 @@
 		"gsap": "licence standard GSAP (gratuite)",
 		"ccBy": "CC BY 4.0 (Saturne : CC BY 3.0)",
 		"publicDomainPlain": "domaine public",
-		"noKnownRestrictions": "aucune restriction connue (à vérifier avant un usage commercial)"
+		"noKnownRestrictions": "aucune restriction connue (à vérifier avant un usage commercial)",
+		"cc0": "CC0 (aucun droit réservé)",
+		"ccBy3": "CC BY 3.0 (cite la source)",
+		"ccBy4": "CC BY 4.0 (cite la source)",
+		"ccBySaIgo3": "CC BY-SA 3.0 IGO (cite la source, partage à l’identique)",
+		"ccBySa4": "CC BY-SA 4.0 (cite la source, partage à l’identique)"
 	}
 }

@@ -14,22 +14,31 @@
 import { appendFileSync, readFileSync } from "node:fs"
 import path from "node:path"
 
-import { expect, test, type Page, type TestInfo } from "@playwright/test"
+import { expect, test, type Page, type TestInfo } from "./support/test"
 
-import { ALLOWED, type Allowed, type Lang, type Size } from "./overlap.allow"
+import { ALLOWED, type Allowed, type Lang } from "./overlap.allow"
 import { stubTurnstile } from "./support/feedback"
-import { expandCard, pageInPlace } from "./support/hud"
+import { expandCard } from "./support/hud"
 import { skipDrawing } from "./support/noDrawing"
 import {
 	findOverlaps,
-	layoutAtRest,
-	namesAtRest,
 	SCENE_NAMES,
 	type Box,
 	type Findings,
 	type Overlap,
 } from "./support/overlap"
 import { cameraAtRest } from "./support/scene"
+import { address, DEVICES, type Size } from "./support/screens"
+import {
+	holdFor,
+	inPlaceAtOnce,
+	quickLookButton,
+	quickLookHeld,
+	runsFast,
+	settled,
+	stopClock,
+	WAIT_MS,
+} from "./support/settled"
 
 // software WebGL is slow, and a screen waits for its scene to settle
 test.describe.configure({ timeout: 120_000 })
@@ -40,18 +49,6 @@ test.use({ screenshot: "off", trace: "off" })
 const helpData = JSON.parse(
 	readFileSync(path.join("src", "data", "help.json"), "utf8"),
 ) as { entries: { id: string; try: string }[] }
-
-/**
- * A date for the links that bring none, so the planets and their names stand
- * in the same places every day (24 Oct 2026).
- */
-const PINNED_JD = "2461337.5"
-
-/** A clock faster than this moves the names too fast to judge in one look. */
-const FAST_WARP = 3600
-
-/** The longest any one wait may take (set as the page's default timeout). */
-const WAIT_MS = 20_000
 
 /** The longest one screen may take, every wait and its look included: past it, it reports itself stuck. */
 const SCREEN_MS = 90_000
@@ -79,45 +76,6 @@ interface Screen {
 
 const PHONES: Size[] = ["360x640", "390x844"]
 
-/** Holds the opening on its first caption (Space or the card's pause; ← back to it if it moved on). */
-async function firstCaption(page: Page) {
-	const card = page.getByTestId("intro")
-	await card.waitFor({ timeout: 60_000 })
-	await page.getByTestId("intro-pause").click()
-	await expect(card).toHaveAttribute("data-paused", "true")
-	const until = Date.now() + WAIT_MS
-	while ((await card.getAttribute("data-beat")) !== "earth") {
-		if (Date.now() > until)
-			throw new Error("the opening never went back to its first caption")
-		await page.keyboard.press("ArrowLeft")
-	}
-}
-
-/** The quick look holds still on its first step: its autoplay off (Back to the first step if it moved on). */
-async function quickLookHeld(page: Page) {
-	const auto = page.getByTestId("quick-look-auto")
-	await auto.waitFor({ timeout: 60_000 })
-	if ((await auto.getAttribute("aria-pressed")) === "true") await auto.click()
-	await expect(auto).toHaveAttribute("aria-pressed", "false")
-	const count = page.getByTestId("quick-look-count")
-	const until = Date.now() + WAIT_MS
-	while (!/^1\D/.test((await count.textContent()) ?? "")) {
-		if (Date.now() > until)
-			throw new Error("the quick look never went back to its first step")
-		await quickLookButton(page, "first").click()
-	}
-}
-
-/** The quick look's Back (`first`) or Next (`last`), at its foot. */
-const quickLookButton = (page: Page, which: "first" | "last") =>
-	page.getByTestId("quick-look").locator("[data-sheet-footer] button")[which]()
-
-/** A link that plays something on its own is held still first, so it is the same screen every time. */
-const HOLD: Record<string, (page: Page) => Promise<void>> = {
-	"intro=play": firstCaption,
-	"look=play": quickLookHeld,
-}
-
 /**
  * One screen per link, and links that differ only in their date (`t`) are
  * one screen: a link without a date gets one anyway, and the date moves the
@@ -136,7 +94,7 @@ const helpScreens = (): Screen[] => {
 	return [...byLink.values()].map(({ url, ids }) => ({
 		name: ids.join(", "),
 		url,
-		hold: Object.entries(HOLD).find(([part]) => url.includes(part))?.[1],
+		hold: holdFor(url),
 	}))
 }
 
@@ -187,6 +145,14 @@ const EXTRA_SCREENS: Screen[] = [
 		act: expandCard,
 	},
 	{
+		name: "a photograph as large as the screen allows",
+		url: "/solar_system?focus=mars&photo=mars-earth-evening-star",
+		act: async (page) => {
+			await page.getByTestId("photo-larger").click()
+			await page.getByTestId("photo-credit").waitFor()
+		},
+	},
+	{
 		name: "the Share panel",
 		url: "/solar_system?focus=earth",
 		sizes: PHONES,
@@ -202,123 +168,20 @@ const SCREENS = [...helpScreens(), ...EXTRA_SCREENS]
 
 interface Device {
 	size: Size
-	viewport: { width: number; height: number }
-	touch: boolean
 	langs: Lang[]
 }
 
-const DEVICES: Device[] = [
-	{
-		size: "360x640",
-		viewport: { width: 360, height: 640 },
-		touch: true,
-		langs: ["en", "de"],
-	},
-	{
-		size: "390x844",
-		viewport: { width: 390, height: 844 },
-		touch: true,
-		// German's longer words at the narrower phone only, for the load
-		langs: ["en"],
-	},
-	{
-		size: "1366x768",
-		viewport: { width: 1366, height: 768 },
-		touch: false,
-		langs: ["en"],
-	},
+const CHECKED: Device[] = [
+	{ size: "360x640", langs: ["en", "de"] },
+	// German's longer words at the narrower phone only, for the load
+	{ size: "390x844", langs: ["en"] },
+	{ size: "1366x768", langs: ["en"] },
 ]
 
 /** English at the reading level teachers see first; German at the simple level, the children's and longest words. */
-const WORDS: Record<Lang, string> = {
-	en: "lang=en",
-	de: "lang=de&reading=simple",
-}
-
-const address = (screen: Screen, lang: Lang) => {
-	const url = new URL(screen.url, "http://x")
-	if (url.pathname === "/solar_system" && !url.searchParams.has("t"))
-		url.searchParams.set("t", PINNED_JD)
-	const search = url.search === "" ? "?" : `${url.search}&`
-	return `${url.pathname}${search}${WORDS[lang]}`
-}
-
-/**
- * The page's entrance (`FadeInOutUp`: up 40 px and in from transparent over
- * 2.5 s, as every page opens) is put at its end at once: the guard judges
- * where the page comes to rest, and the slide alone would be most of each
- * screen's time. Its end is exactly what the slide leaves behind
- * (`GSAPAnimation/AnimateInOut.tsx`): `translate(0px, 0px)` on its wrapper,
- * the one outside every `main` (still a containing block for the page's
- * fixed parts), and `overflow: auto` on every `main`.
- */
-const inPlaceAtOnce = () =>
-	document.addEventListener("DOMContentLoaded", () => {
-		const style = document.createElement("style")
-		style.textContent = [
-			"div:has(> main):not(main *) { transform: translate(0px, 0px) !important; opacity: 1 !important; }",
-			"main { overflow: auto !important; }",
-		].join("\n")
-		document.head.append(style)
-	})
-
-/** Every finite CSS animation and transition has ended (a sheet's snap, a fade, a menu's entrance). */
-const animationsDone = (page: Page) =>
-	page.waitForFunction(
-		() =>
-			document.getAnimations().every((animation) => {
-				const end = animation.effect?.getComputedTiming().endTime
-				return (
-					animation.playState !== "running" ||
-					end === undefined ||
-					!Number.isFinite(Number(end))
-				)
-			}),
-		null,
-		{ timeout: WAIT_MS },
-	)
-
-/** Stops the clock (the store's pause, as the time bar's button does), so the names stand still. */
-const pause = (page: Page) =>
-	page.evaluate(() => window.__orbitalia?.store.getState().setPaused(true))
-
-/** Whether the clock runs fast enough to move the names between two looks. */
-const runsFast = (page: Page) =>
-	page.evaluate((fast) => {
-		const state = window.__orbitalia?.store.getState()
-		return (
-			state !== undefined && !state.paused && Math.abs(state.timeWarp) > fast
-		)
-	}, FAST_WARP)
-
-/** Waits until the screen has settled: the scene and the camera at rest, the page in place, every fade over, the names placed. */
-async function settled(page: Page, screen: Screen) {
-	const solar = new URL(screen.url, "http://x").pathname === "/solar_system"
-	if (solar) {
-		await page.waitForFunction(() => window.__orbitalia !== undefined, null, {
-			timeout: 60_000,
-		})
-		if (screen.moving !== true) await cameraAtRest(page)
-	}
-	// the page is up (every page but help has the help button, under More on a phone) and nothing is still loading
-	await page.waitForFunction(
-		() =>
-			document.querySelector(
-				"[data-testid=help-button], [data-testid=more-menu], [data-testid=help-page]",
-			) !== null &&
-			[...document.querySelectorAll(".mantine-Loader-root")].every(
-				(loader) => !loader.checkVisibility(),
-			),
-		null,
-		{ timeout: 60_000 },
-	)
-	await pageInPlace(page)
-	await page.evaluate(() => document.fonts.ready.then(() => undefined))
-	await animationsDone(page)
-	if (screen.moving === true) return
-	await layoutAtRest(page)
-	// last: the names keep out from under the panels as they now stand
-	if (solar && !(await runsFast(page))) await namesAtRest(page)
+const WORDS: Record<Lang, { lang: Lang; reading?: string }> = {
+	en: { lang: "en" },
+	de: { lang: "de", reading: "simple" },
 }
 
 /** Both looks of a screen as one: what either found, and a piece on screen in either. */
@@ -464,13 +327,13 @@ async function check(
 	screen: Screen,
 	testInfo: TestInfo,
 ): Promise<string[]> {
-	const url = address(screen, lang)
+	const url = address(screen.url, WORDS[lang])
 	await page.goto(url)
 	await screen.hold?.(page)
-	await settled(page, { ...screen, moving: false })
+	await settled(page, { url })
 	if (screen.act !== undefined) {
 		await screen.act(page)
-		await settled(page, screen)
+		await settled(page, { url, moving: screen.moving })
 	}
 	const listed = listedFor(device, lang, screen)
 	const selectors = listed.map((entry) => ({
@@ -486,9 +349,7 @@ async function check(
 		// a fast clock: the interface as it runs (the too-fast note shows only
 		// then), and the names once the clock is paused and they stand still
 		const running = await findOverlaps(page, selectors, { skip: SCENE_NAMES })
-		await pause(page)
-		await layoutAtRest(page)
-		await namesAtRest(page)
+		await stopClock(page)
 		findings = merge(running, await findOverlaps(page, selectors))
 	} else findings = await findOverlaps(page, selectors)
 	if (process.env.OVERLAP_LOG !== undefined)
@@ -514,14 +375,10 @@ async function check(
  */
 const RUN = 8
 
-for (const device of DEVICES)
+for (const device of CHECKED)
 	for (const lang of device.langs)
 		test.describe(`${device.size} ${lang}`, () => {
-			test.use({
-				viewport: device.viewport,
-				hasTouch: device.touch,
-				isMobile: device.touch,
-			})
+			test.use(DEVICES[device.size])
 
 			const screens = SCREENS.filter(
 				(screen) =>
@@ -536,6 +393,7 @@ for (const device of DEVICES)
 
 			for (const run of runs)
 				test(
+					// eslint-disable-next-line playwright/valid-title -- a string: the names of the screens this test looks at
 					run.map((screen) => screen.name).join(" | "),
 					async ({ page }, testInfo) => {
 						test.setTimeout(run.length * SCREEN_MS + 60_000)
@@ -558,13 +416,17 @@ for (const device of DEVICES)
 							// a screen that never settles, or not in time, is a failure of
 							// its own; the next one still gets its look
 							const stuck = (why: string) => [
-								`${device.size} ${lang} ${address(screen, lang)}: ${why}`,
+								`${device.size} ${lang} ${address(screen.url, WORDS[lang])}: ${why}`,
 							]
 							let timer: ReturnType<typeof setTimeout> | undefined
 							let late = false
 							const lines = await Promise.race([
 								check(page, device, lang, screen, testInfo).catch(
-									(error: Error) => stuck(error.message.split("\n")[0]),
+									(error: unknown) => {
+										const why =
+											error instanceof Error ? error.message : String(error)
+										return stuck(why.split("\n")[0])
+									},
 								),
 								new Promise<string[]>((resolve) => {
 									timer = setTimeout(() => {

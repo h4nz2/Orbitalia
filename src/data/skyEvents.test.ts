@@ -77,19 +77,13 @@ function realPeak(event: SkyEvent): { peak: Date; ok: boolean; note: string } {
 	switch (check.kind) {
 		case "solarEclipse": {
 			const found = Astronomy.SearchGlobalSolarEclipse(before)
-			return {
-				peak: found.peak.date,
-				ok: found.kind === check.type,
-				note: found.kind,
-			}
+			const kind: string = found.kind
+			return { peak: found.peak.date, ok: kind === check.type, note: kind }
 		}
 		case "lunarEclipse": {
 			const found = Astronomy.SearchLunarEclipse(before)
-			return {
-				peak: found.peak.date,
-				ok: found.kind === check.type,
-				note: found.kind,
-			}
+			const kind: string = found.kind
+			return { peak: found.peak.date, ok: kind === check.type, note: kind }
 		}
 		case "transit": {
 			const found = Astronomy.SearchTransit(astronomyBody(check.body), before)

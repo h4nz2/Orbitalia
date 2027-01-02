@@ -6,7 +6,7 @@
 import { mkdirSync } from "node:fs"
 import path from "node:path"
 
-import { expect, test, type Page } from "@playwright/test"
+import { expect, test, type Page } from "./support/test"
 import { closeTime, expandCard, openLayers, openTime } from "./support/hud"
 
 const screenshotDir = path.join("test-results", "rotation")
@@ -117,6 +117,7 @@ test("Earth turns under the clock in the realistic mode and holds still when spi
 	await closeTime(page)
 	await page.waitForTimeout(1000)
 	const still1 = await shot(page, "earth-stopped-1")
+	// eslint-disable-next-line playwright/no-wait-for-timeout -- shows that nothing happens: Earth holds still between the two pictures
 	await page.waitForTimeout(1500)
 	const still2 = await shot(page, "earth-stopped-2")
 	const still = await discDifference(page, still1, still2)

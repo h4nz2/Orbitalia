@@ -47,9 +47,7 @@ export function createThrottledSimTimeSource(
 	return {
 		subscribe(onChange) {
 			listeners.add(onChange)
-			if (unsubscribeStore === null) {
-				unsubscribeStore = useSimStore.subscribe(onStoreChange)
-			}
+			unsubscribeStore ??= useSimStore.subscribe(onStoreChange)
 			// Catch up on changes made while nobody listened; React compares
 			// getSnapshot() right after subscribing, so no notification is needed.
 			snapshot = useSimStore.getState().simTimeJD

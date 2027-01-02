@@ -40,7 +40,7 @@ const readMs: ReadingTimes = {
 
 describe("the opening's script", () => {
 	for (const reducedMotion of [false, true]) {
-		describe(reducedMotion ? "reduced motion" : "with motion", () => {
+		describe(`${reducedMotion ? "reduced" : "with"} motion`, () => {
 			const steps = introSteps({
 				earthAzimuthDeg: 120,
 				reducedMotion,
@@ -119,16 +119,13 @@ describe("the opening's script", () => {
 				}
 			})
 
-			it(
-				reducedMotion ? "cuts between the shots" : "moves between the shots",
-				() => {
-					const moves = steps.slice(1, SCALE_BEAT).map((s) => s.durationMs)
-					for (const ms of moves) {
-						if (reducedMotion) expect(ms).toBe(0)
-						else expect(ms).toBeGreaterThan(1000)
-					}
-				},
-			)
+			it(`${reducedMotion ? "cuts" : "moves"} between the shots`, () => {
+				const moves = steps.slice(1, SCALE_BEAT).map((s) => s.durationMs)
+				for (const ms of moves) {
+					if (reducedMotion) expect(ms).toBe(0)
+					else expect(ms).toBeGreaterThan(1000)
+				}
+			})
 		})
 	}
 
@@ -238,6 +235,7 @@ describe("hasExplicitView", () => {
 			showLabels: true,
 			showMoons: true,
 			showMarkers: true,
+			showPhotoSpots: true,
 			showOrbitLabels: false,
 		}
 		const address = {

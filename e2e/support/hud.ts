@@ -5,6 +5,8 @@
  */
 import type { Locator, Page } from "@playwright/test"
 
+import { cameraAtRest } from "./scene"
+
 /** A panel of the dock opened from its entry point: "layers" or "scale". */
 export async function openPanel(
 	page: Page,
@@ -167,6 +169,7 @@ export const hudPanels = (page: Page): Promise<Box[]> =>
 						child.getBoundingClientRect()
 					const name =
 						(child as HTMLElement).dataset.testid ??
+						// eslint-disable-next-line @typescript-eslint/no-unnecessary-type-conversion -- an SVG element's className is an object, whatever the type says
 						String(child.className).split(" ")[0]
 					if (width > 0 && height > 0)
 						panels.push({ name, left, top, right, bottom })
@@ -218,4 +221,29 @@ export async function unobstructed(page: Page): Promise<number> {
 				free += 1
 		}
 	return free / total
+}
+
+/**
+ * On an upright phone: waits until the band the camera frames into (#61) ends
+ * where the sheet, or the time chip above it, begins (the sheet writes it once
+ * it has come to rest, #60), and the camera has followed.
+ */
+export async function bandSettled(page: Page): Promise<void> {
+	await page.waitForFunction(() => {
+		const top = (selector: string) => {
+			const element = document.querySelector(selector)
+			// one that is not drawn leaves everything free
+			return element === null || element.getClientRects().length === 0
+				? Infinity
+				: element.getBoundingClientRect().top
+		}
+		const band = document.querySelector("[data-free-area]")
+		if (band === null) return false
+		const edge = Math.min(
+			top("[data-testid=time-chip]"),
+			top("[data-testid=sheet]"),
+		)
+		return Math.abs(band.getBoundingClientRect().bottom - edge) < 2
+	})
+	await cameraAtRest(page, 10)
 }

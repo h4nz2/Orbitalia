@@ -14,7 +14,7 @@ import { RECORDING_CREDIT, type Recording } from "./recordings"
 
 import classes from "./Sound.module.css"
 
-export type RecordingButtonProps = {
+export interface RecordingButtonProps {
 	recording: Recording
 	/** Show the explanation under the button (the card); the settings list keeps it short. */
 	explain?: boolean

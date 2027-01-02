@@ -11,10 +11,11 @@ import { useEffect, useState } from "react"
 /** Whether the page is in full screen, following the browser (F11, Escape, the button). */
 export function useFullscreen(): boolean {
 	const [full, setFull] = useState(
-		() => typeof document !== "undefined" && !!document.fullscreenElement,
+		() =>
+			typeof document !== "undefined" && Boolean(document.fullscreenElement),
 	)
 	useEffect(() => {
-		const update = () => setFull(!!document.fullscreenElement)
+		const update = () => setFull(Boolean(document.fullscreenElement))
 		document.addEventListener("fullscreenchange", update)
 		return () => document.removeEventListener("fullscreenchange", update)
 	}, [])
@@ -67,7 +68,7 @@ export function currentFullscreenOffer(): FullscreenOffer {
 			window.matchMedia("(display-mode: standalone)").matches) ||
 		(navigator as Navigator & { standalone?: boolean }).standalone === true
 	return fullscreenOffer({
-		enabled: document.fullscreenEnabled === true,
+		enabled: document.fullscreenEnabled,
 		userAgent: navigator.userAgent,
 		standalone,
 	})

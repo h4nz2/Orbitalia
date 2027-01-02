@@ -94,11 +94,14 @@ export function parseVectors(text: string): StateSeries {
 	return series
 }
 
-const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
+const sleep = (ms: number) =>
+	new Promise((resolve) => {
+		setTimeout(resolve, ms)
+	})
 
 export interface HorizonsClient {
 	/** State vectors over the request's range, fetched in as many pieces as needed. */
-	vectors(request: VectorRequest): Promise<StateSeries>
+	vectors: (request: VectorRequest) => Promise<StateSeries>
 	/** Requests that went to the network (not the cache). */
 	readonly fetched: number
 }
@@ -106,7 +109,9 @@ export interface HorizonsClient {
 /** A caching client; `cacheDir` holds one file per request URL. */
 export function createHorizonsClient(
 	cacheDir: string,
-	log: (line: string) => void = () => {},
+	log: (line: string) => void = () => {
+		// without a log, the client works silently
+	},
 ): HorizonsClient {
 	mkdirSync(cacheDir, { recursive: true })
 	let fetched = 0

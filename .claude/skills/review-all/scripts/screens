@@ -1,0 +1,331 @@
+#!/usr/bin/env bash
+#
+# screens: take the pictures the screen lane of /review-all looks at, with the project's capture
+# tool, `pnpm shots`: the states of the plan agent on this branch's build (after) and on the merge
+# base's (before).
+#
+# Usage: screens check                    does package.json have a `shots` script?
+#        screens take <<'END_OF_PLAN'     round 1: the plan agent's return, verbatim
+#        <return>
+#        END_OF_PLAN
+#        screens again --since <commit>   a later round, after review-inputs: after shots only, of
+#                                         what changed since <commit>, the HEAD the round before
+#                                         reviewed. On stdin, one per line, the pictures that
+#                                         applied findings name (</dev/null: none)
+#
+# The plan. One state per line, at most 8: "<id> · <url> · <devices>[ · then: <action>] · why: <file
+# or T<n>, …>[ · new]". Its grammar is in references/screen-plan.md; a line that breaks it is left
+# out with a WARN line. A shot is one state on one device, named <id>.<device>.
+#
+# take builds the work tree with `pnpm build` and takes the after shots, then exports the merge base
+# into <STATE_DIR>/screens-export and takes the before shots of every state not marked `new`. The
+# export borrows the work tree's node_modules while pnpm-lock.yaml is the same at the merge base and
+# installs its own otherwise, and is built without pnpm, which could install through the borrowed
+# folder into the work tree. It is removed at the end.
+# again takes every shot that stdin names (as a picture's path, <id>.<device> or <id>) and every
+# shot whose `why:` is a file changed since <commit>. Nothing to take is SCREENS=0, without a build.
+#
+# Pictures: agent-os/reviews/<branch>/screens/, beside the report: after/, before/ and round-<n>/,
+# each with the tool's manifest.json. take empties the folder first.
+# <STATE_DIR>/screens.md lists the shots of this round for the reviewer: paths, `why:`, the errors
+# the manifests hold. What the builds and the tool printed is in <STATE_DIR>/screens-<run>-build.log
+# and <STATE_DIR>/screens-<run>.log.
+#
+# check prints SCREENS=ready or SCREENS=none. take and again print, each line as soon as it is known,
+# so a call that is cut off still says how far it came: WARN=<a plan line or a name left out, why> ·
+# SCREENS=<states> · SCREENS_DIR=<absolute path> · WAITING=<the Playwright run the next shots queue
+# behind> · SHOTS_AFTER=<ok>/<n> · FAILED=<shot> · <after | before | round-<n>> · <why>, one per failed
+# shot; and take alone SHOTS_BEFORE=<ok>/<n>, or SHOTS_BEFORE=none with BEFORE_MISSING=<why>: a
+# missing before picture is never an error.
+# Exit: 0 · 1 no after shot succeeded, the reason on stderr · 2 usage error, or no env from
+# preflight.
+
+set -euo pipefail
+export LC_ALL=C
+
+usage() { awk 'NR <= 2 { next } /^#/ { sub(/^# ?/, ""); print; next } { exit }' "$0"; }
+die() { echo "screens: $1" >&2; exit "${2:-2}"; }
+
+cmd=${1:-} since=""
+case "$cmd" in
+  check|take) [ "$#" -eq 1 ] || { usage >&2; exit 2; } ;;
+  again) [ "$#" -eq 3 ] && [ "$2" = --since ] && [ -n "$3" ] || { usage >&2; exit 2; }; since=$3 ;;
+  -h|--help) usage; exit 0 ;;
+  *) usage >&2; exit 2 ;;
+esac
+
+cd "$(git rev-parse --show-toplevel)"
+
+if [ "$cmd" = check ]; then
+  if node -e 'process.exit(JSON.parse(require("fs").readFileSync("package.json", "utf8")).scripts?.shots ? 0 : 1)' 2>/dev/null
+  then echo "SCREENS=ready"; else echo "SCREENS=none"; fi
+  exit 0
+fi
+
+ptr=$(git rev-parse --git-path review-all-state)
+if [ -s "$ptr" ]; then STATE_DIR=$(head -n 1 "$ptr"); else STATE_DIR=$(git rev-parse --git-path review-all); fi
+[ -f "$STATE_DIR/env" ] || die "no env in $STATE_DIR; run preflight first"
+STATE_DIR=$(cd "$STATE_DIR" && pwd)
+env_get() { sed -n "s/^$1=//p" "$STATE_DIR/env" | head -n 1; }
+MERGE_BASE=$(env_get MERGE_BASE)
+ROOT=$(env_get ROOT)
+REPORT=$(env_get REPORT)
+[ -n "$MERGE_BASE" ] && [ -n "$REPORT" ] || die "no MERGE_BASE or REPORT in $STATE_DIR/env; run preflight first"
+PICS=${REPORT%.md}/screens     # the report's own name, so both stand side by side
+REL=${PICS#"$ROOT"/}
+EXPORT=$STATE_DIR/screens-export
+SHOTS=$STATE_DIR/screens-shots   # the plan, one shot per line: id, device, lang, reading, url, then, new, why
+
+input=""
+[ -t 0 ] || input=$(cat)
+
+# Reads the plan on stdin. Prints one shot per line, its fields separated by tabs, "-" for an empty
+# one; the lines it leaves out go to $1, each with the reason.
+parse_plan() {
+  awk -v warns="$1" '
+    function trim(x) { sub(/^[ \t]+/, "", x); sub(/[ \t]+$/, "", x); return x }
+    function left_out(why) { print why ": " line > warns }
+    /^[ \t]*```/ { next }
+    {
+      line = $0; gsub(/[`\r]/, "", line); gsub(/\t/, " ", line); line = trim(line); sub(/^[-*] /, "", line)
+      if (line == "") next
+      n = split(line, f, / · /)
+      for (i = 1; i <= n; i++) f[i] = trim(f[i])
+      if (n < 3) { left_out("not a state"); next }
+      if (f[1] !~ /^[A-Za-z0-9][A-Za-z0-9_-]*$/) { left_out("an id holds letters, digits and -"); next }
+      if (f[1] in seen) { left_out("the id is taken"); next }
+      if (f[2] !~ /^\/[^ ]*$/) { left_out("a URL starts with / and has no space"); next }
+      at = 4; devices = f[3]
+      if (devices !~ /^[a-z]+:[a-z]/ || devices ~ /^(then|why):/) { at = 3; devices = "laptop:en, phone:de@simple" }
+      then_ = "-"; new = "-"; why = "-"; bad = ""
+      for (i = at; i <= n; i++) {
+        if (f[i] == "new") new = "new"
+        else if (f[i] ~ /^why: */) { why = f[i]; sub(/^why: */, "", why) }
+        else if (f[i] ~ /^then: */) {   # `openTool sky`, or written as a call
+          then_ = f[i]; sub(/^then: */, "", then_); gsub(/[^A-Za-z]+/, " ", then_); then_ = trim(then_)
+        }
+        else if (f[i] != "") bad = "unknown field \"" f[i] "\""
+      }
+      if (then_ !~ /^(-|expandCard|openPanel (layers|scale)|openTool [a-z]+)$/) bad = "unknown action"
+      k = split(devices, d, /, */); rows = ""; split("", on)
+      for (i = 1; i <= k; i++) {
+        if (d[i] !~ /^(laptop|phone):[a-z][a-z]+(@(simple|standard|advanced))?$/) { bad = "unknown device or language \"" d[i] "\""; break }
+        m = split(d[i], p, /[:@]/)
+        if (p[1] in on) { bad = "the " p[1] " twice: another language is a state of its own"; break }
+        on[p[1]] = 1
+        rows = rows f[1] "\t" p[1] "\t" p[2] "\t" (m > 2 ? p[3] : "-") "\t" f[2] "\t" then_ "\t" new "\t" why "\n"
+      }
+      if (bad != "") { left_out(bad); next }
+      if (count == 8) { left_out("more than 8 states"); next }
+      count++; seen[f[1]] = 1
+      printf "%s", rows
+    }'
+}
+
+# Reads the plan's shots on stdin and prints those to take again: named in $1 (one per line, as a
+# picture's path, <id>.<device> or <id>), or with a `why:` listed in $2 (one changed file per line).
+# Names that are no shot go to $3.
+pick_again() {
+  awk -F '\t' -v warns="$3" '
+    FILENAME == ARGV[1] {
+      name = $0; gsub(/`/, "", name); sub(/^[ \t]*(- )?/, "", name); sub(/[ \t]+$/, "", name)
+      sub(/^.*\//, "", name); sub(/\.png$/, "", name)
+      if (name != "") named[name] = 1
+      next
+    }
+    FILENAME == ARGV[2] { changed[$0] = 1; next }
+    {
+      known[$1] = known[$1 "." $2] = 1
+      hit = ($1 in named) || (($1 "." $2) in named)
+      n = split($8, why, /, */)
+      for (i = 1; i <= n; i++) { sub(/:[0-9]+$/, "", why[i]); if (why[i] in changed) hit = 1 }
+      if (hit) print
+    }
+    END { for (name in named) if (!(name in known)) print "no such shot: " name > warns }' "$1" "$2" -
+}
+
+warn_from() { [ ! -s "$1" ] || sed 's/^/WARN=/' "$1"; }
+count_states() { cut -f 1 "$1" | sort -u | grep -c . || true; }
+
+# Why a build or the tool failed, on one line: what the log $1 calls an error, no heading and no
+# stack, and for Vite, which names its errors [LIKE_THIS], what follows "error during build:".
+reason() {
+  node -e '
+    const log = require("fs").readFileSync(process.argv[1], "utf8").replace(/\x1b\[[0-9;]*m/g, "")
+    const lines = log.split("\n").map((l) => l.replace(/\s+/g, " ").trim()).filter(Boolean)
+    const from = lines.slice(lines.findIndex((l) => /^error during build/i.test(l)) + 1)
+    const says = (what) => from.find((l) => what.test(l) && !/^at |:$/.test(l))
+    console.log((says(/\berror\b|ERR_/i) ?? says(/^\[/) ?? from.at(-1) ?? "no output").slice(0, 200))' "$1"
+}
+
+# $1 the run (after, before, round-<n>), $2 the built folder, $3 the shots to take. Takes them into
+# $PICS/$1 and writes $STATE_DIR/screens-$1.tsv, one line per shot: name, ok or failed, why it
+# failed, the address it opened, the errors the page logged. The tool starts its own server and fails
+# on a port that is taken, so a port lost between the look for a free one and the start gets a second
+# try. While another browser run holds the machine it waits, and its word of that is passed on.
+shoot() {
+  local out=$PICS/$1 list=$STATE_DIR/screens-$1.json log=$STATE_DIR/screens-$1.log port try said
+  rm -rf "$out"
+  mkdir -p "$out"
+  node -e '
+    const rows = require("fs").readFileSync(0, "utf8").split("\n").filter(Boolean).map((l) => l.split("\t"))
+    const shot = ([id, device, lang, reading, url, then]) => ({
+      id, url, device, lang, ...(reading !== "-" && { reading }), ...(then !== "-" && { then }),
+    })
+    console.log(JSON.stringify(rows.map(shot), null, 1))' < "$3" > "$list"
+  for try in 1 2; do
+    port=$(node -e 'const s = require("net").createServer().listen(0, () => { console.log(s.address().port); s.close() })')
+    ! SHOTS_LIST=$list SHOTS_OUT=$out SHOTS_DIST=$2 E2E_PORT=$port pnpm shots 2>&1 < /dev/null | tee "$log" |
+      while IFS= read -r said; do
+        case "$said" in "Waiting for another Playwright run to end: "*) said=${said#*: }; echo "WAITING=${said% (*}" ;; esac
+      done || break
+    grep -q 'already in use' "$log" || break
+  done
+  node - "$3" "$out" "$(reason "$log")" > "$STATE_DIR/screens-$1.tsv" <<'JS'
+const fs = require("fs")
+const path = require("path")
+const [rows, out, reason] = process.argv.slice(2)
+const line = (text, max) => String(text).replace(/\s+/g, " ").trim().slice(0, max)
+let shots = []
+try {
+  shots = JSON.parse(fs.readFileSync(path.join(out, "manifest.json"), "utf8")).shots
+} catch {} // no manifest: the tool stopped before its first shot, for `reason`
+for (const row of fs.readFileSync(rows, "utf8").split("\n").filter(Boolean)) {
+  const [id, device, , , url] = row.split("\t")
+  const name = `${id}.${device}`
+  const shot = shots.find((s) => s.id === id && s.device === device)
+  const ok = shot?.ok === true && fs.existsSync(path.join(out, `${name}.png`))
+  const errors = (shot?.errors ?? []).map((e) => line(e, 200))
+  const more = errors.length > 5 ? [`and ${errors.length - 5} more`] : []
+  const failure = !shot || shot.failure === "not attempted" ? reason : (shot.failure ?? "no picture was written")
+  console.log([name, ok ? "ok" : "failed", ok ? "-" : line(failure, 200), shot?.url ?? url, [...errors.slice(0, 5), ...more].join(" | ") || "none"].join("\t"))
+}
+JS
+}
+
+tally() { awk -F '\t' '$2 == "ok" { ok++ } END { print ok + 0 "/" NR }' "$STATE_DIR/screens-$1.tsv"; }
+failures() { awk -F '\t' -v run="$1" '$2 != "ok" { print "FAILED=" $1 " · " run " · " $3 }' "$STATE_DIR/screens-$1.tsv"; }
+first_failure() { awk -F '\t' 'NR == 1 { print $3 }' "$STATE_DIR/screens-$1.tsv"; }
+none_ok() { ! awk -F '\t' '$2 == "ok" { ok = 1 } END { exit !ok }' "$STATE_DIR/screens-$1.tsv"; }
+
+# Builds the work tree and takes the shots of $2 as run $1; ends the script when none succeeds.
+after_shots() {
+  local log=$STATE_DIR/screens-$1-build.log
+  if ! pnpm build > "$log" 2>&1 < /dev/null; then
+    echo "SHOTS_AFTER=0/$(grep -c . "$2")"
+    die "this branch does not build, so there is no picture: $(reason "$log")" 1
+  fi
+  shoot "$1" "$PWD/dist" "$2"
+  echo "SHOTS_AFTER=$(tally "$1")"
+  failures "$1"
+  ! none_ok "$1" || die "no after shot succeeded: $(first_failure "$1")" 1
+}
+
+# Builds the merge base and takes the before shots. Sets `missing` when there are none.
+before_shots() {
+  local log=$STATE_DIR/screens-before-build.log rows=$STATE_DIR/screens-before-shots
+  awk -F '\t' '$7 != "new"' "$SHOTS" > "$rows"
+  if [ ! -s "$rows" ]; then missing="every state is new"; return; fi
+  : > "$log"
+  mkdir -p "$EXPORT"
+  if ! git archive --format=tar "$MERGE_BASE" 2>> "$log" | tar -xf - -C "$EXPORT" 2>> "$log"; then
+    missing="the merge base could not be exported: $(reason "$log")"; return
+  fi
+  if git diff --quiet "$MERGE_BASE" -- pnpm-lock.yaml; then
+    ln -s "$PWD/node_modules" "$EXPORT/node_modules"
+  elif ! (cd "$EXPORT" && HUSKY=0 pnpm install --frozen-lockfile) >> "$log" 2>&1 < /dev/null; then
+    missing="the merge base's dependencies could not be installed: $(reason "$log")"; return
+  fi
+  if ! (cd "$EXPORT" && node node_modules/vite/bin/vite.js build) >> "$log" 2>&1 < /dev/null; then
+    missing="the merge base does not build: $(reason "$log")"; return
+  fi
+  shoot before "$EXPORT/dist" "$rows"
+  failures before
+  ! none_ok before || missing="no shot of the merge base succeeded: $(first_failure before)"
+}
+
+# Writes the reviewer's list: $1 the run whose shots it is about, $2 their file, $3 the round, $4 why
+# there is no before picture at all, if so.
+write_list() {
+  local results=$STATE_DIR/screens-$1.tsv before=$STATE_DIR/screens-before.tsv last=$STATE_DIR/screens-last r run id device rest
+  [ -z "$4" ] && [ -f "$before" ] || before=/dev/null
+  while IFS=$'\t' read -r id device rest; do   # the picture the fix of this round was to cure
+    for ((r = $3 - 1; r >= 1; r--)); do
+      run=round-$r; [ "$r" -gt 1 ] || run=after
+      if [ -f "$PICS/$run/$id.$device.png" ]; then printf '%s\t%s\n' "$id.$device" "$REL/$run/$id.$device.png"; break; fi
+    done
+  done < "$2" > "$last"
+  {
+    echo "# /review-all screens"
+    echo
+    echo "- Repository: $ROOT · every picture's path is relative to it."
+    if [ "$3" -gt 1 ]; then
+      echo "- Round $3 of this run: these shots were taken again after the last fix commit. \`after:\` is the branch now, \`last round:\` the same shot before that fix, \`before:\` the merge base $(git rev-parse --short "$MERGE_BASE")."
+    else
+      echo "- \`after:\` is this branch, \`before:\` the merge base $(git rev-parse --short "$MERGE_BASE")."
+    fi
+    [ -z "$4" ] || echo "- No \`before:\` picture: $4."
+    echo
+    echo "## Shots"
+    echo
+    awk -F '\t' -v dir="$REL" -v run="$1" '
+      FILENAME == ARGV[1] { state[$1] = $2; why[$1] = $3; url[$1] = $4; errors[$1] = $5; next }
+      FILENAME == ARGV[2] { b_state[$1] = $2; b_why[$1] = $3; b_errors[$1] = $5; next }
+      FILENAME == ARGV[3] { last[$1] = $2; next }
+      {
+        name = $1 "." $2
+        row = name " · " url[name] ($6 == "-" ? "" : " · then: " $6)
+        row = row " · after: " (state[name] == "ok" ? dir "/" run "/" name ".png" : "none (failed: " why[name] ")")
+        if (name in last) row = row " · last round: " last[name]
+        pair = (name in b_state) && b_state[name] == "ok"
+        if (pair) row = row " · before: " dir "/before/" name ".png"
+        else if (name in b_state) row = row " · before: none (failed: " b_why[name] ")"
+        else row = row " · before: none" ($7 == "new" ? " (the state is new)" : "")
+        row = row " · why: " ($8 == "-" ? "not given" : $8) " · errors: " errors[name]
+        if (pair) row = row " · errors before: " b_errors[name]
+        print row
+      }' "$results" "$before" "$last" "$2"
+  } > "$STATE_DIR/screens.md.tmp"
+  mv "$STATE_DIR/screens.md.tmp" "$STATE_DIR/screens.md"
+}
+
+warns=$STATE_DIR/screens-warnings
+: > "$warns"
+
+if [ "$cmd" = take ]; then
+  trap 'rm -rf "$EXPORT"' EXIT
+  rm -rf "$PICS" "$EXPORT" "$STATE_DIR"/screens-*.tsv "$STATE_DIR/screens.md"
+  mkdir -p "$PICS"
+  printf '%s\n' "$input" | parse_plan "$warns" > "$SHOTS"
+  warn_from "$warns"
+  echo "SCREENS=$(count_states "$SHOTS")"
+  echo "SCREENS_DIR=$PICS"
+  [ -s "$SHOTS" ] || die "the plan holds no state" 1
+  after_shots after "$SHOTS"
+  write_list after "$SHOTS" 1 "not taken yet"   # what the reviewer gets when this call is cut off
+  missing=""
+  before_shots
+  write_list after "$SHOTS" 1 "$missing"
+  if [ -n "$missing" ]; then
+    echo "SHOTS_BEFORE=none"
+    echo "BEFORE_MISSING=$missing"
+  else
+    echo "SHOTS_BEFORE=$(tally before)"
+  fi
+  exit 0
+fi
+
+git rev-parse -q --verify "$since^{commit}" > /dev/null || die "unknown commit $since"
+[ -s "$SHOTS" ] || die "no shots from round 1 in $STATE_DIR; run screens take first"
+round=$(grep -c . "$STATE_DIR/rounds" 2>/dev/null || true)
+[ "${round:-0}" -ge 2 ] || die "no later round: run review-inputs after the fix commit first"
+printf '%s\n' "$input" > "$STATE_DIR/screens-named"
+git diff --name-only --no-renames -z "$since" -- . | tr '\0' '\n' > "$STATE_DIR/screens-changed"
+chosen=$STATE_DIR/screens-round-$round-shots
+pick_again "$STATE_DIR/screens-named" "$STATE_DIR/screens-changed" "$warns" < "$SHOTS" > "$chosen"
+warn_from "$warns"
+echo "SCREENS=$(count_states "$chosen")"
+echo "SCREENS_DIR=$PICS"
+[ -s "$chosen" ] || exit 0
+after_shots "round-$round" "$chosen"
+write_list "round-$round" "$chosen" "$round" ""

@@ -26,7 +26,7 @@ import {
 	type LabelLayout,
 	type Side,
 } from "../labels/layout"
-import type { LabelExtension } from "../labels/project"
+import type { LabelExtension, LabelFrameState } from "../labels/project"
 import type { SimFrame } from "../scene/simFrame"
 import { beltLabelPosition, beltMidRadiusKm } from "./belts"
 
@@ -88,8 +88,14 @@ export function createBeltLabels(
 		(body) => body.kind === "star" || body.kind === "planet",
 	).length
 	return {
-		fill(layout: LabelLayout, camera: PerspectiveCamera, pxPerUnit: number) {
-			const shownLayer = useSimStore.getState().showSmallBodies
+		fill(
+			layout: LabelLayout,
+			camera: PerspectiveCamera,
+			pxPerUnit: number,
+			state: LabelFrameState,
+		) {
+			const shownLayer =
+				state.showLabels !== false && useSimStore.getState().showSmallBodies
 			const { eligible, visible, opacity } = layout
 			let distance = 0
 			if (shownLayer) {

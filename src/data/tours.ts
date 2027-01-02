@@ -44,11 +44,11 @@ const id = z.string().regex(/^[a-zA-Z][a-zA-Z0-9]*$/, "letters and digits")
 const TourCamera = z
 	.object({
 		/** Degrees round the pole of the planets' plane (0 = the home direction). */
-		azimuth: z.number().finite().optional(),
+		azimuth: z.number().optional(),
 		/** Degrees above the planets' plane: 90 looks straight down. */
 		elevation: z.number().min(-90).max(90).optional(),
 		/** How far out, in multiples of the normal framing (1). */
-		distance: z.number().positive().finite().optional(),
+		distance: z.number().positive().optional(),
 		/** Stand so the body is fully lit, half lit or a crescent (sets the azimuth from the date). */
 		light: z.enum(TOUR_LIGHTS).optional(),
 		/**
@@ -66,9 +66,9 @@ const TourCamera = z
 const TourFit = z
 	.object({
 		/** Frame this many astronomical units round the centre of the view… */
-		au: z.number().positive().finite().optional(),
+		au: z.number().positive().optional(),
 		/** …or this many kilometres. */
-		km: z.number().positive().finite().optional(),
+		km: z.number().positive().optional(),
 		/** Drawn like distances round this body ("sun": between the planets; default: the Sun for au, else the body in view). */
 		around: z.string().optional(),
 	})
@@ -96,6 +96,8 @@ const TourLayers = z
 		orbitNames: z.boolean().optional(),
 		/** The long tail of small moons (#17); off shows only the featured ones. */
 		allMoons: z.boolean().optional(),
+		/** The photographs' markers on the world in view (#79). */
+		photoSpots: z.boolean().optional(),
 		/**
 		 * The spacecraft (#70), so a stop whose narration names a craft shows it.
 		 * Carried forward like the others, but until a stop sets it the layer stays
@@ -165,7 +167,7 @@ export const TourFile = z
 		/** The file name without `.json`; also the key of the tour's narration. */
 		id,
 		/** Position in the tour menu, lowest first. */
-		order: z.number().finite(),
+		order: z.number(),
 		stops: z.array(TourStop).min(2),
 	})
 	.strict()

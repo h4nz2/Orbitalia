@@ -13,10 +13,10 @@
  * slides in as it opens, the canvas and the HUD together (see #61's
  * `onCanvas`).
  */
-import { expect, test, type Locator, type Page } from "@playwright/test"
+import { expect, test, type Locator, type Page } from "./support/test"
 
 import { stubSpeech } from "./support/speech"
-import { openLayers, openTool, unobstructed } from "./support/hud"
+import { bandSettled, openLayers, openTool, unobstructed } from "./support/hud"
 import { cameraAtRest, nextFrames } from "./support/scene"
 import { smallControls } from "./support/touch"
 
@@ -56,18 +56,6 @@ async function restsAt(page: Page, value: "small" | "half" | "full") {
 			}),
 		)
 		.toBe(true)
-}
-
-/** Waits until the band the camera frames into (#61) ends at the time chip, and the camera has followed. */
-async function bandSettled(page: Page) {
-	await expect
-		.poll(async () => {
-			const at = await layout(page)
-			const edge = Math.min(at.chip?.top ?? Infinity, at.sheet.top)
-			return Math.abs(at.band.bottom - edge) < 2
-		})
-		.toBe(true)
-	await cameraAtRest(page, 10)
 }
 
 /** Boxes of the sheet's parts, and the band (#61), relative to the canvas, at one instant. */
@@ -129,8 +117,10 @@ async function swipe(
 			type: "touchMove",
 			touchPoints: point(y + (dy * i) / steps),
 		})
+		// eslint-disable-next-line playwright/no-wait-for-timeout -- paces a gesture: a finger moves a step a frame
 		await page.waitForTimeout(16)
 	}
+	// eslint-disable-next-line playwright/no-wait-for-timeout -- paces a gesture: the finger rests before it lifts
 	if (rest > 0) await page.waitForTimeout(rest)
 	await cdp.send("Input.dispatchTouchEvent", {
 		type: "touchEnd",
@@ -250,6 +240,7 @@ test.describe("an upright phone, 390x844", () => {
 			() => window.__orbitalia!.camera().distance,
 		)
 		await openLayers(page)
+		// eslint-disable-next-line playwright/no-wait-for-timeout -- shows that nothing happens: no frame of the 1.5 s recorded above shows a fade
 		await page.waitForTimeout(1600)
 		const seen = await page.evaluate(() => {
 			const w = window as unknown as { faded: string[]; frames: number }
@@ -305,6 +296,74 @@ test.describe("an upright phone, 390x844", () => {
 		await restsAt(page, "half")
 		// the handle has its hint, like every control
 		await expect(handle(page)).toHaveAccessibleDescription(/taller or shorter/)
+	})
+
+	test("the handle of a card that is open: up to full before it folds, by tap and by key", async ({
+		page,
+	}) => {
+		await ready(page, "/solar_system?focus=earth&lang=en")
+		await restsAt(page, "small")
+		const facts = page.locator("[data-fact=size]")
+		await page.getByTestId("card-toggle").tap()
+		await restsAt(page, "half")
+		await expect(facts).toBeVisible()
+		// open, the card is taller than half: there is a height above, and the tap goes there
+		await handle(page).tap()
+		await restsAt(page, "full")
+		await expect(facts).toBeVisible()
+		await handle(page).tap()
+		await restsAt(page, "small")
+		await expect(facts).toHaveCount(0)
+
+		await handle(page).focus()
+		await page.keyboard.press("ArrowUp")
+		await restsAt(page, "half")
+		await page.keyboard.press("ArrowUp")
+		await restsAt(page, "full")
+		await page.keyboard.press("ArrowDown")
+		await restsAt(page, "half")
+		await expect(facts).toBeVisible()
+		await page.keyboard.press("End")
+		await restsAt(page, "full")
+		await page.keyboard.press("Home")
+		await restsAt(page, "small")
+		await expect(facts).toHaveCount(0)
+	})
+
+	test("the handle of a tour's stop a link opened: up to full before it folds, and a drag rests where it is nearest", async ({
+		page,
+	}) => {
+		await ready(page, "/solar_system?tour=grandTour&stop=3&lang=en")
+		await restsAt(page, "half")
+		const card = page.locator("[data-tour-card]")
+		await expect(card).toHaveAttribute("data-collapsed", "false")
+		// never folded yet: folded it keeps its header and Back and Next, not the header alone
+		const px = await card.evaluate((element) => {
+			const height = (selector: string) =>
+				element.querySelector<HTMLElement>(selector)!.offsetHeight
+			return {
+				header: height(":scope > header"),
+				foot: height("[data-sheet-footer]"),
+				half: document
+					.querySelector("[data-testid=sheet-content]")!
+					.getBoundingClientRect().height,
+			}
+		})
+		// released nearer to that than to half, though nearer to half than to the header
+		const release = (px.header + px.foot / 2 + px.half) / 2
+		const at = await handleAt(page)
+		await swipe(page, at.x, at.y, px.half - release, 8, 300)
+		await restsAt(page, "small")
+		await expect(card).toHaveAttribute("data-collapsed", "true")
+
+		await ready(page, "/solar_system?tour=grandTour&stop=3&lang=en")
+		await restsAt(page, "half")
+		await handle(page).tap()
+		await restsAt(page, "full")
+		await expect(card).toHaveAttribute("data-collapsed", "false")
+		await handle(page).tap()
+		await restsAt(page, "small")
+		await expect(card).toHaveAttribute("data-collapsed", "true")
 	})
 
 	test("dragging the handle raises, lowers and closes; the scene never moves", async ({
@@ -475,6 +534,7 @@ test.describe("an upright phone, 390x844", () => {
 				touchPoints: [{ x: at.x, y: at.y - dy, id: 1 }],
 			})
 		await expect(sheet(page)).toHaveAttribute("data-sheet-dragging", "")
+		// eslint-disable-next-line playwright/no-wait-for-timeout -- shows that nothing happens: the band stays while the finger holds the sheet
 		await page.waitForTimeout(400)
 		expect(await bandBottom()).toBeCloseTo(half, 0)
 		await cdp.send("Input.dispatchTouchEvent", {
@@ -575,9 +635,13 @@ test.describe("a small phone, 360x640", () => {
 const scrolled = (page: Page) =>
 	page.getByTestId("sheet-content").evaluate((element) => element.scrollTop)
 
-/** A finger through the sheet's content, stopping before it lifts: the scroll is over when this returns. */
+/**
+ * A finger through the sheet's content, stopping before it lifts: the scroll is over when this
+ * returns. In few moves: the page answers each only after it has drawn, a frame or several, and
+ * software WebGL takes 0.1 s for one on an idle machine.
+ */
 const scrollWith = (page: Page, x: number, y: number, dy: number) =>
-	swipe(page, x, y, dy, 12, 150)
+	swipe(page, x, y, dy, 4, 150)
 
 /** The sheet's content, and where a finger lands low in it, in the middle of its width. */
 const low = async (page: Page) => {
@@ -603,11 +667,12 @@ const inReach = (target: Locator) =>
 		)
 	})
 
-/** Scrolls with a finger only, until `target` is in the content's view. */
+/** Scrolls with a finger only, half the content's height at a time, until `target` is in its view. */
 async function reach(page: Page, target: Locator) {
 	const { x, y } = await low(page)
-	for (let i = 0; i < 60 && !(await inReach(target)); i++)
-		await scrollWith(page, x, y, -100)
+	const { height } = (await page.getByTestId("sheet-content").boundingBox())!
+	for (let i = 0; i < 30 && !(await inReach(target)); i++)
+		await scrollWith(page, x, y, -height / 2)
 	expect(await inReach(target)).toBe(true)
 }
 
@@ -636,7 +701,7 @@ const heldBack = (page: Page) =>
 					style.overscrollBehaviorY !== "auto"
 				)
 			})
-			.map((element) => `${element.tagName} ${String(element.className)}`),
+			.map((element) => `${element.tagName} ${element.className}`),
 	)
 
 /** The hunt's chooser at half, a panel, on the screen with a card whole in view and the finger's to tap. */
@@ -829,9 +894,8 @@ test.describe("the hunt's chooser and clue on a small phone, 360x640", () => {
 		await clueFolded(page)
 		await handle(page).tap()
 		await restsAt(page, "half")
-		// a tap would fold it again: a clue goes on up by a drag
-		const at = await handleAt(page)
-		await swipe(page, at.x, at.y, -300)
+		// an open clue is taller than half: the tap goes on up, it does not fold it
+		await handle(page).tap()
 		await restsAt(page, "full")
 		const end = page
 			.locator("#hunt-panel")
@@ -1025,8 +1089,9 @@ test("on a laptop a panel's body still scrolls for itself", async ({
 }) => {
 	await page.setViewportSize({ width: 1366, height: 768 })
 	await ready(page, "/solar_system?lang=en")
+	// a panel is its header and, last, its body
 	const body = (panel: string) =>
-		page.locator(`${panel} > [class*="_body_"]`).evaluate((element) => {
+		page.locator(`${panel} > :last-child`).evaluate((element) => {
 			const style = getComputedStyle(element)
 			return `${style.overflowY} ${style.overscrollBehaviorY}`
 		})

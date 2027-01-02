@@ -507,6 +507,7 @@ const BirthdayPanel = () => {
 	}
 
 	return (
+		// eslint-disable-next-line jsx-a11y-x/no-noninteractive-element-interactions -- nothing to press here: it only keeps the keys used inside it from the scene
 		<section
 			id="birthday-panel"
 			className={classes.panel}

@@ -5,7 +5,7 @@
  * what to turn on first; options get one hint each; every hint is the
  * control's accessible description, in the current language and reading level.
  */
-import { expect, test, type Locator, type Page } from "@playwright/test"
+import { expect, test, type Locator, type Page } from "./support/test"
 
 import { openLayers, openScale, openTime } from "./support/hud"
 
@@ -26,10 +26,10 @@ const hint = (page: Page) => page.getByRole("tooltip")
 const layers = (page: Page) => page.getByRole("group", { name: "Scene layers" })
 const toggle = (page: Page, name: string) =>
 	page.getByRole("switch", { name, exact: true })
-/** The whole Mantine Switch (track and label) of the switch named `name`. */
+/** The whole Mantine Switch (its `<label>`: track and words) of the switch named `name`. */
 const switchRoot = (page: Page, name: string) =>
 	layers(page)
-		.locator(".mantine-Switch-root")
+		.locator("label")
 		.filter({ has: page.getByRole("switch", { name, exact: true }) })
 
 /**
@@ -71,7 +71,7 @@ test("hovering a switch's label or its track shows what it does, beside it", asy
 	await expect(hint(page)).toHaveCount(0)
 
 	// the switch itself is a target too, not only its label
-	await pointAt(page, alwaysLit.locator(".mantine-Switch-track"))
+	await pointAt(page, alwaysLit.locator("span[data-label-position]"))
 	await expect(hint(page)).toContainText("hides the day and night lesson")
 	await expectBeside(alwaysLit, hint(page))
 

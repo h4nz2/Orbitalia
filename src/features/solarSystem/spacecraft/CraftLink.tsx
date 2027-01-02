@@ -1,8 +1,9 @@
-import { useEffect, useState } from "react"
+import { useEffect, useLayoutEffect, useState } from "react"
 import { useSearch } from "@tanstack/react-router"
 
-import { spacecraftById } from "@/data/spacecraft"
 import { useScaleStore } from "@/store/scale"
+import { useSpacecraftStore } from "@/store/spacecraft"
+import { craftFlownTo, craftOverView } from "@/store/urlSync"
 import { withoutSteps } from "@/store/viewHistory"
 
 import { showCraft } from "./facts"
@@ -14,17 +15,23 @@ import { loadTrajectories } from "./trajectories"
  * Like `?light=`, only an instruction: the URL mirror drops it, so a reload
  * or a shared view does not fly anywhere by itself. With `follow=true` (#57)
  * it is the view itself, which the URL sync opens (src/store/urlSync.ts).
+ *
+ * Beside `photo`, in a link that says where the camera is, it is the card the
+ * photograph is on (#82): the craft is only chosen and nothing flies. Render
+ * this after TourSync: opening on a stop selects the stop's own world.
  */
 const CraftLink = () => {
-	const craft = useSearch({
-		from: "/solar_system",
-		select: (search) => (search.follow === true ? undefined : search.craft),
-	})
+	const flownTo = useSearch({ from: "/solar_system", select: craftFlownTo })
+	const over = useSearch({ from: "/solar_system", select: craftOverView })
 	// read once, on arrival: the URL mirror drops `craft` at once, long before
 	// the trajectories have loaded
-	const [requested] = useState(craft)
+	const [requested] = useState(flownTo)
+	const [chosen] = useState(over)
+	useLayoutEffect(() => {
+		if (chosen !== null) useSpacecraftStore.getState().selectCraft(chosen)
+	}, [chosen])
 	useEffect(() => {
-		if (requested === undefined || !spacecraftById.has(requested)) return
+		if (requested === null) return
 		let live = true
 		void loadTrajectories().then(() => {
 			// arriving on a link is not a step of the view history (#46)

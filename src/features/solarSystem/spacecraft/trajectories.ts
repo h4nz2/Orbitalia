@@ -22,6 +22,7 @@ export const trajectoryOf = (id: string): CraftTrajectory | null =>
 	decoded?.get(id) ?? null
 
 /** Fetches and decodes every trajectory once; later calls share the first. */
+// eslint-disable-next-line @typescript-eslint/promise-function-async -- callers share the one promise, so they all go on as soon as the data is in
 export function loadTrajectories(): Promise<void> {
 	loading ??= loadTrajectoryData().then((data) => {
 		const index = buildIndex(bodies)

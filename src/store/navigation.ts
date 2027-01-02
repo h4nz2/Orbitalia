@@ -454,13 +454,17 @@ export function sanitizeShot(
 	if (shot === null || shot === undefined) return null
 	const out: Partial<CameraShot> = {}
 	if (Number.isFinite(shot.azimuthDeg)) out.azimuthDeg = shot.azimuthDeg
-	if (Number.isFinite(shot.elevationDeg)) {
+	if (shot.elevationDeg !== undefined && Number.isFinite(shot.elevationDeg)) {
 		out.elevationDeg = Math.max(
 			-MAX_ELEVATION_DEG,
-			Math.min(MAX_ELEVATION_DEG, shot.elevationDeg as number),
+			Math.min(MAX_ELEVATION_DEG, shot.elevationDeg),
 		)
 	}
-	if (Number.isFinite(shot.distance) && (shot.distance as number) > 0) {
+	if (
+		shot.distance !== undefined &&
+		Number.isFinite(shot.distance) &&
+		shot.distance > 0
+	) {
 		out.distance = shot.distance
 	}
 	return Object.keys(out).length === 0 ? null : out
@@ -469,8 +473,7 @@ export function sanitizeShot(
 export const isCompleteShot = (
 	shot: Partial<CameraShot> | null,
 ): shot is CameraShot =>
-	shot !== null &&
-	shot.azimuthDeg !== undefined &&
+	shot?.azimuthDeg !== undefined &&
 	shot.elevationDeg !== undefined &&
 	shot.distance !== undefined
 
@@ -744,12 +747,8 @@ export function createNavigationSlice(
 
 		settle: (id, now = performance.now()) => {
 			const { transition, sequence } = get()
-			if (transition === null || transition.id !== id) return
-			if (
-				sequence === null ||
-				sequence.transitionId !== id ||
-				sequence.phase !== "moving"
-			) {
+			if (transition?.id !== id) return
+			if (sequence?.transitionId !== id || sequence.phase !== "moving") {
 				set({ transition: null })
 				return
 			}
@@ -842,7 +841,7 @@ export function createNavigationSlice(
 		},
 		resumeSequence: () => {
 			const { sequence } = get()
-			if (sequence === null || sequence.phase !== "interrupted") return
+			if (sequence?.phase !== "interrupted") return
 			playStep(sequence.steps, sequence.index)
 		},
 		setSequencePaused: (paused, now = performance.now()) => {
@@ -887,8 +886,7 @@ export function createNavigationSlice(
 		tickSequence: (now) => {
 			const { sequence, goToStep } = get()
 			if (
-				sequence === null ||
-				sequence.phase !== "holding" ||
+				sequence?.phase !== "holding" ||
 				sequence.holdUntil === null ||
 				now < sequence.holdUntil
 			) {

@@ -1,7 +1,7 @@
 import { mkdirSync } from "node:fs"
 import path from "node:path"
 
-import { expect, test, type Page } from "@playwright/test"
+import { expect, test, type Page } from "./support/test"
 import { expandCard, pageInPlace } from "./support/hud"
 import { cameraAtRest, nextFrames } from "./support/scene"
 
@@ -18,8 +18,15 @@ const screenshotDir = path.join("test-results", "click-focus")
 // software WebGL is slow and every step here waits for real flights to land
 test.describe.configure({ timeout: 180_000 })
 
-const ready = async (page: Page, url = "/solar_system") => {
-	await page.goto(url)
+/**
+ * 2026-09-25, a day on which the planets stand well apart on a phone's overview
+ * as on a laptop's: a tap 16 px beside Mars is nobody else's. Left to today it
+ * depends on the day (on 2027-01-02 Earth was the nearer one).
+ */
+const T_APART = 2461308.5
+
+const ready = async (page: Page, query = "") => {
+	await page.goto(`/solar_system?t=${T_APART}${query}`)
 	await page.waitForFunction(() => window.__orbitalia !== undefined, null, {
 		timeout: 30_000,
 	})
@@ -251,7 +258,7 @@ test("at true scale a sub-pixel planet is hit anywhere within its target", async
 test("clicks on empty space never move the camera; the way out does, in one click", async ({
 	page,
 }) => {
-	await ready(page, "/solar_system?focus=mars")
+	await ready(page, "&focus=mars")
 	expect((await state(page)).selectedId).toBe("mars")
 	const card = page.getByTestId("body-card")
 	await expect(card).toHaveAttribute("data-card-body", "mars")
@@ -309,6 +316,7 @@ test("the click that brings the window to the front does nothing", async ({
 	})
 
 	// a moment later (FOCUS_CLICK_MS in scene/tap.ts), a click is a click again
+	// eslint-disable-next-line playwright/no-wait-for-timeout -- paces a gesture: two clicks further apart than FOCUS_CLICK_MS
 	await page.waitForTimeout(600)
 	await page.mouse.click(saturn.x + 4, saturn.y + 3)
 	await expect.poll(async () => (await state(page)).selectedId).toBe("saturn")
@@ -317,7 +325,7 @@ test("the click that brings the window to the front does nothing", async ({
 test("the card's close button closes the card and keeps the camera", async ({
 	page,
 }) => {
-	await ready(page, "/solar_system?focus=jupiter")
+	await ready(page, "&focus=jupiter")
 	const card = page.getByTestId("body-card")
 	await expandCard(page)
 	await expect(card).toContainText("11 Earths wide")
@@ -362,7 +370,7 @@ test.describe("on a phone", () => {
 	test("taps on empty space keep the view, and the end of a pinch is no tap", async ({
 		page,
 	}) => {
-		await ready(page, "/solar_system?focus=mars")
+		await ready(page, "&focus=mars")
 		const before = await pose(page)
 		const spots = await emptySpots(page, ["mars", "phobos", "deimos"], 60)
 		// on a touch screen each tap on the sky also hides or brings back the

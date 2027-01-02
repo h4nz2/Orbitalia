@@ -18,7 +18,12 @@
 import type { Body } from "@/data"
 import type { SpacecraftEventKind } from "@/data/spacecraftSchema"
 
-import { drawnTimeAt, hyperbolicAnomaly, type Hyperbola } from "./flyby"
+import {
+	drawnTimeAt,
+	hyperbolicAnomaly,
+	type FlybyGeometry,
+	type Hyperbola,
+} from "./flyby"
 import { propagate, radToDeg, type Vec3 } from "./kepler"
 import {
 	childDistanceCurve,
@@ -119,6 +124,7 @@ export function clockTimeOf(
 	const encounter = encounterAt(trajectory, jd)
 	const geometry = encounter?.flyby ?? null
 	if (encounter === null || geometry === null) return jd
+	// eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- null only for an encounter without a flyby, and this one has its geometry
 	const prepared = flybyScaleOf(trajectory, encounter, frame)!
 	if (prepared.identity) return jd
 	const { e, n, tp } = geometry.hyperbola
@@ -148,26 +154,32 @@ export interface WatchPlan {
 	readonly encounter: CraftEncounter | null
 }
 
+/** An encounter drawn as a hyperbola. */
+type Passage = CraftEncounter & { readonly flyby: FlybyGeometry }
+
+const isPassage = (encounter: CraftEncounter): encounter is Passage =>
+	encounter.flyby !== null
+
 /** The planet passage of `trajectory` past body `target` around `jd`, if it is drawn as a hyperbola. */
 function passageOf(
 	trajectory: CraftTrajectory,
 	target: number,
 	jd: number,
-): CraftEncounter | null {
-	let best: CraftEncounter | null = null
+): Passage | null {
+	let best: Passage | null = null
 	for (const encounter of trajectory.encounters) {
-		if (encounter.planet !== target || encounter.flyby === null) continue
+		if (encounter.planet !== target || !isPassage(encounter)) continue
 		if (encounter.kind !== "flyby" && encounter.kind !== "arrival") continue
 		const tp = encounter.flyby.hyperbola.tp
 		if (
 			best === null ||
-			Math.abs(tp - jd) < Math.abs(best.flyby!.hyperbola.tp - jd)
+			Math.abs(tp - jd) < Math.abs(best.flyby.hyperbola.tp - jd)
 		) {
 			best = encounter
 		}
 	}
 	// the milestone's date and the passage's periapsis are hours apart at most
-	return best !== null && Math.abs(best.flyby!.hyperbola.tp - jd) < 5
+	return best !== null && Math.abs(best.flyby.hyperbola.tp - jd) < 5
 		? best
 		: null
 }
@@ -307,7 +319,7 @@ export function watchPlan(
 	const encounter =
 		event.target >= 0 ? passageOf(trajectory, event.target, event.jd) : null
 	if (encounter !== null) {
-		const { a, e, n, rp, tp } = encounter.flyby!.hyperbola
+		const { a, e, n, rp, tp } = encounter.flyby.hyperbola
 		trueJD = Math.min(encounter.to, Math.max(encounter.from, tp))
 		const F = Math.acosh((WATCH_REACH * rp) / a / e + 1 / e)
 		halfDays = (e * Math.sinh(F) - F) / n / SECONDS_PER_DAY
@@ -321,7 +333,7 @@ export function watchPlan(
 		)
 		if (closest !== null && closest.speed > 0) {
 			trueJD = closest.jd
-			const km = Math.max(closest.km, 2 * frame.bodies[event.target].radiusKm!)
+			const km = Math.max(closest.km, 2 * frame.bodies[event.target].radiusKm)
 			halfDays = (WATCH_REACH * km) / closest.speed / SECONDS_PER_DAY
 		}
 	}
@@ -397,13 +409,13 @@ export function watchDirection(hyperbola: Pick<Hyperbola, "h" | "p">): {
  */
 export function craftLengthScale(
 	scale: ScaleSettings,
-	sun: Pick<TrajectoryBody, "radiusKm">,
+	sun: Pick<Body, "radiusKm">,
 	sunDistanceKm: number,
-	planet: Pick<TrajectoryBody, "radiusKm"> | null,
+	planet: Pick<Body, "radiusKm"> | null,
 	planetDistanceKm: number,
 	planetWeight: number,
 ): number {
-	const sunKm = sun.radiusKm!
+	const sunKm = sun.radiusKm
 	const ratio = (km: number, drawn: number) =>
 		km > 0 && Number.isFinite(drawn / km) && drawn > 0 ? drawn / km : 1
 	const around = ratio(
@@ -415,9 +427,10 @@ export function craftLengthScale(
 			childDistanceCurve(scale, true),
 		),
 	)
-	const w = planet === null ? 0 : Math.min(1, Math.max(0, planetWeight))
+	if (planet === null) return around
+	const w = Math.min(1, Math.max(0, planetWeight))
 	if (!(w > 0)) return around
-	const radiusKm = planet!.radiusKm!
+	const radiusKm = planet.radiusKm
 	const near = ratio(
 		planetDistanceKm,
 		displayDistanceKm(

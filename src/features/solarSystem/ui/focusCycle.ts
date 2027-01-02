@@ -12,7 +12,7 @@ export function focusRing(id: string, allMoons = false): string[] {
 	if (body === undefined) return []
 	if (body.kind === "moon" && body.parentId !== null) {
 		return childrenOf(body.parentId)
-			.filter((sibling) => allMoons || sibling.featured || sibling.id === id)
+			.filter((sibling) => allMoons || (sibling.featured ?? sibling.id === id))
 			.map((sibling) => sibling.id)
 	}
 	if (SMALL_BODY_KINDS.includes(body.kind) && body.parentId !== null) {

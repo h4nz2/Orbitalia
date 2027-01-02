@@ -4,7 +4,7 @@
  * values the meshes and markers are drawn from, so a label never detaches from
  * its body in any scale preset) and runs the placement (./layout.ts).
  */
-import { PerspectiveCamera, Vector3 } from "three"
+import { type PerspectiveCamera, Vector3 } from "three"
 
 import type { Body } from "@/data"
 import { degToRad, toUnits } from "@/sim"
@@ -39,6 +39,13 @@ import {
 } from "./orbitAnchor"
 
 export interface LabelFrameState extends LabelState {
+	/**
+	 * The names are on (the Labels switch); absent: on. With it off the layout
+	 * still runs for what is no name, the photographs' markers (#79): the
+	 * bodies are projected, so they hide what is behind them, and no name of
+	 * any kind is placed.
+	 */
+	showLabels?: boolean
 	/** Marker dots are drawn, so a speck of a body is at least a dot wide. */
 	showMarkers: boolean
 	/** Orbit lines are drawn, and their names are asked for. */
@@ -48,21 +55,22 @@ export interface LabelFrameState extends LabelState {
 
 /**
  * Names of things that are not bodies (spacecraft, #35; the belts and the
- * light flash, #74), laid out in the same pass as the bodies' so they follow
- * the same rules and never collide. Each extension owns slots after the
- * bodies' and orbits' (from `labelSlotCount(bodies)` on, one range each);
- * every frame, after the bodies are projected, it projects its own, sets
- * their geometry, rank and eligibility and appends the eligible ones to
- * `layout.order`. Occlusion, sorting, placement and fading then treat them
- * like any other label.
+ * light flash, #74; the photographs' markers, #79), laid out in the same pass
+ * as the bodies' so they follow the same rules and never collide. Each
+ * extension owns slots after the bodies' and orbits' (from
+ * `labelSlotCount(bodies)` on, one range each); every frame, after the bodies
+ * are projected, it projects its own, sets their geometry, rank and
+ * eligibility and appends the eligible ones to `layout.order`. Occlusion,
+ * sorting, placement and fading then treat them like any other label. One
+ * that holds names shows none while `state.showLabels` is false.
  */
 export interface LabelExtension {
-	fill(
+	fill: (
 		layout: LabelLayout,
 		camera: PerspectiveCamera,
 		pxPerUnit: number,
 		state: LabelFrameState,
-	): void
+	) => void
 }
 
 /**
@@ -174,7 +182,7 @@ function project(
  * of labelled bodies get their names too while `showOrbitLabels` is on, after
  * every body name in priority (on a small screen only the focus family's,
  * `labelDensity`). The `extensions` add their own labels (spacecraft, belts,
- * the light flash).
+ * the light flash, the photographs' markers).
  */
 export function fillLabelLayout(
 	layout: LabelLayout,
@@ -198,6 +206,7 @@ export function fillLabelLayout(
 	const focus = focusIndex === undefined ? undefined : bodies[focusIndex]
 	const focusParentId = focus?.parentId ?? null
 	const { order, eligible, visible, opacity, rank } = layout
+	const names = state.showLabels !== false
 
 	layout.orderLength = 0
 	for (let i = 0; i < bodies.length; i++) {
@@ -224,7 +233,11 @@ export function fillLabelLayout(
 			opacity[i] = 0
 			continue
 		}
-		eligible[i] = 1
+		eligible[i] = names ? 1 : 0
+		if (!names) {
+			visible[i] = 0
+			opacity[i] = 0
+		}
 		rank[i] = labelRank(body.id, staticRanks[i], bodies.length, state)
 		layout.budgeted[i] = isBudgeted(body, state, layout.radius[i]) ? 1 : 0
 		order[layout.orderLength++] = i
@@ -232,51 +245,53 @@ export function fillLabelLayout(
 
 	const n = bodies.length
 	const orbitNames =
+		names &&
 		orbitCache !== undefined &&
 		state.showOrbits &&
 		state.showOrbitLabels &&
 		layout.count >= labelSlotCount(n)
 	const heliocentricFaded =
 		anchoredWeight(frame.frameBlend, frame.topIndex[0]) > 0.5
-	for (let i = 0; orbitNames && i < n; i++) {
-		const slot = orbitSlot(i, n)
-		const body = bodies[i]
-		eligible[slot] = 0
-		visible[slot] = 0
-		if (
-			body.orbit === null ||
-			// orbits around the Sun fade out in an anchored frame (#31)
-			(frame.topIndex[i] === i && heliocentricFaded) ||
-			!isBodyShown(body, state) ||
-			!isLabelCandidate(body, state, focusParentId) ||
-			(density.familyOrbitsOnly &&
-				focus !== undefined &&
-				!isOrbitFamily(body, focus)) ||
-			isMoonOrbitFaded(frame, i, camera, pxPerUnit) ||
-			!orbitAnchor(
-				orbitCache,
-				frame,
-				camera,
-				i,
-				{ width: widthPx, height: heightPx, margin: LABEL_EDGE_MARGIN_PX },
-				{ width: layout.width[slot], height: layout.height[slot] },
-				anchor,
-			)
-		) {
-			continue
+	if (orbitNames) {
+		for (let i = 0; i < n; i++) {
+			const slot = orbitSlot(i, n)
+			const body = bodies[i]
+			eligible[slot] = 0
+			visible[slot] = 0
+			if (
+				body.orbit === null ||
+				// orbits around the Sun fade out in an anchored frame (#31)
+				(frame.topIndex[i] === i && heliocentricFaded) ||
+				!isBodyShown(body, state) ||
+				!isLabelCandidate(body, state, focusParentId) ||
+				(density.familyOrbitsOnly &&
+					focus !== undefined &&
+					!isOrbitFamily(body, focus)) ||
+				isMoonOrbitFaded(frame, i, camera, pxPerUnit) ||
+				!orbitAnchor(
+					orbitCache,
+					frame,
+					camera,
+					i,
+					{ width: widthPx, height: heightPx, margin: LABEL_EDGE_MARGIN_PX },
+					{ width: layout.width[slot], height: layout.height[slot] },
+					anchor,
+				)
+			) {
+				continue
+			}
+			layout.cx[slot] = anchor.x
+			layout.cy[slot] = anchor.y
+			layout.depth[slot] = anchor.depth
+			layout.radius[slot] = 0
+			layout.centred[slot] = 1
+			layout.budgeted[slot] = body.kind === "moon" ? 1 : 0
+			eligible[slot] = 1
+			// after every body's own name
+			rank[slot] = n + staticRanks[i]
+			order[layout.orderLength++] = slot
 		}
-		layout.cx[slot] = anchor.x
-		layout.cy[slot] = anchor.y
-		layout.depth[slot] = anchor.depth
-		layout.radius[slot] = 0
-		layout.centred[slot] = 1
-		layout.budgeted[slot] = body.kind === "moon" ? 1 : 0
-		eligible[slot] = 1
-		// after every body's own name
-		rank[slot] = n + staticRanks[i]
-		order[layout.orderLength++] = slot
-	}
-	if (!orbitNames) {
+	} else {
 		const orbitEnd = Math.min(layout.count, labelSlotCount(n))
 		for (let slot = n; slot < orbitEnd; slot++) {
 			eligible[slot] = 0
@@ -291,6 +306,7 @@ export function fillLabelLayout(
 	// eligibility needs every candidate projected: occlusion and moon clearance
 	for (let k = 0; k < layout.orderLength; k++) {
 		const i = order[k]
+		if (!eligible[i]) continue
 		// behind a nearer disc, or under a HUD panel: nothing there to name
 		if (
 			isOccluded(layout, i) ||

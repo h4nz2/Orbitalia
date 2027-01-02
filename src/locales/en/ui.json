@@ -162,6 +162,15 @@
 			"moonDescription@advanced": "{name} orbits {parentId, select, other {{parent}}} at an average distance of {distance} with a period of {period}. Its mean diameter is about {diameter}."
 		}
 	},
+	"photos": {
+		"dot": {
+			"title": "{name}, a dot of light",
+			"caption": "{name} is only a point of light in this picture: it is too small and too far away for its shape to show. Taken by: {instrument}{year, select, none {} other {, {year}}}.",
+			"caption@simple": "{name} is only a dot in this picture. It is so small and so far away that you cannot see its shape.",
+			"alt": "{name} as a small point of light. Taken by: {instrument}{year, select, none {} other {, {year}}}.",
+			"alt@simple": "{name} as a tiny dot of light."
+		}
+	},
 	"dictionary": {
 		"pick": "Show {name}",
 		"back": "Back",
@@ -306,6 +315,9 @@
 				"spacecraft": "Shows the real spacecraft people have sent out, such as Voyager 1 and the James Webb Space Telescope, where they are on the date shown. Off by default so the planets stay easy to read.",
 				"spacecraft@simple": "Shows the space probes people have sent into space.",
 				"spacecraft@advanced": "Adds the spacecraft at their tracked positions (NASA/JPL data) on the date shown, with their names and the chosen craft’s path. Choosing a craft anywhere turns it on.",
+				"photoSpots": "Marks the places on a world where real photographs were taken, once you fly close to it. Click a marker to see its photograph.",
+				"photoSpots@simple": "Shows little round pictures on a world when you fly close. Click one to see a real photo from that place.",
+				"photoSpots@advanced": "Pins NASA and ESA photographs to the places they show or were taken from, once the world fills enough of the screen. They hide while it spins fast.",
 				"alwaysLit": "Lights every body from where you look, so the night side is not black. Good for seeing surfaces; hides the day and night lesson.",
 				"alwaysLit@simple": "Lights every planet from your side, so nothing is dark. But then you cannot see day and night!",
 				"alwaysLit@advanced": "Lights each body from the viewpoint instead of the Sun: no night sides, phases or eclipse shadows. Good for surface detail, wrong for the geometry of sunlight."
@@ -317,7 +329,8 @@
 				"orbitNames": "{missing, select, orbits {Turn on Orbits first.} labels {Turn on Labels first.} other {Turn on Orbits and Labels first.}}"
 			},
 			"smallBodies": "Small bodies",
-			"spacecraft": "Spacecraft"
+			"spacecraft": "Spacecraft",
+			"photoSpots": "Photographs"
 		},
 		"scale": {
 			"label": "Scale",
@@ -590,6 +603,43 @@
 			"compareShort": "Compare",
 			"walk": "{bodyId, select, sun {Shrink the Sun to a basketball and walk the solar system} other {Shrink the Sun to a basketball and walk out to this world}}",
 			"walk@simple": "{bodyId, select, sun {Make the Sun a basketball and walk to the planets} other {Make the Sun a basketball and walk to this world}}"
+		},
+		"photos": {
+			"open": "{count, plural, one {Photograph} other {Photographs}} of {subjectId, select, sun {the Sun} moon {the Moon} jwst {the {name}} other {{name}}}: {count, number}",
+			"fold": "Hide photographs",
+			"section": "Photographs: {name}",
+			"tabs": "Which photographs",
+			"of": "Photographs of {subjectId, select, sun {the Sun} moon {the Moon} jwst {the {name}} other {{name}}} · {count, number}",
+			"from": "Seen from {subjectId, select, sun {the Sun} moon {the Moon} other {{name}}} · {count, number}",
+			"by": "Taken by {subjectId, select, jwst {the {name}} other {{name}}} · {count, number}",
+			"larger": "Show the photograph larger",
+			"closeLarger": "Close the photograph",
+			"previous": "Previous photograph",
+			"next": "Next photograph",
+			"place": "{n, number} / {total, number}",
+			"dot": "This point of light is the best picture there is of {subjectId, select, sun {the Sun} moon {the Moon} other {{name}}}.",
+			"dot@simple": "This little dot is the best picture anyone has of {subjectId, select, sun {the Sun} moon {the Moon} other {{name}}}.",
+			"licence": "Licence:",
+			"publicDomain": "Public domain",
+			"credit": "Photograph: {credit}",
+			"page": "See it on {agency, select, nasa {NASA’s} other {ESA’s}} website",
+			"failed": "This photograph could not be loaded.",
+			"failed@simple": "This picture did not arrive.",
+			"retry": "Try again",
+			"none": {
+				"never": "No photographs: nobody has photographed {subjectId, select, sun {the Sun} moon {the Moon} other {{name}}} up close yet.",
+				"never@simple": "No pictures: no camera has ever been close to {subjectId, select, sun {the Sun} moon {the Moon} other {{name}}}.",
+				"notFree": "No photographs: no picture of {subjectId, select, sun {the Sun} moon {the Moon} other {{name}}} is free for everyone to show.",
+				"notFree@simple": "No pictures: there are some of {subjectId, select, sun {the Sun} moon {the Moon} other {{name}}}, but we may not show them here."
+			},
+			"hint": {
+				"open": "Real pictures from spacecraft and telescopes. Press again to fold them away.",
+				"open@simple": "Real pictures, taken by machines in space. Press again to fold them away.",
+				"larger": "Opens it as large as the screen allows, with its credit and where it comes from.",
+				"larger@simple": "Makes the picture as big as your screen.",
+				"craft": "Goes to the spacecraft that took this photograph: its card, and the other pictures it took.",
+				"craft@simple": "Shows you the machine in space that took this picture."
+			}
 		},
 		"walkNudge": {
 			"title": "Where did the planets go?",
@@ -1742,6 +1792,25 @@
 					"text@simple": "There is much more to find. The Help button (on a phone, under More) tells you about everything. Is something broken, or do you have an idea? Tell us with “Tell us what you think”, next to Help (on a phone, under More). Have fun!"
 				}
 			}
+		},
+		"photoSpots": {
+			"group": "Photographs on {body}",
+			"marker": "{place}, {count, plural, one {# photograph} other {# photographs}}",
+			"marker@simple": "{place}, {count, plural, one {# photo} other {# photos}}",
+			"hint": "Real photographs of this place or taken here. Click to look at them.",
+			"hint@simple": "Real photos from this place. Click to see them.",
+			"coordinates": "{lat, number}° {ns, select, south {S} other {N}}, {lon, number}° {ew, select, west {W} other {E}}",
+			"position": "{index} / {count}",
+			"previous": "Previous photograph",
+			"previous@simple": "Photo before",
+			"next": "Next photograph",
+			"next@simple": "Next photo",
+			"showWhere": "Show where",
+			"showWhereHint": "Turns the world to this place and opens the photograph there.",
+			"showWhereHint@simple": "Turns the world so you can see this place.",
+			"failed": "The photograph could not be loaded.",
+			"failed@simple": "The photo did not load.",
+			"retry": "Try again"
 		}
 	},
 	"solarWalk": {
@@ -2054,7 +2123,8 @@
 		},
 		"credits": {
 			"title": "Credits and sources",
-			"licence": "Licence: {licence}"
+			"licence": "Licence: {licence}",
+			"allPhotos": "Show all photographs"
 		},
 		"about": {
 			"title": "About Orbitalia",

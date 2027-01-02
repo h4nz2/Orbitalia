@@ -3,7 +3,7 @@
  * them pressed, speed presets that keep the direction, travelling to a named
  * moment or a picked day (stopping on arrival), and the too-fast hint.
  */
-import { expect, test, type Locator, type Page } from "@playwright/test"
+import { expect, test, type Locator, type Page } from "./support/test"
 import { closeTime, setSpeed } from "./support/hud"
 
 const J2000 = 2451545

@@ -68,6 +68,7 @@ export function currentBaseline(
 		| "showMarkers"
 		| "showOrbitLabels"
 		| "showAllMoons"
+		| "showPhotoSpots"
 	> = useSimStore.getState(),
 	scale = useScaleStore.getState().targetId,
 	spacecraft = useSpacecraftStore.getState().showSpacecraft,
@@ -86,6 +87,7 @@ const LAYER_SETTERS = {
 	showMarkers: "setShowMarkers",
 	showOrbitLabels: "setShowOrbitLabels",
 	showAllMoons: "setShowAllMoons",
+	showPhotoSpots: "setShowPhotoSpots",
 } as const
 
 /**
@@ -369,7 +371,7 @@ export function followSequence(): () => void {
 		if (state.sequence === previous.sequence) return
 		const { tour, steps, index } = useTourStore.getState()
 		const sequence = state.sequence
-		if (tour === null || sequence === null || sequence.steps !== steps) return
+		if (tour === null || sequence?.steps !== steps) return
 		if (sequence.index !== index) {
 			enterStop(
 				sequence.index,

@@ -155,7 +155,9 @@ describe("useHuntStore", () => {
 			difficulty: "easy",
 			assist: true,
 		})
-		const saved = JSON.parse(sessionStorage.getItem(HUNT_STORAGE_KEY)!)
+		const saved = JSON.parse(
+			sessionStorage.getItem(HUNT_STORAGE_KEY)!,
+		) as Record<string, unknown>
 		expect(Object.keys(saved).sort()).toEqual(
 			["found", "hints", "key", "phase", "step"].sort(),
 		)

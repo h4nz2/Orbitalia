@@ -13,7 +13,7 @@
 import { readFileSync } from "node:fs"
 import path from "node:path"
 
-import { expect, test, type Page } from "@playwright/test"
+import { expect, test, type Page } from "./support/test"
 
 import { stubTurnstile } from "./support/feedback"
 import {
@@ -195,7 +195,7 @@ for (const device of DEVICES) {
 			await expectSizes(page, device, "Layers")
 			// the panel's switches are all there to reach: in view, or a scroll away inside it
 			const layers = page.locator("[data-dock-panel=layers]")
-			await expect(layers.getByRole("switch")).toHaveCount(9)
+			await expect(layers.getByRole("switch")).toHaveCount(10)
 			for (const toggle of await layers.getByRole("switch").all()) {
 				await toggle.scrollIntoViewIfNeeded()
 				await expect(toggle).toBeInViewport()

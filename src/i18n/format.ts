@@ -100,7 +100,7 @@ const dateTimeFormat = (
 	withEra: boolean,
 	day: Day = "numeric",
 ) => {
-	const key = `${locale}|${withEra}|${day}`
+	const key = `${locale}|${String(withEra)}|${day}`
 	let format = dateTimeFormats.get(key)
 	if (format === undefined) {
 		format = new Intl.DateTimeFormat(locale, {
@@ -128,6 +128,39 @@ const dateTimeFormat = (
 export function formatDateTimeUTC(date: Date, locale: string): string {
 	if (!Number.isFinite(date.getTime())) return MISSING_VALUE
 	return dateTimeFormat(locale, date.getUTCFullYear() <= 0).format(date)
+}
+
+/** How much of a date is known: 1980, April 1980 or 15 April 1980. */
+export type DatePrecision = "day" | "month" | "year"
+
+const DATE_PARTS: Readonly<Record<DatePrecision, Intl.DateTimeFormatOptions>> =
+	{
+		day: { year: "numeric", month: "long", day: "numeric" },
+		month: { year: "numeric", month: "long" },
+		year: { year: "numeric" },
+	}
+
+/**
+ * A calendar day, month or year without a time, in UTC: "April 15, 2015", "April 2015", "1980" /
+ * "15. April 2015", "April 2015", "1980". The month is written out, so a month alone reads well in
+ * every language (Czech would make "4. 2015" of the short form). An invalid Date becomes a dash.
+ */
+export function formatDateUTC(
+	date: Date,
+	locale: string,
+	precision: DatePrecision = "day",
+): string {
+	if (!Number.isFinite(date.getTime())) return MISSING_VALUE
+	const key = `${locale}|date|${precision}`
+	let format = dateTimeFormats.get(key)
+	if (format === undefined) {
+		format = new Intl.DateTimeFormat(locale, {
+			...DATE_PARTS[precision],
+			timeZone: "UTC",
+		})
+		dateTimeFormats.set(key, format)
+	}
+	return format.format(date)
 }
 
 /** The time bar's clock in its two halves, which together read as the whole. */
@@ -212,7 +245,7 @@ const clockWidthsByLocale = new Map<string, ClockWidths>()
 export function clockWidths(locale: string): ClockWidths {
 	let widths = clockWidthsByLocale.get(locale)
 	if (widths === undefined) {
-		const length = (text: string) => [...text].length
+		const length = (text: string) => Array.from(text).length
 		widths = { date: 0, time: 0, whole: 0 }
 		for (let month = 0; month < 12; month++) {
 			const { date, separator, time } = formatClockUTC(

@@ -59,7 +59,7 @@ export function DockPanel({
 		const section = sectionRef.current
 		return () => {
 			const active = document.activeElement
-			const inside = section !== null && section.contains(active)
+			const inside = section?.contains(active) === true
 			if ((inside || active === document.body) && opener instanceof HTMLElement)
 				opener.focus({ preventScroll: true })
 		}

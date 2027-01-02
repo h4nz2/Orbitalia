@@ -3,7 +3,7 @@
  * and its names, in sections the reader opens one at a time, with the open
  * section in the address so a teacher can link straight to it.
  */
-import { expect, test, type Page } from "@playwright/test"
+import { expect, test, type Page } from "./support/test"
 
 test("the story sections open one at a time and stay open from world to world", async ({
 	page,
@@ -166,6 +166,7 @@ async function swipeUp(page: Page, x: number, y: number, dy: number) {
 			type: "touchMove",
 			touchPoints: at(y - (dy * i) / 10),
 		})
+		// eslint-disable-next-line playwright/no-wait-for-timeout -- paces a gesture: a finger moves a step a frame
 		await page.waitForTimeout(16)
 	}
 	await cdp.send("Input.dispatchTouchEvent", {

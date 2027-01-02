@@ -1,7 +1,7 @@
 import { mkdirSync } from "node:fs"
 import path from "node:path"
 
-import { expect, test, type Page } from "@playwright/test"
+import { expect, test, type Page } from "./support/test"
 import { openLayers } from "./support/hud"
 import { cameraAtRest, labelsAtRest } from "./support/scene"
 
@@ -95,10 +95,9 @@ test("the overview names the Sun and the planets, and no moon", async ({
 	expect(shown).toEqual(
 		expect.arrayContaining(["sun", "jupiter", "saturn", "uranus", "neptune"]),
 	)
-	const moons = await page
-		.locator('[data-kind="moon"][data-visible=true]')
-		.count()
-	expect(moons).toBe(0)
+	await expect(
+		page.locator('[data-kind="moon"][data-visible=true]'),
+	).toHaveCount(0)
 	await expectNoOverlap(page)
 	await shot(page, "overview")
 })

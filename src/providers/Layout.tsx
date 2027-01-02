@@ -1,9 +1,9 @@
 import * as React from "react"
-import { Box, DefaultMantineColor } from "@mantine/core"
+import { Box, type DefaultMantineColor } from "@mantine/core"
 import { useGSAPTransition } from "@/providers/GSAPTransition"
 import FadeInOutUp from "@/GSAPAnimation/FadeInOutUp"
 
-export type LayoutProviderProps = {
+export interface LayoutProviderProps {
 	children: React.ReactNode
 	backgroundColor?: DefaultMantineColor
 }
@@ -14,7 +14,7 @@ const LayoutProvider: React.FC<LayoutProviderProps> = ({
 }) => {
 	const { setBackground } = useGSAPTransition()
 	React.useEffect(() => {
-		setBackground(backgroundColor || "dark")
+		setBackground(backgroundColor ?? "dark")
 	}, [backgroundColor, setBackground])
 
 	return (

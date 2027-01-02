@@ -17,7 +17,7 @@ import {
 	type LabelLayout,
 	type Side,
 } from "../labels/layout"
-import type { LabelExtension } from "../labels/project"
+import type { LabelExtension, LabelFrameState } from "../labels/project"
 
 /** Where the label rides, written by LightFront every frame. */
 export interface FrontLabelAnchor {
@@ -52,12 +52,21 @@ export function createFrontLabel(
 	slot: number,
 ): LabelExtension {
 	return {
-		fill(layout: LabelLayout, camera: PerspectiveCamera) {
+		fill(
+			layout: LabelLayout,
+			camera: PerspectiveCamera,
+			_pxPerUnit: number,
+			state: LabelFrameState,
+		) {
 			if (slot >= layout.count) return
 			const { eligible, visible, opacity } = layout
 			eligible[slot] = 0
 			let inFront = false
-			if (anchor.shown && anchor.opacity >= FRONT_LABEL_MIN_OPACITY) {
+			if (
+				state.showLabels !== false &&
+				anchor.shown &&
+				anchor.opacity >= FRONT_LABEL_MIN_OPACITY
+			) {
 				view.copy(anchor.position).applyMatrix4(camera.matrixWorldInverse)
 				inFront = -view.z > camera.near
 			}

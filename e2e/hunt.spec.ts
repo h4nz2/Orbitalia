@@ -1,7 +1,7 @@
 import { mkdirSync } from "node:fs"
 import path from "node:path"
 
-import { expect, test, type Page } from "@playwright/test"
+import { expect, test, type Page } from "./support/test"
 
 import { cameraAtRest } from "./support/scene"
 import { openTool } from "./support/hud"
@@ -339,7 +339,7 @@ test("an Easy hunt, played to the end: pictures, a voice, hints that show, stars
 	const heard = (await spoken(page)).length
 	await panel(page).getByRole("button", { name: "Finish" }).click()
 	await expect(page.getByTestId("hunt-done")).toBeVisible()
-	expect((await spoken(page)).length).toBe(heard)
+	expect(await spoken(page)).toHaveLength(heard)
 	await expect(panel(page)).toContainText("You did it: all 5 found!")
 	await expect(
 		panel(page).getByRole("img", { name: "5 stars" }).locator("svg"),

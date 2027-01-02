@@ -75,10 +75,11 @@ const CONTROL = [
 /**
  * The names drawn in the scene: the bodies' and orbits' (labels/LabelLayer),
  * the spacecraft's, the belts' and the light flash's. They are `aria-hidden`
- * (a visual aid) but on screen all the same.
+ * (a visual aid) but on screen all the same. The photographs' markers (#79),
+ * laid out with them, are buttons.
  */
 export const SCENE_NAMES =
-	"[data-label-layer] > *, [aria-hidden=true] > [data-craft], [data-belt], [data-light-front-label]"
+	"[data-label-layer] > *, [aria-hidden=true] > [data-craft], [data-belt], [data-light-front-label], [data-photo-spot]"
 
 export interface Box {
 	left: number
@@ -148,7 +149,12 @@ export const findOverlaps = (
 ): Promise<Findings> =>
 	page.evaluate(
 		({ listed, skip, min, visibleOpacity, sceneNames, CONTROL }) => {
-			type Rect = { left: number; top: number; right: number; bottom: number }
+			interface Rect {
+				left: number
+				top: number
+				right: number
+				bottom: number
+			}
 			interface Item {
 				element: Element
 				/** what a finger hits, for a control (a switch's label) */
@@ -193,6 +199,8 @@ export const findOverlaps = (
 				"data-belt",
 				"data-light-front-label",
 				"data-light-front-stop",
+				"data-photo-spot",
+				"data-photo-panel",
 				"data-entry",
 				"data-tool",
 				"data-dock-panel",
@@ -476,7 +484,7 @@ export const findOverlaps = (
 			// a CSS module's class without its hash ("_label_1x2y3_12" → "label"), for reading only
 			const moduleClass = (element: Element) => {
 				for (const name of element.classList) {
-					const local = name.match(/^_(.+)_[a-z0-9]{5}_\d+$/)?.[1]
+					const local = /^_(.+)_[a-z0-9]{5}_\d+$/.exec(name)?.[1]
 					if (local !== undefined) return `.${local}`
 				}
 				return ""
@@ -515,6 +523,7 @@ export const findOverlaps = (
 			const textOf = (element: Element) =>
 				(
 					(element as HTMLElement).innerText ||
+					// eslint-disable-next-line @typescript-eslint/prefer-nullish-coalescing -- an empty label ("") must give way to the element's words, as a missing one does
 					element.getAttribute("aria-label") ||
 					element.textContent ||
 					""
@@ -689,10 +698,7 @@ export const findOverlaps = (
 								cover.kind === "bar" &&
 								c.top > rect.top &&
 								cover.scroller !== null &&
-								[
-									style(cover.scroller).maskImage,
-									style(cover.scroller).webkitMaskImage,
-								].some((mask) => mask !== undefined && mask !== "none")
+								style(cover.scroller).maskImage !== "none"
 							if (
 								item.text &&
 								cover.kind !== "layer" &&
@@ -899,7 +905,7 @@ export const layoutAtRest = (page: Page, frames = 5): Promise<unknown> =>
 
 /** The names the label layout places (the light flash's, outside it, never rests while it travels). */
 const PLACED_NAMES =
-	"[data-label-layer] > *, [aria-hidden=true] > [data-craft], [data-belt]"
+	"[data-label-layer] > *, [aria-hidden=true] > [data-craft], [data-belt], [data-photo-spot]"
 
 /**
  * Waits until the scene's names have stood still, none fading or moving, for
@@ -933,7 +939,7 @@ export const namesAtRest = (
 			const state = [...document.querySelectorAll<HTMLElement>(names)]
 				.map(
 					(name) =>
-						`${name.style.transform}|${name.style.opacity}|${name.style.visibility}|${name.dataset.visible}`,
+						`${name.style.transform}|${name.style.opacity}|${name.style.visibility}|${String(name.dataset.visible)}`,
 				)
 				.join()
 			if (state !== probe.namesState) {

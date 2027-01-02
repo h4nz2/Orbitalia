@@ -100,7 +100,7 @@ describe("formatDuration", () => {
 		)
 		expect(formatDuration(26_000 * YEAR, en)).toBe("26,000 years")
 		expect(formatDuration(26_000 * YEAR, de)).toBe("26.000 Jahre")
-		expect(formatDuration(1 * YEAR + 1, en)).toBe("1 year")
+		expect(formatDuration(YEAR + 1, en)).toBe("1 year")
 	})
 })
 

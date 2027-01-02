@@ -11,7 +11,7 @@
  * slides in as it opens, the canvas and the HUD together (see #61's
  * `onCanvas`).
  */
-import { expect, test, type Page } from "@playwright/test"
+import { expect, test, type Page } from "./support/test"
 
 import { openTool } from "./support/hud"
 import { cameraAtRest } from "./support/scene"
@@ -516,8 +516,12 @@ test.describe("the gesture hint on a phone held upright", () => {
 
 		// above the time chip: clear of the sheet, its handle and the card
 		const boxes = await page.evaluate(() => {
-			const box = (selector: string) =>
-				document.querySelector(selector)!.getBoundingClientRect().toJSON()
+			const box = (selector: string) => {
+				const { top, bottom } = document
+					.querySelector(selector)!
+					.getBoundingClientRect()
+				return { top, bottom }
+			}
 			return {
 				hint: box("[data-gesture-hint]"),
 				chip: box("[data-testid=time-chip]"),
@@ -553,6 +557,7 @@ test.describe("the gesture hint on a phone held upright", () => {
 
 		// once: not again on the next visit
 		await ready(page, "/solar_system?focus=mars&lang=en")
+		// eslint-disable-next-line playwright/no-wait-for-timeout -- shows that nothing happens: the hint does not come back
 		await page.waitForTimeout(6000)
 		await cameraAtRest(page)
 		await expect(hint).toHaveCount(0)
@@ -588,6 +593,7 @@ test.describe("the gesture hint on a phone held upright", () => {
 		expect(spot, "sky in view").not.toBeNull()
 		await page.touchscreen.tap(spot!.x, spot!.y)
 		await expect(hint).toHaveCount(0)
+		// eslint-disable-next-line playwright/no-wait-for-timeout -- shows that nothing happens: the tap does not hide the controls
 		await page.waitForTimeout(500)
 		await expect(html(page)).not.toHaveAttribute("data-chrome", "hidden")
 		await expect(sheet(page)).toHaveAttribute("data-sheet-height", "half")
@@ -616,6 +622,7 @@ test.describe("the gesture hint on a phone held upright", () => {
 	}) => {
 		await ready(page, "/solar_system?hunt=lookAndFind&lang=en")
 		await expect(page.getByTestId("hunt-clue")).toBeVisible()
+		// eslint-disable-next-line playwright/no-wait-for-timeout -- shows that nothing happens: the hint does not come
 		await page.waitForTimeout(6000)
 		await cameraAtRest(page)
 		await expect(page.getByTestId("gesture-hint")).toHaveCount(0)
@@ -641,6 +648,7 @@ for (const device of [
 		}) => {
 			await page.addInitScript((key) => localStorage.removeItem(key), HINT_KEY)
 			await ready(page, "/solar_system?focus=earth&lang=en")
+			// eslint-disable-next-line playwright/no-wait-for-timeout -- shows that nothing happens: the hint does not come
 			await page.waitForTimeout(6000)
 			await cameraAtRest(page)
 			await expect(page.getByTestId("gesture-hint")).toHaveCount(0)
@@ -707,6 +715,7 @@ async function swipeCard(
 			type: "touchMove",
 			touchPoints: at(i, steps),
 		})
+		// eslint-disable-next-line playwright/no-wait-for-timeout -- paces a gesture: a finger moves a step a frame
 		await page.waitForTimeout(16)
 		if (look && i === steps / 2)
 			followed = await page.evaluate(() => {

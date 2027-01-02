@@ -85,6 +85,7 @@ type Resource =
 	| "events"
 	| "spacecraft"
 	| "worlds"
+	| "photos"
 
 /**
  * Resources whose simple texts still break the rule, per locale: the prose
@@ -110,19 +111,21 @@ const NEVER_AT_SIMPLE: ReadonlySet<string> = new Set([
 
 /**
  * Fields that are not text for the reader to understand: catalogue names
- * ("S/2015 (136472) 1") and the help page's credits and licences, written
- * once for the adults who check them.
+ * ("S/2015 (136472) 1"), the names of places and of who took a photograph
+ * ("STS-125 crew"), and the help page's credits and licences, written once
+ * for the adults who check them.
  */
 const NOT_PROSE: Readonly<Partial<Record<Resource, readonly string[]>>> = {
 	bodies: ["name"],
 	spacecraft: ["name"],
 	help: ["credits", "creditNames", "licences"],
+	photos: ["places", "makers"],
 }
 
 // ------------------------------------------------------------ the texts
 
 const ARGUMENT_TYPES = new Set([1, 2, 3, 4, 5, 6])
-type AstNode = {
+interface AstNode {
 	type: number
 	value?: string
 	options?: Record<string, { value: AstNode[] }>
@@ -141,7 +144,7 @@ function literals(text: string, locale: string): string {
 			if (node.children) walk(node.children)
 		}
 	}
-	walk(compileMessage(text, locale).getAst() as unknown as AstNode[])
+	walk(compileMessage(text, locale).getAst())
 	return parts.join("\n")
 }
 
@@ -197,7 +200,7 @@ function* simpleTexts(
 }
 
 const resourceFiles: Readonly<Record<string, unknown>> = import.meta.glob(
-	"../locales/*/{bodies,hunts,tours,help,events,spacecraft,worlds}.json",
+	"../locales/*/{bodies,hunts,tours,help,events,spacecraft,worlds,photos}.json",
 	{ eager: true, import: "default" },
 )
 
@@ -222,6 +225,7 @@ const RESOURCES: readonly Resource[] = [
 	"events",
 	"spacecraft",
 	"worlds",
+	"photos",
 ]
 
 describe("the simple level's texts (#51)", () => {
@@ -479,12 +483,13 @@ describe.each(LOCALES)("the simple level's numbers in %s (#51)", (locale) => {
 				if (distance) values.push(i18n.t(distance.key, distance.values))
 			}
 		}
+		// spread first: of an interface, Object.values only gives any[]
 		for (const belt of belts)
-			values.push(...Object.values(beltSentences(belt, i18n)))
+			values.push(...Object.values({ ...beltSentences(belt, i18n) }))
 		for (const comet of bodies.filter((body) => body.kind === "comet")) {
 			for (const at of [jd - 20_000, jd, jd + 3000]) {
 				const text = cometSentences(comet, at, i18n)
-				if (text) values.push(...Object.values(text))
+				if (text) values.push(...Object.values({ ...text }))
 			}
 		}
 		for (const beat of ["earth", "moon", "inner", "system", "scale"] as const) {

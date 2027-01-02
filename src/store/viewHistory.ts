@@ -68,7 +68,7 @@ export type Waypoint =
 			/** The body held still (#31), the Sun for the Sun-centred frame. */
 			readonly frameId: string
 			readonly selectedId: string | null
-			/** The spacecraft chosen (#35), which the address does not carry. */
+			/** The spacecraft chosen (#35); the address has it only while its card shows a photograph (#82). */
 			readonly craftId: string | null
 			/** The tour open meanwhile (looking around during a tour), if any. */
 			readonly tour: TourAt | null

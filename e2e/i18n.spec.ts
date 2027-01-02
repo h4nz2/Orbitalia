@@ -3,7 +3,7 @@
  * switcher changes it and is remembered, every page, number and date follows
  * it, and the page metadata tells the browser which language it is reading.
  */
-import { expect, test } from "@playwright/test"
+import { expect, test } from "./support/test"
 import { expandCard, openLayers, openTime } from "./support/hud"
 
 test("the URL always states the language and reading level, and links keep them", async ({

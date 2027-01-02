@@ -1,0 +1,113 @@
+#!/usr/bin/env bash
+#
+# commit-phase: commit one /review-all write phase as its own commit, or nothing when the phase
+# changed nothing.
+#
+# Usage: commit-phase wip|standards|tests|fixes|fold [--trailer "<line>"]...
+#
+#   wip        every change except agent-os/reviews/ · "wip: uncommitted work before review";
+#              the work a full run finds uncommitted, put away first so that the fix commits hold
+#              only the run's own changes. The one commit made with --no-verify: unfinished work
+#              need not pass the hook, and the standards phase cleans up after it
+#   standards  every change except agent-os/reviews/ · "style: fix coding-standards violations"
+#   tests      every change except agent-os/reviews/ · "test: align tests with testing standards"
+#   fixes      every change except agent-os/reviews/ · "fix: apply review findings"; once per
+#              fix round, so review-inputs can tell the rounds apart by their commits. Refused
+#              after a tamper check of this run has failed: the commit would take the stray edits
+#              of an agent that should only read along
+#   fold       exactly the paths fold-ledgers wrote to <STATE_DIR>/fold-paths ·
+#              "chore: fold standards-violations ledgers for <branch>"; anything else, staged or
+#              not, is left as it is
+#   --trailer  a line for the end of the message, after a blank line (for example the session's
+#              Co-Authored-By); repeatable
+#
+# Prints COMMIT=<short sha> <subject as recorded, after any commit-msg hook> or COMMIT=none, then
+# HEAD_SHA=<short sha>.
+# Exit: 0 · 1 the commit was refused, by git (a hook or signing) or after a tamper mismatch:
+# COMMIT=failed, git's output or the reason on stderr, the phase's changes unstaged and left in the
+# working tree · 2 usage error, or fold before fold-ledgers.
+
+set -euo pipefail
+
+usage() { awk 'NR <= 2 { next } /^#/ { sub(/^# ?/, ""); print; next } { exit }' "$0"; }
+
+phase=${1:-}
+case "$phase" in
+  wip|standards|tests|fixes|fold) shift ;;
+  -h|--help) usage; exit 0 ;;
+  *) usage >&2; exit 2 ;;
+esac
+trailers=""
+while [ "$#" -gt 0 ]; do
+  case "$1" in
+    --trailer) [ "$#" -ge 2 ] || { usage >&2; exit 2; }
+               [ -z "$2" ] || trailers="$trailers$2
+"; shift 2 ;;
+    *) usage >&2; exit 2 ;;
+  esac
+done
+
+cd "$(git rev-parse --show-toplevel)"
+branch=$(git symbolic-ref -q --short HEAD || git rev-parse --short HEAD)
+
+ptr=$(git rev-parse --git-path review-all-state)
+if [ -s "$ptr" ]; then STATE_DIR=$(head -n 1 "$ptr"); else STATE_DIR=$(git rev-parse --git-path review-all); fi
+
+finish() { echo "COMMIT=$1"; echo "HEAD_SHA=$(git rev-parse --short HEAD)"; exit 0; }
+refuse() { # $1 why, for stderr
+  printf '%s\n' "$1" >&2
+  echo "COMMIT=failed"
+  echo "HEAD_SHA=$(git rev-parse --short HEAD)"
+  exit 1
+}
+
+verify=()
+case "$phase" in
+  wip)       msg="wip: uncommitted work before review"; paths=(. ":(exclude)agent-os/reviews"); verify=(--no-verify) ;;
+  standards) msg="style: fix coding-standards violations"; paths=(. ":(exclude)agent-os/reviews") ;;
+  tests)     msg="test: align tests with testing standards"; paths=(. ":(exclude)agent-os/reviews") ;;
+  fixes)
+    msg="fix: apply review findings"; paths=(. ":(exclude)agent-os/reviews")
+    [ ! -e "$STATE_DIR/tampered" ] ||
+      refuse "commit-phase: a tamper check of this run failed, and a fix commit would take the stray edits along" ;;
+  fold)
+    msg="chore: fold standards-violations ledgers for $branch"
+    [ -f "$STATE_DIR/fold-paths" ] ||
+      { echo "commit-phase: no $STATE_DIR/fold-paths; run fold-ledgers first" >&2; exit 2; }
+    # A path is committed when it exists (the ledger) or is in HEAD (a deleted run file that was
+    # committed). A deleted run file that was only ever staged is unstaged: nothing to record.
+    # An untracked path the project gitignores is left alone: `git add` would refuse it.
+    paths=() unstage=()
+    while IFS= read -r p; do
+      [ -n "$p" ] || continue
+      ! git check-ignore -q -- "$p" || continue
+      if [ -e "$p" ] || [ -n "$(git ls-tree --name-only HEAD -- "$p")" ]; then paths+=("$p")
+      elif [ -n "$(git ls-files -- "$p")" ]; then unstage+=("$p")
+      fi
+    done < "$STATE_DIR/fold-paths"
+    [ "${#unstage[@]}" -eq 0 ] || git rm -q --cached -- "${unstage[@]}"
+    [ "${#paths[@]}" -gt 0 ] || finish none ;;
+esac
+
+if [ "$phase" = fold ]; then
+  git add -A -- "${paths[@]}"
+else
+  # Stage everything, then take the report back out: `git add` with an exclude pathspec exits 1
+  # once agent-os/reviews/ is gitignored, although it staged the rest.
+  git add -A -- .
+  git reset -q -- agent-os/reviews
+fi
+if git diff --cached --quiet -- "${paths[@]}"; then
+  finish none
+fi
+if [ -n "$trailers" ]; then
+  set -- -m "$msg" -m "${trailers%
+}"
+else
+  set -- -m "$msg"
+fi
+if ! out=$(git commit -q ${verify[@]+"${verify[@]}"} "$@" -- "${paths[@]}" 2>&1); then
+  git reset -q -- "${paths[@]}" >/dev/null 2>&1 || true
+  refuse "$out"
+fi
+finish "$(git log -1 --format='%h %s')"

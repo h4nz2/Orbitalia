@@ -88,7 +88,9 @@ describe("speak: the voice is part of the app's sound (#32)", () => {
 				constructor(text: string) {
 					this.text = text
 				}
-				addEventListener() {}
+				addEventListener() {
+					// this speech never ends or fails: no event to pass on
+				}
 			},
 		)
 		useSoundStore.setState({ enabled: false, muted: false, playing: null })

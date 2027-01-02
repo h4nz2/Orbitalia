@@ -120,7 +120,10 @@ const ScalePanel = ({ heading = true }: ScalePanelProps) => {
 			</Text>
 			<Hint
 				options={Object.fromEntries(
-					NAMED_PRESETS.map((id) => [id, t(`solarSystem.scale.summary.${id}`)]),
+					NAMED_PRESETS.map((preset) => [
+						preset,
+						t(`solarSystem.scale.summary.${preset}`),
+					]),
 				)}
 			>
 				<SegmentedControl
@@ -136,9 +139,9 @@ const ScalePanel = ({ heading = true }: ScalePanelProps) => {
 							: ""
 					}
 					onChange={(value) => chooseScale(value as ScalePresetId)}
-					data={NAMED_PRESETS.map((id) => ({
-						value: id,
-						label: t(`solarSystem.scale.preset.${id}`),
+					data={NAMED_PRESETS.map((preset) => ({
+						value: preset,
+						label: t(`solarSystem.scale.preset.${preset}`),
 					}))}
 				/>
 			</Hint>

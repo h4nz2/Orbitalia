@@ -7,7 +7,8 @@ it, and if it must change, change it in the same change set.
 
 ## Stack
 
-- Vite + React 19 + TypeScript (strict), pnpm, Node 22 (`.nvmrc`).
+- Vite + React 19 + TypeScript, pnpm, Node 22 (`.nvmrc`). The compiler runs with `strict`, `noImplicitOverride`,
+  `noImplicitReturns` and `noFallthroughCasesInSwitch`.
 - TanStack Router, file routes in `src/routes`. URLs stay `/solar_system`, `/solar_dictionary`, plus `/solar_walk` (#25), `/compare` (#24), `/help` (#43) and `/feedback`; `/` redirects to `/solar_system` with its search (#45, see "The way in and the way back"). Search params are
   zod-validated and invalid values fall back to defaults (`/solar_dictionary?entity=<0..8>&texture=<base|topo|specular|clouds>&section=<madeOf|weather|names>`).
 - 3D: `three`, `@react-three/fiber` 9, `@react-three/drei` 10, `@react-three/postprocessing` 3.
@@ -15,15 +16,42 @@ it, and if it must change, change it in the same change set.
   CSS modules get `$phone` and `$touch` (`@media $phone { … }`) from `postcss.config.js` (postcss-simple-vars, #58).
 - Data: static JSON validated with zod at build time. No GraphQL, no database; the one endpoint is the feedback
   form's (`worker/`).
-- Tests: Vitest (`src/**/*.test.ts`, `scripts/**/*.test.ts`); Playwright smoke tests (`e2e/`, against `vite preview`).
+- Tests: Vitest (`*.test.ts` under `src/`, `scripts/`, `worker/` and `e2e/support/`); Playwright smoke tests (`e2e/`,
+  against `vite preview`). Only one Playwright run at a time on a machine, whatever its checkout or port: the config
+  takes a lock while it loads (`takeRunLock` in `e2e/support/runLock.ts`, a folder in the system's temp directory), the
+  next run prints whom it waits for, and the lock of a run that was killed is taken over. A run starts its own server
+  and fails when its port is taken. `E2E_NO_LOCK=1` switches the lock off and reuses a server on the port.
   `astronomy-engine` is the tests' reference ephemeris and, since #36, the observing astronomy of Sky tonight.
-- ESLint 10 flat config + typescript-eslint + react-hooks; Prettier (tabs, no semicolons).
+- Pictures of screens, for a person or `/review-all` to look at: `SHOTS_LIST=<shots.json> SHOTS_OUT=<folder> pnpm shots`
+  (`e2e/shots/`, run by Playwright with a config of its own, under the same lock and on the same `E2E_PORT`) opens each
+  address of the list in `dist/`, or in the built folder `SHOTS_DIST` names, waits until the screen has settled as
+  `e2e/overlap.spec.ts` does, and saves it as `<id>.<device>.png`. A shot is
+  `{ id, url, device: "laptop" | "phone", lang, reading?, then? }`: 1366×768 with a mouse or 360×640 with touch, and
+  `then` is one thing to open first (`openPanel layers`, `openTool sky`, `expandCard`; all of them in `ACTIONS`,
+  `e2e/shots/list.ts`). `manifest.json` beside the pictures says for each shot which address it opened, whether it
+  succeeded or why not, and what errors the console showed. A shot that fails does not stop the others: the run exits
+  with 0 once every shot was attempted.
+- ESLint 10 flat config: typescript-eslint's `strictTypeChecked` and `stylisticTypeChecked`, react-hooks, the rules
+  `eslint.config.js` adds and the project's own (`scripts/lint/projectRules.js`, see "Conventions"); Prettier (tabs, no
+  semicolons). One rule set in two tiers, and every rule is an error:
+  - `pnpm lint` is the whole truth: every rule, with type information, over the whole repository, without a cache. It
+    takes one minute on an idle machine, three on a busy one, and close to 6 GB (three threads), so it runs before a
+    pull request, not at every commit.
+  - `pnpm lint:fast` is what the hook runs: `eslint.config.fast.js`, which is `eslint.config.js` without the rules that
+    need type information, with a cache per file (`node_modules/.cache/`). So it holds only rules that look at one file
+    at a time. A rule is added to `eslint.config.js`, never to the fast file.
+  - The plugins, each with its recommended rules as errors and the exceptions `eslint.config.js` names:
+    `eslint-plugin-playwright` on `e2e/`, `@vitest/eslint-plugin` on the unit tests (`**/*.test.ts`, those under
+    `e2e/support/` too), `@eslint-react/eslint-plugin` and `eslint-plugin-jsx-a11y-x` (accessibility; the fork of
+    `eslint-plugin-jsx-a11y` that accepts ESLint 10) on `src/`, and `@eslint-community/eslint-plugin-eslint-comments`
+    everywhere. None of their rules in use needs type information, so the hook runs them all.
 - Hosting: static `dist/` on Cloudflare Workers at https://orbitalia.app (`wrangler.jsonc`: SPA fallback for deep
   links, custom domain route). The only server code is `worker/index.ts`, which runs for `/api/*` alone (the feedback
   form, see "Feedback"); every other request is a static asset. Deploy by hand: `pnpm build && npx wrangler deploy`
   (`wrangler` is a pinned devDependency). `VITE_BASE` sets Vite `base` for serving from a sub path.
-- No CI: the husky pre-commit hook runs `pnpm format:check && pnpm lint && pnpm typecheck`; run `pnpm test`,
-  `pnpm check:data` and `pnpm test:e2e` yourself before deploying.
+- No CI: the husky pre-commit hook runs `pnpm format:check && pnpm lint:fast && pnpm typecheck`. It does not see the
+  typed lint rules: run `pnpm lint` yourself before a pull request, and `pnpm test`, `pnpm check:data` and
+  `pnpm test:e2e` before deploying.
 - Known noise: fiber 9.8 logs a `THREE.Clock` deprecation once per `<Canvas>` mount. Do not pin `three` down for it.
 
 ## Directory layout
@@ -35,6 +63,8 @@ data/rings/<planet>.json     ring systems the source lacks or gets wrong (Jupite
 data/moon-surfaces.json      every moon's surface: real maps (source, credit, licence, processing) and painted recipes (#37)
 data/moon-surfaces.built.json  generated by gen:surfaces: each surface's mean colour and file size
 data/planet-textures.json    every other texture (Sun, planets, small-body stand-ins): source, credit, licence, processing
+data/photos.json             every real photograph (#77): address at NASA or ESA, credit, licence, when and by what; who has none and why.
+                             pnpm build:data -> src/data/photos.json; pnpm check:photos (scripts/check-photos.ts) asks the servers
 scripts/build-bodies.ts      data/ -> src/data/bodies.json (pnpm build:data); the pure, tested mapping lives in scripts/lib/
 scripts/gen-ring-textures.ts data/rings -> public/assets/textures/<planet>/rings/ (pnpm gen:rings)
 data/spacecraft.json         curated spacecraft catalogue (#35); scripts/build-spacecraft.ts + JPL Horizons -> src/data/spacecraft*.json (pnpm build:spacecraft)
@@ -43,30 +73,41 @@ data/spacecraft-models.json  NASA's 3D models of the craft (#72): source, credit
                              read by src/data/spacecraftModels.ts
 scripts/gen-moon-surfaces.ts data/moon-surfaces.json -> public/assets/textures/<planet>/satellites/<id>.jpg (pnpm gen:surfaces)
 scripts/gen-planet-textures.ts  data/planet-textures.json -> public/assets/textures/<body>/*.jpg (run by pnpm gen:surfaces)
+scripts/lint/                projectRules.js: the project's own lint rules, and projectRules.test.ts, which shows that each fires;
+                             suppressions.test.ts guards the baseline, eslint-suppressions.json
 src/routes/                  file routes; src/routeTree.gen.ts is generated and committed
+e2e/                         the Playwright specs, one per feature; support/ holds what several share
+e2e/shots/                   pnpm shots: takes pictures of screens to look at (see "Stack"); no tests
 worker/                      the Cloudflare Worker for /api/* (feedback.ts: POST /api/feedback, tested in feedback.test.ts)
 .github/ISSUE_TEMPLATE/      the GitHub issue forms (bug, idea) and the chooser's links (Discussions, the app's form)
 src/providers/               Mantine theme (touch.css: finger sizes, fit.css: dropdowns that fit, #58), I18nProvider, GSAP transition context, Layout
 src/utils/sizeClasses.*      the phone and touch size classes (#58), read by CSS (postcss.config.js) and code (hooks/useSizeClass.ts)
 src/i18n/                    languages and reading levels (see i18n); body content in bodies.ts ("@/i18n/bodies")
-src/locales/                 translation resources: config.json, <locale>/ui.json, <locale>/bodies.json
-src/data/                    bodies.json, belts.json (#23), credits.json (image sources + licences, #37 and planet textures; 3D models, #72), spacecraftModels.json (#72), schema.ts (zod), index.ts (lookups), solarDictionary.ts (dictionary adapter),
+src/locales/                 translation resources: config.json, <locale>/ui.json, <locale>/bodies.json, <locale>/photos.json, …
+src/data/                    bodies.json, belts.json (#23), credits.json (image sources + licences, #37 and planet textures; 3D models, #72), spacecraftModels.json (#72),
+                             photos.json (loaded on first use) + photos.ts (lookups) + photosSchema.ts (#77), schema.ts (zod), index.ts (lookups), solarDictionary.ts (dictionary adapter),
                              tours.ts + tours/*.json (guided tours, #28)
 src/sim/                     pure simulation, no React or three objects (import from "@/sim"); testing/ is test-only
 src/data/skyEvents.json      the sky events (#41): real instants and the check that each happens in the simulation
 src/data/worlds.json         the dictionary's stories (#53): layers, air, temperatures, nicknames, names, discovery, each with its source
 src/store/                   sim.ts, navigation.ts, flight.ts, scale.ts, lighting.ts, spin.ts, trails.ts, light.ts, hunt.ts,
-                             hud.ts (the quiet HUD, #42), freeArea.ts (the part of the screen the scene is seen in, #61), presentation.ts, postcard.ts, sound.ts, birthday.ts, skyTonight.ts, tour.ts, simSearch.ts (URL schema),
+                             hud.ts (the quiet HUD, #42), freeArea.ts (the part of the screen the scene is seen in, #61), presentation.ts, postcard.ts, sound.ts, birthday.ts, skyTonight.ts, tour.ts, photos.ts (the photograph on the card, #78), simSearch.ts (URL schema),
                              urlSync.ts, viewHistory.ts (Back, #46)
-src/features/                solarDictionary/, solarSystem/ (index.tsx, back/ (#46), scene/, bodies/, camera/, dock/, frame/, hunt/, intro/, labels/, lighting/, light/, postcard/, present/, rings/, sheet/ (#60, #62),
+src/features/                solarDictionary/, solarSystem/ (index.tsx, back/ (#46), scene/, bodies/, camera/, dock/, frame/, hunt/, intro/, labels/, lighting/, light/, photos/ (the card's photographs, #78), postcard/, present/, rings/, sheet/ (#60, #62),
                              smallBodies/ (#23), sound/, tours/, ui/, birthday/, skyTonight/, walk/ (the walk's ways in, #48)),
                              solarWalk/ (the basketball solar system, #25), compare/ (side by side, #24), help/ (the help page, #43),
                              feedback/ (the feedback page, its schema shared with the Worker, the error page)
 src/primitives/hint/         hover hints for every control (#39, see Hints)
+src/primitives/photo/        <PhotoImage>, the one place that requests a photograph (#77, see Photographs)
 src/GSAPAnimation/ hooks/ primitives/ utils/   shared bits (hooks/useBackToSolarSystem.ts: every page's way back, #45)
 public/assets/textures/      pruned; unreferenced tiered variants are kept for later phases
 public/assets/sounds/        the real space recordings (#32) and their CREDITS.md (sources, licences)
 public/assets/models/        spacecraft/<model>.glb: the craft's 3D models, generated by pnpm gen:models (#72)
+agent-os/standards/          the checkable rules of this document, one short file per topic, listed in index.yml
+agent-os/standards-violations/  what the review's fix phases corrected, per branch; /improve-standards consumes it
+agent-os/reviews/            /review-all's reports, one per branch (git-ignored)
+.claude/skills/              the project's Claude Code skills: review-all, review-and-fix-standards, review-and-fix-tests,
+                             improve-standards (see "Standards and the review before landing")
 ```
 
 ## Conventions
@@ -92,8 +133,68 @@ public/assets/models/        spacecraft/<model>.glb: the craft's 3D models, gene
   a screen corner.
 - Every toggle, and every choice that changes the scene and is not self-explanatory, has a hint: wrap it in
   `<Hint text={t("…hint.x")}>` (see Hints). No `title=` attributes and no Mantine `Tooltip` for this.
-- Nobody commits; the orchestrator commits at the end of each phase.
+- **The standards that a selector or an import ban can hold are lint rules** (`scripts/lint/projectRules.js`): who may
+  write the camera, the clock or the URL, what `src/sim` may import, no literal text in JSX, … Each message says what to
+  do instead and names its standard, and `scripts/lint/projectRules.test.ts` has a sample that every selector must report
+  and one that must pass. Every `no-restricted-…` entry goes there, because a second block in `eslint.config.js` would
+  replace the first for the files they share. A rule that comes in with reports in the baseline is reported under a
+  name of its own (`ownName`, as `orbitalia/<name>`), because the baseline counts a file's reports by rule.
+- **A lint report is fixed, not silenced.** Only where the code is right and the rule is wrong for that line is the line
+  exempt, and it says why: `// eslint-disable-next-line <rule> -- <reason>`. Never a comment for a whole file, never one
+  without a reason (the lint checks both), never `@ts-expect-error`. An exception a standard itself makes (a folder, a
+  file) goes into the rule's `except` in `scripts/lint/projectRules.js`, or its block in `eslint.config.js`.
+- **The lint baseline only shrinks.** `eslint-suppressions.json` holds the reports that were there when
+  `strict-boolean-expressions`, `no-nested-ternary` and, in `e2e/`, `playwright/no-networkidle`,
+  `playwright/no-force-option` and `playwright/no-wait-for-timeout` came in, and the `title=`, the `Tooltip`s and the
+  missing `reason`s that wait for words in five locales; new code has none. It also holds the 502 `expect`s inside a
+  loop without the item as their message (`orbitalia/loop-expect-names-item`) in the tests that were there before that
+  rule: they stay as they are, and a new one is an error (ESLint then lists the old ones of that file with it).
+  After fixing one, run `pnpm lint --prune-suppressions` and lower the number in `scripts/lint/suppressions.test.ts`,
+  which guards the file.
+  A `waitForTimeout` that shows that nothing happens, or that paces a gesture, is not in the baseline: it is exempt on
+  its line, with a reason that says which of the two it is.
+- Nobody commits; the orchestrator commits at the end of each phase. The one exception is `/review-all`, which commits
+  its own phases on the issue branch it reviews (see "Standards and the review before landing").
 - Done means `pnpm typecheck && pnpm lint && pnpm test && pnpm build` pass (plus `pnpm test:e2e` when the UI changed).
+
+## Standards and the review before landing (`agent-os/`, `.claude/skills/`)
+
+This document explains; `agent-os/standards/` holds what can be checked on a changed line: one short file per topic
+(its rules, one example, the sections here that explain them), listed in `agent-os/standards/index.yml`. A rule that
+changes here changes in its standard in the same change set, and the reverse. A rule that a test or a lint rule already
+guards says so (`enforced by …`).
+
+Four Claude Code skills in `.claude/skills/` work from the standards:
+
+- `/review-all [--worktree <path>] [--review-only]` reviews an issue branch before it lands. It fixes coding standards
+  (`/review-and-fix-standards`) and tests (`/review-and-fix-tests`), one commit each; reviews the branch against its
+  GitHub issue in up to six lanes (correctness, ux, screen, content, architecture, simplicity), with an independent
+  verifier for every finding; applies the fixes, at any severity, and reviews those again, three reviews at most; and
+  writes its report to `agent-os/reviews/<branch>.md`, which git ignores. It pushes nothing and touches no issue.
+- `orchestrate`, the owner's own skill for implementing several issues at once, runs this review for the issues it
+  reviews: a fresh agent per issue, at most two at a time. Each run keeps its state in a folder named after its branch,
+  and their browser runs take turns (see "Stack"). What the orchestrator ruled about an issue stands under `Decided:`
+  in the body of the commit before the review, and counts as a correction of the issue.
+- It decides instead of asking. Where a fix or a finding leaves a choice, a decider settles it from the issue, the
+  standards, this document, the branch's own record, the codebase's habit and the spirit of the issue, and the report
+  lists each decision with its reason and the alternative set aside (`S<n>`), to be overruled by naming it. Only what
+  nothing settles is asked, once, at the end (`D<n>`). A confirmed critical or high finding is fixed or blocks the
+  landing: no decision waves it through.
+- Its commits (`style: fix coding-standards violations`, `test: align tests with testing standards`,
+  `chore: fold standards-violations ledgers for <branch>`, `fix: apply review findings`) are made on the issue branch,
+  pass the pre-commit hook, and are squashed when the branch lands. Work it finds uncommitted there is committed first,
+  as `wip: uncommitted work before review`.
+- What the fix phases corrected is logged per branch in `agent-os/standards-violations/`, with the reason the rule was
+  missed (`slip`, `ambiguous`, `gap`, `contradicts`). `/improve-standards` turns those logs into clearer standards and
+  deletes them.
+- It reads code, texts and data, runs the unit suite and the touched e2e specs, and looks at the screen: for a change
+  that can alter what is shown, the screen lane has `pnpm shots` (see "Stack") picture at most eight states of the
+  branch's build and of its merge base's, on a laptop and on a phone, and a reviewer compares before and after. The
+  pictures lie beside the report, in `agent-os/reviews/<branch>/screens/`. It does not click through flows, so
+  `pnpm test:e2e` stays the check of a flow. It has no security lane: after a change to `worker/` or the dependencies,
+  run `/security-review`. Once it has applied fixes, it runs the unit suite again on the final tree.
+
+The skill's maintainer notes, with its limits and what a run costs: `.claude/skills/review-all/README.md`.
 
 ## Data model (`src/data/schema.ts`)
 
@@ -988,6 +1089,148 @@ Every image under `public/assets/textures/` is accounted for: a moon's surface (
 - **Card**: `ui/WorldSurfaceNote.tsx`, the last line of a Sun or planet card: "Surface map: <short credit>", the Sun
   in ultraviolet light, painted bands, or Venus's clouds (strings `solarSystem.surface.{sun,bands,clouds}`).
 
+## Photographs (`data/photos.json`, `src/data/photos.ts`, `src/i18n/photos.ts`, `src/primitives/photo`; #77)
+
+What a camera saw, beside what the app draws. The pictures are **loaded from NASA's and ESA's servers at runtime**: none
+is in the repository or served by orbitalia.app. The catalogue, `data/photos.json`, holds where each one is, whose it is
+and under which licence; `src/data/photosSchema.ts` (zod) documents every field.
+
+- **The record.** `photos`: `id`; `subject` (a body id or a craft id); `view`, `of` (a picture of it, from anywhere) or
+  `from` (the camera stood on it or was at it, and looks at its ground, its sky or away); `kind`, `photo`, `mosaic` or
+  `dot` (the subject is a point of light); `source` (library, the library's id, the picture's own page, and the address,
+  pixel size and file size of a `thumb`, a `view` about 1,000 px wide and the `full` one); `credit` exactly as the agency
+  writes it, a `short` one for the picture's corner, `licence`, `licenceUrl` and `licenceLine`, the exact line it was read
+  from; `taken.by` (one of the ten craft by its id, else a maker named in the locales) and, when the agency says,
+  `taken.date` with its `precision` (a release date never stands in for it); `place`; `fit`, `focus` and `marks` (named
+  rings, in % of the picture). `places`: spots on solid ground (planetocentric latitude, east longitude 0 to 360,
+  `priority`, and where the figures are published); several photographs share one. `none`: a world or craft without a
+  photograph of it, `never-photographed` or `no-free-image`, with a note. Within a subject the order is the order they
+  are shown in, and the first `of` is its **portrait**, the card's thumbnail: the whole world, recognisable at 56×44 px.
+- **The two Junos.** The asteroid and the spacecraft share the id `juno`. In the catalogue `juno` is the asteroid and
+  `craft:juno` the spacecraft (`craftSubject(craftId)`; every other craft is its plain id). `taken.by` is always the craft.
+- **Licences: an allow-list** (`PHOTO_LICENCES`): public domain, CC0, CC BY 3.0 and 4.0, CC BY-SA 3.0 IGO and 4.0.
+  Nothing with NC or ND, and not ESA's "standard licence". The licence is read on the picture's own page, never assumed
+  from the site: a credit or caption that names a person, or says "©" or "image processing by", decides, and such
+  lines hide at a caption's end. **Share-alike pictures are shown whole**, with credit and a link to the licence: no
+  crop, no focus, nothing drawn into them (the schema refuses it). Every picture shows its credit, and one that is not
+  in the public domain a link to its licence.
+- **Servers: an allow-list** (`PHOTO_LIBRARIES`, `PHOTO_HOSTS`): `images-assets.nasa.gov`, `assets.science.nasa.gov` and
+  `science.nasa.gov` (a captioned picture NASA's Image and Video Library lacks), `cdn.esahubble.org`, `cdn.esawebb.org`
+  and `media.esa.int` (where the pictures on www.esa.int redirect to: record the final address). Nobody else is asked.
+- **What counts as a photograph:** light from the real object, recorded by a camera or telescope. Stitched,
+  colour-processed and false-colour pictures count when the agency's caption says so (then ours does too). Artist's
+  impressions, simulations, radar maps, elevation models and renders do not. No recognisable faces (an astronaut behind a
+  visor is fine), no picture whose subject is an agency's insignia.
+- **Sizes:** `thumb`, `view` and `full` never get narrower in that order, `full` is at most 8 MB (`FULL_MAX_BYTES`) and
+  **thumbnails are at most 100 kB** (`THUMB_MAX_BYTES`). Not less, because the smallest rendition in NASA's library is
+  640 px wide: of 724 pictures looked up for the catalogue, 32 % have none of at most 50 kB and 4 % none of at most 100.
+- **Every world and craft is accounted for.** `photoProblems` (`scripts/lib/photos.ts`, run by the build and by
+  `pnpm test`) asks for a photograph `of` each of the 218 bodies and 10 craft, or a `none`. `pending` lists the ones
+  nobody has looked for yet; an id that is covered must leave it, so it only shrinks, and with it empty the guard is
+  complete. It is not part of the built file.
+- **Words** (`src/locales/<locale>/photos.json`): `photos.<id>.{title, caption, alt, marks?}` (one value or one per
+  reading level, plain text), `places.<id>`, `makers.<id>`. A mark with a `body` is named after it. A `dot` may have no
+  words: `photos.dot.*` of `ui.json` make them from its name, the instrument and the year (no year at `simple`).
+  `src/i18n/photos.test.ts` is the contract, `simpleLevel.test.ts` checks the simple texts.
+- **Loaded on first use.** Neither the catalogue nor any words ride with the scene: `src/data/photos.json` and each
+  locale's `photos.json` are chunks of their own, and importing the helpers below does not pull them in. A component
+  calls **`usePhotosReady(wanted?)`** (`@/i18n/photos`) once a world is selected or approached: it loads the catalogue
+  and the words of the reader's locale chain (their language, and English as the fallback), returns `true` when both are
+  here, and `false` again after a switch of the language until the new words are. While it is `false` the lookups find
+  nothing, so show nothing of the photographs; an id from a link (`photo=`) can only be judged once it is `true`. If the
+  network fails it stays `false` and the next component that asks tries again. Outside React: `loadPhotos(i18n.chain)`.
+  `e2e/photos.spec.ts` checks that the overview loads neither, and the help page no language but the reader's.
+- **Reading it.** `@/data/photos`: `photosOf`, `photosFrom`, `portraitOf`, `placesOf` (by priority, each with its
+  photographs), `noPhotoReason`, all by subject; `photosTakenBy` (a craft's id or its subject), `photoById`, `photos`
+  (live bindings: read them when needed, do not keep a copy from before the load). `@/i18n/photos`: `photoText` (title,
+  caption, alt, named marks) and `photoOrigin`, the line "who · where · when" as parts (the craft's id when a view can
+  link to it; the date to its precision, `i18n.dateUTC`; a place or date that is not known is absent).
+- **The picture.** `<PhotoImage photo size alt>` is the only thing that requests a photograph, and mounting it is what does:
+  mount it once a world is selected or approached, never in the overview (`e2e/photos.spec.ts` checks that loading
+  `/solar_system` asks nobody else's server for anything). It is lazy, sends no referrer and has its size from the data,
+  so nothing jumps. **A picture that fails renders nothing**; `usePhotoStatus(photo, size)` (`loading`, `loaded`,
+  `failed`, shared per address) tells the caller, who hides the frame or says that the picture could not be loaded;
+  `photoStatus.retry()` lets failed ones load again. `photoFit(photo)` is the CSS for a box: cropped around the focus, or
+  whole.
+- **On a card (#78, `features/solarSystem/photos/`).** A world's card and a spacecraft's are the same to it: each calls
+  `useCardPhotographs(subject)` and places `<PhotoThumb>` in its header and `<PhotoSection>` in place of its facts.
+  - **The small picture** (`PhotoThumb`): the portrait at `thumb`, 56×44 px (44×44 on a phone held upright; px, so
+    presenting does not grow it), a camera and the count of all its photographs. Until the catalogue is here, without a
+    photograph, and when that one picture fails or is blocked there is no small picture, no way to open the
+    photographs, and the card is as it was; the card opened again tries a failed one again.
+  - **Groups are the tabs** (`groups.ts`, pure): `photoGroups(subject, i18n)` lists `{ id, label, photographs }`, for a
+    world `of` and `from`, for a spacecraft `of` and `by` (#82, "Taken by Voyager 1": every photograph whose `taken.by`
+    it is, `photosTakenBy`, a world's and its own alike, in the catalogue's order; the very entries the worlds' cards
+    show, so nothing is stored twice). Each picture is there once: one of several worlds is an entry of each of them
+    (Webb's Uranus of nine), the first by `source.id` stands for it, and a link to another opens on that one
+    (`shownAs`). So the tab counts pictures. Another kind of picture is another entry there and nothing else. An empty group is
+    left out, and one group draws no tabs. A photograph may be in two groups: it counts once.
+  - **From a photograph to its spacecraft** (#82): in `PhotoOrigin` the name of one of the ten is `CraftName`, a button
+    that chooses it as the spacecraft list does (`showCraft`: the layer on, its card, a step for Back) and can stand in
+    any line that names a craft. Any other maker, and the craft on its own card (`card`), is plain text;
+    there the line names the photograph's world instead (`worldToName`: "Voyager 1 · Earth · February 14, 1990"). Under a
+    finger its 44 px are padding that its margins take back, so the line, a row of the sheet's grid at half, grows by
+    nothing.
+  - **The section** (`PhotoSection`): the picture in a 16:9 box as wide as the card (`PhotoFrame`: `photoFit`'s crop or
+    whole on black), the title, `PhotoOrigin` ("who · where · when", with `ShowWhere` at its end for a photograph of a place, #79), the
+    caption, for a `dot` the line that it is the best picture there is, and `PhotoRow`, 64×48 px pictures of the group as
+    a radio group: the arrow keys move along it and go no further. `frame.ts` (pure) says where the picture and its
+    `marks` lie in a box of any shape; a mark the crop cuts away is not drawn, one near the edge keeps its whole ring
+    in the box.
+  - **The licence** (`licence.ts`): over a share-alike picture nothing is drawn, no credit, no button (it keeps clear of
+    them in its box; the small picture's camera sits under it); its credit and licence are a line right under it. Others
+    have the short credit on the picture, and a link to the licence under the caption unless they are in the public domain.
+  - **Larger** (`PhotoLightbox`): a Mantine modal with the `full` picture over the `view` one (which stays if the large
+    one fails), whole, with the full credit, the licence and the picture's page. Full screen on a phone. It keeps the
+    scene's keys from firing; Escape closes it and the focus returns to the button.
+  - **Which photograph is on show** is `src/store/photos.ts`'s to know: `shown` (card and photograph, null while none is
+    open), `last` (per card, so a card opens again where it was left) and `wanted`. To open a card on a photograph, go to
+    its world and `want(id)`; `PhotoLink` unfolds it.
+  - **In the address**: `photo=<id>` while one is shown, in place, no step for Back; it goes as the photographs fold or
+    the world changes. On a spacecraft's card `craft=<id>` goes with it (#82, `photoCraftSearch`): a world's photograph
+    is on two cards, and the address says which. On arrival `connectSimUrl` only asks for the photograph (`wanted`), and
+    `CraftLink` chooses the spacecraft, after a tour's stop has selected its own world. The camera stays when the link
+    says where it is: a view, `cam`, or a tour's stop (`craftOverView`), and every address the app writes does, so `cam`
+    is written with a photograph even at the home shot a link leaves out otherwise (`keepShot`; not while it is only
+    wanted, as a link that flies to a spacecraft has no camera yet). Any other link flies to the spacecraft
+    (`craftFlownTo`), and `PhotoLink` waits for its card, or for whichever the viewer opens first. It judges the
+    photograph once the catalogue is here: open on the card on screen, go to its
+    world or spacecraft when the link names none, drop an id nobody knows or one that is not on the card named. A
+    spacecraft's own photograph over another view without `craft` (`focus=jupiter&photo=<Juno's>`) brings its card back
+    as well (`linkedPhotograph.ts`, pure). A photograph of a place turns its world there as well when the link has neither a
+    `cam` nor a spacecraft's card (#79, `turnsToPlace`, "Photographs on the worlds"). Back to an entry that names a photograph asks for it again (the camera is the entry's), and so does Back
+    to the start (#29) for the lesson's. When the header's picture fails, the choice and the wish are both given up
+    (`giveUpPhotographs`), so no later world unfolds on nothing and the address is clean.
+  - **No photograph**: `NoPhotographNote`, the last line of the facts beside where the surface comes from, says why
+    (`noPhotoReason`).
+  - Tests: `groups.test.ts`, `frame.test.ts`, `store/photos.test.ts`, `store/hud.test.ts`, `store/urlSyncPhoto.test.ts`,
+    `e2e/photoCard.spec.ts`, `e2e/craftPhotos.spec.ts`.
+- **Credits.** The catalogue holds credit, licence and page itself, and the help page lists every photograph from it (see
+  Help page). They are not in `src/data/credits.json`, which the scene loads for its surface maps.
+- **`pnpm check:photos [id or world ...]`** asks the servers, by hand, now and then and after adding pictures. It reports
+  every entry, changes nothing and exits 1 when something is off. What it checks (`scripts/lib/photoCheck.ts`):
+  - each size answers as an image with the recorded pixel size, and a file size within 10 % of the recorded one (not for
+    the copies science.nasa.gov makes on request); a thumbnail is under its limit;
+  - `licenceLine` stands word for word in NASA's record of the picture (its credit fields, its centre, its caption and
+    title), or for the other libraries on its page, and not as a part of a longer credit ("…/SwRI/MSSS" does not stand in
+    "…/SwRI/MSSS/A. Person"). A picture without any credit line is recorded with NASA's centre ("JSC");
+  - for NASA's Image and Video Library only: the caption names no licence with NC or ND, no Creative Commons licence
+    other than the recorded one (its terms, and its version where the caption gives one), and, when the record says
+    public domain, none at all, no "©" and no "all rights reserved".
+
+  It does not read a caption for "courtesy of" or "image processing by": that stays with whoever adds the picture. No
+  test asks the network.
+
+- **e2e.** Every spec imports `test` and `expect` from `e2e/support/test.ts` (ESLint refuses Playwright's own), which
+  answers the image servers for every page with placeholders in the recorded shape, made on the spot (never an agency's
+  picture), and with a 404 for an address the catalogue lacks. `e2e/support/photos.ts`: `blockPhotoHosts(page)` for the
+  blocked case, `watchPhotoRequests(page)`, `watchForeignRequests(page, baseURL)`, `photoCatalogue`.
+- **Add a photograph:** open its own page and read the whole caption; check that it is a photograph and that the licence
+  is on the list. Add the entry to `data/photos.json` (worlds in the order of `bodies.json`, craft last; measure the
+  sizes, never guess), take the subject off `pending`, and write its words in every locale with a simple variant where
+  the standard text has a year, a number above 100 or a hard word. Then `pnpm build:data`, `pnpm test` and
+  `pnpm check:photos <id>`.
+
 ## Rings (`src/sim/rings.ts`, `features/solarSystem/rings/`, `lighting/ring*.ts`; #12)
 
 Driven by data alone: a body with `rings` gets them (Jupiter, Saturn, Uranus, Neptune), nobody else does.
@@ -1134,9 +1377,9 @@ React UI subscribes with selectors, and reads the clock only through `useThrottl
 URL: `/solar_system?focus=io&sel=europa&cam=<az_el_dist>&t=<jd>&warp=<n>&moons=false&scale=trueScale` (`scale`: see
 Scale presets). `smallBodies=true` while the small bodies are shown (#23, off by default), and so is
 `spacecraft=true` (#70, the spacecraft layer of `useSpacecraftStore`, see Spacecraft). The layer switches `orbits`,
-`labels`, `moons`, `markers` (`LAYER_PARAMS` in `urlSync.ts`) are written as `=false` while off; the orbit names,
-off by default, as `orbitNames=true` while on, and so is `allMoons=true` (#17, the long tail of moons); `frame=<id>` while a body is held still (#31); `tour=<id>&stop=<n>` (and `autoplay=true`) while a guided tour runs (#28); `craft=<id>&follow=true` while a spacecraft is followed (#57, with `focus` naming the neighbourhood it is in). Defaults (overview, home shot `0_45_1`, `warp=1`, a switch that is on)
-are left out; a link without a switch turns it on. `simSearch.ts` drops invalid or blank values (never coerces them to
+`labels`, `moons`, `markers`, `photoSpots` (#79) (`LAYER_PARAMS` in `urlSync.ts`) are written as `=false` while off; the orbit names,
+off by default, as `orbitNames=true` while on, and so is `allMoons=true` (#17, the long tail of moons); `frame=<id>` while a body is held still (#31); `tour=<id>&stop=<n>` (and `autoplay=true`) while a guided tour runs (#28); `craft=<id>&follow=true` while a spacecraft is followed (#57, with `focus` naming the neighbourhood it is in); `photo=<id>` while the card shows a photograph (#78, see Photographs), with `craft=<id>` when it is a spacecraft's card (#82). Defaults (overview, home shot `0_45_1`, `warp=1`, a switch that is on)
+are left out (the home shot not with a `photo`: #79, #82); a link without a switch turns it on. `simSearch.ts` drops invalid or blank values (never coerces them to
 0). `useSimUrlSync()` runs once, in `<UrlSync />` rendered before `<Scene />`: it seeds the store before the Canvas
 mounts (no `t` means the wall clock at mount), then writes back with `replace: true`, `t` at most once per second and
 only while paused or at |warp| <= 60, and never while a birth date is entered (#26, see Birthday). A clock that only
@@ -1228,7 +1471,7 @@ export const useSimFrame = (): SimFrame // throws outside the provider
   `<time dateTime="2026-09-24T10:35Z">`; warp labels come from the value (`ui/warp.ts` `warpParts`).
   Keys (ignored in fields and with modifiers): Space pause (the opening's own pause while it plays, #49), `+`/`-` next faster/slower preset (direction kept),
   ArrowLeft/Right cycle siblings (step the opening or a tour while one plays), M sound on/mute (#32); the presenter's keys (PageUp/Down, digits, letters) are #29's (see Presentation).
-- Page (`index.tsx`): `<UrlSync />`, then `scene/Scene.tsx` (Canvas + `SimFrameContext.Provider`, `ScaleSync`,
+- Page (`index.tsx`): `<UrlSync />`, then `scene/Scene.tsx` (Canvas + `SimFrameContext`, `ScaleSync`,
   `ScaleTransition`, `ReferenceFrameSync`, `SimClock`, `SpinClock`, `HoverCursor`, `Bodies`, `OrbitLines`, `Trails`, `Markers`, `Belts`, `CometTails`, `LightFront`, `Labels`, `BodyPicking`, `CameraRig`,
   `HighlightTracker`, `SceneCapture` (#33), `SoundProbe` (#32), later `Effects`; then the `LabelLayer` beside the Canvas), `ui/BodyHighlight`, and the HUD.
 
@@ -1239,7 +1482,8 @@ meshes and marker dots have no handlers. Its raycast asks `pickBody` (pure, unit
 body, or "empty space" at `CAMERA_FAR`, so other clickable scene objects (nearer) still win and stop propagation. The
 labels' own picking (#20) reports its hits at distance 0, so a label beats the body picker; a label tap goes through
 `<Labels onActivate={activateBody}>`, the same action as a tap on the body, and a hovered label sets `hoverId`, so the
-hover ring, name and cursor apply to labels too.
+hover ring, name and cursor apply to labels too. The photographs' markers (#79) are buttons over the canvas: a click on
+one never reaches the picker (see "Photographs on the worlds").
 
 - **Disc**: the ray passes through the drawn sphere of a body drawn at least as big as the target; the nearest wins.
 - **Generous target**: a body drawn smaller than `TARGET_RADIUS_PX` (mouse 12, pen 16, touch 24; by
@@ -1307,8 +1551,8 @@ activate.ts    what a tap on a label does (default: setFocus, the same as a tap 
 
 Slots: `0..n-1` are the bodies' names, `n..2n-1` their orbits' names (`orbitSlot`, `slotBody`), then one range per
 `LabelExtension` (`fillLabelLayout(..., extensions)`, `<Labels extensions>`): the spacecraft's names
-(`spacecraft/craftLabels.ts`, #35), the belts' (`smallBodies/beltLabels.ts`) and the light flash's label
-(`light/frontLabel.ts`). An extension projects its own anchors after the bodies, sets their geometry, rank and
+(`spacecraft/craftLabels.ts`, #35), the belts' (`smallBodies/beltLabels.ts`), the light flash's label
+(`light/frontLabel.ts`) and the photographs' markers (`photoSpots/photoSpots.ts`, #79, the next section). An extension projects its own anchors after the bodies, sets their geometry, rank and
 eligibility and appends them to the order; occlusion, sorting, placement, fading and the keep-out then treat them like
 any body's name. Its element attaches to the board like the bodies' (`attachLabel`; `measureLabel` for a text that
 changes by itself, such as the flash's clock, measured again only when the text's length changes: its digits are
@@ -1324,7 +1568,7 @@ own button); the scene's label picking answers only for bodies.
   (`isKeptOut`), and a moon of a planet that is still a dot (<= 24 px radius) at least 10 px clear of it
   (`isClearOfParent`): moons' names fade in as the camera approaches.
 - **Priority** (`labelRank`): the light flash's label while a flash is out (`frontLabelRank`, above everything: the
-  viewer just asked for it, and it holds the stop button), then hovered, selected, focus, then Sun, planets, the belts'
+  viewer just asked for it, and it holds the stop button), then the photographs' markers (`spotRank`, #79), then hovered, selected, focus, then Sun, planets, the belts'
   names (`beltLabelRank`), the other bodies (dwarf planets,
   comets, moons), larger first within each tier, then the spacecraft's names, then the orbits'.
 - **Placement** (`placeLabels`): greedy in priority order; 8 positions round the disc (right, left, below, above,
@@ -1337,6 +1581,7 @@ own button); the scene's label picking answers only for bodies.
   belt" on Haumea's, and both still show. The keep-out (`setKeepOut`, re-read every 0.25 s, `keepOutSelector`) is every HUD
   `.panel`, everything in the dock whatever its own class (`[data-dock] > *`: the birthday and sky-tonight panels
   bring their own styles; #74 found Neptune's name half under the birthday panel) and the whole of a phone's sheet.
+  Only a `pinned` label, the marker of the open photograph (#79), stays with a panel's edge over it.
   No free position: hidden. 2 px hysteresis against flicker (a shown label survives that much overlap where it is;
   one that appears or moves to another side needs that much clear space); 0.2 s fades (`fadeLabels`).
 - **Density:** at most `MOON_LABEL_BUDGET` (10) moon names at once (featured moons first, then largest; #17); the hovered, selected or focused
@@ -1360,7 +1605,8 @@ own button); the scene's label picking answers only for bodies.
   hover, cursor and tap (`isTapEvent`) handling. `<Labels onActivate>` is the hook for #16 (`activateBody`).
 - **Switches:** `showLabels` (the Labels switch; `setShowLabels(false)` hides every name at once, e.g. for #30/#33,
   the belts' names and the flash's label included since #74: the flash's clock and stop button stay in the light
-  chip and panel), `showOrbitLabels` (Orbit names; needs orbits and labels on).
+  chip and panel; the layout still runs for the photographs' markers, which are no names, with
+  `LabelFrameState.showLabels` false, and an extension that holds names shows none then), `showOrbitLabels` (Orbit names; needs orbits and labels on).
 - **Pictures** (#52): while an Easy hunt clue is on screen (`useHuntStore.assist`) the Sun, the planets and the
   featured moons of the planet in view carry their `ui/BodyPicture` before the name (`labelPicture`; the text in a
   `[data-label-text]` span, which the postcard reads), and the layer measures again.
@@ -1368,6 +1614,105 @@ own button); the scene's label picking answers only for bodies.
   needs a body named can select or hover it (top priority). A new text in the scene is a `LabelExtension` with slots of
   its own (`Scene.tsx`), never a free-floating element: e2e/sceneNames.spec.ts and the overlap guard (#76) check that
   no two names overlap on a phone.
+
+## Photographs on the worlds (`features/solarSystem/photoSpots`, `src/store/photoSpots.ts`; #79)
+
+Fly close to a world and its photographs stand on the ground: for each place of the catalogue (`placesOf`, see
+Photographs) a round thumbnail on a stem whose foot is the exact point. A click opens the photograph beside its place.
+
+```
+place.ts          pure: (body, latitude, east longitude, spin) -> direction; then through the camera -> screen point, facing
+rules.ts          pure: when markers show, with every number named; which worlds can have any (canHaveSpots)
+photoSpots.ts     per frame: the LabelExtension that stands the markers on their points, opens, moves and closes the panel
+panelPlace.ts     pure: where the panel stands beside its marker
+PhotoSpotLayer.tsx beside the Canvas: one button per place, in a label slot; loads the catalogue once a world is in focus
+PhotoPanel.tsx    the open photograph: PhotoFloat (beside its place) or PhotoDockSlot (the dock, a phone's sheet)
+panel.ts          which of the two (panelFloats: at least 700 x 560 px), and the floating panel's element and size
+passToScene.ts    a drag, a pinch or the wheel that starts on a marker goes on to the canvas
+showPlace.ts      showPhotoPlace(photoId, { open, instant }): turn the world to a photograph's place and open it; showLinkedPlace
+ShowWhere.tsx     "Show where", the button on a card's photograph (#78)
+```
+
+- **The point.** `placeDirection` goes through the same pole frame and spin angle `BodyMesh` turns the map by
+  (`bodies/orientation.ts`), read at the frame's `spinJD`, never at the clock's `jd`: a place stays on its spot of the
+  map in every spin mode. Longitude 0 (the centre of every map) is the sphere's local +X, 90° east is -Z, north +Y.
+  `place.test.ts` pins Olympus Mons and Gale Crater against Mars's map and the Apollo 11 site facing the Earth.
+  **Pluto** is published by the pole the app holds as its south (its map is turned by 180° to match,
+  `scripts/lib/iau.ts`): `onTheMap` converts. `placeOnScreen` also gives `facing`, the cosine between the ground's
+  "up" and the line to the viewer: 1 in the middle of the disc, 0 on its edge.
+  `window.__orbitalia.placeScreenOf(body, lat, lonEast)` is the same for the console and e2e.
+- **Which worlds** (`canHaveSpots`): one with ground (never the Sun or a giant planet, whatever the data says) whose
+  longitude 0 the app knows, from the IAU's pole and prime meridian or because it is locked to its planet
+  (`hasKnownMeridian`). **Eros, Bennu, 67P and Arrokoth get none**: their shape is drawn turned some way or other, so a
+  marker would stand on the wrong ground. Their photographs stay in the card. (Of the worlds with places in the
+  catalogue that is Eros alone; `rules.test.ts` holds the list.) Ceres has its markers: its pole and meridian are
+  published, so each stands in the right direction, though the ground drawn under it is a painted stand-in
+  (`asteroid.jpg`) and not its own. Titan's stands on its haze.
+- **When** (`rules.ts`): the switch is on and the world is the one in focus (`view.kind` is `body`), and
+  - its disc is at least `SPOT_MIN_DISC_SHARE` (0.26) of the canvas's height in radius, on a screen held upright
+    `SPOT_MIN_DISC_SHARE_UPRIGHT` (0.225), and never under `SPOT_MIN_DISC_PX` (120 px). A share, because the framing a
+    world opens with is one: 155 px on a 1366 x 768 laptop, where markers come from 200 px, and 170 px at 390 x 844,
+    where they come from 190. So they never show by themselves, and a modest zoom brings them;
+  - the place faces the viewer: gone below a `facing` of 0.15, whole from 0.4, fading between;
+  - it is drawn turning at most `SPOT_MAX_TURN_DEG_PER_S` (3°), measured on the drawn angle, so fast clocks, date
+    glides and the spin modes all count;
+  - nothing else has the screen: the opening, the quick look, a hunt's clue (a marker could give its answer away).
+    While the camera moves they dim with the rest of the interface. A moon passing in front hides them.
+- **Never a crowd:** `LabelDensity.photoSpots`, five at once and three on a small screen, by the catalogue's
+  `priority`, in a budget of their own (`BUDGET.photoSpots`), and never over each other or a name. They rank before
+  every body's name: a marker stands on one point, a name has eight sides. The one that is open comes first and is kept
+  while it is in sight. At most `PHOTO_SPOT_SLOTS` (16) places per world have a slot. The board owns a slot's opacity, so
+  the fade at the disc's edge is a CSS variable (`--spot-fade`) on an element inside it.
+- **The thumbnail** is the place's first picture that may be cropped (`thumbnailOf`: a share-alike one is only shown
+  whole), asked for once its marker has been on screen (`seen`), so nothing is requested from afar. Without one, or when
+  it cannot be loaded, the ring holds a camera.
+- **Clicks.** A marker is a button over the canvas: a click opens its photograph (the open one's closes it) and
+  reaches neither the picker nor the sky's tap. Only taps count (`isTapClick`). A drag, a pinch or the wheel that starts
+  on one moves the camera as it does beside it; the browser's own drag of a picture is prevented, which would end it.
+- **Beside its place** (`PhotoFloat`; laptops and tablets): a `DockPanel` 320 px wide on the side of the marker away
+  from the middle of the disc, on screen and clear of every panel of the interface (`placePanel`, the names'
+  `keepOutSelector`), moved with the place every frame. It is no dock panel: one of the dock's stays open beside it
+  unless it stands in the way, then it closes; one opened later that leaves no room closes the photograph. Names
+  make way for it (`setMovingKeepOut`, written every frame, as the other panels are only measured now and then).
+- **In the dock** (`PhotoDockSlot`; phones and small windows): one of the dock's panels (`DOCK_ENTRIES`, `photo`), on an
+  upright phone the sheet's, in the card's place; × brings the card back. There the arrows stand beside the
+  picture and its height follows the screen's, so picture, arrows, credit and count are in view at half height.
+- **It closes** with × and Escape (Escape closes it first and only then is the way out), by another marker, with the
+  switch or the world (`PhotoSpotLayer`, also when the names are off too and no frame looks after the markers), and once
+  its marker has been gone for `OPEN_GRACE_MS` (700 ms: turned away, a fast clock, a zoom out), the time the camera is on
+  its way not counted. A zoom out means a disc under `OPEN_SPOT_DISC_SHARE` (0.65) of the limit. In the dock it means the
+  camera's distance, over `OPEN_SPOT_DOCK_DISTANCE` (1.2) of the default framing: a phone's sheet pulled up makes the world
+  much smaller (#61) without the viewer having zoomed, so there the photograph stays and only its own marker with it.
+- **What it says:** the place and its coordinates (not at `simple`: figures past 100), the picture by its `fit`, the short
+  credit and, unless it is in the public domain, a link to the licence under it (never in the picture), the title, the whole
+  caption (its second sentence often says how the colours were made), who and when; "1 / 3" and arrows for several. One of
+  the app's spacecraft is a `CraftName` there (#82): pressed, it flies to the craft, which closes the photograph with its
+  world; in the dock it is closed at once, as the craft's card opens under it and not every craft can be flown to.
+- **State.** The switch is a layer like the others (`showPhotoSpots` in the sim store; Layers → Photographs; on by default,
+  `photoSpots=false` in a link; a tour records and restores it and a stop can set it, `layers.photoSpots`). What is
+  open, the wish to be shown a place and the thumbnails asked for are in `usePhotoSpotsStore`.
+- **Showing a place** (`showPhotoPlace`): switches the layer on, pauses a clock that spins the world too fast, turns
+  the camera to straight above the place (`shotOver`; at 0.55 of the default framing, where markers show on every
+  screen, or as near as it already is) and opens the photograph: beside its marker once the camera is there and the place
+  in sight, in the dock at once, so a phone's sheet goes to half and leaves the turn in view. It does not wait for the
+  layout to place the marker: on an upright tablet the place ends up 12 px beside the open card, whose edge drops the
+  marker's box. Open, it is `pinned` (`LabelLayout`): drawn while its point is in sight though a panel's edge lies over
+  its picture, there without its name, which the photograph's panel has. No step of the view history unless it goes to another
+  world. Two things ask for it:
+  - **"Show where"** on the card (`ShowWhere`, at the end of a photograph's line): for a photograph of a place on a world
+    that has markers, nothing otherwise (`spotOfPhoto`). On an upright phone only at the sheet's full height: at half the
+    line has no room for a finger's button. The photograph takes the sheet there, and × brings the card back.
+  - **A link** with `photo=<id>` (`showLinkedPlace`, called by `photos/PhotoLink.tsx` as the card opens on it; also a reload
+    and "Back to the start"), when the layer is on, its world is the one in view and no tour runs. **With a `cam`** for
+    that world, or with a spacecraft's card (`craft=<id>`, #82), the view comes back as it was shared, as it does on Back:
+    the camera and the clock stay as the link has them, and the photograph opens beside its marker only if its place is
+    in sight once they have arrived (facing, close, slow, not under a panel); if not, the wish is dropped, so it never
+    pops up later. **Without one** (`turnsToPlace`; `turns` in the photos store) the world turns to the place, in one
+    jump like the rest of a link, and the photograph opens. The address therefore has a `cam` with every photograph on
+    show, also the default framing it leaves out otherwise (`keepShot`): only a link made by hand turns the world. Where
+    the photograph would open in the dock the card keeps its place either way.
+- **Tests:** the pure files have theirs; `e2e/photoSpots.spec.ts` holds the markers to their places on a laptop and a
+  phone, after a turn by hand too.
 
 ## Time controls (`features/solarSystem/ui`; #14)
 
@@ -1516,7 +1861,8 @@ never invisible. Once on it stays on until it is turned off; turning it off clea
 layer is mirrored in the URL as `spacecraft=true` (only `true` is written, like `smallBodies`; read on arrival before
 a followed craft is chosen, so a link with a craft in it shows the layer either way and writes `spacecraft=true` from
 then on); `?craft=<id>` selects and shows one on arrival (#43, `CraftLink.tsx`); following one is the view itself
-(`craft=<id>&follow=true`, #57). A tour records the layer in its baseline (`TourBaseline.spacecraft`) and a tour that
+(`craft=<id>&follow=true`, #57), and with `photo` it is the card the photograph is on (#82, see Photographs). A tour
+records the layer in its baseline (`TourBaseline.spacecraft`) and a tour that
 returns on exit puts it back (`restoreLayers` in `tours/player.ts`, also the quick look's `leaveToExplore`). A tour
 stop can show it with `layers.spacecraft` (the grand tour's "Beyond Neptune", whose narration names Voyager 1).
 
@@ -1746,7 +2092,7 @@ the URL, so "save the lesson" is the link itself (plus `paused`, `present`, `con
 - **Back to the start** (`present/restoreStart.ts`): re-applies `startSearch` through the store actions (view,
   frame, camera, selection, speed, pause, time glide, layers, the spacecraft layer (#70: `spacecraft=true`, or a
   followed craft, which shows it; a craft chosen since is deselected first, so its card goes even when the link
-  shows the layer), animated scale); without a link that is the opening
+  shows the layer; the lesson's own, beside a photograph, is chosen again, #82), animated scale); without a link that is the opening
   state (overview, now, 1x), and a link taken while the clock showed the present (no `t`, #69) comes back to "now".
   Presentation settings are left alone: they belong to the room, not the lesson. A
   guided tour opened since ends (`exitTour`); a link that itself opened on a tour stop starts that tour on that stop
@@ -1816,16 +2162,24 @@ unobstructed (`e2e/quietHud.spec.ts` measures it). Every control is at most two 
     a panel of tiles in the sheet, #62, "Students first").
 - **The dock** (right column, above the entry points; on an upright phone the sheet, #60, "The phone's sheet") holds
   one panel at a time: Layers, Scale and the spacecraft list (`useHudStore.panel`) or a tool with its own store
-  (light, birthday, sky tonight, hunt). `dock/exclusive.ts` `keepOneOpen` closes the previous one whichever way the
+  (light, birthday, sky tonight, hunt), and on a phone a marker's photograph (#79; on a laptop it stands beside its place instead). `dock/exclusive.ts` `keepOneOpen` closes the previous one whichever way the
   next one opened (button, Tools menu, link, key; on an upright phone the time controls are one of them too); a new
   tool adds one `DockEntry` there. `DockPanel` is the shell
   (title, close, focus moves in on open and back to the opener on close). On a phone on its side the HUD's open row
   holds an empty, invisible cell (`dock/FreeArea.tsx`) that tells the camera which part of the screen the scene is
   seen in (#61, "Framing what is free"); on an upright phone the sheet tells it. The tour card (#28) sits in the dock too,
   under the panel, and so does the walk's one-time tip while the Scale panel is closed (#48). On phones a dock panel or a tour takes the body card's place.
-- **The body card starts small**: name, one sentence, Compare, the unfold arrow and close. The facts, moons, stories
-  (the comparison with its way to the walk, #48) and recordings unfold on demand; the choice (`useHudStore.cardExpanded`) holds from body to body while the page
-  is open.
+- **The body card starts small**: a small photograph of it where there is one (#78), name, one sentence, Compare, the
+  unfold arrow and close. It unfolds **one section at a time**: the facts (moons, stories with the comparison's way to
+  the walk, #48, recordings) with the arrow, the photographs with the small picture; the arrow folds whichever is open.
+  The choice is one value, `useHudStore.cardSection` (null, `facts`, `photographs`), and holds from body to body while
+  the page is open: a world without photographs shows its card folded and leaves the choice for the next one that has
+  some. `cardExpanded` follows from it and from `cardPhotographs` (the card on screen has some). The small picture makes
+  the folded card wider by itself, never taller (its words wrap where they did); with the photographs open the card is
+  26rem wide and leaves out the sentence. Both sections are `data-card-details`, so they dim while the camera moves and
+  the header does not. A spacecraft's card has no arrow: its small picture alone shows the photographs in place of the
+  rest, and folds them; on a phone held upright it goes back to the facts and the sheet stays up, since raising the
+  sheet again unfolds what it showed last. See "Photographs", "On a card".
 - **Stepping back while the camera moves**: `camera/motion.ts` `MotionWatch` (fed by `CameraRig` every frame:
   the pose round the pivot changing, or a transition running; a camera following its body while time runs counts
   as still; the distance as a multiple of the framing, `CameraDirector.framingDistance()`, so a re-frame the
@@ -1892,6 +2246,8 @@ the same features at every size and shows fewer at once). Laptops with a mouse l
   at rest, every fade over, nothing loading, no text or control moving for 5 frames, the scene's names still for
   0.6 s, longer than the label layout's 0.25 s look at the panels; what plays by itself is held: the opening paused
   on its first caption, the quick look's autoplay off), then every pair of visible texts and controls is compared.
+  The devices, the pinned date (`e2e/support/screens.ts`) and that wait (`e2e/support/settled.ts`) are shared with
+  `pnpm shots`.
   Every wait has a 20 s bound (60 s for a page and its scene to load) and every screen a 90 s one: a stuck screen
   reports itself and the others still get their look. A link without a date gets one (`t`), so the names stand in
   the same places every day; the page's entrance slide is put at its end at once; screens share a page, eight at a
@@ -2009,7 +2365,7 @@ took a second row of six bare icons. The phone keeps one quiet row instead, and 
 Map apps solved a phone's bottom long ago: one sheet that rests at a few heights, one thing at a time, with the
 content behind it still usable (Apple's sheets, Android's supporting pane, NASA's Eyes). On a phone held upright
 (`$uprightPhone`) the body card, a dock panel (Layers, Scale, the spacecraft list, the light, tonight's sky, the
-birthday, the hunt, and Tools as tiles since #62), the tour card (and a sky event's), the quick look and the time
+birthday, the hunt, a marker's photograph (#79), and Tools as tiles since #62), the tour card (and a sky event's), the quick look and the time
 controls share it; More stays a popover at the top. Laptops, tablets and a phone on its side keep the dock.
 
 - **One tree, two arrangements.** `index.tsx` always renders `Sheet` around the card's place, the dock and the
@@ -2042,7 +2398,8 @@ controls share it; More stays a popover at the top. Laptops, tablets and a phone
 - **Three heights** (`heights.ts`, pure, unit-tested; content px): `small` shows one line of it: a panel's header
   (`:scope > header` or `[data-sheet-summary]`), and what folds itself (`data-sheet-folds`: the card, a tour, a sky
   event, the hunt) folded, its fold and the sheet's height being one and the same both ways (`cardExpanded`, the
-  tour's and the hunt's `collapsed`): the card's arrow raises the sheet to half, lowering it folds the card. A
+  tour's and the hunt's `collapsed`): the card's arrow and its small picture (#78) raise the sheet to half, lowering it
+  folds the card, and raising it again unfolds the section it showed last. A
   folded hunt keeps its hint button and leaves out its stars. `half` is the whole sheet at `HALF_SHARE` (44 %) of
   the screen, `full` stops under the top row (the grid's gaps kept), which stays in view. Content shorter than a
   height shows whole at it, and equal heights count once. The content is the one scroller in the sheet: a panel's
@@ -2072,8 +2429,16 @@ controls share it; More stays a popover at the top. Laptops, tablets and a phone
   `Sheet.tsx` `hiddenBelow` sets it on every scroll, rest and snap's end. A data attribute, not a scroll-driven
   mask, so Safari and Chromium behave alike; the mask switches and never animates, so reduced motion needs nothing
   more. No line is ever sliced by a hard edge, and the fade says there is more.
+- **Photographs in it** (#78): at half the card's photographs show the picture, its title and its line, clear of the
+  fade on every phone: the section is a grid whose first four rows (picture, a share-alike picture's credit, title,
+  line) share a fixed height, and the picture takes what the words leave, down to one row of 44 px buttons
+  (`Photos.module.css`, `--at-half`; under 96 px Larger stands beside the arrow). At full the picture at 16:9, the sentences, the tabs and the row of small pictures. Previous and next are 44 px buttons on the
+  picture, with "4 / 9", through every group. There is no swipe between photographs: a sideways finger on the picture
+  is still the next world (see "Students first"), only a row of small pictures longer than the screen scrolls sideways.
+  A link's photograph waits for the sheet to rest (`whenSheetRests`) before it unfolds, since a new card first rests small.
 - **Moving it.** The handle is a 44 px button drawn as a bar: a tap (Enter, Space) steps up and from full back to
-  small, ArrowUp / ArrowDown raise and lower, Home / End go to the ends; its name says the height ("Panel height:
+  small, ArrowUp / ArrowDown raise and lower, Home / End go to the ends (for what is unfolded, small is the height it
+  folds to, `foldedNow`, so an open card, tour stop or clue goes up to full before it folds); its name says the height ("Panel height:
   half") and its hint how to move it. A drag on the handle or the header (pointer events, `touch-action: none`)
   moves it both ways; on the content only a touch that starts with the content scrolled to its top and moves down
   does (touch events, so it can `preventDefault` the scroll; scrolling inside never moves the sheet). Released, it
@@ -2086,7 +2451,7 @@ controls share it; More stays a popover at the top. Laptops, tablets and a phone
   finger or a mouse); at small it hides the controls, as before.
 - **Back and Escape** (decided): no sheet state is a step of the view history, so the phone's back gesture keeps
   stepping through views (#46). Escape keeps its one meaning on every screen, the way out to the whole system
-  (#45): it does not lower the sheet first. The sheet lowers and closes with its handle (keys included), its ×, a
+  (#45): it does not lower the sheet first (only a marker's photograph it closes first, as on a laptop, #79). The sheet lowers and closes with its handle (keys included), its ×, a
   drag and a tap on the sky; a phone rarely has a keyboard, and a keyboard user has the handle's arrows.
 - **Accessibility:** the handle is a real button with its height in its name; a `DockPanel` moves the focus to its
   title as it opens and back to its opener as it closes (the time controls give it back to the chip); every control
@@ -2180,7 +2545,8 @@ first: a link skips the opening and the quick look (#30, #44), and nothing else 
 - **Children's words fit** (German at the simple level, 360 x 640): the card's header puts the tagline on a line of
   its own under the name and the buttons when either would wrap beside them (`useTaglinePlace` in `ui/BodyInfo.tsx`
   measures and sets `data-tagline`, so a short tagline keeps the compact header and the scene its share), and
-  Compare says "Compare" there (`solarSystem.card.compareShort`); the hunt's and the tour's names wrap; the phone's
+  Compare says "Compare" there (`solarSystem.card.compareShort`), and only shows its scales where a name needs the
+  word's room beside the small photograph (`data-compare="icon"`, #78; its name stays); the hunt's and the tour's names wrap; the phone's
   entry buttons are as wide as their words need (`flex: 1 1 auto`: "Herramientas" whole). `e2e/studentsFirst.spec.ts`
   `truncated` finds text wider than its box, or ellipsised, in the card's header, the time chip, More, the entry row,
   the tiles, the tour's header and foot, the hunt and the gesture hint.
@@ -2206,7 +2572,7 @@ The solar system is the app: there is no start page or main menu.
   whatever is in view (`ui/dictionaryEntry.ts` `nearestDictionaryEntry`: the body, else the world it circles, else
   the Sun).
 - **Inside the solar system, the way back to the overview** is the overview button (top left, its hint says so)
-  and Escape, from anywhere; a click on empty space never moves the camera (#47, see Picking). One step back is
+  and Escape, from anywhere (a photograph open beside its place closes first, #79); a click on empty space never moves the camera (#47, see Picking). One step back is
   Back, the arrow beside it (#46, see "Back: the view history").
 - **Every other page leads back** (`hooks/useBackToSolarSystem.ts`; the dictionary, the walk, the comparison and
   help, each with the same left-arrow "Back" button): the browser's back when the visitor came from
@@ -2523,7 +2889,7 @@ entry, in every locale and reading level, in the same change.
 - **Content is data.** `src/data/help.json` holds the groups in page order (`lookingAround`, `time`, `sizeDistance`,
   `light`, `comparing`, `teachers`, `games`, `community`: the way people think, not the code), the entries (`id`, `group`, `try`: an
   app path with its search params, never `lang`/`reading`), the rows of the controls table and the credits (`name`,
-  `url`, `section` data/maps/software/app, `licence` id). The words live in `src/locales/<locale>/help.json`
+  `url`, `section` data/maps/photos/models/sounds/software/app, `licence` id). The words live in `src/locales/<locale>/help.json`
   (`entries.<id>.{title, what, why, how[]}`, `groups`, `controls.<id>.{action, mouse?, touch?, keys?}`,
   `creditSections`, `credits`, `licences`), plain text, one value or one per reading level like `hunts.json`, read by
   `content.ts` (`entryText`, `groupText`, ...; no body data, so the page's chunk stays light).
@@ -2552,10 +2918,15 @@ entry, in every locale and reading level, in the same change.
   with a flash already sent from the Sun: an instruction only, dropped from the URL like `birthday`.
   `?craft=<spacecraft id>` (`spacecraft/CraftLink.tsx`) selects a spacecraft (#35) and flies to it once its
   trajectory has loaded, the same kind of instruction; with `&follow=true` it is the follow view itself (#57, the
-  `rideAlong` entry's link opens Voyager 1 shortly before Jupiter at Watch's speed).
+  `rideAlong` entry's link opens Voyager 1 shortly before Jupiter at Watch's speed), and with `&photo=` the card a
+  photograph is on (#82).
 - Every image source is credited one by one under "Surface maps", read from `src/data/credits.json` (the Sun's and
   the planets' textures from `data/planet-textures.json`, the moons' from `data/moon-surfaces.json`); the ring models
   are credited under "Data", the spacecraft's 3D models (`kind: "model"`, #72) under "Spacecraft models".
+- Every photograph (#77) is credited under "Photographs", straight from its catalogue, with a link to its page and to its
+  licence. That needs the catalogue, its words and the worlds' names, so `PhotoCredits.tsx` is a chunk of its own, loaded
+  after the page; from `LONG_CREDIT_LIST` rows on the list starts folded (`<details>`, so every row is in the page and the
+  browser's search finds it). A new licence needs a line in `IMAGE_LICENCE_IDS` (`content.ts`).
 
 ## Feedback (`features/feedback`, route `/feedback`, `worker/`)
 
@@ -2870,6 +3241,7 @@ src/locales/<locale>/bodies.json editorial body content, keyed by body id (src/d
 src/locales/<locale>/hunts.json  the scavenger hunt's clues, hints and discoveries (#34, see Scavenger hunt)
 src/locales/<locale>/help.json   the help page's words (#43, see Help page)
 src/locales/<locale>/worlds.json the dictionary's stories (#53, see The dictionary)
+src/locales/<locale>/photos.json the photographs' titles, captions and alt texts (#77, see Photographs)
 ```
 
 - Messages are ICU MessageFormat (plural, select, `{n, number}`, `{n, number, ::percent}`); never build sentences

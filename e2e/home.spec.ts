@@ -3,7 +3,7 @@
  * old start page led to is at most two actions away from it, and every other
  * page leads back into it, to where the visitor left.
  */
-import { expect, test, type Page } from "@playwright/test"
+import { expect, test, type Page } from "./support/test"
 
 import { openTool } from "./support/hud"
 

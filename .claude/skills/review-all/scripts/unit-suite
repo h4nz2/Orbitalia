@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+#
+# unit-suite: run the whole unit suite, `pnpm test`, on the tree a run leaves behind. The fixer runs
+# only the test files of what it changed, so this is what shows a test elsewhere that a fix broke.
+#
+# Usage: unit-suite
+#
+# Prints SUITE=green; or SUITE=red, then the last 40 lines of the output; or SUITE=none when
+# package.json has no `test` script. The whole output is in <STATE_DIR>/unit-suite.log, whose first
+# line names the HEAD the suite ran at.
+# Exit: 0, a red suite included (it is a result, not an error) · 2 usage error, or no env from
+# preflight.
+
+set -euo pipefail
+
+case "${1:-}" in
+  "") ;;
+  -h|--help) awk 'NR <= 2 { next } /^#/ { sub(/^# ?/, ""); print; next } { exit }' "$0"; exit 0 ;;
+  *) echo "usage: unit-suite" >&2; exit 2 ;;
+esac
+
+cd "$(git rev-parse --show-toplevel)"
+ptr=$(git rev-parse --git-path review-all-state)
+if [ -s "$ptr" ]; then STATE_DIR=$(head -n 1 "$ptr"); else STATE_DIR=$(git rev-parse --git-path review-all); fi
+[ -f "$STATE_DIR/env" ] || { echo "unit-suite: no env in $STATE_DIR; run preflight first" >&2; exit 2; }
+
+if ! node -e 'process.exit(JSON.parse(require("fs").readFileSync("package.json", "utf8")).scripts?.test ? 0 : 1)' 2>/dev/null
+then echo "SUITE=none"; exit 0; fi
+
+log=$STATE_DIR/unit-suite.log
+echo "pnpm test at $(git rev-parse HEAD)" > "$log"
+if pnpm test >> "$log" 2>&1 < /dev/null; then
+  echo "SUITE=green"
+else
+  echo "SUITE=red"
+  tail -n 40 "$log"
+fi

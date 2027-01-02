@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs"
 import path from "node:path"
 
-import { expect, test, type Page } from "@playwright/test"
+import { expect, test, type Page } from "./support/test"
 
 import { stubTurnstile } from "./support/feedback"
 import { nextFrames } from "./support/scene"
@@ -203,6 +203,7 @@ for (let chunk = 0; chunk < CHUNKS; chunk += 1) {
 	const entries = helpData.entries.filter(
 		(_, index) => index % CHUNKS === chunk,
 	)
+
 	test(`try it links open without errors (${chunk + 1} of ${CHUNKS}: ${entries.map((entry) => entry.id).join(", ")})`, async ({
 		page,
 	}) => {

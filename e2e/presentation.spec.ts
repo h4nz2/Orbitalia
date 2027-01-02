@@ -5,7 +5,7 @@
  * reader's live region; sharing (this view or a fresh start, #69; a clock
  * showing now stays out of the link); and a layout that survives a projector.
  */
-import { expect, test, type Locator, type Page } from "@playwright/test"
+import { expect, test, type Locator, type Page } from "./support/test"
 
 import { cameraAtRest } from "./support/scene"
 import { expandCard } from "./support/hud"
@@ -272,7 +272,7 @@ test("share: the link is the view, copied or scanned", async ({
 	const panel = page.getByRole("dialog", { name: "Share", exact: true })
 	const link = panel.getByRole("textbox", { name: "Link to this view" })
 	await expect(link).toHaveValue(/\/solar_system\?.*focus=jupiter/)
-	expect(await link.inputValue()).toBe(page.url())
+	await expect(link).toHaveValue(page.url())
 	await expect(
 		panel.getByRole("img", { name: "QR code of the link to this view" }),
 	).toBeVisible()
@@ -351,6 +351,7 @@ test("a clock that only shows now stays out of the link; leaving it writes the m
 	await open(page, "lang=en")
 	await cameraAtRest(page)
 	// a few seconds on the untouched overview: no time in the address
+	// eslint-disable-next-line playwright/no-wait-for-timeout -- shows that nothing happens: no time is written into the address
 	await page.waitForTimeout(3000)
 	expect(addressTime(page)).toBeNull()
 	const entries = await page.evaluate(() => history.length)
@@ -377,7 +378,10 @@ test("a clock that only shows now stays out of the link; leaving it writes the m
 	expect(addressTime(page)).not.toBeNull()
 	expect(Math.abs(addressTime(page)! - left)).toBeLessThan(2 / 1440)
 	const fast = addressTime(page)
-	await page.waitForTimeout(2000)
+	// two days by the scene's clock, which a busy machine's late frames slow down
+	await expect
+		.poll(async () => (await state(page)).simTimeJD, { timeout: 30_000 })
+		.toBeGreaterThan(fast! + 2)
 	expect(addressTime(page)).toBe(fast)
 	// the shared link carries the moment on screen, pinned as the panel opens,
 	// not redrawn every frame: two days and more past the address's moment
@@ -387,10 +391,13 @@ test("a clock that only shows now stays out of the link; leaving it writes the m
 	await expect(field).toHaveValue(/[?&]t=/)
 	const pinned = await field.inputValue()
 	const shared = Number(new URL(pinned).searchParams.get("t"))
-	expect(shared).toBeGreaterThan(fast! + 1.5)
-	expect(shared).toBeLessThanOrEqual((await state(page)).simTimeJD)
+	expect(shared).toBeGreaterThan(fast! + 2)
+	// no later than the scene, which may not have drawn a frame since: a link's `t` is
+	// rounded to four decimals (`roundJD`, store/urlSync.ts), up as well as down
+	expect(shared).toBeLessThanOrEqual((await state(page)).simTimeJD + 0.5e-4)
+	// eslint-disable-next-line playwright/no-wait-for-timeout -- shows that nothing happens: the link in the panel stays
 	await page.waitForTimeout(1000)
-	expect(await field.inputValue()).toBe(pinned)
+	await expect(field).toHaveValue(pinned)
 	await page.keyboard.press("Escape")
 	await expect(panel).toBeHidden()
 	expect(addressTime(page)).toBe(fast)
@@ -579,6 +586,7 @@ test("second screen: dragged to a sharper projector and back, the canvas follows
 	headless,
 	storageState,
 }) => {
+	// eslint-disable-next-line playwright/no-skipped-test -- not to get green: a window on a real screen cannot be given a second one
 	test.skip(!headless, "only a headless browser can be given a second screen")
 	// a real window on two screens, with no emulated viewport: it takes its pixel
 	// ratio from the screen it is on, as on a laptop with a projector. (An

@@ -1,4 +1,4 @@
-import { FC, useMemo } from "react"
+import { type FC, useMemo } from "react"
 import { Box, Button } from "@mantine/core"
 import { IconArrowLeft } from "@tabler/icons-react"
 import { getRouteApi } from "@tanstack/react-router"
@@ -53,7 +53,7 @@ const earthIdx = 3
 // story section, can be deep-linked.
 const route = getRouteApi("/solar_dictionary")
 
-export type SolarDictionaryProps = {
+export interface SolarDictionaryProps {
 	data?: SolarDictionaryItem[]
 }
 
