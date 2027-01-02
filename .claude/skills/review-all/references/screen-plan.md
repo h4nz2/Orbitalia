@@ -14,7 +14,7 @@ Your prompt names the repository: run every command from there. You are read-onl
 4. A menu or a panel that gains, loses or moves a control, opened through `then:`.
 5. Each help entry whose screen a changed file can alter. Follow a component or a style to where it is rendered (`grep -rn '<Name' src`). When a file alters many screens, such as the time bar or the sheet, take the one or two where it has the least room: a card open, a long name in focus.
 
-Choose the URL so that the thing itself is on screen: the world in focus whose card changed, the panel open. The search params of `/solar_system` are in `src/store/simSearch.ts`. Add `t=<Julian date>` only when the state is about where the worlds stand: a date is pinned otherwise. Leave `lang` and `reading` out: the device brings them. Two states that would show the same thing are one.
+Choose the URL so that the thing itself is on screen: the world in focus whose card changed, the panel open. The search params of `/solar_system` are in `src/store/simSearch.ts`. Add `t=<Julian date>` only when the state is about where the worlds stand: a date is pinned otherwise. A fast `warp` comes with `paused=true`, unless the state is about a clock that runs: it runs while the page loads, and the worlds then stand elsewhere before and after. Leave `lang` and `reading` out: the device brings them. Two states that would show the same thing are one.
 
 Never choose a URL that plays by itself (`intro=play`, `look=play`, a tour with `autoplay`): it does not come to rest. A change nobody can see (a comment, a type, a test, a refactoring that keeps the output) gets the overview alone.
 
