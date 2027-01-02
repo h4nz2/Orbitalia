@@ -11,8 +11,7 @@ import { useEffect, useRef } from "react"
 import { useSearch } from "@tanstack/react-router"
 
 import { bodyById } from "@/data"
-import { craftOfSubject, craftSubject, photoById } from "@/data/photos"
-import { spacecraftById } from "@/data/spacecraft"
+import { craftOfSubject, photoById } from "@/data/photos"
 import { useI18n } from "@/i18n"
 import { loadPhotos, usePhotosReady } from "@/i18n/photos"
 import { useHudStore } from "@/store/hud"
@@ -21,10 +20,11 @@ import { useScaleStore } from "@/store/scale"
 import { whenSheetRests } from "@/store/sheet"
 import { useSimStore } from "@/store/sim"
 import { useSpacecraftStore } from "@/store/spacecraft"
+import { craftFlownTo } from "@/store/urlSync"
 import { withoutSteps } from "@/store/viewHistory"
 
 import { showCraft } from "../spacecraft/facts"
-import { linkedPhotograph } from "./linkedPhotograph"
+import { linkedPhotograph, type LinkedView } from "./linkedPhotograph"
 
 /** Flies to a photograph's world or spacecraft; arriving on a link is no step of the view history (#46). */
 const goTo = (subject: string) =>
@@ -32,6 +32,14 @@ const goTo = (subject: string) =>
 		if (bodyById.has(subject)) useSimStore.getState().setFocus(subject)
 		else showCraft(craftOfSubject(subject), useScaleStore.getState().scale)
 	})
+
+const onScreen = (): LinkedView => {
+	const sim = useSimStore.getState()
+	return {
+		card: cardSubject(sim, useSpacecraftStore.getState()),
+		overview: sim.view.kind === "overview",
+	}
+}
 
 const PhotoLink = () => {
 	const i18n = useI18n()
@@ -43,15 +51,10 @@ const PhotoLink = () => {
 		cardSubject(state, { selectedCraftId: craftId }),
 	)
 	const overview = useSimStore(({ view }) => view.kind === "overview")
-	// the spacecraft the link names is chosen a moment after arriving (CraftLink): wait for its card
-	const named = useSearch({
-		from: "/solar_system",
-		select: ({ craft }) =>
-			craft !== undefined && spacecraftById.has(craft)
-				? craftSubject(craft)
-				: null,
-	})
-	const awaited = useRef(named)
+	// a spacecraft the link flies to is chosen a moment after arriving (CraftLink): wait for its
+	// card, or for any other the viewer opens meanwhile
+	const flownTo = useSearch({ from: "/solar_system", select: craftFlownTo })
+	const waiting = useRef(flownTo !== null)
 
 	useEffect(() => {
 		if (wanted === null || ready) return
@@ -60,16 +63,15 @@ const PhotoLink = () => {
 	}, [wanted, ready, chain])
 
 	useEffect(() => {
-		if (awaited.current === card) awaited.current = null
-		if (wanted === null || !ready || awaited.current !== null) return
-		const next = linkedPhotograph(
-			photoById.get(wanted),
-			{ card, overview },
-			i18n,
-		)
+		// as it is now: on arrival CraftLink has chosen a craft since this was rendered
+		const now = onScreen()
+		if (now.card !== null) waiting.current = false
+		if (wanted === null || !ready || waiting.current) return
+		const next = linkedPhotograph(photoById.get(wanted), now, i18n)
 		if (next === "drop") usePhotosStore.getState().want(null)
 		else if (next !== "open") {
-			if ("goTo" in next) goTo(next.goTo)
+			if ("as" in next) usePhotosStore.getState().want(next.as)
+			else if ("goTo" in next) goTo(next.goTo)
 			else
 				withoutSteps(() =>
 					useSpacecraftStore.getState().selectCraft(next.choose),

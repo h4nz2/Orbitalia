@@ -1,8 +1,8 @@
 /**
  * A card's photographs, unfolded (#78): one picture with its title, who took
  * it, where and when, and its sentences; tabs for the groups ("Photographs of
- * Mars", "Seen from Mars"; ./groups.ts) and a row of small pictures for the
- * rest of the group. On a phone held upright the picture comes first, so the
+ * Mars", "Seen from Mars", on a spacecraft's card "Taken by Voyager 1";
+ * ./groups.ts) and a row of small pictures for the rest of the group. On a phone held upright the picture comes first, so the
  * sheet at half shows it with its title and its line, and arrows on it turn
  * through all the card's photographs; the rest waits below, at full.
  *
@@ -183,7 +183,7 @@ const Shown = ({ subject, groups, photographs, photo }: ShownProps) => {
 			</h3>
 			{/* a row: a button about the place ("Show where", #79) goes at its end */}
 			<div className={classes.about}>
-				<PhotoOrigin photo={photo} />
+				<PhotoOrigin photo={photo} card={subject} />
 			</div>
 			<p className={classes.caption} data-testid="photo-caption">
 				{text.caption}
@@ -208,6 +208,7 @@ const Shown = ({ subject, groups, photographs, photo }: ShownProps) => {
 			<PhotoLightbox
 				photo={photo}
 				text={text}
+				card={subject}
 				opened={larger}
 				onClose={() => setLarger(false)}
 			/>

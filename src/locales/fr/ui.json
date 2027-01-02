@@ -607,6 +607,7 @@
 			"tabs": "Quelles photographies",
 			"of": "Photographies : {subjectId, select, sun {le Soleil} moon {la Lune} other {{name}}} · {count, number}",
 			"from": "Vu depuis {subjectId, select, sun {le Soleil} moon {la Lune} other {{name}}} · {count, number}",
+			"by": "Prises par {subjectId, select, jwst {le {name}} other {{name}}} · {count, number}",
 			"larger": "Afficher la photographie en grand",
 			"closeLarger": "Fermer la photographie",
 			"previous": "Photographie précédente",
@@ -631,7 +632,9 @@
 				"open": "De vraies images de sondes et de télescopes. Appuie encore pour les replier.",
 				"open@simple": "De vraies images, prises par des machines dans l’espace. Appuie encore pour les replier.",
 				"larger": "L’ouvre aussi grande que l’écran le permet, avec son crédit et sa provenance.",
-				"larger@simple": "Rend l’image aussi grande que ton écran."
+				"larger@simple": "Rend l’image aussi grande que ton écran.",
+				"craft": "Mène à la sonde qui a pris cette photographie : sa fiche et les autres images qu’elle a prises.",
+				"craft@simple": "Te montre la machine dans l’espace qui a pris cette image."
 			}
 		},
 		"walkNudge": {

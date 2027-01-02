@@ -1,29 +1,43 @@
-/** The line under a photograph: "Curiosity rover · Gale Crater · 15 April 2015" (#78). */
+/**
+ * The line under a photograph: "Curiosity rover · Gale Crater · 15 April 2015"
+ * (#78). One of the app's own spacecraft is a link to it (#82), except on its
+ * own card, where the line names the world instead: "Voyager 1 · Earth · 14
+ * February 1990".
+ */
 import { Fragment, type ReactNode } from "react"
 
-import type { Photo } from "@/data/photos"
-import { usePhotoOrigin } from "@/i18n/photos"
+import { craftSubject, type Photo } from "@/data/photos"
+import { useI18n } from "@/i18n"
+import { photoSubjectName, usePhotoOrigin } from "@/i18n/photos"
+
+import CraftName from "./CraftName"
+import { worldToName } from "./groups"
 
 import classes from "./Photos.module.css"
 
-const PhotoOrigin = ({ photo }: { photo: Photo }) => {
+export interface PhotoOriginProps {
+	photo: Photo
+	/** The subject of the card it is on, as the catalogue names it; the photograph's own by default. */
+	card?: string
+}
+
+const PhotoOrigin = ({ photo, card = photo.subject }: PhotoOriginProps) => {
+	const i18n = useI18n()
 	const { who, where, when } = usePhotoOrigin(photo)
-	const parts: [string, ReactNode][] = [
-		["who", who.name],
-		...(where === undefined
-			? []
-			: [["where", where.name] satisfies [string, ReactNode]]),
-		...(when === undefined
-			? []
-			: [
-					[
-						"when",
-						<time key="when" dateTime={when.dateTime}>
-							{when.text}
-						</time>,
-					] satisfies [string, ReactNode],
-				]),
-	]
+	const world = worldToName(photo, card)
+	const parts: [string, ReactNode][] = []
+	parts.push([
+		"who",
+		who.craftId === undefined || craftSubject(who.craftId) === card ? (
+			who.name
+		) : (
+			<CraftName craftId={who.craftId} name={who.name} />
+		),
+	])
+	if (world !== undefined) parts.push(["world", photoSubjectName(world, i18n)])
+	if (where !== undefined) parts.push(["where", where.name])
+	if (when !== undefined)
+		parts.push(["when", <time dateTime={when.dateTime}>{when.text}</time>])
 	return (
 		<p className={classes.origin} data-testid="photo-origin">
 			{parts.map(([key, part], i) => (

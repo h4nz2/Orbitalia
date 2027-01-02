@@ -11,10 +11,20 @@ import {
 	type RouterHistory,
 } from "@tanstack/react-router"
 
+import { HOME_SHOT } from "./navigation"
 import { usePhotosStore } from "./photos"
 import { useSimStore } from "./sim"
 import { simSearchSchema, type SimSearch } from "./simSearch"
-import { connectSimUrl, type UrlSyncRouter } from "./urlSync"
+import { useSpacecraftStore } from "./spacecraft"
+import {
+	connectSimUrl,
+	craftFlownTo,
+	craftOverView,
+	photoCraftFromSearch,
+	waypointFromSearch,
+	type UrlSyncRouter,
+} from "./urlSync"
+import { onArrive } from "./viewHistory"
 
 let history: RouterHistory
 let disconnect: () => void = () => {}
@@ -47,6 +57,7 @@ afterEach(() => {
 	disconnect = () => {}
 	useSimStore.setState(useSimStore.getInitialState(), true)
 	usePhotosStore.setState(usePhotosStore.getInitialState(), true)
+	useSpacecraftStore.setState(useSpacecraftStore.getInitialState(), true)
 })
 
 describe("photo=<id> in the address", () => {
@@ -96,9 +107,138 @@ describe("photo=<id> in the address", () => {
 		expect(history.length).toBe(entries + 1)
 	})
 
+	it("is asked for again by Back to an entry that has one, and by no other", async () => {
+		const unregister = onArrive((to) => {
+			if (to.kind === "view") useSimStore.getState().goTo(to.view)
+		})
+		open("?focus=mars")
+		photos().show("mars", "mars-frost")
+		await taskEnd()
+		useSimStore.getState().setFocus("venus")
+		await taskEnd()
+		photos().hide("mars")
+		useSimStore.getState().setFocus("earth")
+		await taskEnd()
+		history.back()
+		await taskEnd()
+		expect(address()).toMatchObject({ focus: "venus" })
+		expect(photos().wanted).toBeNull()
+		history.back()
+		await taskEnd()
+		expect(address()).toMatchObject({ focus: "mars", photo: "mars-frost" })
+		expect(photos().wanted).toBe("mars-frost")
+		unregister()
+	})
+
 	it("a new arrival without one forgets the last wish", () => {
 		photos().want("mars-frost")
 		open("?focus=mars")
 		expect(photos().wanted).toBeNull()
+	})
+})
+
+describe("craft=<id> beside it: the photograph on a spacecraft's card (#82)", () => {
+	const DOT = "earth-pale-blue-dot"
+	const craft = () => useSpacecraftStore.getState()
+
+	it("is written while the card shows a photograph, and goes when the photographs fold", () => {
+		open("?focus=earth")
+		photos().show("earth", DOT)
+		expect(address().craft).toBeUndefined()
+		photos().hide("earth")
+		craft().selectCraft("voyager1")
+		expect(address().craft).toBeUndefined()
+		photos().show("voyager1", DOT)
+		expect(address()).toMatchObject({
+			focus: "earth",
+			craft: "voyager1",
+			photo: DOT,
+		})
+		expect(address().follow).toBeUndefined()
+		photos().hide("voyager1")
+		expect(address()).toMatchObject({ focus: "earth" })
+		expect(address().craft).toBeUndefined()
+		expect(address().photo).toBeUndefined()
+	})
+
+	it("stays there on arrival until CraftLink has chosen it, and while its photograph is looked up", () => {
+		open(`?focus=jupiter&cam=0_45_20&craft=juno&photo=jupiter-pole-juno`)
+		expect(address().craft).toBe("juno")
+		craft().selectCraft("juno")
+		expect(useSimStore.getState().focusId).toBe("jupiter")
+		expect(photos().wanted).toBe("jupiter-pole-juno")
+		expect(address()).toMatchObject({
+			focus: "jupiter",
+			craft: "juno",
+			photo: "jupiter-pole-juno",
+		})
+	})
+
+	it("stays in the address of a link without a view until the spacecraft is flown to", () => {
+		open(`?craft=voyager1&photo=${DOT}`)
+		// CraftLink's to choose, once the trajectories are here
+		expect(craft().selectedCraftId).toBeNull()
+		expect(address()).toMatchObject({ craft: "voyager1", photo: DOT })
+		photos().want(null)
+		expect(address().craft).toBeUndefined()
+	})
+
+	it("is read only beside a photograph, for a known spacecraft that is not followed", () => {
+		expect(photoCraftFromSearch({ craft: "voyager1", photo: DOT })).toBe(
+			"voyager1",
+		)
+		expect(photoCraftFromSearch({ craft: "voyager1" })).toBeNull()
+		expect(photoCraftFromSearch({ craft: "enterprise", photo: DOT })).toBeNull()
+		expect(
+			photoCraftFromSearch({ craft: "voyager1", follow: true, photo: DOT }),
+		).toBeNull()
+	})
+
+	it("is only chosen by a link that says where the camera is, and flown to by any other", () => {
+		const named = (search: SimSearch) => [
+			craftOverView(search),
+			craftFlownTo(search),
+		]
+		const link = { craft: "voyager1", photo: DOT }
+		const chosen = ["voyager1", null]
+		const flownTo = [null, "voyager1"]
+		expect(named({ ...link, focus: "earth" })).toEqual(chosen)
+		expect(named({ ...link, cam: "20_30_2" })).toEqual(chosen)
+		// a stop has a camera of its own, the overview's stops too
+		expect(named({ ...link, tour: "grandTour", stop: 11 })).toEqual(chosen)
+		expect(named(link)).toEqual(flownTo)
+		expect(named({ ...link, tour: "no-such-tour" })).toEqual(flownTo)
+		expect(named({ ...link, cam: "nowhere" })).toEqual(flownTo)
+		// `craft` alone flies, whatever else the link says (#43)
+		expect(named({ craft: "voyager1" })).toEqual(flownTo)
+		expect(named({ craft: "voyager1", focus: "earth" })).toEqual(flownTo)
+		// followed (#57), unknown, none
+		expect(named({ ...link, follow: true })).toEqual([null, null])
+		expect(named({ ...link, craft: "enterprise" })).toEqual([null, null])
+		expect(named({ photo: DOT })).toEqual([null, null])
+	})
+
+	it("brings back the overview it was chosen over: the camera goes with it, at its home too", () => {
+		open("?spacecraft=true")
+		const sim = useSimStore.getState()
+		sim.jumpTo({ kind: "overview" }, HOME_SHOT)
+		useSimStore.getState().finishMove()
+		expect(address().cam).toBeUndefined()
+		// its marker pressed: chosen, nothing flies
+		craft().selectCraft("voyager1")
+		photos().show("voyager1", DOT)
+		expect(address()).toMatchObject({ craft: "voyager1", photo: DOT })
+		expect(address().cam).toBe("0_45_1")
+		expect(craftOverView(address())).toBe("voyager1")
+		photos().hide("voyager1")
+		expect(address().cam).toBeUndefined()
+	})
+
+	it("is where Back returns to an entry of an earlier visit", () => {
+		const at = (search: SimSearch) => waypointFromSearch(search)
+		expect(at({ focus: "earth", craft: "voyager1", photo: DOT })).toMatchObject(
+			{ kind: "view", craftId: "voyager1" },
+		)
+		expect(at({ focus: "earth", photo: DOT })).toMatchObject({ craftId: null })
 	})
 })

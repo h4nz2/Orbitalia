@@ -2,7 +2,13 @@
 import { beforeEach, describe, expect, it } from "vitest"
 
 import { OVERVIEW } from "./navigation"
-import { cardSubject, photoSearch, photoToShow, usePhotosStore } from "./photos"
+import {
+	cardSubject,
+	photoCraftSearch,
+	photoSearch,
+	photoToShow,
+	usePhotosStore,
+} from "./photos"
 
 const store = () => usePhotosStore.getState()
 
@@ -96,5 +102,27 @@ describe("photoSearch", () => {
 
 	it("keeps the one a link asked for until it is settled", () => {
 		expect(photoSearch({ shown: null, wanted: "sunset" }, null)).toBe("sunset")
+	})
+})
+
+describe("photoCraftSearch", () => {
+	it("names the spacecraft whose card shows the photograph", () => {
+		const settled = { wanted: null }
+		const craft = (photo: string | undefined, chosen: string | null) =>
+			photoCraftSearch(settled, photo, chosen, undefined)
+		expect(craft("earth-dot", "voyager1")).toBe("voyager1")
+		// on a world's card, and with no photograph open
+		expect(craft("earth-dot", null)).toBeUndefined()
+		expect(craft(undefined, "voyager1")).toBeUndefined()
+		// one a link named goes with the wish
+		expect(
+			photoCraftSearch(settled, "earth-dot", null, "voyager1"),
+		).toBeUndefined()
+	})
+
+	it("keeps the one a link named until its card is there", () => {
+		expect(
+			photoCraftSearch({ wanted: "earth-dot" }, "earth-dot", null, "voyager1"),
+		).toBe("voyager1")
 	})
 })

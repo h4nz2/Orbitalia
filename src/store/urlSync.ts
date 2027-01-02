@@ -24,7 +24,9 @@
  *
  * The photograph on the card (#78, ./photos.ts) is `photo` while one is shown;
  * on arrival it is asked for, and the card opens on it once the catalogue has
- * loaded. Turning to another photograph is no step.
+ * loaded. Turning to another photograph is no step. On a spacecraft's card
+ * `craft` goes with it (#82): the photograph may be a world's as well. Back to
+ * an entry that names a photograph opens the card on it again.
  *
  * A step (#46: choosing a body, the way out, a tour stop, ...; see
  * ./viewHistory.ts) is written once, at its end, as a new history entry;
@@ -72,7 +74,12 @@ import {
 	type View,
 } from "./navigation"
 import { hidesTimeInUrl, useBirthdayStore } from "./birthday"
-import { cardSubject, photoSearch, usePhotosStore } from "./photos"
+import {
+	cardSubject,
+	photoCraftSearch,
+	photoSearch,
+	usePhotosStore,
+} from "./photos"
 import {
 	presentationFromSearch,
 	presentationSearch,
@@ -144,6 +151,13 @@ type Mirrored = Omit<
 		showSpacecraft?: boolean
 		/** The photograph the card shows (#78), see `photoSearch` in ./photos.ts. */
 		photo?: string
+		/** The spacecraft whose card shows it (#82), see `photoCraftSearch` in ./photos.ts. */
+		photoCraft?: string
+		/**
+		 * The camera is written even where the overview would open with it: beside a chosen
+		 * `photoCraft`, which a link without a camera flies to (#82, `craftFlownTo`).
+		 */
+		keepShot?: boolean
 	}
 
 type MirroredClock = Pick<SimState, "timeWarp" | "simTimeJD">
@@ -159,7 +173,8 @@ type MirroredClock = Pick<SimState, "timeWarp" | "simTimeJD">
  * view (the pivot moved into empty space, #15) is its anchor in `focus` and
  * its offset in `at`, in true radii of the anchor (scale free); following a
  * spacecraft (#57) is `craft=<id>&follow=true`, with the neighbourhood it is
- * in as `focus`. The warp is
+ * in as `focus`; `craft` with `photo` alone is a photograph on that craft's
+ * card (#82), whatever the view. The warp is
  * written as it is (not rounded), so a link runs at exactly the speed it was
  * taken at,
  * backwards included; a zero warp (which the schema rejects) is left out.
@@ -175,11 +190,11 @@ export function searchFromState(
 	const { timeWarp, view, shot } = state
 	const focus = view.kind === "overview" ? undefined : viewBodyId(view)
 	const anchor = view.kind === "point" ? bodyById.get(view.anchorId) : undefined
-	const craft = followedCraftId(view) ?? undefined
+	const followed = followedCraftId(view) ?? undefined
 	const search: SimSearch = {
 		focus,
-		craft,
-		follow: craft === undefined ? undefined : true,
+		craft: followed ?? state.photoCraft,
+		follow: followed === undefined ? undefined : true,
 		at:
 			view.kind === "point" && anchor !== undefined
 				? formatOffset(view.offsetKm, anchor.radiusKm)
@@ -189,7 +204,9 @@ export function searchFromState(
 				? state.selectedId
 				: undefined,
 		cam:
-			shot === null || sameShot(shot, defaultShotOf(view))
+			shot === null ||
+			(sameShot(shot, defaultShotOf(view)) &&
+				!(state.keepShot === true && view.kind === "overview"))
 				? undefined
 				: formatShot(shot),
 		frame:
@@ -317,6 +334,52 @@ export function viewFromSearch(search: SimSearch): {
 }
 
 /**
+ * The spacecraft whose card an address shows a photograph on (#82): `craft`
+ * beside `photo`. Null for one that is followed, which is the view itself.
+ */
+export const photoCraftFromSearch = ({
+	craft,
+	follow,
+	photo,
+}: SimSearch): string | null =>
+	photo !== undefined &&
+	follow !== true &&
+	craft !== undefined &&
+	spacecraftById.has(craft)
+		? craft
+		: null
+
+/** Whether an address says where the camera is: a view that is not the overview, a camera, or a tour's stop. */
+const holdsCamera = (search: SimSearch): boolean => {
+	const { view, shot } = viewFromSearch(search)
+	return (
+		view.kind !== "overview" ||
+		shot !== null ||
+		(search.tour !== undefined && isListedTour(search.tour))
+	)
+}
+
+/**
+ * That spacecraft when the address says where the camera is, as every one the
+ * app writes does: it is only chosen (CraftLink.tsx), the view staying the one
+ * that was shared.
+ */
+export const craftOverView = (search: SimSearch): string | null =>
+	holdsCamera(search) ? photoCraftFromSearch(search) : null
+
+/**
+ * The spacecraft a link selects and flies to (#43): `craft`, unless it is only
+ * chosen (`craftOverView`) or followed, which is the view itself (#57).
+ */
+export const craftFlownTo = (search: SimSearch): string | null =>
+	search.craft !== undefined &&
+	spacecraftById.has(search.craft) &&
+	search.follow !== true &&
+	craftOverView(search) === null
+		? search.craft
+		: null
+
+/**
  * The body a search holds still (#31): with a known `frame` other than the
  * Sun, the focus (an anchored frame follows it), or `frame` itself when the
  * link has no focus; null for the Sun-centred frame.
@@ -357,7 +420,7 @@ export function waypointFromSearch(search: SimSearch): Waypoint {
 		shot,
 		frameId: frameFromSearch(search) ?? OVERVIEW_BODY_ID,
 		selectedId,
-		craftId: null,
+		craftId: photoCraftFromSearch(search),
 		tour: null,
 	}
 }
@@ -508,17 +571,24 @@ export function connectSimUrl(
 		const sim = useSimStore.getState()
 		const now = new Date()
 		live = isLive(sim, now)
+		const photos = usePhotosStore.getState()
+		const chosen = useSpacecraftStore.getState()
+		const photo = photoSearch(photos, cardSubject(sim, chosen))
 		const next = {
 			...searchFromState(
 				{
 					...sim,
 					scalePreset: useScaleStore.getState().targetId,
 					tour: tourSearch(useTourStore.getState(), isListedTour),
-					showSpacecraft: useSpacecraftStore.getState().showSpacecraft,
-					photo: photoSearch(
-						usePhotosStore.getState(),
-						cardSubject(sim, useSpacecraftStore.getState()),
+					showSpacecraft: chosen.showSpacecraft,
+					photo,
+					photoCraft: photoCraftSearch(
+						photos,
+						photo,
+						chosen.selectedCraftId,
+						searchRef.current.craft,
 					),
+					keepShot: photo !== undefined && chosen.selectedCraftId !== null,
 				},
 				searchRef.current,
 				hidesTimeInUrl(useBirthdayStore.getState()),
@@ -564,7 +634,12 @@ export function connectSimUrl(
 				defaultParseSearch(history.location.search),
 			)
 			searchRef.current = arrived
-			arrive(recorded ?? waypointFromSearch(arrived))
+			const waypoint = recorded ?? waypointFromSearch(arrived)
+			arrive(waypoint)
+			// the photograph the entry's card was open on (#82); a tour's stop is the tour's to set
+			usePhotosStore
+				.getState()
+				.want(waypoint.kind === "tourStop" ? null : (arrived.photo ?? null))
 			write()
 		},
 	})
