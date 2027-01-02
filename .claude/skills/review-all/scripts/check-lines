@@ -9,7 +9,8 @@
 # repository root and may contain spaces. A location is ok when the file exists and every cited
 # line lies between 1 and the file's line count; a last line without a newline counts.
 # A location may end in " · quote: <code>": it is then ok only when one line within 2 of the cited
-# lines contains the quote, comparing with backticks dropped and whitespace runs collapsed.
+# lines contains the quote, comparing with backticks dropped, no-break spaces read as spaces,
+# whitespace runs collapsed, and a pair of double quotes around the whole quote taken off.
 #
 # With --since <commit>, each location is a line of that commit and is carried to the working
 # tree before it is checked: lines added or removed above it since then shift it, and a rename of
@@ -50,8 +51,16 @@ line_count() { # like an editor: a final line without "\n" still counts
 
 quote_near() { # $1 path, $2 first line, $3 last line: is $Q on a line within 2 of them?
   awk -v s=$(($2 - 2)) -v e=$(($3 + 2)) '
-    function norm(x) { gsub(/`/, "", x); gsub(/[[:space:]]+/, " ", x); sub(/^ /, "", x); sub(/ $/, "", x); return x }
-    BEGIN { q = norm(ENVIRON["Q"]); if (q == "") exit }
+    # U+00A0 and U+202F byte by byte, as the C locale reads them: French has one before a colon
+    function norm(x) {
+      gsub(/`/, "", x); gsub(/\302\240|\342\200\257/, " ", x); gsub(/[[:space:]]+/, " ", x)
+      sub(/^ /, "", x); sub(/ $/, "", x); return x
+    }
+    BEGIN {
+      q = norm(ENVIRON["Q"])
+      if (q ~ /^".+"$/) q = norm(substr(q, 2, length(q) - 2))
+      if (q == "") exit
+    }
     NR > e { exit }
     NR >= s && index(norm($0), q) { found = 1; exit }
     END { exit (q == "" || found) ? 0 : 1 }' "$1"

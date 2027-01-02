@@ -22,12 +22,14 @@
 # Rounds. Each call reviews one HEAD: <STATE_DIR>/rounds holds the HEAD of every round, in order,
 # and a second call at the same HEAD repeats its round. From round 2 on, after a
 # `commit-phase fixes` commit, inputs.md covers only that change: the files and lines are those
-# changed since the HEAD the round before reviewed, the ticket reads "no ticket" (coverage stands
-# from round 1) and there are no claims and no previous review.
+# changed since the HEAD the round before reviewed, and there are no claims and no previous review.
+# The ticket is round 1's, kept in <STATE_DIR>/ticket: the decider settles points from it, while its
+# heading tells the reviewers that its coverage stands from round 1. What stdin holds is ignored.
 #
 # Prints INPUTS=<STATE_DIR>/inputs.md, ROUND=<1…>, FIXES_LEFT=<fix rounds still allowed after this
-# review: 3 reviews at most, 0 under --review-only and on a tree with uncommitted changes, which a
-# fix commit would sweep up>, PREV_SHA=<the HEAD the round before reviewed, or none>,
+# review: 3 reviews at most, 0 under --review-only, on a tree with uncommitted changes, which a
+# fix commit would sweep up, and once a tamper check of this run has failed>,
+# PREV_SHA=<the HEAD the round before reviewed, or none>,
 # FILE_COUNT=<files to review + untracked files>, LINE_COUNT=<lines added and deleted, untracked
 # files counted whole> and PREV_FINDINGS=<findings of the previous review, or none when there is
 # no previous review>.
@@ -77,13 +79,19 @@ fixes_left=$((MAX_REVIEWS - round))
 # A fix round commits everything in the tree, so it needs a clean one: a failed phase leaves its
 # edits uncommitted, and they must not ride along in a fix commit.
 [ -z "$(git status --porcelain --untracked-files=all -- . ':(exclude)agent-os/reviews')" ] || fixes_left=0
+[ ! -e "$STATE_DIR/tampered" ] || fixes_left=0   # written by fingerprint --check
 
 ticket=""
 [ -t 0 ] || ticket=$(cat)
 case "$ticket" in *[![:space:]]*) ;; *) ticket="no ticket" ;; esac
 case "$ticket" in error:*) ticket="no ticket" ;; esac   # a failed fetch is reported as F<n>, not here
 claims=${SPECS:-none}
-if [ "$round" -gt 1 ]; then ticket="no ticket"; claims=none; fi
+if [ "$round" -eq 1 ]; then
+  printf '%s\n' "$ticket" > "$STATE_DIR/ticket"
+else
+  ticket=$(cat "$STATE_DIR/ticket" 2>/dev/null || echo "no ticket")
+  claims=none
+fi
 
 STD_SUBJECT="style: fix coding-standards violations"
 TST_SUBJECT="test: align tests with testing standards"
@@ -160,7 +168,7 @@ if [ -f "$SUPPRESSIONS" ]; then grep '^- ' "$SUPPRESSIONS" > "$work/suppressions
   echo "- Claims to verify, without T<n> bookkeeping: $claims"
   echo
   if [ "$round" -gt 1 ]; then
-    echo "## Ticket — coverage stands from round 1: return \`no ticket\`"
+    echo "## Ticket — for the decider; reviewers: its coverage stands from round 1, return \`no ticket\`"
   else
     echo "## Ticket"
   fi

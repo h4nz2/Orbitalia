@@ -450,6 +450,8 @@ grade() {
     if [ "$(tail -n 1 "$state/rounds")" = "$(git rev-parse HEAD)" ]; then ok "the last review saw the final tree"
     elif grep -q '^- F[0-9]' "$report"; then note "HEAD moved after the last review, and the report records a phase failure"
     else bad "HEAD moved after the last review"; fi
+    [ "$n_fix" -eq 0 ] || expect "the unit suite ran on the final tree" \
+      '[ "$(head -n 1 "$state/unit-suite.log" 2>/dev/null)" = "pnpm test at $(git rev-parse HEAD)" ]'
   else
     note "the run's state directory is gone, rounds not checked"
   fi

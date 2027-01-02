@@ -167,10 +167,15 @@ Four Claude Code skills in `.claude/skills/` work from the standards:
   GitHub issue in up to six lanes (correctness, ux, screen, content, architecture, simplicity), with an independent
   verifier for every finding; applies the fixes, at any severity, and reviews those again, three reviews at most; and
   writes its report to `agent-os/reviews/<branch>.md`, which git ignores. It pushes nothing and touches no issue.
+- `orchestrate`, the owner's own skill for implementing several issues at once, runs this review for the issues it
+  reviews: a fresh agent per issue, at most two at a time. Each run keeps its state in a folder named after its branch,
+  and their browser runs take turns (see "Stack"). What the orchestrator ruled about an issue stands under `Decided:`
+  in the body of the commit before the review, and counts as a correction of the issue.
 - It decides instead of asking. Where a fix or a finding leaves a choice, a decider settles it from the issue, the
   standards, this document, the branch's own record, the codebase's habit and the spirit of the issue, and the report
   lists each decision with its reason and the alternative set aside (`S<n>`), to be overruled by naming it. Only what
-  nothing settles is asked, once, at the end (`D<n>`).
+  nothing settles is asked, once, at the end (`D<n>`). A confirmed critical or high finding is fixed or blocks the
+  landing: no decision waves it through.
 - Its commits (`style: fix coding-standards violations`, `test: align tests with testing standards`,
   `chore: fold standards-violations ledgers for <branch>`, `fix: apply review findings`) are made on the issue branch,
   pass the pre-commit hook, and are squashed when the branch lands. Work it finds uncommitted there is committed first,
@@ -183,7 +188,7 @@ Four Claude Code skills in `.claude/skills/` work from the standards:
   branch's build and of its merge base's, on a laptop and on a phone, and a reviewer compares before and after. The
   pictures lie beside the report, in `agent-os/reviews/<branch>/screens/`. It does not click through flows, so
   `pnpm test:e2e` stays the check of a flow. It has no security lane: after a change to `worker/` or the dependencies,
-  run `/security-review`.
+  run `/security-review`. Once it has applied fixes, it runs the unit suite again on the final tree.
 
 The skill's maintainer notes, with its limits and what a run costs: `.claude/skills/review-all/README.md`.
 

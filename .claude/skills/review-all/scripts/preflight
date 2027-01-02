@@ -13,18 +13,21 @@
 #   --review-only      skip the fix phases; the only mode that accepts a dirty tree. The bare
 #                      words "review only" and "review-only" mean the same.
 #   --ticket <url|id>  passed through as TICKET (default: none)
-#   --state-dir <dir>  the run's state directory, outside the work tree; created if missing.
-#                      Default: <git dir>/review-all. Recorded in <git dir>/review-all-state, where
-#                      the other scripts find it. Clears the previous run's files from it.
+#   --state-dir <dir>  where the run keeps its state, in a folder of its own, <dir>/<SLUG>, so that
+#                      reviews of several work trees can share one <dir>; outside the work tree,
+#                      created if missing. Default: <git dir>/review-all, which every work tree has
+#                      for itself. The folder is recorded in <git dir>/review-all-state, where the
+#                      other scripts find it. Clears the previous run's files from it.
 #   spec-path ...      test files, directories or globs; each must name something
 #
 # Prints KEY=VALUE lines, each value verbatim to the end of its line, and saves them to
 # <STATE_DIR>/env: ROOT (the work tree's top, as the caller spelled it: every later command of the
 # run starts there) BRANCH SLUG BASE BASE_REF MERGE_BASE HEAD_SHA REMOTE (or none) REVIEW_ONLY
 # (0|1) TICKET SPECS (space-separated, a path with whitespace in single quotes; or none) CHANGED
-# STATE_DIR (as the caller spelled it, symlinks kept) REPORT (absolute path of the report file,
-# its name the slug with every shell-special character turned into "-"; its directory is created,
-# and the pictures an earlier run left beside it are removed), then one WARN line per warning.
+# STATE_DIR (the run's own folder, as the caller spelled <dir>, symlinks kept)
+# REPORT (absolute path of the report file, its name the slug with every shell-special character
+# turned into "-"; its directory is created, and the pictures an earlier run left beside it are
+# removed), then one WARN line per warning.
 # CHANGED counts changed and untracked files outside agent-os/reviews/ and
 # agent-os/standards-violations/. agent-os/reviews/ never counts as dirt.
 #
@@ -100,6 +103,11 @@ for p in ${specs[@]+"${specs[@]}"}; do
     die_usage "spec path not found: '$p' (options are --base, --review-only, --ticket, --state-dir)"
 done
 
+BRANCH=$(git symbolic-ref -q --short HEAD || true)
+[ -n "$BRANCH" ] ||
+  stop detached "HEAD is detached. Check out the branch to review first: git switch <branch>"
+SLUG=$(printf '%s' "$BRANCH" | tr / -)
+
 # The state directory must lie outside the work tree (the git dir is fine): files written there
 # would otherwise show up as untracked files and trip the tamper check.
 if [ -n "$state_arg" ]; then
@@ -112,8 +120,8 @@ if [ -n "$state_arg" ]; then
     "$GIT_DIR_ABS"/*) ;;
     "$TOP"/*) die_usage "--state-dir must lie outside the work tree: $state_arg" ;;
   esac
-  mkdir -p "$state_arg" || die_usage "cannot create --state-dir $state_arg"
-  STATE_DIR=$(cd "$state_arg" && pwd)   # logical, so agents read the path the session allows
+  mkdir -p "$state_arg/$SLUG" || die_usage "cannot create --state-dir $state_arg/$SLUG"
+  STATE_DIR=$(cd "$state_arg/$SLUG" && pwd)   # logical, so agents read the path the session allows
 else
   STATE_DIR=$(git rev-parse --git-path review-all)
   mkdir -p "$STATE_DIR"
@@ -121,12 +129,8 @@ else
 fi
 printf '%s\n' "$STATE_DIR" > "$(git rev-parse --git-path review-all-state)"
 rm -f "$STATE_DIR/env" "$STATE_DIR/inputs.md" "$STATE_DIR/fold-paths" "$STATE_DIR/rounds" "$STATE_DIR"/fingerprint-*
+rm -f "$STATE_DIR/ticket" "$STATE_DIR/tampered" "$STATE_DIR/unit-suite.log"
 rm -rf "$STATE_DIR/screens.md" "$STATE_DIR"/screens-*
-
-BRANCH=$(git symbolic-ref -q --short HEAD || true)
-[ -n "$BRANCH" ] ||
-  stop detached "HEAD is detached. Check out the branch to review first: git switch <branch>"
-SLUG=$(printf '%s' "$BRANCH" | tr / -)
 
 has_ref() { git show-ref --verify --quiet "$1"; }
 if [ -n "$base_arg" ]; then
