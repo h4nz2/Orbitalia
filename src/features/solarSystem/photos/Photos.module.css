@@ -82,9 +82,11 @@
 .tabs {
 	margin-bottom: 0.5rem;
 
-	/* a long name ("67P/Churyumov–Gerasimenko") wraps rather than losing its count */
+	/* a long name ("67P/Churyumov–Gerasimenko") wraps rather than losing its count,
+	   in lines of even length so the count never stands alone */
 	:global(.mantine-SegmentedControl-innerLabel) {
 		white-space: normal;
+		text-wrap: balance;
 		line-height: 1.25;
 	}
 }
