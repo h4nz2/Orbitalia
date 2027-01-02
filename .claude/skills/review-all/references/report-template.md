@@ -18,7 +18,7 @@ Report file: every section below except the footer. Terminal: the title through 
 
 Next steps
 1. <step>
-<!-- In this order: blockers, the one that unblocks most first ("Fix H1 — turns `<test file>` green"; an F<n> gives its fix) · "Decide D1–D<n>", naming the findings each one settles; a finding tagged `left to you: D<n>` appears in no other step · "Open an issue for the pre-existing <ids>: not this branch's" · "Medium findings M1–M<n>: fix now or open an issue for them" · with no ticket found, "Re-run with --ticket <url> if the branch has one" · "Findings tagged `fixable`: fix them, or re-run without --review-only so the review looks again and applies what still qualifies" · with SECURITY_NOTE set, "Run /security-review: <the paths> changed, and this review has no security lane" · when a `ux` finding or a `ui` requirement exists and no e2e command is in SUITES_RUN, "Run `pnpm test:e2e` for what changed on screen: the review is static", or, when the screen lane ran, "Run `pnpm test:e2e` for the flows that changed: the screen lane looked at <n> states and does not click through flows" · when ready, last: "Land the branch", with "the run's own commits: <every commit the run made, in order>" when it made any. -->
+<!-- In this order: blockers, the one that unblocks most first ("Fix H1 — turns `<test file>` green"; an F<n> gives its fix) · "Decide D1–D<n>", naming the findings each one settles; a finding tagged `left to you: D<n>` appears in no other step · "Open an issue for the pre-existing <ids>: not this branch's" · "Medium findings M1–M<n>: fix now or open an issue for them" · with no ticket found, "Re-run with --ticket <url> if the branch has one" · "Findings tagged `fixable`: fix them, or re-run without --review-only so the review looks again and applies what still qualifies" · with SECURITY_NOTE set, "Run /security-review: <the paths> changed, and this review has no security lane" · when the ux or the screen lane reported a finding or a `ui` requirement exists, and no e2e command is in SUITES_RUN, "Run `pnpm test:e2e` for what changed on screen: the review is static", and where the screen lane ran, in its place, "Run `pnpm test:e2e` for the flows that changed: the screen lane looked at <n> states and does not click through flows" · when ready, last: "Land the branch", with "the run's own commits: <every commit the run made, in order>" when it made any. -->
 
 ## Ticket coverage
 <title> · <source>
@@ -102,7 +102,7 @@ Working tree: <n> uncommitted paths, listed in the full report
 <!-- Every `untested (standard):` line: a standard says the case needs no test, so nobody has to act on it. -->
 
 ## What's solid
-- <lane>: <its Solid line, as given, without a line number a later fix commit moved>
+- <lane | combined>: <its Solid line, as given, without a line number a later fix commit moved>
 
 ## Coverage
 - <lane>: <skipped — <reason from step 5> | all files | all files except: not in scope `<path|glob>` (<why>), unread `<path|glob>` (<why>) | uncovered (F<n>)>< · <s> suppressed>< · <net: -<N> lines, -<D> dependencies possible, as the lane counted before the verifier | Lean already.>>
@@ -110,7 +110,7 @@ Working tree: <n> uncommitted paths, listed in the full report
 - decider: <<k> points · <a> apply, <kp> keep, <lv> leave, <q> ask | skipped — nothing open>
 - verifier: <k> checked · <c> confirmed, <d> downgraded, <r> refuted, <u> unverified< · <p> unverified candidates confirmed> | skipped — no findings
 - rounds: <n> reviews< · round <k> re-read <f> files, via <lanes>>
-<!-- screen: this line takes the place of the lane's line when the lane ran, alone or in the combined review. n, m and k: SCREENS and the succeeded shots of SHOTS_AFTER and SHOTS_BEFORE; failed: the after shots of the FAILED lines; not pictured: the WARN lines. -->
+<!-- One line per lane, after a combined review too: it repeats what the one reviewer gave. screen: this line takes the place of the lane's line when the lane ran. n, m and k: SCREENS and the succeeded shots of SHOTS_AFTER and SHOTS_BEFORE; failed: the after shots of the FAILED lines; not pictured: the WARN lines. -->
 
 ## Dropped
 - `<path:line>` (<lane>) · <merged into `<path:line>` | merged with the <lane> finding on the same line | overruled by `<path:line>` | no path:line | no evidence | unknown severity <x> | unknown kind <x> | stale line | quote not at line | refuted: <reason>>

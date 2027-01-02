@@ -33,9 +33,10 @@
 #
 # check prints SCREENS=ready or SCREENS=none. take and again print, each line as soon as it is known,
 # so a call that is cut off still says how far it came: WARN=<a plan line or a name left out, why> ·
-# SCREENS=<states> · SCREENS_DIR=<absolute path> · SHOTS_AFTER=<ok>/<n> · FAILED=<shot> · <after |
-# before | round-<n>> · <why>, one per failed shot; and take alone SHOTS_BEFORE=<ok>/<n>, or
-# SHOTS_BEFORE=none with BEFORE_MISSING=<why>: a missing before picture is never an error.
+# SCREENS=<states> · SCREENS_DIR=<absolute path> · WAITING=<the Playwright run the next shots queue
+# behind> · SHOTS_AFTER=<ok>/<n> · FAILED=<shot> · <after | before | round-<n>> · <why>, one per failed
+# shot; and take alone SHOTS_BEFORE=<ok>/<n>, or SHOTS_BEFORE=none with BEFORE_MISSING=<why>: a
+# missing before picture is never an error.
 # Exit: 0 · 1 no after shot succeeded, the reason on stderr · 2 usage error, or no env from
 # preflight.
 
@@ -161,9 +162,9 @@ reason() {
 # $PICS/$1 and writes $STATE_DIR/screens-$1.tsv, one line per shot: name, ok or failed, why it
 # failed, the address it opened, the errors the page logged. The tool starts its own server and fails
 # on a port that is taken, so a port lost between the look for a free one and the start gets a second
-# try.
+# try. While another browser run holds the machine it waits, and its word of that is passed on.
 shoot() {
-  local out=$PICS/$1 list=$STATE_DIR/screens-$1.json log=$STATE_DIR/screens-$1.log port try
+  local out=$PICS/$1 list=$STATE_DIR/screens-$1.json log=$STATE_DIR/screens-$1.log port try said
   rm -rf "$out"
   mkdir -p "$out"
   node -e '
@@ -174,7 +175,10 @@ shoot() {
     console.log(JSON.stringify(rows.map(shot), null, 1))' < "$3" > "$list"
   for try in 1 2; do
     port=$(node -e 'const s = require("net").createServer().listen(0, () => { console.log(s.address().port); s.close() })')
-    ! SHOTS_LIST=$list SHOTS_OUT=$out SHOTS_DIST=$2 E2E_PORT=$port pnpm shots > "$log" 2>&1 < /dev/null || break
+    ! SHOTS_LIST=$list SHOTS_OUT=$out SHOTS_DIST=$2 E2E_PORT=$port pnpm shots 2>&1 < /dev/null | tee "$log" |
+      while IFS= read -r said; do
+        case "$said" in "Waiting for another Playwright run to end: "*) said=${said#*: }; echo "WAITING=${said% (*}" ;; esac
+      done || break
     grep -q 'already in use' "$log" || break
   done
   node - "$3" "$out" "$(reason "$log")" > "$STATE_DIR/screens-$1.tsv" <<'JS'

@@ -24,6 +24,9 @@
 
 - the flat placeholders where photographs would be: the capture tool stands in for the agencies' servers;
 - the clock's reading, which can differ by seconds between before and after;
+- worlds and names that stand elsewhere, and a date days apart, where the URL has a fast `warp`: the clock runs while the page loads;
+- today's date in a tour or the quick look: they set the clock themselves, over the pinned date;
+- a world's name that one picture shows and the other leaves out or puts on another side, when no changed line touches the names: where they crowd, the frames before the picture decide which finds room;
 - what the architecture doc names as an artefact of software rendering, such as the missing orbit of the world in focus in close-ups (`grep -n -i swiftshader docs/ARCHITECTURE.md`);
 - whether a fact or a translation is right: that is the content lane's;
 - taste.

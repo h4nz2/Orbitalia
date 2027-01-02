@@ -154,6 +154,8 @@ echo "$1" >> "$SELF_TEST_CALLS"
 [ "$1" != build ] || exec node node_modules/vite/bin/vite.js build
 [ "$1" != install ] || exec cp -R "$SELF_TEST_MODULES" node_modules
 [ "$1" = shots ] || exit 9
+[ -z "${SELF_TEST_WAIT:-}" ] ||
+  echo "Waiting for another Playwright run to end: pid 7 in /other, since 10:00:00 (E2E_NO_LOCK=1 runs without waiting)" >&2
 exec node -e '
   const fs = require("fs")
   const { SHOTS_LIST, SHOTS_OUT, SHOTS_DIST } = process.env
@@ -273,6 +275,10 @@ want "a plan without a state is an error" 1 "$rc"
 out=$(for i in 1 2 3 4 5 6 7 8 9; do echo "s$i · /solar_system · laptop:en · why: T1"; done | "$here/screens" take)
 want "a plan has at most eight states" "8 more than 8 states: s9 · /solar_system · laptop:en · why: T1" \
   "$(val SCREENS "$out") $(val WARN "$out")"
+want "shots that queue behind another browser run say so" "WAITING=pid 7 in /other, since 10:00:00
+SHOTS_AFTER=2/2
+WAITING=pid 7 in /other, since 10:00:00
+SHOTS_BEFORE=2/2" "$(echo "$plan" | SELF_TEST_WAIT=1 "$here/screens" take | grep -v '^SCREENS')"
 echo "another lock" > pnpm-lock.yaml
 : > "$tmp/calls"
 out=$(echo "$plan" | "$here/screens" take)
