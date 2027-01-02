@@ -56,8 +56,10 @@ Explained in `docs/ARCHITECTURE.md`: "Stack", "Conventions", "HUD layout", "Size
 ### Commands
 
 - `pnpm build` first (the server serves `dist/`), then `E2E_PORT=<free port> pnpm exec playwright test <spec>`.
-- Give each run its own `E2E_PORT`: a server already on the port is reused, even one serving another checkout's build.
-  One run at a time on a machine; more browsers slow each other past their timeouts.
+- One run at a time on a machine, because more browsers slow each other past their timeouts: a second run prints that it
+  waits, and starts when the first ends (enforced by `e2e/support/runLock.ts`, which every Playwright config calls).
+- A run starts its own server and fails on a port that is taken, which may serve another checkout's build (enforced by
+  `playwright.config.ts`). `E2E_NO_LOCK=1` turns both off: only for a person who knows what else runs.
 - A failing test is never skipped, loosened or deleted to get green.
 
 ## Example

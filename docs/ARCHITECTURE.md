@@ -16,7 +16,11 @@ it, and if it must change, change it in the same change set.
   CSS modules get `$phone` and `$touch` (`@media $phone { … }`) from `postcss.config.js` (postcss-simple-vars, #58).
 - Data: static JSON validated with zod at build time. No GraphQL, no database; the one endpoint is the feedback
   form's (`worker/`).
-- Tests: Vitest (`src/**/*.test.ts`, `scripts/**/*.test.ts`); Playwright smoke tests (`e2e/`, against `vite preview`).
+- Tests: Vitest (`*.test.ts` under `src/`, `scripts/`, `worker/` and `e2e/support/`); Playwright smoke tests (`e2e/`,
+  against `vite preview`). Only one Playwright run at a time on a machine, whatever its checkout or port: the config
+  takes a lock while it loads (`takeRunLock` in `e2e/support/runLock.ts`, a folder in the system's temp directory), the
+  next run prints whom it waits for, and the lock of a run that was killed is taken over. A run starts its own server
+  and fails when its port is taken. `E2E_NO_LOCK=1` switches the lock off and reuses a server on the port.
   `astronomy-engine` is the tests' reference ephemeris and, since #36, the observing astronomy of Sky tonight.
 - ESLint 10 flat config: typescript-eslint's `strictTypeChecked` and `stylisticTypeChecked`, react-hooks and the rules
   `eslint.config.js` adds; Prettier (tabs, no semicolons). One rule set in two tiers, and every rule is an error:

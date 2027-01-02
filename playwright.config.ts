@@ -1,10 +1,17 @@
 import { defineConfig, devices } from "@playwright/test"
 
+import { takeRunLock } from "./e2e/support/runLock"
+
+// before the web server starts: a run waits here while another holds the machine
+const locked = await takeRunLock()
+
 const port = Number(process.env.E2E_PORT) || 4173
 const baseURL = `http://localhost:${port}`
 
 export default defineConfig({
 	testDir: "e2e",
+	// the helpers' own *.test.ts run in Vitest (pnpm test)
+	testMatch: "**/*.spec.ts",
 	fullyParallel: true,
 	// Every test drives a software-WebGL scene (swiftshader), which is CPU-hungry:
 	// more browsers than this at once only slow each other down past their timeouts,
@@ -63,8 +70,13 @@ export default defineConfig({
 		// `pnpm preview`: pnpm runs scripts in their own process group, so Playwright's
 		// process-group kill misses the server and the run hangs forever at teardown.
 		command: `node node_modules/vite/bin/vite.js preview --port ${port} --strictPort`,
-		url: baseURL,
-		reuseExistingServer: !process.env.CI,
+		// With the lock a run always starts its own server, and --strictPort ends it
+		// when something answers on the port already: that may be another checkout's
+		// build. `url` would have Playwright ask the port first, which takes two
+		// minutes where a closed port does not refuse (WSL's mirrored network).
+		...(locked
+			? { reuseExistingServer: false, wait: { stdout: /Local:/ } }
+			: { reuseExistingServer: !process.env.CI, url: baseURL }),
 		gracefulShutdown: { signal: "SIGTERM", timeout: 5000 },
 	},
 })
