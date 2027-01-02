@@ -31,7 +31,9 @@
 # Exit: 0 go on · 2 usage error, message on stderr · 3 stop: any WARN lines, then STOP=<reason>
 # as the last line, the message for the user on stderr. Reasons: no-repo, detached,
 # base-not-found, no-merge-base, no-changes, no-deps (a pnpm lockfile without node_modules: the
-# fix phases and the fixer could run no check), dirty.
+# fix phases and the fixer could run no check), dirty (a full run on a tree with uncommitted
+# changes: `commit-phase wip` puts them away), dirty-base (the same on the base branch itself,
+# where nothing is committed for the user).
 
 set -euo pipefail
 export LC_ALL=C
@@ -178,7 +180,9 @@ if [ "$review_only" = 0 ]; then
     list=$(printf '%s\n' "$dirty" | head -n 20)
     [ "$n" -le 20 ] || list="$list
 … and $((n - 20)) more"
-    stop dirty "Working tree has uncommitted changes. Commit or stash them first, or pass --review-only: the fix phases commit everything they touch and would sweep your edits into their commits.
+    reason=dirty
+    [ "$BRANCH" != "${BASE#origin/}" ] || reason=dirty-base
+    stop "$reason" "Working tree has uncommitted changes. Commit them first (\`commit-phase wip\` does, on any branch but the base), or pass --review-only: the fix phases commit everything they touch and would sweep these edits into their commits.
 $list"
   fi
 fi

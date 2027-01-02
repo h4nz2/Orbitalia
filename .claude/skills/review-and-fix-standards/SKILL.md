@@ -56,7 +56,8 @@ A structured report with:
 - **Summary line**: "Reviewed X files in Y groups against Z standards — N violations found and fixed".
 - **Coverage map**: every group with its files, the standards checked (or "no applicable standards", "tests phase", "generated"), and the agent that covered it — so no file or standard is silently skipped.
 - **Fixes applied** (if any): grouped by standard, each as `file:line · what was wrong → what changed`, so the report plus `git diff` is a complete audit and revert surface.
-- **Not fixed** (if any): each violation an agent could not fix, with its reason.
+- **Decided** (if any): each choice an agent made where a standard left one, as `file:line · what was open → what was chosen · because: <source> · alternative: <other option> — <why not>`, so the owner can overrule it.
+- **Not fixed** (if any): each violation an agent could not fix, with its reason; a choice appears here only when nothing written settles it.
 - **Clean bill** (if none): confirmation that the changes follow all applicable standards.
 - **Checks**: each command of step 5 with its result.
 - **Ledger**: the run file written to `agent-os/standards-violations/`, or a note that a clean run wrote nothing.

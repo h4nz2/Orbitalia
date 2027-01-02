@@ -3,8 +3,12 @@
 # commit-phase: commit one /review-all write phase as its own commit, or nothing when the phase
 # changed nothing.
 #
-# Usage: commit-phase standards|tests|fixes|fold [--trailer "<line>"]...
+# Usage: commit-phase wip|standards|tests|fixes|fold [--trailer "<line>"]...
 #
+#   wip        every change except agent-os/reviews/ · "wip: uncommitted work before review";
+#              the work a full run finds uncommitted, put away first so that the fix commits hold
+#              only the run's own changes. The one commit made with --no-verify: unfinished work
+#              need not pass the hook, and the standards phase cleans up after it
 #   standards  every change except agent-os/reviews/ · "style: fix coding-standards violations"
 #   tests      every change except agent-os/reviews/ · "test: align tests with testing standards"
 #   fixes      every change except agent-os/reviews/ · "fix: apply review findings"; once per
@@ -27,7 +31,7 @@ usage() { awk 'NR <= 2 { next } /^#/ { sub(/^# ?/, ""); print; next } { exit }' 
 
 phase=${1:-}
 case "$phase" in
-  standards|tests|fixes|fold) shift ;;
+  wip|standards|tests|fixes|fold) shift ;;
   -h|--help) usage; exit 0 ;;
   *) usage >&2; exit 2 ;;
 esac
@@ -46,7 +50,9 @@ branch=$(git symbolic-ref -q --short HEAD || git rev-parse --short HEAD)
 
 finish() { echo "COMMIT=$1"; echo "HEAD_SHA=$(git rev-parse --short HEAD)"; exit 0; }
 
+verify=()
 case "$phase" in
+  wip)       msg="wip: uncommitted work before review"; paths=(. ":(exclude)agent-os/reviews"); verify=(--no-verify) ;;
   standards) msg="style: fix coding-standards violations"; paths=(. ":(exclude)agent-os/reviews") ;;
   tests)     msg="test: align tests with testing standards"; paths=(. ":(exclude)agent-os/reviews") ;;
   fixes)     msg="fix: apply review findings"; paths=(. ":(exclude)agent-os/reviews") ;;
@@ -88,7 +94,7 @@ if [ -n "$trailers" ]; then
 else
   set -- -m "$msg"
 fi
-if ! out=$(git commit -q "$@" -- "${paths[@]}" 2>&1); then
+if ! out=$(git commit -q ${verify[@]+"${verify[@]}"} "$@" -- "${paths[@]}" 2>&1); then
   printf '%s\n' "$out" >&2
   git reset -q -- "${paths[@]}" >/dev/null 2>&1 || true
   echo "COMMIT=failed"

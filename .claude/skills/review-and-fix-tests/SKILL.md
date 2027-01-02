@@ -51,6 +51,7 @@ argument-hint: "[--base <ref>] [test-path ...]"
 - **Summary line**: "Reviewed X test files in Y groups — S structural fixes, A tests added, D removed, G gaps left open".
 - **Coverage map**: every group with its test files, the standards applied, and the agent that covered it — so nothing is silently skipped.
 - **Changes**: grouped by kind (`structure`, `coverage`, `native-behaviour`, `isolation`, `naming`, `placement`), each as `file:line · what was wrong → what changed`, so the report plus `git diff` is a complete audit and revert surface. `native-behaviour` is what the standards list under "Not worth a test".
+- **Decided** (if any): each choice an agent made where the standards left one, with its source and the alternative it set aside.
 - **Gaps left open**: expected test paths deliberately not written, each with its standard-based reason, plus any source file still without a test, and every `defect:` line: a fault in the source that a test showed and this phase left alone.
 - **Suite result**: the final outcome of every command of step 5, with the spec files the end-to-end run covered.
 - **Ledger**: the run file written to `agent-os/standards-violations/`, or a note that a clean run wrote nothing.

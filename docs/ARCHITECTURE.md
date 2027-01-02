@@ -113,12 +113,16 @@ Four Claude Code skills in `.claude/skills/` work from the standards:
 - `/review-all [--worktree <path>] [--review-only]` reviews an issue branch before it lands. It fixes coding standards
   (`/review-and-fix-standards`) and tests (`/review-and-fix-tests`), one commit each; reviews the branch against its
   GitHub issue in up to five lanes (correctness, ux, content, architecture, simplicity), with an independent verifier
-  for every finding; applies the medium and low fixes that leave nothing to decide and reviews those again, three
-  reviews at most; and writes its report to `agent-os/reviews/<branch>.md`, which git ignores. It pushes nothing and
-  touches no issue.
+  for every finding; applies the fixes, at any severity, and reviews those again, three reviews at most; and writes
+  its report to `agent-os/reviews/<branch>.md`, which git ignores. It pushes nothing and touches no issue.
+- It decides instead of asking. Where a fix or a finding leaves a choice, a decider settles it from the issue, the
+  standards, this document, the branch's own record, the codebase's habit and the spirit of the issue, and the report
+  lists each decision with its reason and the alternative set aside (`S<n>`), to be overruled by naming it. Only what
+  nothing settles is asked, once, at the end (`D<n>`).
 - Its commits (`style: fix coding-standards violations`, `test: align tests with testing standards`,
   `chore: fold standards-violations ledgers for <branch>`, `fix: apply review findings`) are made on the issue branch,
-  pass the pre-commit hook, and are squashed when the branch lands.
+  pass the pre-commit hook, and are squashed when the branch lands. Work it finds uncommitted there is committed first,
+  as `wip: uncommitted work before review`.
 - What the fix phases corrected is logged per branch in `agent-os/standards-violations/`, with the reason the rule was
   missed (`slip`, `ambiguous`, `gap`, `contradicts`). `/improve-standards` turns those logs into clearer standards and
   deletes them.

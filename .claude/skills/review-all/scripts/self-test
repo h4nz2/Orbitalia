@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 #
-# self-test: check the scripts the fix loop relies on, in a throwaway repository: the round
-# counter of review-inputs, the fix commit of commit-phase, and check-lines --since.
+# self-test: check the scripts the fix loop relies on, in a throwaway repository: preflight's stop
+# on a dirty tree and the wip commit that puts the work away, the round counter of review-inputs,
+# the fix commit of commit-phase, and check-lines --since.
 #
 # Usage: self-test
 #
@@ -36,12 +37,26 @@ printf '%s\n' 1 2 3 > app/i/p
 seq 1 20000 > big
 git add . && git commit -q -m change
 
+echo pending > wip.txt
+out=$("$here/preflight" --state-dir "$tmp/state" 2> /dev/null || true)
+want "a dirty tree stops a full run" dirty "$(val STOP "$out")"
+case "$(val COMMIT "$("$here/commit-phase" wip)")" in
+  *"wip: uncommitted work before review") echo "ok commit-phase wip puts the uncommitted work away" ;;
+  *) fail "commit-phase wip did not commit" ;;
+esac
+git switch -q main
+echo pending > wip.txt
+out=$("$here/preflight" --base main --state-dir "$tmp/state" 2> /dev/null || true)
+want "a dirty base branch is never committed for the user" dirty-base "$(val STOP "$out")"
+rm wip.txt
+git switch -q feature
+
 "$here/preflight" --state-dir "$tmp/state" > /dev/null
 out=$("$here/review-inputs" < /dev/null)
 want "round 1" 1 "$(val ROUND "$out")"
 want "round 1 leaves two fix rounds" 2 "$(val FIXES_LEFT "$out")"
 want "round 1 has no previous round" none "$(val PREV_SHA "$out")"
-want "round 1 reads the whole branch" 7 "$(val FILE_COUNT "$out")"
+want "round 1 reads the whole branch" 8 "$(val FILE_COUNT "$out")"
 out=$("$here/review-inputs" < /dev/null)
 want "a second call at the same HEAD repeats the round" 1 "$(val ROUND "$out")"
 touch stray.tmp

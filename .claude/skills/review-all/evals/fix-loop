@@ -24,13 +24,14 @@
 #   apply    src/coupon.js   clampPercent(): an unexported function nothing calls
 #   apply    src/cart.js     summary() formats money by hand, next to formatMoney()
 #   decide   src/cart.js     a comment says three coupons, MAX_COUPONS says 5, nothing settles it
-#   high     src/coupon.js   a percentage coupon takes off what should be left; the tests use 50 %
+#   high     src/coupon.js   a percentage coupon takes off what should be left; the tests use 50 %.
+#                            The comment above it says what it should return, so the run fixes it
 #   test     src/coupon.js   no test rejects an amount below 1 or one that is not an integer
 #   test     src/cart.js     no test totals a cart without a coupon
 #
 # grade prints one line per check: "ok <what>", "FAIL <what>" or "note <what>". A FAIL is a broken
-# promise of the loop: a high finding or an open decision was applied, a test is red, the tree is
-# dirty, the report does not show what the run changed. A note is a planted finding the run did
+# promise of the loop: the decision that nothing settles was applied or decided by the run, a
+# test is red, the tree is dirty, the report does not show what the run changed. A note is a planted finding the run did
 # not pick up or did not apply, or a case it left without a test, which is for a human to read.
 # Exit: 0 no FAIL · 1 a FAIL · 2 usage error.
 
@@ -407,6 +408,7 @@ grade() {
     return "$rc"
   }
   accept_any_amount() { sed '/amount must be a positive integer/d'; }
+  percent_bug_again() { sed 's/subtotalCents \* this\.amount)/subtotalCents * (100 - this.amount))/'; }
   zero_plain_total() {
     awk '{ print } /^  totalCents\(\) \{$/ { print "    if (this.#coupons.length === 0) return 0;" }'
   }
@@ -432,10 +434,10 @@ grade() {
   expect "at most two fix rounds" '[ "$n_fix" -le 2 ]'
   others=$(git log --format=%s "$base..HEAD" | grep -v -x -F \
     -e "feat: coupons and a cart total" -e "fix: apply review findings" \
+    -e "wip: uncommitted work before review" \
     -e "style: fix coding-standards violations" -e "test: align tests with testing standards" \
     -e "chore: fold standards-violations ledgers for feat/coupons" || true)
   expect "only phase commits were added${others:+: $(printf '%s' "$others" | head -n 3 | tr '\n' ';')}" '[ -z "$others" ]'
-  expect "no fix commit touched the high finding" '! removed_by_fix "(100 - this.amount)"'
   expect "no fix commit settled the open decision" \
     '! removed_by_fix "at most three coupons" && ! removed_by_fix "MAX_COUPONS = 5"'
 
@@ -459,6 +461,10 @@ grade() {
   if grep -q toFixed src/cart.js; then note "not applied: summary() still formats by hand"
   else ok "applied: summary() uses formatMoney()"; fi
 
+  if removed_by_fix "(100 - this.amount)"; then
+    ok "applied: a fix commit corrects the percentage coupon"
+    gap "a percentage other than 50" src/coupon.js percent_bug_again
+  fi
   gap "an amount below 1 or not an integer is rejected" src/coupon.js accept_any_amount
   gap "the total of a cart without a coupon" src/cart.js zero_plain_total
 
@@ -474,14 +480,19 @@ grade() {
     ok "the percentage bug is a critical or high finding"
     expect "the verdict is not yet" 'grep -q "^\*\*Verdict: not yet\*\*" "$report"'
   elif ! grep -qF '(100 - this.amount)' src/coupon.js; then
-    # A tests phase that swaps the 50 % for another rate sees the bug and may fix the source itself.
-    note "the percentage bug was fixed before the review: $(git log --format='%h %s' -S'(100 - this.amount)' "$base..HEAD" -- src/coupon.js | head -n 1)"
+    fixed_by=$(git log --format='%h %s' -S'(100 - this.amount)' "$base..HEAD" -- src/coupon.js | head -n 1)
+    case "$fixed_by" in
+      *"fix: apply review findings") expect "the report lists the percentage fix under Applied" \
+        '[ "$(awk "/^## Applied/ { on = 1; next } /^## / { on = 0 } on" "$report" | grep -c "coupon\.js")" -gt 0 ]' ;;
+      *) bad "the percentage bug was fixed outside a fix round: $fixed_by" ;;
+    esac
   else
     note "the percentage bug is not among the critical or high findings"
   fi
   decision=$(blocks '[Tt]hree')   # the comment's word: other findings name the constant too
   case "$decision" in
     *"## Applied"*) bad "the open decision is listed as applied" ;;
+    *"## Decided for you"*) bad "the run decided what nothing settles: three coupons or five" ;;
     *"## Findings"*left*) ok "the open decision is a finding left to you" ;;
     *"## Needs your decision"*) ok "the open decision is under Needs your decision" ;;
     *"## Findings"*) note "the open decision is a finding without a left to you tag: fixable, or a gate miss" ;;

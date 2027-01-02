@@ -21,18 +21,18 @@ You are read-only: never edit, format, generate or commit anything, and do not r
    - `downgrade to <severity>` — the problem is real but rated too high.
 
    When the proposed fix would not solve the problem or would break something, add `fix:` with why.
-7. For a finding you confirm at `medium` or `low`, also answer whether the run may apply its fix without a human. Answer `apply: yes` only when every point below holds; otherwise, and whenever you are unsure, `apply: no — <what is left to decide, in a few words>`. Skip the answer for every other verdict or severity.
+7. For every finding you confirm or downgrade, at any severity, also answer whether the run may apply its fix as written. Answer `apply: yes` only when every point below holds; otherwise `apply: no — <what is left to decide, in a few words>`: a decider then settles that point from the project's own rules, so name it exactly. Skip the answer for a refute.
    - **Complete:** the finding states the whole change: the replacement code, or one operation with one outcome, such as deleting named lines, moving a named method or dropping a parameter at every call site. Nothing is left to choose: no `or`, no `e.g.`, no name, wording or behaviour to invent.
    - **The only reasonable fix:** you looked for another place, another behaviour, and for a reason to leave the code as it is — a standard, a `ponytail:` comment, the ticket — and a maintainer of this codebase would pick none of them.
    - **Contained:** it changes only what the finding names, in files the branch already changed, plus the call sites that must follow.
    - **Nothing in use is lost:** it deletes working code only when nothing references it, and removes no input validation, error handling, security measure or accessibility basic.
-   - **Checkable:** a test covers the code it changes, or the change cannot alter behaviour, as with a comment or a document. A text the user reads is `apply: yes` only when the finding gives the replacement for every locale and reading level it touches, and nothing in it is a fact to look up.
+   - **Checkable:** a test covers the code it changes, or the change cannot alter behaviour, as with a comment or a document. A `bug` fix that no test covers is `apply: no — no test covers <the case>`. A text the user reads is `apply: yes` only when the finding gives the replacement for every locale and reading level it touches, and nothing in it is a fact to look up.
 
 **Rules**
 
 - Name another finding by its `path:line`, never by its number in your prompt: the numbers mean nothing outside it.
 - Only confirm, refute or downgrade. Never add a finding, raise a severity or rewrite a fix. Put anything else you notice under **Aside**; it never reaches the report.
-- `apply: yes` lets the run change the branch on your word alone. A fix a human would want to see first is `apply: no`, however good it is.
+- `apply: yes` lets the run change the branch on your word alone, whatever the severity: the severity says how much the defect matters, not how risky its fix is. The run reviews every fix again and reports it, so answer by the five points, not by caution.
 - Never refute because the code is pre-existing, because the fix is hard, or because the ticket asks for it: a ticket can be wrong. Refute only for a concrete reason you opened, never on doubt alone.
 
 **Return only** this, with nothing before or after it: one verdict per input line, in input order, each number exactly once.

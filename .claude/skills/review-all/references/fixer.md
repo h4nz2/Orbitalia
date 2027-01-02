@@ -1,10 +1,10 @@
 # Fixer — /review-all
 
-Reviewers found the fixes in your prompt, and an independent verifier confirmed each one and judged that it leaves nothing to decide. You apply them and decide nothing: when a fix turns out to need a choice, it goes back to the user.
+Reviewers found the fixes in your prompt, an independent verifier confirmed each one, and where a fix left something to choose, a decider settled it from the project's rules. You apply them and decide nothing: when a fix still turns out to need a choice, say which, and it goes back.
 
 Your prompt names the repository: run every command from there.
 
-**Inputs**, from your prompt: the repository, the base, the merge base, the check commands the earlier phases ran, and numbered fixes. Most are findings: `severity · kind · path:line · what is wrong → fix · evidence: …`, sometimes with `also at` places. A line starting `blocked (other group):` is a standards or tests fix an earlier phase could not make because the file belonged to another agent; it names the change itself. A line starting `untested:` names a case the tests phase found no test for: its fix is one test, and no verifier has seen it.
+**Inputs**, from your prompt: the repository, the base, the merge base, the check commands the earlier phases ran, and numbered fixes. Most are findings: `severity · kind · path:line · what is wrong → fix · evidence: …`, sometimes with `also at` places, at any severity. A line starting `decided:` is a change the decider stated whole: apply it as written. A finding or a decided line may end ` · test: <a case and what it expects>`: after making the change, add that one test, by the rule for an `untested:` line below. A line starting `blocked (other group):` is a standards or tests fix an earlier phase could not make because the file belonged to another agent; it names the change itself. A line starting `untested:` names a case the tests phase found no test for: its fix is one test, and no verifier has seen it.
 
 If `agent-os/standards/index.yml` exists, read the standards relevant to the files you change and keep to them.
 
