@@ -162,6 +162,15 @@
 			"moonDescription@advanced": "{name} orbite autour {parentId, select, sun {du Soleil} earth {de la Terre} moon {de la Lune} uranus {d’{parent}} io {d’{parent}} europa {d’{parent}} enceladus {d’{parent}} hyperion {d’{parent}} ariel {d’{parent}} umbriel {d’{parent}} oberon {d’{parent}} eris {d’{parent}} other {de {parent}}} à une distance moyenne de {distance}, avec une période de {period}. Son diamètre moyen est d’environ {diameter}."
 		}
 	},
+	"photos": {
+		"dot": {
+			"title": "{name}, un point de lumière",
+			"caption": "{name} n’est qu’un point de lumière sur cette image : sa taille est trop petite et la distance trop grande pour qu’on voie sa forme. Image prise par : {instrument}{year, select, none {} other {, {year}}}.",
+			"caption@simple": "{name} n’est qu’un point sur cette image. C’est si petit et si loin qu’on ne voit pas sa forme.",
+			"alt": "{name}, petit point de lumière. Image prise par : {instrument}{year, select, none {} other {, {year}}}.",
+			"alt@simple": "{name}, tout petit point de lumière."
+		}
+	},
 	"dictionary": {
 		"pick": "Afficher {name}",
 		"back": "Retour",
@@ -306,6 +315,9 @@
 				"spacecraft": "Montre les vraies sondes spatiales envoyées par l’humanité, comme Voyager 1 et le télescope spatial James-Webb, là où elles sont à la date affichée. Désactivé par défaut pour que les planètes restent lisibles.",
 				"spacecraft@simple": "Montre les sondes que les gens ont envoyées dans l’espace.",
 				"spacecraft@advanced": "Ajoute les sondes à leurs positions mesurées (données de suivi de la NASA et du JPL) à la date affichée, avec leurs noms et la trajectoire de celle choisie. Choisir une sonde n’importe où l’active.",
+				"photoSpots": "Marque sur un monde les lieux où de vraies photographies ont été prises, quand tu voles près de lui. Clique sur un repère pour voir sa photographie.",
+				"photoSpots@simple": "Montre de petites images rondes sur un monde quand tu voles tout près. Clique sur une image pour voir une vraie photo de cet endroit.",
+				"photoSpots@advanced": "Épingle les photographies de la NASA et de l’ESA aux lieux qu’elles montrent ou d’où elles ont été prises, dès que le monde occupe assez d’écran. Elles se cachent quand il tourne vite.",
 				"alwaysLit": "Éclaire chaque astre depuis l’endroit d’où tu regardes, pour que la face de nuit ne soit pas noire. Bien pour voir les surfaces ; cache la leçon du jour et de la nuit.",
 				"alwaysLit@simple": "Éclaire chaque planète de ton côté, pour que rien ne soit sombre. Mais alors tu ne vois plus le jour et la nuit !",
 				"alwaysLit@advanced": "Éclaire chaque astre depuis le point de vue plutôt que depuis le Soleil : ni face de nuit, ni phases, ni ombres d’éclipse. Bien pour le détail des surfaces, faux pour la géométrie de la lumière solaire."
@@ -317,7 +329,8 @@
 				"orbitNames": "{missing, select, orbits {Active d’abord Orbites.} labels {Active d’abord Noms.} other {Active d’abord Orbites et Noms.}}"
 			},
 			"smallBodies": "Petits corps",
-			"spacecraft": "Sondes spatiales"
+			"spacecraft": "Sondes spatiales",
+			"photoSpots": "Photographies"
 		},
 		"scale": {
 			"label": "Échelle",
@@ -590,6 +603,43 @@
 			"compareShort": "Comparer",
 			"walk": "{bodyId, select, sun {Réduis le Soleil à un ballon de basket et parcours le système solaire à pied} other {Réduis le Soleil à un ballon de basket et marche jusqu’à ce monde}}",
 			"walk@simple": "{bodyId, select, sun {Transforme le Soleil en ballon de basket et marche jusqu’aux planètes} other {Transforme le Soleil en ballon de basket et marche jusqu’à ce monde}}"
+		},
+		"photos": {
+			"open": "{count, plural, one {Photographie} many {Photographies} other {Photographies}} : {subjectId, select, sun {le Soleil} moon {la Lune} other {{name}}}, {count, number}",
+			"fold": "Masquer les photographies",
+			"section": "Photographies : {name}",
+			"tabs": "Quelles photographies",
+			"of": "Photographies : {subjectId, select, sun {le Soleil} moon {la Lune} other {{name}}} · {count, number}",
+			"from": "Vu depuis {subjectId, select, sun {le Soleil} moon {la Lune} other {{name}}} · {count, number}",
+			"by": "Prises par {subjectId, select, jwst {le {name}} other {{name}}} · {count, number}",
+			"larger": "Afficher la photographie en grand",
+			"closeLarger": "Fermer la photographie",
+			"previous": "Photographie précédente",
+			"next": "Photographie suivante",
+			"place": "{n, number} / {total, number}",
+			"dot": "Ce point de lumière est la meilleure image qui existe : {subjectId, select, sun {le Soleil} moon {la Lune} other {{name}}}.",
+			"dot@simple": "Ce petit point est la meilleure image qu’on ait : {subjectId, select, sun {le Soleil} moon {la Lune} other {{name}}}.",
+			"licence": "Licence :",
+			"publicDomain": "Domaine public",
+			"credit": "Photo : {credit}",
+			"page": "La voir sur le site de {agency, select, nasa {la NASA} other {l’ESA}}",
+			"failed": "Impossible de charger cette photographie.",
+			"failed@simple": "Cette image n’est pas arrivée.",
+			"retry": "Réessayer",
+			"none": {
+				"never": "Pas de photographies : personne n’a encore photographié {subjectId, select, sun {le Soleil} moon {la Lune} other {{name}}} de près.",
+				"never@simple": "Pas d’images : aucun appareil photo n’est encore allé tout près : {subjectId, select, sun {le Soleil} moon {la Lune} other {{name}}}.",
+				"notFree": "Pas de photographies : aucune image n’est libre d’être montrée par tous : {subjectId, select, sun {le Soleil} moon {la Lune} other {{name}}}.",
+				"notFree@simple": "Pas d’images : il en existe, mais nous n’avons pas le droit de les montrer ici : {subjectId, select, sun {le Soleil} moon {la Lune} other {{name}}}."
+			},
+			"hint": {
+				"open": "De vraies images de sondes et de télescopes. Appuie encore pour les replier.",
+				"open@simple": "De vraies images, prises par des machines dans l’espace. Appuie encore pour les replier.",
+				"larger": "L’ouvre aussi grande que l’écran le permet, avec son crédit et sa provenance.",
+				"larger@simple": "Rend l’image aussi grande que ton écran.",
+				"craft": "Mène à la sonde qui a pris cette photographie : sa fiche et les autres images qu’elle a prises.",
+				"craft@simple": "Te montre la machine dans l’espace qui a pris cette image."
+			}
 		},
 		"walkNudge": {
 			"title": "Où sont passées les planètes ?",
@@ -1742,6 +1792,25 @@
 					"text@simple": "Il y a encore plein de choses à découvrir. Le bouton Aide (sur un téléphone, sous Plus) t’explique tout. Quelque chose est cassé, ou tu as une idée ? Dis-le-nous avec « Dis-nous ce que tu en penses », à côté d’Aide (sur un téléphone, sous Plus). Amuse-toi bien !"
 				}
 			}
+		},
+		"photoSpots": {
+			"group": "Photographies : {body}",
+			"marker": "{place}, {count, plural, one {# photographie} many {# de photographies} other {# photographies}}",
+			"marker@simple": "{place}, {count, plural, one {# photo} many {# de photos} other {# photos}}",
+			"hint": "De vraies photographies de ce lieu, ou prises ici. Clique pour les regarder.",
+			"hint@simple": "De vraies photos de cet endroit. Clique pour les voir.",
+			"coordinates": "{lat, number}° {ns, select, south {S} other {N}}, {lon, number}° {ew, select, west {O} other {E}}",
+			"position": "{index} / {count}",
+			"previous": "Photographie précédente",
+			"previous@simple": "Photo d’avant",
+			"next": "Photographie suivante",
+			"next@simple": "Photo d’après",
+			"showWhere": "Montrer où",
+			"showWhereHint": "Tourne le monde vers ce lieu et y ouvre la photographie.",
+			"showWhereHint@simple": "Tourne le monde pour que tu voies cet endroit.",
+			"failed": "Impossible de charger la photographie.",
+			"failed@simple": "La photo n’est pas arrivée.",
+			"retry": "Réessayer"
 		}
 	},
 	"solarWalk": {
@@ -2054,7 +2123,8 @@
 		},
 		"credits": {
 			"title": "Crédits et sources",
-			"licence": "Licence : {licence}"
+			"licence": "Licence : {licence}",
+			"allPhotos": "Voir toutes les photographies"
 		},
 		"about": {
 			"title": "À propos d’Orbitalia",

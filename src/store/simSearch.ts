@@ -2,7 +2,7 @@
  * Search params of `/solar_system?focus=io&at=<x_y_z>&sel=europa&frame=io&cam=<az_el_dist>&t=<jd>&warp=<n>&moons=false&scale=trueScale`
  * (`craft=voyager1&follow=true` while following a spacecraft, #57;
  * `spacecraft=true` while the spacecraft are shown, #70)
- * (the layer switches `orbits`, `labels`, `moons`, `markers` alike; `paused`,
+ * (the layer switches `orbits`, `labels`, `moons`, `markers`, `photoSpots` alike; `paused`,
  * `present`, `contrast` for #29).
  *
  * Kept free of app imports (only zod) because the route module that validates
@@ -55,6 +55,8 @@ export const simSearchSchema = z.object({
 	labels: layerSwitch,
 	moons: layerSwitch,
 	markers: layerSwitch,
+	// the photographs' markers on the worlds (#79): on by default as well
+	photoSpots: layerSwitch,
 	// orbit names (#20) are off by default, so only `true` is ever written
 	orbitNames: layerSwitch,
 	// the small bodies (#23) are off by default, so only `true` is ever written
@@ -92,9 +94,17 @@ export const simSearchSchema = z.object({
 	// arrival (the help page's link, #43); only an instruction, never written
 	// back. With `follow=true` (#57) the camera follows it: that is the view
 	// itself, written while following (`focus` then names the neighbourhood it
-	// is in, so the scene opens there before the trajectories have loaded)
+	// is in, so the scene opens there before the trajectories have loaded).
+	// Beside `photo` it is the card the photograph is on (#82): written while a
+	// spacecraft's card shows one, and chosen on arrival, the camera staying
+	// where the link puts it (one with no view, `cam` or `tour` flies to the
+	// spacecraft)
 	craft: z.string().optional().catch(undefined),
 	follow: layerSwitch,
+	// the photograph on a world's or a spacecraft's card (#78), an id of
+	// src/data/photos.json: written while the card shows one, and on arrival it
+	// opens the card on it; unknown ids are dropped (features/solarSystem/photos)
+	photo: z.string().optional().catch(undefined),
 	// the scavenger hunt (#34): `true` opens the chooser, a hunt id or question
 	// ids joined by "." play that hunt (resolveHunt in features/solarSystem/hunt);
 	// kept on every navigation of the page (the route's retainSearchParams)

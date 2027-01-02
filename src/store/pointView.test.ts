@@ -67,6 +67,7 @@ describe("a point view in the URL", () => {
 				showLabels: true,
 				showMoons: true,
 				showMarkers: true,
+				showPhotoSpots: true,
 			},
 			{},
 		)

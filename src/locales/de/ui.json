@@ -162,6 +162,15 @@
 			"moonDescription@advanced": "{name} umläuft {parentId, select, earth {die Erde} eris {die Eris} haumea {die Haumea} other {den {parent}}} in einem mittleren Abstand von {distance} mit einer Umlaufzeit von {period}. Sein mittlerer Durchmesser beträgt etwa {diameter}."
 		}
 	},
+	"photos": {
+		"dot": {
+			"title": "{name}, ein Lichtpunkt",
+			"caption": "{name} ist auf diesem Bild nur ein Lichtpunkt: zu klein und zu weit weg, als dass man die Form erkennen könnte. Aufnahme: {instrument}{year, select, none {} other {, {year}}}.",
+			"caption@simple": "{name} ist auf diesem Bild nur ein Punkt. Das ist so klein und so weit weg, dass man die Form nicht sehen kann.",
+			"alt": "{name} als kleiner Lichtpunkt. Aufnahme: {instrument}{year, select, none {} other {, {year}}}.",
+			"alt@simple": "{name} als winziger Lichtpunkt."
+		}
+	},
 	"dictionary": {
 		"pick": "{name} anzeigen",
 		"back": "Zurück",
@@ -306,6 +315,9 @@
 				"spacecraft": "Zeigt die echten Raumsonden, die Menschen ausgesandt haben, etwa Voyager 1 und das James-Webb-Weltraumteleskop, dort, wo sie am angezeigten Datum sind. Standardmäßig aus, damit die Planeten gut lesbar bleiben.",
 				"spacecraft@simple": "Zeigt die Raumsonden, die Menschen ins All geschickt haben.",
 				"spacecraft@advanced": "Fügt die Raumsonden an ihren gemessenen Positionen (Bahndaten von NASA/JPL) zum angezeigten Datum hinzu, mit ihren Namen und dem Weg der ausgewählten Sonde. Wählst du irgendwo eine Sonde aus, schaltet sich das ein.",
+				"photoSpots": "Markiert die Orte auf einer Welt, an denen echte Fotos entstanden sind, sobald du nah heranfliegst. Klicke auf eine Markierung, um ihr Foto zu sehen.",
+				"photoSpots@simple": "Zeigt kleine runde Bilder auf einer Welt, wenn du nah heranfliegst. Klick eins an, dann siehst du ein echtes Foto von diesem Ort.",
+				"photoSpots@advanced": "Heftet Fotos der NASA und der ESA an die Orte, die sie zeigen oder von denen aus sie aufgenommen wurden, sobald die Welt genug vom Bildschirm füllt. Dreht sie sich schnell, verschwinden die Fotos.",
 				"alwaysLit": "Beleuchtet jeden Himmelskörper von deinem Blickpunkt aus, sodass die Nachtseite nicht schwarz ist. Gut, um Oberflächen zu sehen; versteckt aber Tag und Nacht.",
 				"alwaysLit@simple": "Beleuchtet jeden Planeten von deiner Seite, sodass nichts dunkel ist. Dann siehst du aber Tag und Nacht nicht mehr!",
 				"alwaysLit@advanced": "Beleuchtet jeden Körper vom Blickpunkt statt von der Sonne: keine Nachtseiten, Phasen oder Finsternisschatten. Gut für Oberflächendetails, falsch für die Geometrie des Sonnenlichts."
@@ -317,7 +329,8 @@
 				"orbitNames": "{missing, select, orbits {Schalte zuerst Umlaufbahnen ein.} labels {Schalte zuerst Beschriftungen ein.} other {Schalte zuerst Umlaufbahnen und Beschriftungen ein.}}"
 			},
 			"smallBodies": "Kleinkörper",
-			"spacecraft": "Raumsonden"
+			"spacecraft": "Raumsonden",
+			"photoSpots": "Fotos"
 		},
 		"scale": {
 			"label": "Maßstab",
@@ -590,6 +603,43 @@
 			"compareShort": "Vergleichen",
 			"walk": "{bodyId, select, sun {Schrumpf die Sonne auf einen Basketball und lauf das Sonnensystem ab} other {Schrumpf die Sonne auf einen Basketball und lauf bis zu dieser Welt}}",
 			"walk@simple": "{bodyId, select, sun {Mach die Sonne zu einem Basketball und lauf zu den Planeten} other {Mach die Sonne zu einem Basketball und lauf zu dieser Welt}}"
+		},
+		"photos": {
+			"open": "{count, plural, one {Foto} other {Fotos}} {subjectId, select, sun {von der Sonne} moon {von dem Mond} jwst {vom {name}} other {von {name}}}: {count, number}",
+			"fold": "Fotos ausblenden",
+			"section": "Fotos: {name}",
+			"tabs": "Welche Fotos",
+			"of": "Fotos {subjectId, select, sun {von der Sonne} moon {von dem Mond} jwst {vom {name}} other {von {name}}} · {count, number}",
+			"from": "Blick von {subjectId, select, sun {der Sonne} moon {dem Mond} other {{name}}} aus · {count, number}",
+			"by": "Aufgenommen {subjectId, select, jwst {vom {name}} other {von {name}}} · {count, number}",
+			"larger": "Foto größer zeigen",
+			"closeLarger": "Foto schließen",
+			"previous": "Vorheriges Foto",
+			"next": "Nächstes Foto",
+			"place": "{n, number} / {total, number}",
+			"dot": "Dieser Lichtpunkt ist das beste Bild, das es gibt: {subjectId, select, sun {die Sonne} moon {der Mond} other {{name}}}.",
+			"dot@simple": "Dieser kleine Punkt ist das beste Bild, das es gibt: {subjectId, select, sun {die Sonne} moon {der Mond} other {{name}}}.",
+			"licence": "Lizenz:",
+			"publicDomain": "Gemeinfrei",
+			"credit": "Foto: {credit}",
+			"page": "Auf der Website der {agency, select, nasa {NASA} other {ESA}} ansehen",
+			"failed": "Dieses Foto konnte nicht geladen werden.",
+			"failed@simple": "Dieses Bild ist nicht angekommen.",
+			"retry": "Erneut versuchen",
+			"none": {
+				"never": "Keine Fotos: {subjectId, select, sun {die Sonne} moon {den Mond} other {{name}}} hat noch niemand aus der Nähe fotografiert.",
+				"never@simple": "Keine Bilder: {subjectId, select, sun {die Sonne} moon {den Mond} other {{name}}} hat noch nie eine Kamera von Nahem gesehen.",
+				"notFree": "Keine Fotos: Kein Bild von {subjectId, select, sun {der Sonne} moon {dem Mond} other {{name}}} darf frei von allen gezeigt werden.",
+				"notFree@simple": "Keine Bilder: Es gibt welche von {subjectId, select, sun {der Sonne} moon {dem Mond} other {{name}}}, aber wir dürfen sie hier nicht zeigen."
+			},
+			"hint": {
+				"open": "Echte Bilder von Raumsonden und Teleskopen. Noch einmal drücken klappt sie wieder ein.",
+				"open@simple": "Echte Bilder, gemacht von Maschinen im All. Noch einmal drücken klappt sie zu.",
+				"larger": "Öffnet das Foto so groß, wie der Bildschirm es erlaubt, mit Bildnachweis und Herkunft.",
+				"larger@simple": "Macht das Bild so groß wie deinen Bildschirm.",
+				"craft": "Führt zu der Raumsonde, die dieses Foto aufgenommen hat: zu ihrem Steckbrief und ihren anderen Bildern.",
+				"craft@simple": "Zeigt dir die Maschine im All, die dieses Bild gemacht hat."
+			}
 		},
 		"walkNudge": {
 			"title": "Wo sind die Planeten hin?",
@@ -1136,7 +1186,7 @@
 			}
 		},
 		"light": {
-			"open": "Licht\u00adgeschwindigkeit",
+			"open": "Licht­geschwindigkeit",
 			"open@simple": "Wie schnell ist Licht?",
 			"openHint": "Schick einen Lichtblitz los und sieh zu, wie lange er durch das Sonnensystem braucht",
 			"title": "Das langsame Licht",
@@ -1742,6 +1792,25 @@
 					"text@simple": "Es gibt noch viel mehr zu entdecken. Der Knopf „Hilfe“ (auf dem Handy unter „Mehr“) erklärt dir alles. Ist etwas kaputt, oder hast du eine Idee? Sag es uns mit „Sag uns deine Meinung“ neben „Hilfe“ (auf dem Handy unter „Mehr“). Viel Spaß!"
 				}
 			}
+		},
+		"photoSpots": {
+			"group": "Fotos: {body}",
+			"marker": "{place}, {count, plural, one {# Foto} other {# Fotos}}",
+			"marker@simple": "{place}, {count, plural, one {# Bild} other {# Bilder}}",
+			"hint": "Echte Fotos von diesem Ort oder hier aufgenommen. Klicke, um sie anzusehen.",
+			"hint@simple": "Echte Bilder von diesem Ort. Klick drauf, dann siehst du sie.",
+			"coordinates": "{lat, number}° {ns, select, south {S} other {N}}, {lon, number}° {ew, select, west {W} other {O}}",
+			"position": "{index} / {count}",
+			"previous": "Vorheriges Foto",
+			"previous@simple": "Bild davor",
+			"next": "Nächstes Foto",
+			"next@simple": "Nächstes Bild",
+			"showWhere": "Zeig mir, wo",
+			"showWhereHint": "Dreht die Welt zu diesem Ort und öffnet das Foto dort.",
+			"showWhereHint@simple": "Dreht die Welt, damit du diesen Ort sehen kannst.",
+			"failed": "Das Foto konnte nicht geladen werden.",
+			"failed@simple": "Das Bild ist nicht angekommen.",
+			"retry": "Erneut versuchen"
 		}
 	},
 	"solarWalk": {
@@ -2054,7 +2123,8 @@
 		},
 		"credits": {
 			"title": "Mitwirkende und Quellen",
-			"licence": "Lizenz: {licence}"
+			"licence": "Lizenz: {licence}",
+			"allPhotos": "Alle Fotografien zeigen"
 		},
 		"about": {
 			"title": "Über Orbitalia",

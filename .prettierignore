@@ -13,3 +13,4 @@ src/data/credits.json
 src/data/belts.json
 # ledgers written by the review's fix phases and folded by a script (.claude/skills/review-all/scripts/fold-ledgers)
 agent-os/standards-violations
+src/data/photos.json

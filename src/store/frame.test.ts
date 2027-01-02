@@ -139,6 +139,7 @@ describe("the reference frame in the URL", () => {
 		showLabels: true,
 		showMoons: true,
 		showMarkers: true,
+		showPhotoSpots: true,
 	}
 
 	it("writes frame= while a body is held still, nothing when Sun-centred", () => {

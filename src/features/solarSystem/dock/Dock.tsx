@@ -23,6 +23,7 @@ import { useScaleStore } from "@/store/scale"
 import { BirthdayPanelSlot } from "../birthday/Birthday"
 import { HuntPanelSlot } from "../hunt/Hunt"
 import { LightSlot } from "../light/LightPanel"
+import { PhotoDockSlot } from "../photoSpots/PhotoPanel"
 import { SkyTonightSlot } from "../skyTonight/SkyTonight"
 import { SpacecraftList } from "../spacecraft/SpacecraftMenu"
 import TourMenu from "../tours/TourMenu"
@@ -122,6 +123,7 @@ export function DockPanels() {
 			<BirthdayPanelSlot />
 			<SkyTonightSlot />
 			<HuntPanelSlot />
+			<PhotoDockSlot />
 		</>
 	)
 }

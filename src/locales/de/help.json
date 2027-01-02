@@ -288,6 +288,40 @@
 				]
 			}
 		},
+		"photographs": {
+			"title": {
+				"standard": "Fotografien",
+				"simple": "Echte Bilder"
+			},
+			"what": {
+				"standard": "Echte Fotografien der Welt, die du gerade ansiehst, aufgenommen von Raumsonden, Rovern und Teleskopen, und Bilder, die von ihr aus gemacht wurden: ihr Boden, ihr Himmel, andere Welten von dort aus gesehen. Auch Raumsonden haben Fotos: die Maschine, wie sie gebaut wurde, und die Bilder, die sie gemacht hat.",
+				"simple": "Echte Bilder der Welt, die du ansiehst, und Bilder von Maschinen, die auf ihr stehen oder um sie herumfliegen. Auch Raumsonden haben Bilder: wie Menschen sie gebaut haben und was sie gesehen haben."
+			},
+			"why": {
+				"standard": "Die Szene zeichnet ein Computer; das hier hat eine Kamera gesehen. Manche Monde sind nur ein Lichtpunkt, und dann sagt der Steckbrief, dass es kein besseres Bild gibt.",
+				"simple": "Die Planeten hier zeichnet ein Computer. Diese Bilder zeigen, wie sie wirklich aussehen!"
+			},
+			"how": {
+				"standard": [
+					"Fliege zu einer Welt: Das kleine Bild auf ihrem Steckbrief zeigt, wie viele Fotos es gibt. Drück darauf, um sie zu öffnen, und noch einmal, um sie einzuklappen. Sie bleiben offen für die nächste Welt, die welche hat.",
+					"„Fotos von Mars“ sind Bilder der Welt selbst, von einem Teleskop, einer Umlaufbahn oder einem Vorbeiflug. „Blick von Mars aus“ sind Bilder, die auf ihr oder bei ihr aufgenommen wurden und ihren Boden oder Himmel zeigen.",
+					"Auf dem Steckbrief einer Raumsonde zeigen „Fotos von Voyager 1“ die Maschine auf der Erde und ihren Start, und „Aufgenommen von Voyager 1“ die Bilder, die sie gemacht hat. Wenn eine dieser Raumsonden das Foto einer Welt aufgenommen hat, führt ihr Name unter dem Bild zu ihrem Steckbrief.",
+					"Wähle ein anderes Foto in der Reihe der kleinen Bilder; mit den Pfeiltasten bewegst du dich darin.",
+					"Auf einem hochkant gehaltenen Handy blätterst du mit den zwei Pfeiltasten auf dem Bild durch die Fotos, und für die Sätze und die kleinen Bilder ziehst du das Feld hoch.",
+					"Der Knopf mit den vier Pfeilen zeigt das Foto so groß, wie der Bildschirm es erlaubt, mit vollem Bildnachweis, Lizenz und einem Link zu seiner eigenen Seite. Escape schließt es.",
+					"„Teilen“ kopiert einen Link, der den Steckbrief beim selben Foto öffnet.",
+					"Die Bilder kommen direkt von den Servern der NASA und der ESA. Wo das Netz einer Schule diese blockiert, zeigen die Steckbriefe keine Fotos."
+				],
+				"simple": [
+					"Flieg zum Mars.",
+					"Drück auf das kleine Bild auf seinem Steckbrief.",
+					"Drück auf ein anderes kleines Bild, dann siehst du es groß.",
+					"Steht unter dem Bild der Name einer Raumsonde? Drück darauf und lerne sie kennen.",
+					"Auf dem Handy drückst du die Pfeile auf dem Bild für das nächste.",
+					"Die Bilder kommen von NASA und ESA. Die fliegen ins All."
+				]
+			}
+		},
 		"moons": {
 			"title": "Monde",
 			"what": {
@@ -312,13 +346,46 @@
 				]
 			}
 		},
+		"photoSpots": {
+			"title": {
+				"standard": "Fotos auf den Welten",
+				"simple": "Bilder auf den Planeten"
+			},
+			"what": {
+				"standard": "Fliege nah an den Mars heran, und auf dem Boden erscheinen kleine runde Bilder: echte Fotos, jedes an der Stelle, die es zeigt oder von der aus es aufgenommen wurde. Auch andere Welten mit festem Boden haben welche, dort, wo Raumsonden oder Menschen fotografiert haben.",
+				"simple": "Fliegst du nah an den Mars, tauchen kleine runde Bilder auf. Das sind echte Fotos, und jedes steht an dem Ort, wo es gemacht wurde."
+			},
+			"why": {
+				"standard": "Ein Foto sagt mehr, wenn du siehst, wo es entstanden ist: Der blaue Sonnenuntergang eines Rovers gehört zu einem bestimmten Krater, und der größte Vulkan ist ein Ort, zu dem du den Planeten drehen kannst.",
+				"simple": "Du siehst, wie es ist, auf dem Mars zu stehen, und wo dieser Ort ist!"
+			},
+			"how": {
+				"standard": [
+					"Fliege zu einer Welt und zoome heran, bis die runden Bilder erscheinen. Eine Zahl hinter dem Namen eines Ortes sagt, wie viele Fotos er hat.",
+					"Klicke auf ein Bild oder tippe darauf: Das Foto öffnet sich neben seinem Ort, auf einem hochkant gehaltenen Handy im Feld unten, mit Angabe, wer es wann aufgenommen hat. Die Pfeile blättern zum nächsten vom selben Ort.",
+					"Das × oder Escape schließt es. Du bleibst bei der Welt.",
+					"Vom Steckbrief einer Welt aus: Öffne ihre Fotos und drücke unter einem auf „Zeig mir, wo“. Die Welt dreht sich zu dem Ort, und das Foto öffnet sich dort. Auf einem hochkant gehaltenen Handy ziehst du das Feld ganz nach oben, um den Knopf zu finden. Nicht jedes Foto hat einen Ort.",
+					"Dreh die Welt, um weitere Orte zu finden. Auf der abgewandten Seite und während sich die Welt schnell dreht, verschwinden die Bilder: Lass die Zeit langsamer laufen, dann kommen sie zurück.",
+					"Wenn du sie nicht willst, schalte unter „Ebenen“ die „Fotos“ aus."
+				],
+				"simple": [
+					"Flieg zum Mars.",
+					"Zoome heran, bis du kleine runde Bilder siehst.",
+					"Klick eins an, dann siehst du das Foto.",
+					"Dreh den Mars, dann findest du noch mehr.",
+					"Siehst du dir ein Foto auf dem Steckbrief an? Drück auf „Zeig mir, wo“, dann dreht sich der Mars zu dem Ort. Auf einem hochkant gehaltenen Handy ziehst du zuerst das Feld ganz nach oben.",
+					"Sind die Bilder weg, lass die Zeit langsamer laufen.",
+					"Du kannst sie ausschalten: Drück auf „Ebenen“, dann auf „Fotos“."
+				]
+			}
+		},
 		"layers": {
 			"title": {
 				"standard": "Namen, Bahnen und Markierungen",
 				"simple": "Namen, Wege und Punkte"
 			},
 			"what": {
-				"standard": "Schalter bestimmen, was gezeichnet wird: „Umlaufbahnen“, „Beschriftungen“, „Monde“, „Alle Monde“, „Markierungen“, „Bahnnamen“, „Kleinkörper“, „Raumsonden“ und „Immer beleuchtet“.",
+				"standard": "Schalter bestimmen, was gezeichnet wird: „Umlaufbahnen“, „Beschriftungen“, „Monde“, „Alle Monde“, „Markierungen“, „Bahnnamen“, „Kleinkörper“, „Raumsonden“, „Fotos“ auf den Welten und „Immer beleuchtet“.",
 				"simple": "Mit Schaltern machst du die Namen, die Wege, die Punkte, kleine Welten wie Pluto und die Raumsonden an und aus."
 			},
 			"why": {
@@ -1349,6 +1416,10 @@
 			"title": "Oberflächenkarten",
 			"intro": "Die Bilder, die um die Globen gelegt sind."
 		},
+		"photos": {
+			"title": "Fotografien",
+			"intro": "Echte Bilder von Welten und Raumsonden. Sie kommen direkt von den Servern der NASA und der ESA, wenn du nah an eine Welt heranfliegst oder ihre Fotografien öffnest. Orbitalia speichert keines davon."
+		},
 		"models": {
 			"title": "Modelle der Raumsonden",
 			"intro": "Die 3D-Modelle der echten Raumsonden, von der NASA."
@@ -1396,6 +1467,11 @@
 		"gsap": "GSAP-Standardlizenz (kostenlos)",
 		"ccBy": "CC BY 4.0 (Saturn: CC BY 3.0)",
 		"publicDomainPlain": "gemeinfrei",
-		"noKnownRestrictions": "keine bekannten Einschränkungen (vor kommerzieller Nutzung prüfen)"
+		"noKnownRestrictions": "keine bekannten Einschränkungen (vor kommerzieller Nutzung prüfen)",
+		"cc0": "CC0 (keine Rechte vorbehalten)",
+		"ccBy3": "CC BY 3.0 (Quelle nennen)",
+		"ccBy4": "CC BY 4.0 (Quelle nennen)",
+		"ccBySaIgo3": "CC BY-SA 3.0 IGO (Quelle nennen, unter gleichen Bedingungen weitergeben)",
+		"ccBySa4": "CC BY-SA 4.0 (Quelle nennen, unter gleichen Bedingungen weitergeben)"
 	}
 }

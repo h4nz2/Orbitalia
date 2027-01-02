@@ -4,7 +4,7 @@
  * presenter's X key; and a flash that has passed the planets fades out by
  * itself (running time backwards brings it back).
  */
-import { expect, test, type Page } from "@playwright/test"
+import { expect, test, type Page } from "./support/test"
 import { openTool } from "./support/hud"
 
 // every test clicks through the panel while swiftshader renders the scene at a few fps

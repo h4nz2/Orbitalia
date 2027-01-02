@@ -3,7 +3,7 @@
  * and its names, in sections the reader opens one at a time, with the open
  * section in the address so a teacher can link straight to it.
  */
-import { expect, test, type Page } from "@playwright/test"
+import { expect, test, type Page } from "./support/test"
 
 test("the story sections open one at a time and stay open from world to world", async ({
 	page,

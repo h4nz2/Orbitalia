@@ -10,6 +10,12 @@ import { useSimStore } from "@/store/sim"
 import { useViewHistoryStore } from "@/store/viewHistory"
 
 import { placeRing, type RingPlacement } from "../scene/highlight"
+import {
+	createWorldTurn,
+	placeDirection,
+	placeOnScreen,
+	type PlaceOnScreen,
+} from "../photoSpots/place"
 import { projectDisplayKm, type ScreenPoint } from "../spacecraft/screen"
 import type { CameraDirector, CameraSnapshot } from "./director"
 
@@ -30,6 +36,16 @@ export interface OrbitaliaDebugHandle {
 	 * canvas's top left), or null when it is not drawn or behind the camera (#57).
 	 */
 	craftScreenOf: (id: string) => { x: number; y: number } | null
+	/**
+	 * Where a place on a world is drawn on the canvas right now (#79: latitude
+	 * and east longitude, degrees), and how squarely it faces the viewer
+	 * (negative: on the far side); null when it is behind the camera.
+	 */
+	placeScreenOf: (
+		bodyId: string,
+		lat: number,
+		lonEast: number,
+	) => { x: number; y: number; facing: number } | null
 }
 
 declare global {
@@ -76,6 +92,22 @@ export function exposeDebugHandle(
 				point,
 			)
 			return front ? { x: point.x, y: point.y } : null
+		},
+		placeScreenOf: (bodyId, lat, lonEast) => {
+			const world = createWorldTurn(director.frame, bodyId)
+			if (canvas === undefined || world === null) return null
+			director.camera.updateMatrixWorld()
+			const point: PlaceOnScreen = { x: 0, y: 0, depth: 0, facing: 0 }
+			const ahead = placeOnScreen(
+				director.frame,
+				world.index,
+				placeDirection(world, { lat, lonEast }),
+				director.camera,
+				canvas.clientWidth,
+				canvas.clientHeight,
+				point,
+			)
+			return ahead ? { x: point.x, y: point.y, facing: point.facing } : null
 		},
 	}
 	window.__orbitalia = handle

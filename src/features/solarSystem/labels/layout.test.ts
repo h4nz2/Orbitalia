@@ -11,6 +11,8 @@ import {
 	MAX_LABEL_SPOTS,
 	MIN_MOON_LABEL_BUDGET,
 	MOON_LABEL_BUDGET,
+	PHOTO_SPOT_BUDGET,
+	SMALL_SCREEN_PHOTO_SPOTS,
 	MOON_MIN_SEPARATION_PX,
 	SIDE,
 	SMALL_SCREEN_AREA_PX,
@@ -27,6 +29,7 @@ import {
 	pickLabel,
 	placeLabels,
 	setKeepOut,
+	setMovingKeepOut,
 	sortByRank,
 	staticLabelRanks,
 	type LabelLayout,
@@ -360,6 +363,19 @@ describe("placeLabels", () => {
 		expect(isKeptOut(layout, 400, 300)).toBe(false)
 	})
 
+	it("keeps labels out from under the panel that moves with the scene (#79), until it goes", () => {
+		const layout = layoutOf([{ cx: 400, cy: 300 }])
+		setMovingKeepOut(layout, { x: 405, y: 250, width: 200, height: 100 })
+		placeLabels(layout)
+		expect(layout.side[0]).toBe(SIDE.left)
+		expect(isKeptOut(layout, 500, 300)).toBe(true)
+		// beside the measured ones, which are read again on their own time
+		setKeepOut(layout, [])
+		expect(isKeptOut(layout, 500, 300)).toBe(true)
+		setMovingKeepOut(layout, null)
+		expect(isKeptOut(layout, 500, 300)).toBe(false)
+	})
+
 	it("moves a centred name to its next spot when one is taken, and stays there (hysteresis)", () => {
 		// body 0's name lies over spot 0 of the centred name 1 (a belt's)
 		const layout = layoutOf([
@@ -431,6 +447,7 @@ describe("density by screen size (#74)", () => {
 				moonBudget: MOON_LABEL_BUDGET,
 				familyOrbitsOnly: false,
 				craftNames: Infinity,
+				photoSpots: PHOTO_SPOT_BUDGET,
 			})
 		}
 		expect(1280 * 625).toBe(FULL_DENSITY_AREA_PX)
@@ -441,13 +458,18 @@ describe("density by screen size (#74)", () => {
 			moonBudget: 3,
 			familyOrbitsOnly: true,
 			craftNames: SMALL_SCREEN_CRAFT_NAMES,
+			photoSpots: SMALL_SCREEN_PHOTO_SPOTS,
 		})
 		expect(labelDensity(390, 844)).toEqual({
 			moonBudget: 4,
 			familyOrbitsOnly: true,
 			craftNames: SMALL_SCREEN_CRAFT_NAMES,
+			photoSpots: SMALL_SCREEN_PHOTO_SPOTS,
 		})
 		expect(SMALL_SCREEN_CRAFT_NAMES).toBe(2)
+		// the photographs' markers on a world (#79)
+		expect(PHOTO_SPOT_BUDGET).toBe(5)
+		expect(SMALL_SCREEN_PHOTO_SPOTS).toBe(3)
 		// the largest phone is still one; a tablet is not
 		expect(labelDensity(430, 932).familyOrbitsOnly).toBe(true)
 		expect(430 * 932).toBeLessThan(SMALL_SCREEN_AREA_PX)
@@ -455,6 +477,7 @@ describe("density by screen size (#74)", () => {
 			moonBudget: MOON_LABEL_BUDGET,
 			familyOrbitsOnly: false,
 			craftNames: Infinity,
+			photoSpots: PHOTO_SPOT_BUDGET,
 		})
 	})
 

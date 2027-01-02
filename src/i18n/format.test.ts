@@ -7,6 +7,7 @@ import {
 	clockWidths,
 	formatClockUTC,
 	formatDateTimeUTC,
+	formatDateUTC,
 	formatNumber,
 	formatQuantity,
 	formatSignificant,
@@ -62,6 +63,24 @@ describe("formatQuantity", () => {
 	it("formats short units with the locale's grouping", () => {
 		expect(formatQuantity(6371.0084, "kilometer", "en")).toBe("6,371 km")
 		expect(formatQuantity(6371.0084, "kilometer", "de")).toBe("6.371 km")
+	})
+})
+
+describe("formatDateUTC", () => {
+	it("writes a day, a month or a year, as precisely as it is known", () => {
+		const date = new Date("2015-04-15")
+		expect(formatDateUTC(date, "en")).toBe("April 15, 2015")
+		expect(formatDateUTC(date, "de")).toBe("15. April 2015")
+		expect(formatDateUTC(date, "fr", "month")).toBe("avril 2015")
+		expect(formatDateUTC(date, "cs", "month")).toBe("duben 2015")
+		expect(formatDateUTC(date, "es", "year")).toBe("2015")
+	})
+
+	it("stays on the day in UTC, and makes a dash of an invalid date", () => {
+		expect(formatDateUTC(new Date("2014-01-31T23:59Z"), "en")).toBe(
+			"January 31, 2014",
+		)
+		expect(formatDateUTC(new Date(Number.NaN), "en")).toBe("—")
 	})
 })
 

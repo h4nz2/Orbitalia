@@ -1,4 +1,4 @@
-import { expect, test, type Browser, type Page } from "@playwright/test"
+import { expect, test, type Browser, type Page } from "./support/test"
 
 import { cameraAtRest } from "./support/scene"
 
@@ -13,9 +13,9 @@ test.describe.configure({ timeout: 180_000 })
 /** A fixed date (the overlap guard's), so the planets stand where they stood when this was measured. */
 const T = "2461337.5"
 
-/** Every name drawn in the scene, and the flash's label (the belts' by their span: a card's belt note has the hook too). */
+/** Every name drawn in the scene, the flash's label and the photographs' markers (the belts' by their span: a card's belt note has the hook too). */
 const NAMES =
-	"[data-label-layer] > *, [aria-hidden=true] > [data-craft], span[data-belt], [data-light-front-label]"
+	"[data-label-layer] > *, [aria-hidden=true] > [data-craft], span[data-belt], [data-light-front-label], [data-photo-spot]"
 
 interface Box {
 	name: string
@@ -107,6 +107,7 @@ const shownNames = (page: Page): Promise<Box[]> =>
 				element.dataset.body ??
 				(element.dataset.orbit && `orbit ${element.dataset.orbit}`) ??
 				(element.dataset.craft && `craft ${element.dataset.craft}`) ??
+				(element.dataset.photoSpot && `photo ${element.dataset.photoSpot}`) ??
 				`belt ${element.dataset.belt}`
 			boxes.push(toBox(name, element.getBoundingClientRect()))
 		}

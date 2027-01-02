@@ -1,0 +1,1985 @@
+{
+	"photos": {
+		"sun-sunspots": {
+			"title": "El Sol y una mancha solar gigante",
+			"caption": {
+				"simple": "Este es el Sol. Las marcas oscuras son manchas solares, zonas más frías que el resto. El grupo más grande es tan ancho como 10 Tierras.",
+				"standard": "El Sol en luz visible, teñido de naranja. El gran grupo oscuro que está bajo el centro era una región de manchas solares de unas diez Tierras de ancho, la mayor de aquel ciclo solar de 11 años."
+			},
+			"alt": "Un disco naranja con un gran racimo de manchas oscuras justo debajo del centro y unas pocas manchas pequeñas en otras partes."
+		},
+		"sun-ultraviolet-face": {
+			"title": "El Sol pone una cara",
+			"caption": {
+				"simple": "Una cámara vio una luz que nuestros ojos no pueden ver, y luego se añadió color. Las manchas brillantes son lugares calientes y con mucha actividad. ¡Juntas parecen una cara de calabaza!",
+				"standard": "La luz ultravioleta extrema en color falso muestra el aire exterior caliente del Sol. Las regiones activas y brillantes, donde un fuerte magnetismo calienta el gas, formaron por casualidad una cara como la de una calabaza de Halloween."
+			},
+			"alt": "Un Sol naranja oscuro con zonas brillantes colocadas como los ojos, la nariz y la boca sonriente de una calabaza tallada."
+		},
+		"sun-three-colours": {
+			"title": "Tres tipos de ultravioleta",
+			"caption": {
+				"simple": "Tres tiras del Sol, cada una vista con una luz invisible distinta. El color se añadió. La tira del medio muestra una gran mancha oscura que en las otras casi no se ve.",
+				"standard": "Tres porciones del Sol, cada una en una luz ultravioleta extrema distinta y en color falso. La del medio revela un gran agujero coronal oscuro que cuesta ver en las otras dos."
+			},
+			"alt": "El Sol cortado en tres tiras verticales de color rojo, marrón y dorado; la tira marrón del medio tiene una gran mancha negra."
+		},
+		"sun-prominence": {
+			"title": "Un arco de gas brillante",
+			"caption": {
+				"simple": "Un enorme arco de gas brillante salta desde el borde del Sol. Es mucho más grande que la Tierra. Se añadió color a una luz que nuestros ojos no ven.",
+				"standard": "Una protuberancia estalla en el borde del Sol, vista en luz ultravioleta extrema y color falso. El magnetismo sostiene y lanza este arco de gas brillante, que es muchísimo más grande que la Tierra."
+			},
+			"alt": "Un gran arco de gas rojo y naranja que se extiende desde el borde del Sol hacia el espacio negro."
+		},
+		"sun-corona-eclipse": {
+			"title": "La corona del Sol",
+			"caption": {
+				"simple": "Aquí la Luna está justo delante del Sol. Así puedes ver el suave brillo blanco que rodea al Sol, llamado corona. Nunca mires al Sol sin gafas seguras.",
+				"standard": "Durante un eclipse total de Sol, la Luna tapa el disco brillante y el tenue aire exterior del Sol, la corona, aparece como una corona blanca. Fotografiado desde Madras, Oregón."
+			},
+			"alt": "Un disco negro rodeado de un halo blanco y brillante con suaves penachos sobre un cielo negro."
+		},
+		"sun-south-pole": {
+			"title": "El polo sur del Sol",
+			"caption": {
+				"simple": "Desde la Tierra casi no vemos la parte de abajo del Sol. Una nave espacial voló hasta un ángulo nuevo y miró. Las líneas y el color se añadieron.",
+				"standard": "Solar Orbiter inclinó su trayectoria para mirar desde arriba una parte del Sol que queda oculta a la vista habitual desde la Tierra: el polo sur. Luz ultravioleta extrema en color falso, con una cuadrícula añadida por la ESA."
+			},
+			"alt": "La mitad inferior de un Sol dorado con finas líneas de cuadrícula dibujadas encima y un pequeño cuadrado marcado en el polo sur."
+		},
+		"sun-parker-streamer": {
+			"title": "Dentro del aire exterior del Sol",
+			"caption": {
+				"simple": "Una nave que volaba cerca del Sol vio este rayo brillante que salía de él. El puntito brillante es el planeta Mercurio.",
+				"standard": "Parker Solar Probe mira más allá del borde del Sol hacia un chorro coronal, un largo rayo de materia en la tenue atmósfera exterior del Sol. El punto brillante es el planeta Mercurio; las manchas oscuras se deben al procesado de la imagen."
+			},
+			"alt": "Imagen naranja con rayos brillantes que se abren en abanico desde el borde izquierdo y un punto brillante cerca del centro."
+		},
+		"mercury-globe": {
+			"title": "Mercurio y sus rayos brillantes",
+			"caption": {
+				"simple": "Este es Mercurio, el planeta más pequeño. Las líneas claras son polvo y roca que salieron disparados cuando rocas del espacio lo golpearon.",
+				"standard": "MESSENGER miró atrás mientras se alejaba de Mercurio. Largos rayos claros, salpicados al abrirse de golpe cráteres jóvenes, se extienden por gran parte del planeta."
+			},
+			"alt": "Un planeta gris lleno de cráteres, con un cráter de rayos brillantes cerca del centro y largas estrías pálidas que lo cruzan."
+		},
+		"mercury-caloris": {
+			"title": "La cuenca Caloris",
+			"caption": {
+				"simple": "Hace mucho tiempo, una roca gigante del espacio chocó con Mercurio y abrió este enorme hoyo redondo. Después, la lava lo llenó. Más tarde, rocas más pequeñas hicieron los cráteres pequeños.",
+				"standard": "Un mosaico de Caloris, un inmenso cuenco que dejó un impacto gigante. Luego la lava lo rellenó, y su fondo está agrietado y salpicado de cráteres más jóvenes; es más o menos del tamaño de Alaska."
+			},
+			"alt": "Suelo gris visto desde arriba, con una cuenca redonda muy grande rodeada de montañas y cubierta de pequeños cráteres y grietas."
+		},
+		"mercury-hokusai": {
+			"title": "Dentro del cráter Hokusai",
+			"caption": {
+				"simple": "Mira dentro de un gran cráter de Mercurio. El golpe fue tan fuerte que la roca se derritió. Al enfriarse formó un suelo plano con pequeñas montañas en el centro.",
+				"standard": "Un mosaico de vistas inclinadas del interior del cráter Hokusai, de 114 km de ancho. Tiene picos centrales, paredes en terrazas y un fondo de roca que el impacto fundió y que después se solidificó."
+			},
+			"alt": "El fondo de un cráter con un grupo de picos en el centro y paredes escalonadas, formado por fotos con un contorno dentado."
+		},
+		"mercury-mariner10": {
+			"title": "La vista de la primera nave",
+			"caption": {
+				"simple": "La primera nave espacial que visitó Mercurio tomó esta foto hace mucho. Se juntaron muchas fotos pequeñas para hacer una.",
+				"standard": "La Mariner 10 fue la primera nave en visitar Mercurio. Este mosaico de más de 140 fotogramas se tomó mientras se alejaba a toda velocidad, unas dos horas después de su máximo acercamiento."
+			},
+			"alt": "Medio planeta gris lleno de cráteres, iluminado desde la derecha."
+		},
+		"mercury-lunar-eclipse": {
+			"title": "Un eclipse visto desde Mercurio",
+			"caption": {
+				"simple": "Una nave en Mercurio miró hacia casa. Primero vio dos puntos, la Tierra y la Luna. Luego la Luna entró en la sombra de la Tierra y pareció desaparecer.",
+				"standard": "Desde su órbita alrededor de Mercurio, MESSENGER vio la Tierra y la Luna como dos puntos. Una hora después, la Luna había entrado en la sombra de la Tierra y desapareció: un eclipse lunar."
+			},
+			"alt": "Dos cuadrados negros uno al lado del otro. El izquierdo muestra dos puntitos; el derecho, una hora después, muestra solo uno."
+		},
+		"venus-mariner10": {
+			"title": "Venus envuelto en nubes",
+			"caption": {
+				"simple": "Venus está cubierto de nubes espesas, así que no podemos ver el suelo. Aquí ves la misma vista dos veces. La de la derecha se ha resaltado para mostrar los remolinos.",
+				"standard": "Dos versiones de una misma vista de la Mariner 10, procesadas de nuevo: en la de la derecha se ha aumentado el contraste para mostrar los dibujos de las nubes. Espesas nubes de ácido sulfúrico ocultan por completo el suelo."
+			},
+			"alt": "Dos vistas del mismo planeta blanco cremoso una al lado de otra; la derecha muestra con más claridad unas bandas arremolinadas."
+		},
+		"venus-violet-clouds": {
+			"title": "Dibujos de nubes en luz violeta",
+			"caption": {
+				"simple": "Vistas con luz violeta, las nubes de Venus muestran rayas y remolinos. Vientos muy fuertes las empujan alrededor del planeta. El color azul se añadió.",
+				"standard": "Galileo fotografió Venus a través de un filtro violeta, con el que destacan las marcas de las nubes. La imagen está coloreada de azul y realzada para mostrar las bandas y los remolinos que forman unos vientos feroces."
+			},
+			"alt": "Un planeta azul, en parte en sombra, cubierto de estrías y nubes blancas arremolinadas."
+		},
+		"venus-transit": {
+			"title": "Venus cruza el Sol",
+			"caption": {
+				"simple": "El puntito negro es el planeta Venus, que pasa por delante del enorme Sol. Las otras marcas diminutas son manchas solares. No volverá a ocurrir en muchísimo tiempo.",
+				"standard": "El pequeño círculo negro es Venus pasando entre nosotros y el Sol, visto por el Observatorio de Dinámica Solar. El próximo tránsito como este no llegará hasta 2117."
+			},
+			"alt": "El Sol naranja con unas pocas manchas solares diminutas y un punto negro redondo cerca del borde, en la parte alta del lado izquierdo."
+		},
+		"venus-bepicolombo": {
+			"title": "Rozando Venus",
+			"caption": {
+				"simple": "Una nave que iba a Mercurio pasó cerca de Venus. Vio el planeta brillante y un poco de sí misma. Venus tiró de ella y la ayudó a girar hacia el camino correcto.",
+				"standard": "Una cámara de vigilancia de BepiColombo, de camino a Mercurio, captó Venus desde 1573 km de distancia, con la antena de la propia nave delante. La gravedad del planeta ayudó a dirigirla."
+			},
+			"alt": "Una vista en blanco y negro: una enorme curva brillante de un planeta detrás de partes de una nave y una antena parabólica."
+		},
+		"venus-parker-nightside": {
+			"title": "El lado nocturno de Venus",
+			"caption": {
+				"simple": "Este es el lado oscuro de Venus. El suelo caliente brilla un poco, así que podemos ver una tierra alta como una mancha oscura.",
+				"standard": "Parker Solar Probe vio brillar débilmente el lado nocturno de Venus. La mancha oscura es Aphrodite Terra, unas tierras altas que se adivinan a través de las nubes; las rayas son motas y partículas, y el punto oscuro de la parte baja es un fallo de la cámara."
+			},
+			"alt": "Blanco y negro: parte de un planeta que brilla débilmente, con un borde luminoso y una mancha más oscura, entre estrellas y finas rayas."
+		},
+		"earth-blue-marble": {
+			"title": "La Canica Azul",
+			"caption": {
+				"simple": "Unos astronautas que iban a la Luna hicieron esta foto. Puedes ver África, el mar azul, las nubes blancas y el hielo de abajo.",
+				"standard": "La tripulación del Apollo 17 tomó esta foto de camino a la Luna. Abarca desde el mar Mediterráneo hasta los hielos de la Antártida, con casi toda la costa de África a la vista."
+			},
+			"alt": "La Tierra redonda y entera: océanos azules, África marrón, nubes blancas arremolinadas y un casquete blanco de hielo abajo."
+		},
+		"earth-moon-crossing": {
+			"title": "La Luna pasa por delante de la Tierra",
+			"caption": {
+				"simple": "Un satélite que está muy lejos vio la Luna pasar por delante de la Tierra. El lado de la Luna que ves aquí nunca mira hacia nosotros, en la Tierra.",
+				"standard": "El satélite DSCOVR, a unos 1,6 millones de km, observó cómo la Luna cruzaba por delante de la Tierra. Este es el lado de la Luna que nunca vemos desde casa."
+			},
+			"alt": "Una Tierra azul con nubes y, delante, la Luna redonda, de un gris más oscuro."
+		},
+		"earth-pale-blue-dot": {
+			"title": "Un punto azul pálido",
+			"caption": {
+				"simple": "¡El puntito es la Tierra! La Voyager 1 tomó esta foto desde muy, muy lejos. Todas las personas que conoces viven en ese punto. Las franjas son luz del Sol dispersada dentro de la cámara.",
+				"standard": "La Voyager 1 miró atrás desde más de 6000 millones de km y vio la Tierra como un simple punto de luz, por casualidad justo dentro de un rayo de sol dispersado en la cámara. La imagen está muy ampliada, por eso se ve granulada."
+			},
+			"alt": "Una imagen gris oscura y granulada, cruzada por bandas inclinadas de luz tenue; un único puntito pálido está en la banda más brillante."
+		},
+		"earth-hurricane": {
+			"title": "El ojo de un huracán",
+			"caption": {
+				"simple": "Desde la Estación Espacial se ve una tormenta gigante llamada huracán. Las nubes giran alrededor de un agujero en el centro, que se llama ojo.",
+				"standard": "Las cámaras del exterior de la Estación Espacial miran desde arriba el huracán Florence sobre el Atlántico. Las nubes giran en espiral alrededor de un ojo despejado, con vientos de unos 210 km por hora."
+			},
+			"alt": "Una enorme espiral blanca de nubes con un pequeño agujero redondo en el centro, vista desde arriba junto a partes de la Estación Espacial."
+		},
+		"earth-aurora": {
+			"title": "La aurora austral desde arriba",
+			"caption": {
+				"simple": "Estas luces verdes se llaman aurora austral. Unos trocitos diminutos que lanza el Sol chocan con el aire de muy arriba y lo hacen brillar.",
+				"standard": "Cortinas verdes de aurora austral se arquean sobre el océano Índico, vistas desde la Estación Espacial. Las partículas que llegan del Sol hacen brillar el aire de las alturas."
+			},
+			"alt": "Luz verde ondulante sobre un océano oscuro con nubes, con partes de la Estación Espacial y una nave acoplada delante."
+		},
+		"earth-nile-night": {
+			"title": "El Nilo de noche",
+			"caption": {
+				"simple": "De noche, las luces muestran dónde vive la gente. Aquí siguen un río largo, el Nilo, hasta la gran ciudad de El Cairo, en Egipto.",
+				"standard": "Las luces de las ciudades dibujan el río Nilo a través de Egipto hasta la enorme ciudad de El Cairo, donde empieza el delta del río. Visto desde la Estación Espacial pasada la una de la madrugada."
+			},
+			"alt": "Una línea sinuosa de luces doradas y blancas sobre suelo negro, que se ensancha hasta formar una ciudad muy brillante."
+		},
+		"earth-sky-eclipse": {
+			"title": "El día se vuelve atardecer",
+			"caption": {
+				"simple": "La Luna tapa el Sol y el día se oscurece un ratito. La gente mira hacia arriba el anillo blanco del cielo.",
+				"standard": "La gente de Madras, Oregón, contempla un eclipse total de Sol. Durante un par de minutos el cielo se oscurece, un resplandor como de atardecer rodea el horizonte y la corona del Sol brilla en lo alto."
+			},
+			"alt": "Un cielo azul intenso, como al anochecer, con un pequeño anillo brillante en lo alto, sobre una multitud en un campo de deportes y un horizonte naranja."
+		},
+		"earth-sky-meteor": {
+			"title": "El cielo nocturno desde el suelo",
+			"caption": {
+				"simple": "Este es el cielo de noche visto desde el suelo. La línea fina y brillante es una estrella fugaz. La franja nublada de estrellas es la Vía Láctea, nuestro hogar en el espacio.",
+				"standard": "Un meteoro cruza junto a la Vía Láctea sobre Spruce Knob, en Virginia Occidental. La cámara recogió luz durante 30 segundos, así que muestra más estrellas de las que el ojo captaría de una vez."
+			},
+			"alt": "Una noche estrellada sobre pinos oscuros, con la franja difusa de la Vía Láctea y un trazo corto y brillante."
+		},
+		"mars-hubble": {
+			"title": "Marte con un telescopio",
+			"caption": {
+				"simple": "Este es Marte, visto por un telescopio que vuela muy alto sobre la Tierra. Las partes blancas y azul claro son nubes y escarcha. Las partes naranjas son tierra seca y llena de polvo.",
+				"standard": "Marte tal como lo vio el telescopio espacial Hubble, a unos 80 millones de kilómetros. Las nubes y la escarcha brillan en blanco y azul pálido en los bordes, y la tierra naranja del centro quizá sea de las más antiguas del planeta."
+			},
+			"alt": "El disco redondo y completo de Marte sobre negro: tierra naranja en el centro, manchas marrón oscuro debajo y nubes blancas y azul pálido alrededor del borde."
+		},
+		"mars-valles-marineris": {
+			"title": "El gran cañón de Marte",
+			"caption": {
+				"simple": "La larga cicatriz del centro es un cañón gigante, un valle muy profundo. Es más largo que muchos países. Los tres puntos oscuros de la izquierda son volcanes. Se juntaron muchas fotos pequeñas para hacer esta grande, y los colores se hicieron más fuertes.",
+				"standard": "La larga cicatriz del centro es Valles Marineris, un sistema de cañones de más de 3000 km de largo. Los tres puntos oscuros de la izquierda son volcanes. Es un mosaico de 102 imágenes con los colores intensificados."
+			},
+			"alt": "Una cara de Marte con bordes dentados donde terminan las imágenes: tierra marrón y naranja, un largo cañón oscuro en el centro y tres manchas redondas y oscuras a la izquierda."
+		},
+		"mars-olympus-mons": {
+			"title": "El Olympus Mons desde arriba",
+			"caption": {
+				"simple": "Este es el volcán más grande que conocemos, visto desde muy arriba. Es tan ancho como un país entero. El agujerito del centro es la cima del volcán, y unos acantilados altos rodean su base.",
+				"standard": "El Olympus Mons es el mayor volcán conocido del sistema solar, con más de 600 km de ancho. Su cima se ha hundido y forma un gran hoyo, y los acantilados de su base llegan a los 6 km de altura. Es un mosaico de varias imágenes."
+			},
+			"alt": "Un enorme volcán redondo visto justo desde arriba, oscuro y estriado, con un hoyo en el centro y un anillo claro de acantilados, sobre una llanura lisa de color rosado."
+		},
+		"mars-blue-sunset": {
+			"title": "Un atardecer azul en Marte",
+			"caption": "En Marte, el cielo alrededor del Sol que se pone es azul. El polvo fino del aire deja pasar mejor la luz azul que la roja y la amarilla.",
+			"alt": "Un Sol pequeño y blanco justo sobre unas colinas oscuras, con un resplandor azul pálido alrededor en un cielo gris."
+		},
+		"mars-earth-evening-star": {
+			"title": "La Tierra en el cielo del atardecer de Marte",
+			"caption": {
+				"simple": "El puntito del cielo es la Tierra, nuestro hogar. Así se ve desde Marte después de ponerse el Sol: como una estrella brillante del atardecer.",
+				"standard": "Unos 80 minutos después de la puesta de Sol, la Tierra es el punto más brillante del cielo de Marte. La Luna está justo debajo, mucho más débil."
+			},
+			"alt": "Un cielo gris oscuro al atardecer sobre una línea negra de colinas, con un solo puntito de luz: la Tierra."
+		},
+		"mars-curiosity-selfie": {
+			"title": "El autorretrato de un rover",
+			"caption": {
+				"simple": "El rover Curiosity se hizo esta foto a sí mismo. Una cámara en su largo brazo tomó muchas fotos pequeñas, y en la Tierra las juntaron. La roca que hay detrás del rover es tan alta como una casa.",
+				"standard": "El rover Curiosity delante de Mont Mercou, una roca de unos 6 metros de alto. La cámara del extremo de su brazo robótico tomó 60 fotos, y otras 11 de la cámara de su mástil completan este mosaico."
+			},
+			"alt": "Un rover de seis ruedas cubierto de polvo sobre roca clara y agrietada, con ondas de arena, un pequeño acantilado y colinas detrás bajo un cielo color canela."
+		},
+		"mars-phobos-crossing-the-sun": {
+			"title": "Fobos cruza por delante del Sol",
+			"caption": {
+				"simple": "La forma oscura es Fobos, una luna pequeña de Marte. Está pasando por delante del Sol. Fobos es demasiado pequeña para tapar todo el Sol, así que nunca se hace de noche.",
+				"standard": "Fobos, la mayor de las dos lunas de Marte, pasa por delante del Sol. Es demasiado pequeña e irregular para taparlo, y en menos de un minuto ya ha pasado."
+			},
+			"alt": "El Sol como un disco naranja sobre negro, con la silueta oscura e irregular de una luna tapando una parte."
+		},
+		"mars-frost": {
+			"title": "Escarcha en el suelo de Marte",
+			"caption": {
+				"simple": "Las partes blancas del suelo son escarcha, como la de una fría mañana de invierno. Es tan fina que no podrías hacer un muñeco de nieve. Abajo se ve un trozo de la nave que hizo la foto.",
+				"standard": "Una capa muy fina de hielo de agua cubre las rocas y el suelo alrededor del módulo de aterrizaje Viking 2, en la llanura Utopia Planitia. Duró unos 100 días."
+			},
+			"alt": "Una llanura rojiza y plana llena de piedras, con una fina escarcha blanca entre ellas, bajo un cielo naranja pálido; abajo se ve una pieza de la nave."
+		},
+		"mars-gusev-sunset": {
+			"title": "Atardecer sobre el cráter Gusev",
+			"caption": {
+				"simple": "El Sol se esconde detrás del borde de un cráter enorme, un gran agujero redondo que dejó un choque. Marte está más lejos del Sol que nosotros, por eso allí el Sol se ve más pequeño.",
+				"standard": "El Sol se hunde tras el borde del cráter Gusev, visto por el rover Spirit en su día marciano número 489. Marte está más lejos del Sol que la Tierra, por eso allí el Sol se ve más pequeño. Es un mosaico."
+			},
+			"alt": "Un Sol blanco y diminuto muy bajo sobre un horizonte oscuro, rodeado de un amplio resplandor azul que se funde con un cielo gris parduzco."
+		},
+		"jupiter-cassini-portrait": {
+			"title": "Júpiter, el planeta gigante",
+			"caption": {
+				"simple": "Este es el planeta más grande. Una nave espacial tomó la foto cuando iba hacia Saturno. Las rayas son nubes. Busca el gran óvalo rojo. Es una tormenta gigante.",
+				"standard": "El retrato más detallado de Júpiter que hizo Cassini, un mosaico en color real tomado de camino a Saturno. Las rayas son bandas de nubes, y la Gran Mancha Roja está hacia la parte baja."
+			},
+			"alt": "Júpiter con franjas de nubes crema y marrón y un óvalo rojizo en el sur; su borde derecho se pierde en la noche."
+		},
+		"jupiter-red-spot-voyager1": {
+			"title": "La Gran Mancha Roja",
+			"caption": {
+				"simple": "La Gran Mancha Roja es una tormenta. Es tan grande que la Tierra cabría dentro. Las nubes onduladas de al lado muestran cómo se arremolina el viento.",
+				"standard": "La Voyager 1 observó de cerca la Gran Mancha Roja, una tormenta más ancha que la Tierra. Las nubes onduladas a su izquierda muestran con qué furia se agita el aire a su alrededor."
+			},
+			"alt": "Una gran tormenta ovalada de color rojo anaranjado entre nubes arremolinadas de color crema, marrón y blanco."
+		},
+		"jupiter-io-voyager2": {
+			"title": "Una luna delante de Júpiter",
+			"caption": {
+				"simple": "La bolita es Ío, una luna de Júpiter. Ío es más o menos tan grande como nuestra Luna. ¡Mira qué pequeña parece al lado de Júpiter!",
+				"standard": "La Voyager 2 captó la luna Ío pasando por delante de las nubes del sur de Júpiter. Ío es más o menos tan grande como nuestra Luna, y aun así aquí parece diminuta."
+			},
+			"alt": "La pequeña luna amarilla Ío delante de las nubes pálidas y en franjas de la mitad sur de Júpiter."
+		},
+		"jupiter-pole-juno": {
+			"title": "El polo sur de Júpiter",
+			"caption": {
+				"simple": "Una nave llamada Juno voló sobre la parte de abajo de Júpiter. Aquí no hay rayas. En cambio, hay muchas tormentas redondas.",
+				"standard": "Juno sobrevoló los polos de Júpiter y vio lo que no podemos ver desde la Tierra: aquí no hay franjas, sino muchas tormentas arremolinadas."
+			},
+			"alt": "Medio Júpiter visto desde debajo de su polo sur, grisáceo y salpicado de tormentas ovaladas; la otra mitad está a oscuras."
+		},
+		"jupiter-webb-auroras": {
+			"title": "Anillos y auroras en infrarrojo",
+			"caption": {
+				"simple": "Este telescopio ve una luz parecida al calor que nuestros ojos no ven. Los colores se añadieron. Júpiter brilla arriba y abajo. ¡También tiene anillos muy finos!",
+				"standard": "La vista infrarroja de Webb, una composición en color falso de imágenes tomadas con dos filtros: las auroras brillan en los dos polos y se ven los anillos muy tenues de Júpiter, con dos lunas diminutas. Las manchas borrosas de abajo son probablemente galaxias lejanas."
+			},
+			"alt": "Júpiter con polos brillantes, una Gran Mancha Roja muy clara que parece blanca, anillos tenues a ambos lados y pequeños puntos de luz sobre un fondo oscuro."
+		},
+		"jupiter-pioneer10": {
+			"title": "Llega la Pioneer 10",
+			"caption": {
+				"simple": "Esta foto es antigua. Es de la primera nave espacial que pasó junto a Júpiter. El punto negro es la sombra de una luna.",
+				"standard": "La Pioneer 10 fue la primera nave espacial que pasó junto a Júpiter, y esta es una de sus imágenes. Se ve una luna en la parte alta del lado derecho, y el punto negro es la sombra de una luna."
+			},
+			"alt": "Júpiter con franjas de color marrón rojizo, una sombra negra redonda sobre sus nubes y una luna diminuta en la parte alta del lado derecho."
+		},
+		"jupiter-clouds-new-horizons": {
+			"title": "Nubes altas de Júpiter",
+			"caption": {
+				"simple": "Una nave que iba hacia Plutón tomó esta foto. Usó un tipo especial de luz. Las partes brillantes son las nubes más altas.",
+				"standard": "De camino a Plutón, New Horizons fotografió Júpiter a través de un filtro para una luz roja que nuestros ojos no ven. Las partes brillantes son las nubes más altas."
+			},
+			"alt": "Una vista en blanco y negro de Júpiter, con franjas de nubes claras y oscuras y el lado derecho a oscuras."
+		},
+		"jupiter-pioneer11": {
+			"title": "Júpiter visto por la Pioneer 11",
+			"caption": {
+				"simple": "Júpiter tiene rayas hechas de nubes. Una de las primeras naves que lo visitaron tomó esta foto, hace mucho tiempo.",
+				"standard": "Una imagen en color y de tonos suaves de las bandas de nubes de Júpiter, tomada por la Pioneer 11, que pasó en diciembre de 1974. Fue apenas la segunda nave que vio Júpiter de cerca."
+			},
+			"alt": "Un globo de Júpiter algo borroso, con bandas amarillas, marrones y verdosas, más oscuro hacia abajo."
+		},
+		"jupiter-ring-from-juno": {
+			"title": "El anillo de Júpiter desde dentro",
+			"caption": {
+				"simple": "Júpiter tiene un anillo fino. Juno lo miró desde dentro, muy cerca del planeta. Detrás del anillo se ven estrellas.",
+				"standard": "La cámara de estrellas de Juno miró hacia fuera desde el espacio entre Júpiter y su anillo: es la primera imagen del anillo tomada desde dentro. Detrás brillan las estrellas de Orión."
+			},
+			"alt": "Un cielo estrellado en blanco y negro cruzado por una banda fina y brillante, con una estrella muy luminosa justo encima.",
+			"marks": {
+				"betelgeuse": "Betelgeuse, una estrella"
+			}
+		},
+		"saturn-cassini-portrait": {
+			"title": "Saturno y sus anillos",
+			"caption": {
+				"simple": "Saturno tiene anillos anchos y brillantes. Esta imagen se hizo con muchas fotos pequeñas. Busca la sombra oscura que Saturno lanza sobre sus anillos.",
+				"standard": "Un mosaico en color natural de 126 imágenes de Cassini. El planeta proyecta su sombra sobre los anillos, y los anillos proyectan la suya sobre el planeta."
+			},
+			"alt": "Saturno de color dorado pálido con sus anchos anillos vistos inclinados, ocultos en parte en la sombra del planeta."
+		},
+		"saturn-backlit-cassini": {
+			"title": "A la sombra de Saturno",
+			"caption": {
+				"simple": "El Sol se esconde detrás de Saturno. Ahora brillan anillos muy finos y tenues. En otros momentos casi no podemos verlos.",
+				"standard": "Con el Sol oculto detrás de Saturno, se iluminan anillos tenues que de otro modo cuesta ver. Los colores de este mosaico se ajustaron para que parezcan naturales."
+			},
+			"alt": "Saturno como una bola oscura rodeada de un cerco de luz, envuelto en muchos anillos brillantes y otros muy tenues."
+		},
+		"saturn-equinox-cassini": {
+			"title": "Equinoccio en Saturno",
+			"caption": {
+				"simple": "Dos veces en cada vuelta al Sol, la luz llega a los anillos de lado. Entonces los anillos se ven oscuros. Su sombra se convierte en una línea fina.",
+				"standard": "En el equinoccio, el Sol ilumina los anillos de canto, así que se apagan y su sombra sobre el planeta se reduce a una línea estrecha. Cassini fue la primera nave que lo vio de cerca, en este mosaico."
+			},
+			"alt": "Saturno iluminado a medias, con anillos inusualmente apagados y una fina línea de sombra que cruza el planeta."
+		},
+		"saturn-earth-smiled": {
+			"title": "La Tierra vista desde Saturno",
+			"caption": {
+				"simple": "Cassini se escondió en la sombra de Saturno y miró hacia casa. ¡El puntito azul es la Tierra! Todas las personas estaban en ese punto.",
+				"standard": "Cassini se metió en la sombra de Saturno y miró en dirección al Sol. En este mosaico, el puntito azul que está bajo los anillos es la Tierra con su Luna, y todas las personas que vivían entonces."
+			},
+			"alt": "Saturno oscuro con el borde iluminado y rodeado de anillos brillantes; un puntito azul brilla bajo los anillos, hacia la derecha."
+		},
+		"saturn-hexagon-cassini": {
+			"title": "Una tormenta con seis lados",
+			"caption": {
+				"simple": "En la parte de arriba de Saturno, el viento sopla formando una figura de seis lados. En el centro hay una tormenta como un huracán gigante.",
+				"standard": "Una corriente en chorro alrededor del polo norte de Saturno forma un hexágono, con una tormenta parecida a un huracán en el centro. Color natural."
+			},
+			"alt": "La parte alta de Saturno con una banda de nubes de seis lados alrededor de un pequeño remolino en el polo."
+		},
+		"saturn-rings-cassini": {
+			"title": "Mirando a través de los anillos",
+			"caption": {
+				"simple": "Los anillos están hechos de muchos trozos de hielo. Algunos son diminutos, otros enormes. Los anillos son muy anchos pero muy finos.",
+				"standard": "Los anillos están formados sobre todo por trozos de hielo de agua, desde granitos hasta bloques del tamaño de montañas, y aun así en casi todas partes solo tienen unos 10 metros de grosor. Mosaico en color natural."
+			},
+			"alt": "Bandas curvas de anillos de color canela y gris con huecos oscuros, tan finas en algunos sitios que se ve a través de ellas."
+		},
+		"saturn-voyager2": {
+			"title": "Saturno y cuatro lunas heladas",
+			"caption": {
+				"simple": "La Voyager 2 vio Saturno con cuatro de sus lunas heladas. Los puntitos son lunas. Algunas lunas dejan pequeñas sombras sobre Saturno.",
+				"standard": "La vista de la Voyager 2 en color casi natural: Tetis, Dione y Rea sobre el fondo oscuro, Mimas delante de las nubes y sombras de lunas sobre Saturno."
+			},
+			"alt": "Saturno inclinado con sus anillos, con pequeños puntos que son lunas a su lado y sombras oscuras de lunas sobre sus nubes."
+		},
+		"saturn-webb": {
+			"title": "Saturno en infrarrojo",
+			"caption": {
+				"simple": "Este telescopio ve luz que nuestros ojos no ven. El color se añadió. Saturno se ve oscuro, pero sus anillos de hielo brillan mucho.",
+				"standard": "Webb ve en infrarrojo, que aquí se muestra en color falso. El gas metano absorbe esa luz, así que el planeta se ve oscuro mientras los anillos de hielo siguen brillantes. A la izquierda hay tres lunas."
+			},
+			"alt": "Un Saturno apagado de color marrón anaranjado con anillos deslumbrantes y tres lunas pequeñas a la izquierda."
+		},
+		"saturn-pioneer11": {
+			"title": "La primera visita de cerca a Saturno",
+			"caption": {
+				"simple": "La primera nave que visitó Saturno tomó esta foto. El puntito de abajo es Titán, su luna más grande.",
+				"standard": "La Pioneer 11 vio Saturno, sus anillos y su luna más grande, Titán, desde unos 2,8 millones de km. Los bordes irregulares de los anillos son fallos de aquellos primeros datos."
+			},
+			"alt": "Saturno pálido atravesado por finos anillos marrones inclinados, con un puntito rojizo debajo."
+		},
+		"uranus-voyager2": {
+			"title": "Urano",
+			"caption": {
+				"simple": "Solo una nave espacial ha volado hasta Urano. Vio una bola lisa de color azul verdoso pálido.",
+				"standard": "La Voyager 2 es la única nave espacial que ha visitado Urano. Para una cámara que usaba luz normal, parecía una bola lisa de color azul verdoso pálido."
+			},
+			"alt": "Un planeta liso de color azul verdoso pálido sobre negro."
+		},
+		"uranus-webb-rings": {
+			"title": "Los anillos de Urano",
+			"caption": {
+				"simple": "¡Urano también tiene anillos! Está tumbado de lado, así que vemos uno de sus extremos desde arriba. Los puntitos son lunas. Los colores se añadieron.",
+				"standard": "La vista infrarroja de Webb en color falso muestra los anillos, un casquete brillante sobre el polo norte y nueve de las lunas como puntos azules. Urano está tumbado de lado."
+			},
+			"alt": "Un planeta azul con un gran casquete polar blanco, rodeado de anillos uno dentro de otro, con pequeños puntos de luz alrededor."
+		},
+		"uranus-hubble-aurora": {
+			"title": "Auroras en Urano",
+			"caption": {
+				"simple": "Las manchas moradas son luces brillantes, como las auroras de la Tierra. Parte de los colores se añadió, porque nuestros ojos no ven toda esta luz.",
+				"standard": "Hubble combinó luz visible y ultravioleta: las manchas moradas son auroras, resplandores que se producen cuando partículas cargadas golpean el aire de las alturas. Un anillo tenue rodea el planeta."
+			},
+			"alt": "Un planeta azul con un casquete blanco, resplandores morados y difusos en los bordes y un anillo fino alrededor."
+		},
+		"uranus-crescent-voyager2": {
+			"title": "Adiós, Urano",
+			"caption": {
+				"simple": "La Voyager 2 pasó de largo y miró atrás. Solo vio una fina curva de luz. Desde la Tierra nunca podemos ver esto.",
+				"standard": "Después de pasar junto a Urano, la Voyager 2 miró atrás y vio un fino creciente. Nadie en la Tierra puede ver jamás el planeta así."
+			},
+			"alt": "Un planeta en forma de creciente fino y brillante sobre negro."
+		},
+		"neptune-voyager2": {
+			"title": "Neptuno y su Gran Mancha Oscura",
+			"caption": {
+				"simple": "Este planeta azul es Neptuno. El óvalo oscuro era una tormenta gigante. Ahora ya no está. La cámara miró a través de cristales verde y naranja para formar los colores.",
+				"standard": "La vista de la Voyager 2, con el color compuesto a partir de imágenes tomadas con filtros verde y naranja, muestra la Gran Mancha Oscura, una enorme tormenta, con nubes brillantes al lado. Esta tormenta ha desaparecido desde entonces."
+			},
+			"alt": "Un planeta azul intenso con una tormenta ovalada oscura y estrías de nubes blancas."
+		},
+		"neptune-clouds-voyager2": {
+			"title": "Nubes que hacen sombra",
+			"caption": {
+				"simple": "Estas largas nubes blancas flotan muy alto. Están tan altas que hacen sombra sobre el azul de abajo.",
+				"standard": "Dos horas antes de su máximo acercamiento, la Voyager 2 vio largas nubes brillantes muy por encima de la capa azul, tan altas que proyectaban sombras."
+			},
+			"alt": "Largas estrías blancas de nubes sobre un planeta azul, con sombras más oscuras a un lado."
+		},
+		"neptune-webb": {
+			"title": "Los anillos de Neptuno en infrarrojo",
+			"caption": {
+				"simple": "Este telescopio ve luz que nuestros ojos no ven. Muestra los finos anillos de Neptuno. El punto muy brillante con puntas es una luna llamada Tritón.",
+				"standard": "La vista infrarroja de Webb en color falso muestra con claridad los finos anillos de Neptuno. La brillante «estrella» con puntas no es una estrella, sino su luna más grande, Tritón."
+			},
+			"alt": "Un pequeño planeta brillante rodeado de finos anillos, con un punto de luz con puntas, mucho más brillante, encima."
+		},
+		"neptune-crescent-voyager2": {
+			"title": "Neptuno y Tritón en creciente",
+			"caption": {
+				"simple": "La Voyager 2 miró atrás mientras se alejaba. Vio Neptuno y su luna Tritón como dos finas curvas de luz.",
+				"standard": "Al mirar atrás unos tres días después de su máximo acercamiento, la Voyager 2 vio Neptuno y su luna Tritón como dos finos crecientes."
+			},
+			"alt": "Un gran creciente fino de Neptuno y, debajo, un pequeño creciente de Tritón sobre negro."
+		},
+		"moon-near-side": {
+			"title": "La cara visible de la Luna",
+			"caption": {
+				"simple": "Esta es la cara de la Luna que vemos siempre. Se hizo con muchas fotos. Las manchas oscuras son lava antigua que se enfrió y se endureció.",
+				"standard": "La cara de la Luna que siempre mira hacia la Tierra, compuesta con unas 1300 imágenes del Lunar Reconnaissance Orbiter. Las manchas oscuras son antiguas llanuras de lava solidificada."
+			},
+			"alt": "La Luna llena, redonda y completa, de color gris, con grandes llanuras oscuras y muchos cráteres, sobre negro."
+		},
+		"moon-far-side": {
+			"title": "La cara oculta de la Luna",
+			"caption": {
+				"simple": "Desde la Tierra nunca vemos esta cara de la Luna. Está llena de agujeros redondos llamados cráteres. Tiene solo unas pocas manchas oscuras. Se juntaron muchas fotos para mostrarla.",
+				"standard": "La cara que nunca vemos desde la Tierra, en un mosaico de muchas imágenes de la nave Clementine. Tiene muchos cráteres y muy pocas llanuras oscuras de lava."
+			},
+			"alt": "La cara oculta de la Luna, redonda, gris y cubierta de cráteres, con solo unas pocas manchas oscuras pequeñas."
+		},
+		"moon-tycho-peak": {
+			"title": "La montaña del cráter Tycho",
+			"caption": {
+				"simple": "El Sol sale sobre una montaña en medio de un gran cráter. La montaña es más alta que muchos rascacielos, uno encima de otro.",
+				"standard": "El amanecer ilumina el pico del centro del cráter Tycho. La cima se eleva unos 2 km sobre el fondo del cráter."
+			},
+			"alt": "Una montaña gris y escarpada en el fondo de un cráter, que proyecta una larga sombra negra."
+		},
+		"moon-apollo11-site": {
+			"title": "Donde aterrizó el Apolo 11",
+			"caption": {
+				"simple": "Aquí llegaron las primeras personas a la Luna. Las palabras de la foto señalan el lugar. Había rocas alrededor de un cráter grande, así que el piloto siguió volando para posarse en un suelo liso.",
+				"standard": "El Lunar Reconnaissance Orbiter mira desde arriba el lugar del primer alunizaje; los rótulos son de la NASA. Los astronautas esquivaron el terreno rocoso que rodea el cráter West, a la derecha."
+			},
+			"alt": "Una vista gris desde arriba, con un rótulo que marca un diminuto punto brillante, el lugar del Apolo 11, y un cráter rocoso y claro a la derecha."
+		},
+		"moon-earthrise": {
+			"title": "La salida de la Tierra",
+			"caption": {
+				"simple": "Unos astronautas que daban vueltas a la Luna vieron salir nuestra Tierra por encima de ella. La Tierra parece una pelota azul y blanca muy lejana.",
+				"standard": "Los astronautas del Apolo 8 daban vueltas a la Luna cuando vieron salir la Tierra por su borde. Esta foto del 24 de diciembre de 1968 se convirtió en una de las más famosas de la historia."
+			},
+			"alt": "La Tierra azul y blanca, iluminada a medias, en un cielo negro sobre el horizonte gris de la Luna."
+		},
+		"moon-apollo11-astronaut": {
+			"title": "Caminando por la Luna",
+			"caption": {
+				"simple": "Un astronauta camina por la Luna junto a la nave con la que aterrizó. Otro astronauta hizo la foto. La visera dorada protege los ojos del Sol.",
+				"standard": "Buzz Aldrin camina cerca de una pata del módulo lunar Eagle en julio de 1969. Neil Armstrong hizo la foto."
+			},
+			"alt": "Un astronauta con traje espacial blanco y visera dorada, de pie sobre un suelo gris y polvoriento bajo un cielo negro."
+		},
+		"moon-apollo11-bootprint": {
+			"title": "Una huella en el polvo lunar",
+			"caption": {
+				"simple": "Esta es una huella de bota en la Luna. El polvo es tan fino como la harina. No hay viento ni lluvia, así que la huella puede durar muchísimo tiempo.",
+				"standard": "La huella de la bota de un astronauta en el suelo fino como talco, fotografiada durante el primer paseo lunar. No hay viento ni lluvia que borren una huella así."
+			},
+			"alt": "Una huella de bota nítida, con estrías marcadas, hundida en polvo gris."
+		},
+		"moon-apollo17-rover": {
+			"title": "En coche por la Luna",
+			"caption": {
+				"simple": "Un astronauta conduce un coche en la Luna. Detrás del coche están la nave para aterrizar y una gran montaña.",
+				"standard": "Eugene Cernan prueba el vehículo lunar durante el Apolo 17, con el módulo lunar y una montaña detrás."
+			},
+			"alt": "Un astronauta en un vehículo descubierto con ruedas sobre suelo gris, con el módulo lunar envuelto en dorado y una montaña detrás, bajo un cielo negro."
+		},
+		"phobos-global": {
+			"title": "Fobos, la mayor luna de Marte",
+			"caption": {
+				"simple": "Esta lunita de Marte tiene forma de patata. Tiene un gran agujero redondo que se llama Stickney.",
+				"standard": "Una luna pequeña y llena de bultos vista por el Mars Reconnaissance Orbiter, con los colores intensificados. El cráter más grande, Stickney, está a la derecha."
+			},
+			"alt": "Una luna parda y llena de bultos, con muchos cráteres y surcos, y un gran cráter de bordes azulados en su lado derecho."
+		},
+		"phobos-stickney-wall": {
+			"title": "Dentro del cráter Stickney",
+			"caption": {
+				"simple": "Esta es la pared interior de un gran agujero de Fobos. Polvo y piedras sueltas han resbalado por ella y han dejado rayas.",
+				"standard": "Primer plano de la pared del fondo del cráter más grande de Fobos. Las vetas muestran por dónde ha resbalado material suelto cuesta abajo, aunque allí la gravedad es diminuta."
+			},
+			"alt": "Una ladera gris vista desde arriba, con vetas claras y oscuras que bajan por ella."
+		},
+		"phobos-eclipse": {
+			"title": "Fobos cruza por delante del Sol",
+			"caption": {
+				"simple": "Un coche robot en Marte vio una luna pasar por delante del Sol. La forma oscura de patata es la luna.",
+				"standard": "El rover Perseverance grabó desde Marte el paso de Fobos por delante del Sol. La luna es la forma negra con bultos; los puntitos son manchas solares."
+			},
+			"alt": "El disco naranja del Sol con una gran forma negra llena de bultos delante y unas pocas manchitas oscuras."
+		},
+		"deimos-two-views": {
+			"title": "Deimos, la menor luna de Marte",
+			"caption": {
+				"simple": "Aquí hay dos fotos de la luna pequeña de Marte. Se ve lisa porque la cubren polvo y rocas rotas.",
+				"standard": "Dos vistas de Deimos con los colores intensificados. Un manto de rocas sueltas y polvo hace que parezca mucho más lisa que Fobos."
+			},
+			"alt": "Dos vistas de una luna pequeña, lisa, de color crema y con bultos, sobre negro, con unos pocos cráteres y una barra de escala."
+		},
+		"metis-closeup": {
+			"title": "Tres lunas pequeñas de cerca",
+			"caption": {
+				"simple": "Aquí hay tres lunas pequeñas de Júpiter. De izquierda a derecha: Thebe, Amalthea y Metis. La del medio es la más grande.",
+				"standard": "Las imágenes más nítidas de Thebe, Amalthea y Metis que tomó Galileo, de izquierda a derecha, con sus tamaños a la misma escala."
+			},
+			"alt": "Tres lunas grises e irregulares, una al lado de otra sobre negro; la del medio es la mayor."
+		},
+		"metis-family": {
+			"title": "Las pequeñas lunas interiores",
+			"caption": {
+				"simple": "Cuatro lunas pequeñas que giran cerca de Júpiter. De izquierda a derecha: Metis, Adrastea, Amalthea y Thebe.",
+				"standard": "Un retrato de familia, de izquierda a derecha: Metis, Adrastea, Amalthea y Thebe, con sus tamaños a la misma escala."
+			},
+			"alt": "Cuatro lunas pequeñas, grises e irregulares, en fila sobre negro, de distintos tamaños."
+		},
+		"adrastea-family": {
+			"title": "Las pequeñas lunas interiores",
+			"caption": {
+				"simple": "Cuatro lunas pequeñas que giran cerca de Júpiter. De izquierda a derecha: Metis, Adrastea, Amalthea y Thebe.",
+				"standard": "Un retrato de familia, de izquierda a derecha: Metis, Adrastea, Amalthea y Thebe, con sus tamaños a la misma escala."
+			},
+			"alt": "Cuatro lunas pequeñas, grises e irregulares, en fila sobre negro, de distintos tamaños."
+		},
+		"amalthea-craters": {
+			"title": "Cráteres y crestas de Amalthea",
+			"caption": {
+				"simple": "Dos fotos de una luna llena de bultos. Tiene grandes agujeros redondos y una franja brillante.",
+				"standard": "Dos vistas de Galileo de esta luna irregular, con un gran cráter cerca del borde derecho y una veta brillante cerca de la parte de arriba."
+			},
+			"alt": "Dos vistas cercanas de una luna gris e irregular, con grandes cráteres y zonas brillantes."
+		},
+		"amalthea-closeup": {
+			"title": "Tres lunas pequeñas de cerca",
+			"caption": {
+				"simple": "Aquí hay tres lunas pequeñas de Júpiter. De izquierda a derecha: Thebe, Amalthea y Metis. La del medio es la más grande.",
+				"standard": "Las imágenes más nítidas de Thebe, Amalthea y Metis que tomó Galileo, de izquierda a derecha, con sus tamaños a la misma escala."
+			},
+			"alt": "Tres lunas grises e irregulares, una al lado de otra sobre negro; la del medio es la mayor."
+		},
+		"thebe-closeup": {
+			"title": "Tres lunas pequeñas de cerca",
+			"caption": {
+				"simple": "Aquí hay tres lunas pequeñas de Júpiter. De izquierda a derecha: Thebe, Amalthea y Metis. La del medio es la más grande.",
+				"standard": "Las imágenes más nítidas de Thebe, Amalthea y Metis que tomó Galileo, de izquierda a derecha, con sus tamaños a la misma escala."
+			},
+			"alt": "Tres lunas grises e irregulares, una al lado de otra sobre negro; la del medio es la mayor."
+		},
+		"thebe-two-sides": {
+			"title": "Dos lados de Thebe",
+			"caption": {
+				"simple": "Dos fotos de la misma luna pequeña. Tiene agujeros muy grandes para un mundo tan chiquito.",
+				"standard": "La misma luna pequeña desde dos direcciones, con cráteres muy grandes para su tamaño."
+			},
+			"alt": "Dos vistas grises y borrosas de una luna pequeña, redondeada y con cráteres."
+		},
+		"io-global": {
+			"title": "Ío, un mundo de volcanes",
+			"caption": {
+				"simple": "Ío es una luna de Júpiter con muchos volcanes. Es amarilla y tiene manchas oscuras por donde sale lava.",
+				"standard": "Mosaico de Ío tomado por Galileo, en colores parecidos a los que verían tus ojos. Los amarillos vienen del azufre y las manchas oscuras son centros volcánicos."
+			},
+			"alt": "Una luna redonda y amarilla salpicada de manchas negras, naranjas y blancas."
+		},
+		"io-tvashtar-plume": {
+			"title": "Un penacho volcánico gigante",
+			"caption": {
+				"simple": "Un volcán de Ío está lanzando material muy alto hacia el espacio. Se ve como una nube pálida arriba.",
+				"standard": "New Horizons captó el volcán Tvashtar, en la parte de arriba, lanzando un penacho de unos 330 km de altura. El lado diurno está sobreexpuesto a propósito para que se vea."
+			},
+			"alt": "Una fina y brillante media luna de Ío, con un gran surtidor tenue que se eleva desde su borde superior."
+		},
+		"io-tvashtar-lava": {
+			"title": "Lava ardiente en Tvashtar",
+			"caption": {
+				"simple": "Así se ven de cerca unos volcanes de Ío. Las líneas naranjas brillantes son lava muy caliente. Los colores se cambiaron para que puedas ver el calor.",
+				"standard": "Galileo se asoma a una cadena de enormes cráteres volcánicos. Las zonas naranjas y blancas son lava caliente o enfriándose, como muestra este mosaico en falso color."
+			},
+			"alt": "Una llanura amarilla con hoyos oscuros y una cinta brillante de lava naranja y blanca a la izquierda."
+		},
+		"io-loki-plume": {
+			"title": "La erupción que vio la Voyager",
+			"caption": {
+				"simple": "Una nave espacial vio un volcán de Ío que lanzaba una nube al espacio. El gran anillo del suelo cayó de otro volcán.",
+				"standard": "En este mosaico, la Voyager 1 vio el volcán Loki lanzando un penacho por encima del borde de Ío. El anillo en forma de corazón que hay cerca es material caído de otro volcán, Pele."
+			},
+			"alt": "Parte de Ío, naranja y blanca, con un penacho azulado en el borde izquierdo y una gran marca en forma de anillo en la superficie."
+		},
+		"io-zal-juno": {
+			"title": "Lava fresca a la luz de Júpiter",
+			"caption": {
+				"simple": "Juno tomó esto de noche en Ío, iluminado por la luz que llega de Júpiter. Se ven montañas y lava nueva. La imagen se muestra dos veces, una de ellas girada.",
+				"standard": "La cámara estelar de Juno fotografió el lado nocturno de Ío, iluminado por la luz de Júpiter: montañas y lava fresca en Zal Patera. La misma vista aparece dos veces, tal como se tomó y redibujada con el norte arriba."
+			},
+			"alt": "Dos paneles en blanco y negro que muestran desde arriba las mismas montañas, una hondonada oscura llena de lava y llanuras, con el rótulo Juno SRU."
+		},
+		"europa-juno": {
+			"title": "Europa, la luna de hielo",
+			"caption": {
+				"simple": "Europa es una luna cubierta de hielo. La recorren líneas y grietas por todas partes. Los colores se hicieron más fuertes.",
+				"standard": "Mosaico de imágenes de Europa tomadas por Juno, con el color y el contraste realzados por Kevin M. Gill. Largas grietas y crestas cruzan su corteza de hielo."
+			},
+			"alt": "Una luna de hielo redonda y pálida, cruzada por muchas líneas finas de color pardo."
+		},
+		"europa-ridges": {
+			"title": "Una corteza de hielo agrietada",
+			"caption": {
+				"simple": "El hielo de Europa se ha roto y se ha vuelto a congelar muchas veces. Las líneas son crestas largas. Algunos huecos de la foto se rellenaron con colores parecidos.",
+				"standard": "Mosaico de imágenes de Galileo en colores de aspecto natural; los huecos se rellenaron con color simulado, basado en terreno parecido de los alrededores. Las crestas y los bloques rotos muestran que la corteza de hielo se ha agrietado y vuelto a congelar."
+			},
+			"alt": "Parte de la superficie curva de Europa, blanca y color canela, surcada por líneas de color pardo rojizo."
+		},
+		"europa-thera-thrace": {
+			"title": "Hielo roto: Thera y Thrace",
+			"caption": {
+				"simple": "Dos manchas marrones muestran dónde se rompió el hielo. Quizá lo derritió el agua que hay debajo. Los colores se hicieron más fuertes.",
+				"standard": "Dos manchas rojizas de hielo revuelto, Thera a la izquierda y Thrace a la derecha, interrumpen llanuras estriadas más antiguas. Una idea es que un océano que hay debajo las derritió hasta atravesarlas. Mosaico con los colores intensificados."
+			},
+			"alt": "Una llanura pálida de hielo con líneas finas y dos grandes zonas rugosas de color pardo rojizo."
+		},
+		"europa-conamara-cliffs": {
+			"title": "Acantilados de hielo en Conamara Chaos",
+			"caption": {
+				"simple": "Estos son acantilados de hielo. Abajo se han amontonado trozos rotos. Es una parte muy pequeña de Europa.",
+				"standard": "Vista muy cercana de los bordes de placas de hielo levantadas, con escombros caídos a sus pies. La imagen abarca solo 1,5 por 4 km, más o menos."
+			},
+			"alt": "Primer plano en blanco y negro de acantilados de hielo rugosos, crestas y escombros."
+		},
+		"ganymede-global": {
+			"title": "Ganímedes, la luna más grande",
+			"caption": {
+				"simple": "Ganímedes es la luna más grande de todas. Las partes oscuras son antiguas. Las franjas claras son suelo más nuevo.",
+				"standard": "La vista de Galileo en color natural. Las regiones oscuras son antiguas y están llenas de cráteres; las bandas más claras son terreno más joven que se ha estirado y roto."
+			},
+			"alt": "Una luna redonda, marrón y gris, con zonas oscuras, bandas claras y puntos brillantes."
+		},
+		"ganymede-juno": {
+			"title": "Juno sobrevuela Ganímedes",
+			"caption": {
+				"simple": "Juno voló muy cerca de esta luna. Las líneas brillantes salen de cráteres nuevos, como salpicaduras.",
+				"standard": "Juno tomó esta imagen a través de un filtro verde, por eso es en blanco y negro. Desde los cráteres jóvenes se extienden rayos brillantes."
+			},
+			"alt": "Una luna gris, en parte en sombra, con un cráter del que salen largos rayos brillantes."
+		},
+		"ganymede-uruk-sulcus": {
+			"title": "Los surcos de Uruk Sulcus",
+			"caption": {
+				"simple": "Mira las largas crestas de esta luna. El cuadro pequeño es una vista de cerca. La luna redonda muestra dónde está.",
+				"standard": "Mosaico de imágenes nítidas de Galileo con crestas y surcos, colocado dentro de vistas más amplias de la Voyager 2 y una vista de la luna entera."
+			},
+			"alt": "Un primer plano de terreno gris estriado dentro de un marco, con líneas que llevan a un punto de la luna entera, a la derecha."
+		},
+		"callisto-global": {
+			"title": "Calisto, cubierta de cráteres",
+			"caption": {
+				"simple": "Calisto está cubierta de agujeros redondos hechos por rocas del espacio. Los puntos brillantes son sobre todo hielo.",
+				"standard": "La única vista completa en color de Calisto que tomó Galileo. Los puntos brillantes son cicatrices de impactos, probablemente de hielo limpio en su mayor parte."
+			},
+			"alt": "Una luna redonda de color marrón oscuro, salpicada por todas partes de puntos brillantes."
+		},
+		"callisto-valhalla": {
+			"title": "Valhalla, una diana gigante",
+			"caption": {
+				"simple": "Aquí chocó una roca del espacio muy grande y dejó anillos, como una diana. Una foto muestra la luna entera. La otra mira más de cerca.",
+				"standard": "Un impacto enorme dejó anillos alrededor de un centro brillante, que se ve en la luna entera en la imagen pequeña. La imagen gris, más grande, muestra una parte más de cerca."
+			},
+			"alt": "Una pequeña luna marrón con una mancha redonda y brillante, unida por líneas a un primer plano gris, más grande, de terreno con cráteres."
+		},
+		"callisto-crater-chain": {
+			"title": "Una cadena de cráteres",
+			"caption": {
+				"simple": "Varios cráteres forman una fila. Seguramente una roca del espacio se rompió antes en trozos, y los trozos chocaron uno tras otro.",
+				"standard": "Una hilera de cráteres, probablemente formada por un objeto que se rompió en pedazos antes de chocar."
+			},
+			"alt": "Primer plano en blanco y negro con una línea de cráteres superpuestos que cruza un terreno rugoso."
+		},
+		"himalia-cassini": {
+			"title": "Himalia, una luna exterior",
+			"caption": {
+				"simple": "Una nave espacial vio esta luna pequeña y lejana de Júpiter. La flecha la señala. El recuadro la muestra más grande. Solo es una mancha borrosa. La bolita dibujada no es parte de la foto.",
+				"standard": "La vista de Himalia en infrarrojo cercano que tomó Cassini al pasar junto a Júpiter. La NASA añadió la flecha y la vista ampliada; el pequeño globo dibujado es un esquema del tamaño y la iluminación de la luna, no parte de la fotografía. Fue la primera vez que una luna exterior de Júpiter se vio como algo más que un punto."
+			},
+			"alt": "Un campo negro de estrellas con una flecha sobre un punto diminuto. Un recuadro muestra el punto ampliado como una mancha borrosa; el pequeño globo dibujado en otro recuadro es un esquema, no parte de la fotografía."
+		},
+		"pan-saucer": {
+			"title": "Una luna como un platillo volante",
+			"caption": {
+				"simple": "¡Pan parece un raviol! Tiene un borde fino alrededor de su cintura, hecho seguramente de polvo de los anillos de Saturno.",
+				"standard": "Dos vistas de Pan. La cresta que rodea su ecuador probablemente creció con material de los anillos que se fue posando en él, mientras Pan viaja por un hueco de los anillos."
+			},
+			"alt": "Dos vistas de una luna pequeña y redonda, con un borde fino y plano alrededor de su parte central."
+		},
+		"daphnis-close": {
+			"title": "La que hace olas",
+			"caption": {
+				"simple": "La diminuta Daphnis vuela por un hueco de los anillos de Saturno. Tira del anillo y hace olas.",
+				"standard": "Daphnis, de solo 8 kilómetros de ancho, viaja por un estrecho hueco de los anillos. Su atracción levanta olas en el borde del hueco."
+			},
+			"alt": "Una luna diminuta en un hueco oscuro entre bandas de los anillos, con un borde ondulado a su lado."
+		},
+		"daphnis-waves": {
+			"title": "Olas en los anillos",
+			"caption": {
+				"simple": "Daphnis deja olas en los anillos a su paso, como un barco en el agua.",
+				"standard": "Un mosaico muestra tres crestas de ola que siguen a Daphnis en la división de Keeler, cada una más pequeña y deshecha que la anterior."
+			},
+			"alt": "Un largo hueco oscuro en los anillos, con olas en su borde detrás de una luna diminuta."
+		},
+		"atlas-with-neighbours": {
+			"title": "Tres lunitas de los anillos",
+			"caption": {
+				"simple": "Tres lunas pequeñas, una encima de otra. Atlas está arriba, la pequeña Daphnis en el medio y Pan abajo.",
+				"standard": "Un montaje a la misma escala, con los colores intensificados: Atlas arriba, la diminuta Daphnis en el medio y Pan abajo."
+			},
+			"alt": "Tres lunas pequeñas y pálidas, una sobre otra; la del medio es mucho más pequeña."
+		},
+		"atlas-equator": {
+			"title": "Atlas y su cresta",
+			"caption": {
+				"simple": "Atlas es una luna diminuta con un borde liso alrededor de su cintura. Los anillos de Saturno están abajo.",
+				"standard": "Atlas, de unos 30 kilómetros de ancho, con la cresta lisa que rodea su ecuador. Los anillos quedan por debajo."
+			},
+			"alt": "Una luna pequeña y achatada cerca del borde izquierdo, con bandas de los anillos en la parte de abajo."
+		},
+		"prometheus-potato": {
+			"title": "Prometheus, con forma de patata",
+			"caption": {
+				"simple": "Prometheus tiene forma de patata. Su tirón ayuda a dar forma a uno de los finos anillos de Saturno.",
+				"standard": "Mosaico en primer plano de Prometheus, una luna alargada cuya atracción ayuda a dar forma al fino anillo F de Saturno."
+			},
+			"alt": "Una luna alargada, lisa y con forma de patata, colocada en diagonal."
+		},
+		"prometheus-craters": {
+			"title": "Ojos en una patata",
+			"caption": {
+				"simple": "Con esta luz tan débil, los cráteres de Prometheus parecen los ojos de una patata.",
+				"standard": "Se distinguen cráteres en la cara tenuemente iluminada de Prometheus en una de las imágenes más nítidas que Cassini tomó de él."
+			},
+			"alt": "Una luna oscura y alargada, con un fino borde brillante y cráteres poco marcados."
+		},
+		"pandora-close": {
+			"title": "Pandora de cerca",
+			"caption": {
+				"simple": "Pandora es una luna pequeña. Gira alrededor de Saturno justo por fuera de un anillo fino.",
+				"standard": "Una de las vistas más nítidas de Pandora, de 84 kilómetros de ancho, que gira justo por fuera del fino anillo F de Saturno."
+			},
+			"alt": "Una luna irregular con un gran cráter redondo y sombras profundas."
+		},
+		"epimetheus-south": {
+			"title": "Epimetheus al descubierto",
+			"caption": {
+				"simple": "Esta luna pequeña es plana por abajo. Quizá la causa fue un choque muy grande hace mucho tiempo. Los colores se hicieron más fuertes.",
+				"standard": "Vista del sur de Epimetheus con los colores intensificados. Un cráter enorme y antiguo puede que cubra casi toda esta cara y explique su forma achatada."
+			},
+			"alt": "Una luna llena de bultos y cráteres, con zonas grises y ligeramente amarillas."
+		},
+		"epimetheus-close": {
+			"title": "Una lunita muy golpeada",
+			"caption": {
+				"simple": "Esta es una foto nítida de la pequeña luna Epimetheus. Está cubierta de cráteres grandes y pequeños.",
+				"standard": "Una de las vistas más nítidas de Epimetheus que tomó Cassini; mide 116 kilómetros de ancho y está cubierto de cráteres de muchos tamaños."
+			},
+			"alt": "Una luna irregular y con cráteres, iluminada desde la derecha."
+		},
+		"janus-craters": {
+			"title": "Janus, lleno de bultos",
+			"caption": {
+				"simple": "Janus es una luna pequeña, con bultos y cráteres. Gira alrededor de Saturno casi por el mismo camino que otra luna.",
+				"standard": "Janus muestra cráteres claros y oscuros. Comparte casi el mismo camino alrededor de Saturno con su vecina Epimetheus."
+			},
+			"alt": "Una luna gris, redondeada pero irregular, con cráteres."
+		},
+		"aegaeon-g-ring": {
+			"title": "Aegaeon, una mota en un anillo",
+			"caption": {
+				"simple": "¿Ves la rayita brillante en el anillo curvo? Es la diminuta luna Aegaeon. Se la vio 3 veces en 10 minutos, cada vez un poco más adelante. Las otras rayitas son estrellas.",
+				"standard": "Tres imágenes que Cassini tomó en unos diez minutos. La raya corta y brillante que avanza por el tenue anillo G de Saturno es Aegaeon, una luna de menos de un kilómetro de ancho; las otras rayas son estrellas."
+			},
+			"alt": "Tres paneles oscuros uno al lado de otro, cada uno con el mismo anillo curvo y tenue; una rayita brillante sobre el anillo está un poco más alta en cada panel, y alrededor hay cortos trazos de estrellas."
+		},
+		"mimas-herschel": {
+			"title": "El cráter gigante",
+			"caption": {
+				"simple": "Mimas tiene un cráter gigante, un agujero hecho por un choque. Es tan grande que la luna casi se rompió en pedazos.",
+				"standard": "Mosaico de Mimas con el enorme cráter Herschel, de 130 kilómetros de ancho. El golpe que lo formó estuvo a punto de partir la luna."
+			},
+			"alt": "Una bola gris con cráteres y un cráter redondo muy grande en su lado derecho."
+		},
+		"mimas-herschel-colour": {
+			"title": "Herschel en falso color",
+			"caption": {
+				"simple": "Los colores de aquí no son reales. Nos ayudan a ver que el suelo del gran cráter es distinto del resto.",
+				"standard": "Un mosaico en falso color resalta las diferencias del terreno: material azulado en el cráter Herschel y a su alrededor, y terreno más antiguo y verdoso en el resto."
+			},
+			"alt": "Vista cercana de un gran cráter con un pico central, teñido de azul sobre un entorno verdoso."
+		},
+		"mimas-blue-saturn": {
+			"title": "Una lunita ante un Saturno azul",
+			"caption": {
+				"simple": "La pequeña Mimas flota delante del enorme Saturno. Las rayas oscuras son sombras de los anillos de Saturno.",
+				"standard": "Mimas se desliza ante las nubes del norte de Saturno, que aquí se ven azules en color real. Las líneas oscuras son sombras de los anillos."
+			},
+			"alt": "Una pequeña luna gris, en la parte baja, delante de un planeta azul rayado de sombras oscuras y curvas."
+		},
+		"methone-egg": {
+			"title": "Un huevo en el espacio",
+			"caption": {
+				"simple": "Methone es una luna muy pequeña. Es lisa y tiene forma de huevo.",
+				"standard": "Methone mide solo unos 3 kilómetros de ancho, con una superficie tan lisa que parece un huevo."
+			},
+			"alt": "Una luna gris, lisa y con forma de huevo."
+		},
+		"anthe-arc": {
+			"title": "Anthe y su arco",
+			"caption": {
+				"simple": "El punto brillante es la diminuta luna Anthe. Su polvo forma una fina línea curva. Las rayitas son estrellas.",
+				"standard": "El punto brillante es Anthe, de unos 2 kilómetros de ancho. El polvo arrancado de ella forma un arco tenue a lo largo de su camino; los trazos cortos son estrellas."
+			},
+			"alt": "Una imagen gris y granulada con una línea curva tenue, un punto brillante sobre ella y muchos trazos cortos de estrellas."
+		},
+		"enceladus-icy-face": {
+			"title": "Una luna de hielo",
+			"caption": {
+				"simple": "Encélado está cubierto de hielo brillante. Arriba tiene agujeros redondos llamados cráteres. Abajo está lleno de grietas.",
+				"standard": "Encélado visto por Cassini al acercarse: el terreno antiguo con cráteres del norte da paso al hielo joven y agrietado del sur."
+			},
+			"alt": "Un globo brillante de color blanco grisáceo, con cráteres en la parte de arriba y arrugado por grietas más abajo."
+		},
+		"enceladus-tiger-stripes": {
+			"title": "Las rayas de tigre",
+			"caption": {
+				"simple": "Las largas líneas azules de abajo son grandes grietas. Les llaman rayas de tigre. De ellas salen chorros de agua. Los colores se hicieron más fuertes.",
+				"standard": "Mosaico del sur de Encélado con los colores intensificados. Por las largas grietas azuladas apodadas rayas de tigre sale agua disparada al espacio."
+			},
+			"alt": "Una luna pálida, iluminada a medias, con largas grietas de color azul verdoso en su parte inferior."
+		},
+		"enceladus-geysers": {
+			"title": "Surtidores de hielo",
+			"caption": {
+				"simple": "Encélado lanza agua y hielo al espacio. Vienen de un mar escondido bajo el hielo.",
+				"standard": "Un mosaico de dos imágenes muestra chorros de vapor de agua y hielo que brotan de las rayas de tigre. Vienen de un océano escondido bajo el hielo."
+			},
+			"alt": "Varios chorros brillantes que se elevan desde el borde curvo y tenue de una luna hacia un cielo negro."
+		},
+		"enceladus-backlit-plume": {
+			"title": "Iluminado por detrás",
+			"caption": {
+				"simple": "Aquí el Sol está detrás de Encélado. El chorro de hielo que hay bajo la luna se ilumina.",
+				"standard": "Con el Sol casi detrás, Encélado es una fina media luna y el penacho de hielo bajo su polo sur resplandece."
+			},
+			"alt": "Un fino anillo brillante que dibuja el contorno de una luna oscura, con un chorro tenue y luminoso debajo."
+		},
+		"enceladus-voyager": {
+			"title": "Encélado antes de Cassini",
+			"caption": {
+				"simple": "Una nave llamada Voyager 2 hizo esta foto hace mucho tiempo. Se podía ver el hielo brillante. Todavía no se sabía que salen chorros de agua.",
+				"standard": "Mosaico en color de la Voyager 2, que pasó por allí hace mucho. Mostró una luna muy brillante y en parte lisa, pero nadie sabía aún nada de los chorros de agua."
+			},
+			"alt": "Un globo pálido con cráteres en la parte de arriba y terreno más liso y con surcos debajo."
+		},
+		"telesto-smooth": {
+			"title": "El liso Telesto",
+			"caption": {
+				"simple": "Telesto es una luna diminuta y lisa. Gira alrededor de Saturno por el mismo camino que Tetis, una luna más grande.",
+				"standard": "El diminuto Telesto, que comparte el camino de la luna mayor Tetis, se ve liso, probablemente bajo un manto de fino polvo de hielo."
+			},
+			"alt": "Una pequeña luna lisa y ovalada con unas pocas hendiduras oscuras."
+		},
+		"tethys-scarred": {
+			"title": "La luna de las cicatrices",
+			"caption": {
+				"simple": "Tetis tiene un cráter gigante arriba y un valle muy largo abajo.",
+				"standard": "Tetis con sus dos grandes marcas: arriba, el enorme cráter Odysseus, y abajo, el largo sistema de cañones Ithaca Chasma."
+			},
+			"alt": "Un globo brillante con un cráter muy grande arriba y largos surcos abajo."
+		},
+		"tethys-ithaca-chasma": {
+			"title": "Un cañón alrededor de una luna",
+			"caption": {
+				"simple": "Un valle enorme recorre casi toda la vuelta de Tetis. La luz baja del Sol ayuda a verlo.",
+				"standard": "La luz rasante del Sol destaca Ithaca Chasma, un cañón de hasta 100 kilómetros de ancho que recorre casi tres cuartos de la vuelta a Tetis."
+			},
+			"alt": "Una luna iluminada a medias, con una zanja ancha y profunda cerca de la línea entre el día y la noche."
+		},
+		"tethys-odysseus": {
+			"title": "El cráter Odysseus",
+			"caption": {
+				"simple": "La gran marca redonda es un cráter. Si un cráter ocupara tanta parte de la Tierra, sería tan grande como Rusia, el país más grande.",
+				"standard": "Odysseus, a la derecha, mide 450 kilómetros de ancho, en una luna de solo 1062 kilómetros de diámetro. Un cráter que ocupara la misma proporción de la Tierra sería tan grande como Rusia."
+			},
+			"alt": "Un globo gris con cráteres y una cuenca redonda muy ancha y de aspecto liso a la derecha."
+		},
+		"calypso-close": {
+			"title": "Calypso de cerca",
+			"caption": {
+				"simple": "Calypso es una luna diminuta. Sigue a Tetis, una luna más grande, alrededor de Saturno.",
+				"standard": "El irregular Calypso va detrás de la luna mayor Tetis por el mismo camino alrededor de Saturno."
+			},
+			"alt": "Una luna pequeña, alargada y puntiaguda, con cráteres."
+		},
+		"polydeuces-magnified": {
+			"title": "El diminuto Polydeuces",
+			"caption": {
+				"simple": "Esta mancha borrosa es una luna diminuta llamada Polydeuces. La descubrió la nave Cassini.",
+				"standard": "Vista ampliada de Polydeuces, de unos 3 kilómetros de ancho. Lo descubrió Cassini; comparte el camino de Dione."
+			},
+			"alt": "Un pequeño óvalo blanco y borroso sobre negro."
+		},
+		"dione-and-saturn": {
+			"title": "Dione de cerca",
+			"caption": {
+				"simple": "Esta es la luna Dione. Detrás está el planeta Saturno con sus anillos. La vista está hecha juntando 9 fotos.",
+				"standard": "Mosaico de Dione con Saturno y sus anillos detrás, justo antes del último paso cercano de Cassini. Abajo, a la derecha, está la gran cuenca Evander."
+			},
+			"alt": "Una gran luna gris con cráteres que llena la imagen, con el pálido Saturno detrás."
+		},
+		"dione-bright-cliffs": {
+			"title": "Acantilados de hielo",
+			"caption": {
+				"simple": "Las líneas blancas de Dione son altos acantilados de hielo.",
+				"standard": "Las vetas brillantes de Dione son altos acantilados de hielo a lo largo de grietas. La Voyager solo las vio como marcas tenues."
+			},
+			"alt": "Una luna gris cruzada por una maraña de finas líneas brillantes."
+		},
+		"dione-before-saturn": {
+			"title": "Dione ante Saturno",
+			"caption": {
+				"simple": "La blanca Dione vuela delante de Saturno, amarillo y azul. Los anillos parecen líneas finas.",
+				"standard": "La pálida Dione delante de un Saturno dorado y azul, en una vista en colores parecidos a los que verían tus ojos. Los anillos aparecen como finas rayas."
+			},
+			"alt": "Una luna blanca delante de los colores suaves de Saturno, con sombras de los anillos arriba y los anillos abajo."
+		},
+		"helene-close": {
+			"title": "Vetas en Helene",
+			"caption": {
+				"simple": "Helene es una luna pequeña que gira alrededor de Saturno por delante de la luna Dione. Tiene largas rayas.",
+				"standard": "Helene viaja alrededor de Saturno por delante de la luna mayor Dione. Parece que un material fino se ha deslizado cuesta abajo y ha dejado vetas."
+			},
+			"alt": "Una luna irregular, iluminada a medias, cubierta de finas vetas ramificadas."
+		},
+		"helene-flyby": {
+			"title": "Una lunita arrugada",
+			"caption": {
+				"simple": "Aquí se ve otro lado de la pequeña Helene, cuando Cassini pasó volando cerca.",
+				"standard": "Otro lado de Helene, de unos 35 kilómetros de ancho, visto durante el sobrevuelo de Cassini."
+			},
+			"alt": "Una luna pequeña, rugosa y con muchos picos."
+		},
+		"rhea-full-disc": {
+			"title": "Rea, llena de cráteres",
+			"caption": {
+				"simple": "Rea es la segunda luna más grande de Saturno. Está cubierta de agujeros redondos hechos por rocas del espacio que chocaron con ella.",
+				"standard": "Un mosaico de 21 imágenes muestra a Rea, la segunda luna más grande de Saturno, cubierta de cráteres de incontables impactos antiguos."
+			},
+			"alt": "Un disco gris completo, abarrotado de cráteres."
+		},
+		"rhea-bright-splat": {
+			"title": "Una salpicadura reciente",
+			"caption": {
+				"simple": "Una roca del espacio chocó con Rea. Salpicó hielo limpio y brillante por todos lados.",
+				"standard": "Un cráter joven de Rea ha lanzado hielo brillante muy lejos sobre la superficie más oscura que lo rodea."
+			},
+			"alt": "Una luna gris con una salpicadura brillante de rayos en forma de estrella cerca de la parte de abajo."
+		},
+		"titan-orange-globe": {
+			"title": "La luna naranja",
+			"caption": {
+				"simple": "Así verían tus ojos a Titán. Un aire espeso y naranja esconde el suelo.",
+				"standard": "Titán en color natural. Una espesa neblina naranja oculta toda la superficie, y una tenue capa azul asoma sobre el polo sur."
+			},
+			"alt": "Una bola naranja y difusa con un fino borde azulado en un cielo negro."
+		},
+		"titan-haze-layers": {
+			"title": "Capas en el cielo",
+			"caption": {
+				"simple": "Este es el borde del cielo de Titán. Finas capas azules flotan sobre la espesa neblina naranja.",
+				"standard": "El borde de Titán en color natural. Muy por encima de la niebla naranja hay finas capas azuladas de neblina, que se forman cuando la luz del Sol rompe el gas metano."
+			},
+			"alt": "El borde curvo de Titán, naranja abajo, con capas de neblina azules y moradas apiladas sobre negro."
+		},
+		"titan-sea-glint": {
+			"title": "El Sol destella en un lago",
+			"caption": {
+				"simple": "La luz del Sol brilla en un lago de Titán. El lago no es de agua. Está lleno de algo que en la Tierra sería un gas, como el gas que se usa para cocinar. En Titán hace tanto frío que allí es un líquido.",
+				"standard": "En esta vista en luz infrarroja, el Sol se refleja en un lago liso cerca del polo norte de Titán. El lago contiene hidrocarburos líquidos como el metano, no agua."
+			},
+			"alt": "Un disco oscuro con el borde naranja y un punto brillante de luz reflejada cerca de la parte de arriba."
+		},
+		"titan-infrared-surface": {
+			"title": "Ver a través de la neblina",
+			"caption": {
+				"simple": "Nuestros ojos no pueden ver a través de la neblina de Titán. Una cámara especial sí puede, y muestra llanuras oscuras de arena y tierras altas brillantes. Los colores no son reales.",
+				"standard": "Un mosaico infrarrojo en falso color atraviesa la neblina hasta la superficie de Titán, con campos de dunas oscuros y tierras altas brillantes."
+			},
+			"alt": "Un globo verdoso con manchas oscuras y zonas brillantes, compuesto a partir de varias franjas."
+		},
+		"titan-before-saturn": {
+			"title": "Titán delante de Saturno",
+			"caption": {
+				"simple": "Titán flota delante del planeta gigante Saturno y sus anillos. Titán es una luna más grande que el planeta Mercurio.",
+				"standard": "Titán pasa por delante de Saturno y de la fina línea de sus anillos, en color real. La luna mide unos 5150 kilómetros de ancho."
+			},
+			"alt": "Una luna naranja delante de la fina línea de los anillos, con una parte del globo amarillo pálido de Saturno a la derecha."
+		},
+		"titan-ground-huygens": {
+			"title": "El suelo de Titán",
+			"caption": {
+				"simple": "Una pequeña sonda se posó en Titán e hizo esta foto. Las piedras redondas seguramente son de hielo, helado y duro como la roca.",
+				"standard": "La superficie de Titán vista por la sonda Huygens, con el color añadido a partir de sus mediciones. Los guijarros redondeados probablemente son de hielo de agua."
+			},
+			"alt": "Piedras pálidas y redondeadas sobre un suelo llano bajo un cielo naranja y brumoso."
+		},
+		"hyperion-sponge": {
+			"title": "La luna esponja",
+			"caption": {
+				"simple": "Hiperión parece una esponja. Por dentro está lleno de huecos, y por eso las rocas del espacio le dejan hoyos muy hondos.",
+				"standard": "Un mosaico de Hiperión, que parece una esponja. Es tan ligero y está tan lleno de huecos que los choques hunden el material y dejan hoyos."
+			},
+			"alt": "Un cuerpo gris e irregular cubierto de hoyos profundos de bordes afilados."
+		},
+		"hyperion-portrait": {
+			"title": "Un mundo irregular que da tumbos",
+			"caption": {
+				"simple": "Hiperión no es redondo. Da vueltas y más vueltas sin orden mientras gira alrededor de Saturno.",
+				"standard": "Hiperión no es redondo y da tumbos de forma imprevisible mientras recorre su órbita. Aquí destacan sus hoyos de fondo oscuro."
+			},
+			"alt": "Una luna con forma de patata, llena de hoyos, sobre negro."
+		},
+		"iapetus-bright-side": {
+			"title": "La luna de dos tonos",
+			"caption": {
+				"simple": "Jápeto tiene dos colores. Un lado es brillante como la nieve. El otro es oscuro. Aquí los colores están un poco cambiados.",
+				"standard": "Un mosaico de Jápeto en falso color: un lado es de hielo brillante, mientras que un material oscuro cubre el otro y se extiende más allá del borde."
+			},
+			"alt": "Un globo brillante con cráteres y una mancha oscura a lo largo de su lado derecho."
+		},
+		"iapetus-dark-side-ridge": {
+			"title": "El lado oscuro y su cordillera",
+			"caption": {
+				"simple": "Este es el lado oscuro de Jápeto. Una larga fila de montañas rodea su centro, como la costura de una pelota.",
+				"standard": "La mitad oscura de Jápeto, llamada Cassini Regio, en un mosaico de cuatro fotos. Una estrecha cordillera recorre casi exactamente el ecuador."
+			},
+			"alt": "Un globo oscuro con cráteres, cruzado por una cresta fina y recta, en la parte baja hacia la izquierda."
+		},
+		"iapetus-ridge-profile": {
+			"title": "Montañas en el borde",
+			"caption": {
+				"simple": "Aquí solo vemos una fina rodaja de Jápeto. El bulto del borde es una fila de montañas muy altas.",
+				"standard": "Un mosaico en falso color de Jápeto en fase creciente. Sobre el cielo negro, su cordillera ecuatorial destaca como un pequeño bulto puntiagudo en el borde exterior."
+			},
+			"alt": "Una fina media luna curvada con un bulto puntiagudo en su borde exterior."
+		},
+		"phoebe-face": {
+			"title": "La forastera oscura",
+			"caption": {
+				"simple": "Febe es oscura y está llena de cráteres. Donde las rocas del espacio la golpean, asoma el hielo brillante de debajo.",
+				"standard": "Un mosaico de Febe, una luna oscura y maltrecha que quizá sea un cuerpo capturado que vino de muy lejos. Los cráteres recientes dejan ver el hielo más brillante de debajo."
+			},
+			"alt": "Una luna oscura e irregular llena de cráteres, con manchas brillantes en las paredes de algunos de ellos."
+		},
+		"phoebe-two-sides": {
+			"title": "A la ida y a la vuelta",
+			"caption": {
+				"simple": "La nave Cassini pasó volando junto a Febe. Estas dos fotos la muestran antes y después, desde dos lados.",
+				"standard": "Dos vistas de Febe tomadas en el único sobrevuelo cercano de Cassini: una al acercarse y otra al alejarse, que muestran lados distintos."
+			},
+			"alt": "Dos vistas, una al lado de la otra, de una luna irregular con cráteres, cada una iluminada desde un lado distinto."
+		},
+		"cordelia-voyager2": {
+			"title": "Cordelia, pastora del anillo",
+			"caption": {
+				"simple": "Dos lunas diminutas viajan junto a un anillo brillante de Urano. Los científicos dibujaron un círculo alrededor de cada una. Cordelia es el puntito del círculo de abajo. La otra es Ophelia.",
+				"standard": "La Voyager 2 descubrió dos lunas pequeñas, una a cada lado del anillo más brillante de Urano. Cordelia es el puntito del círculo con la etiqueta 1986U7, su primer nombre; la otra es Ophelia. Se cree que lunas como estas mantienen estrecho un anillo."
+			},
+			"alt": "Una imagen gris y granulada cruzada por un anillo curvo brillante y varios finos; a cada lado del anillo brillante hay un puntito dentro de un círculo dibujado, con una etiqueta."
+		},
+		"ophelia-webb": {
+			"title": "Ophelia, un punto junto a los anillos",
+			"caption": {
+				"simple": "Ophelia es la manchita de la parte baja de los anillos. La cosa grande y redonda es el planeta Urano con sus anillos. Los científicos escribieron los nombres de las lunas en la foto.",
+				"standard": "Urano, sus anillos y 14 de sus lunas en la visión infrarroja del telescopio Webb: Ophelia es la manchita del borde inferior del anillo más exterior. Los científicos escribieron los nombres en la imagen y la compusieron a partir de tres versiones de los datos."
+			},
+			"alt": "Urano y sus anillos en azul y blanco sobre negro, rodeados de puntos de luz, cada uno con un nombre; una manchita en el borde inferior del anillo más exterior tiene la etiqueta Ophelia."
+		},
+		"cupid-webb": {
+			"title": "Cupid, un punto junto a los anillos",
+			"caption": {
+				"simple": "Cupid es el puntito de la izquierda, por debajo del centro. La cosa grande y redonda es el planeta Urano con sus anillos. Los científicos escribieron los nombres de las lunas en la foto.",
+				"standard": "Urano, sus anillos y 14 de sus lunas en la visión infrarroja del telescopio Webb: Cupid es el punto débil de la izquierda, por debajo del centro. Los científicos escribieron los nombres en la imagen y la compusieron a partir de tres versiones de los datos."
+			},
+			"alt": "Urano y sus anillos en azul y blanco sobre negro, rodeados de puntos de luz, cada uno con un nombre; un punto débil a la izquierda, por debajo del centro, tiene la etiqueta Cupid."
+		},
+		"puck-voyager": {
+			"title": "Puck visto por la Voyager 2",
+			"caption": {
+				"simple": "Puck es una luna pequeña de Urano. Una nave espacial hizo esta foto al pasar volando.",
+				"standard": "Puck se descubrió en las fotos que tomó la Voyager 2 al acercarse a Urano. Esta vista lo muestra como un mundo pequeño y redondeado."
+			},
+			"alt": "Una pequeña forma gris y redondeada sobre negro."
+		},
+		"mab-hubble": {
+			"title": "Mab, un trazo en su propio anillo",
+			"caption": {
+				"simple": "La diminuta luna Mab se movió mientras el telescopio miraba, y por eso se ve como una rayita. El polvo de Mab forma un anillo muy débil.",
+				"standard": "Las largas exposiciones del Hubble convirtieron la luna Mab en un trazo corto y brillante en lo alto de un débil anillo exterior de Urano. El polvo arrancado a Mab probablemente alimenta ese anillo."
+			},
+			"alt": "Urano con anillos finos; un trazo corto y brillante aparece en lo alto de un anillo exterior muy débil."
+		},
+		"miranda-south-mosaic": {
+			"title": "Miranda, la luna de retazos",
+			"caption": {
+				"simple": "Miranda es una luna pequeña de Urano. Parece hecha de retazos. Hay trozos lisos, con bultos y con rayas, unos junto a otros.",
+				"standard": "Varias fotos de la Voyager 2 unidas en una sola vista del sur de Miranda. Terrenos antiguos con cráteres están junto a extrañas zonas surcadas, como si la luna estuviera hecha de piezas cosidas."
+			},
+			"alt": "Una luna gris y redonda con cráteres y grandes zonas de surcos curvos y en ángulo."
+		},
+		"miranda-verona-rupes": {
+			"title": "El gran acantilado Verona Rupes",
+			"caption": {
+				"simple": "Este es un acantilado gigante de una luna de Urano. Es más alto que las paredes del Gran Cañón de la Tierra.",
+				"standard": "Las fallas cortan las crestas y los valles de Miranda. Por debajo y a la derecha del centro se alza un enorme acantilado, más alto que las paredes del Gran Cañón."
+			},
+			"alt": "Un terreno gris y accidentado con crestas, y un acantilado empinado y brillante, abajo hacia la derecha, junto a una sombra negra."
+		},
+		"miranda-close-mosaic": {
+			"title": "Donde se unen los retazos de Miranda",
+			"caption": {
+				"simple": "Estas fotos se hicieron de cerca y se juntaron. Las filas de colinas se cortan de golpe donde empieza otro trozo de terreno.",
+				"standard": "Un mosaico del paso cercano de la Voyager 2. Las crestas y los valles de una región se interrumpen bruscamente donde empieza la siguiente."
+			},
+			"alt": "Una vista nítida en gris de una luna con cráteres, largas crestas curvas y una zona brillante en ángulo."
+		},
+		"miranda-terrains": {
+			"title": "Terreno viejo y terreno joven",
+			"caption": {
+				"simple": "El terreno viejo está lleno de agujeros redondos llamados cráteres. El terreno con rayas tiene menos agujeros, así que es más joven.",
+				"standard": "Aquí se juntan al menos tres tipos de terreno de distintas edades: tierra antigua cubierta de cráteres a un lado y bandas de crestas y surcos al otro."
+			},
+			"alt": "El borde de una luna con terreno lleno de cráteres junto a anchas bandas curvas de surcos."
+		},
+		"miranda-icy-face": {
+			"title": "La cara helada de Miranda",
+			"caption": {
+				"simple": "Solo una nave espacial ha ido a Miranda: la Voyager 2. ¿Encuentras la mancha brillante y puntiaguda, y las rayas cerca del borde?",
+				"standard": "Miranda tal como la vio la Voyager 2 el 24 de enero de 1986, la única visita que le ha hecho una nave espacial. Terrenos antiguos con cráteres pequeños están junto a bandas de surcos y una mancha brillante que acaba en punta."
+			},
+			"alt": "Una luna gris y redonda, casi totalmente iluminada, con cráteres pequeños, bandas de surcos cerca de los bordes y una mancha brillante y puntiaguda."
+		},
+		"ariel-crescent": {
+			"title": "La cara agrietada de Ariel",
+			"caption": {
+				"simple": "Ariel es una luna de Urano. Tiene muchos cráteres. También tiene valles largos, como grandes grietas.",
+				"standard": "En este mosaico con las fotos más nítidas de la Voyager 2, Ariel está salpicada de cráteres, y largos valles y acantilados se entrecruzan en su superficie. La corteza se estiró y se rompió en el pasado."
+			},
+			"alt": "Una luna gris iluminada en parte, con cráteres pequeños y largos valles que se ramifican."
+		},
+		"ariel-colour": {
+			"title": "Valles de Ariel en color",
+			"caption": {
+				"simple": "Por Ariel corren valles largos. El suelo se rompió y algunos trozos se hundieron.",
+				"standard": "Una vista en color de un terreno con cráteres cortado por acantilados y por valles de fondo plano, que se formaron al hundirse bloques de la corteza."
+			},
+			"alt": "Parte de una luna de color gris parduzco con puntos brillantes y largos valles oscuros."
+		},
+		"umbriel-closest": {
+			"title": "La oscura Umbriel",
+			"caption": {
+				"simple": "Umbriel es la más oscura de las lunas grandes de Urano. Está cubierta de cráteres. Cerca de la parte de arriba tiene un anillo brillante.",
+				"standard": "La foto más detallada que hizo la Voyager 2 de Umbriel, la más oscura de las grandes lunas de Urano, muestra una mitad sur cubierta de cráteres y un anillo brillante cerca de la parte alta."
+			},
+			"alt": "Una luna gris y apagada llena de cráteres, con un pequeño anillo brillante en su borde de arriba."
+		},
+		"titania-colour": {
+			"title": "Titania, la mayor luna de Urano",
+			"caption": {
+				"simple": "Titania es la luna más grande de Urano. Cerca de su borde tiene una zanja larga y profunda.",
+				"standard": "Una foto en color compuesta con imágenes de la Voyager 2. Cerca de la línea que separa el día de la noche se ve una larga formación parecida a una zanja."
+			},
+			"alt": "Una luna redonda de color gris parduzco con cráteres y una larga zanja cerca de su borde derecho."
+		},
+		"titania-highest": {
+			"title": "Valles de falla en Titania",
+			"caption": {
+				"simple": "Esta es la foto más nítida de Titania. Se ven muchos cráteres y grietas largas.",
+				"standard": "La foto más nítida de Titania tomada por la Voyager 2. Cráteres de muchos tamaños cubren su vieja superficie, atravesada por largos valles de falla."
+			},
+			"alt": "Una luna gris iluminada en parte, con muchos cráteres y valles de bordes brillantes."
+		},
+		"oberon-closest": {
+			"title": "Los cráteres brillantes de Oberón",
+			"caption": {
+				"simple": "Oberón es una luna helada de Urano. Alrededor de sus grandes cráteres se extienden rayas brillantes.",
+				"standard": "Oberón es la más exterior de las grandes lunas de Urano. Los grandes cráteres de su superficie helada están rodeados de rayos brillantes de material lanzado por los choques."
+			},
+			"alt": "Una luna redonda y grisácea con salpicaduras brillantes en forma de estrella y manchas oscuras."
+		},
+		"larissa-voyager": {
+			"title": "Dos miradas a Larissa",
+			"caption": {
+				"simple": "Larissa es una luna pequeña y oscura de Neptuno. Es irregular y tiene algunos cráteres.",
+				"standard": "Las fotos de la Voyager 2 muestran a Larissa como una lunita oscura e irregular que parece tener varios cráteres."
+			},
+			"alt": "Dos vistas granuladas, una al lado de la otra, de una luna gris e irregular."
+		},
+		"hippocamp-hubble": {
+			"title": "Hippocamp, hallada en fotos antiguas",
+			"caption": {
+				"simple": "La diminuta luna Hippocamp es el punto débil dentro del círculo. La bola azul del centro es su planeta, Neptuno. Los científicos escribieron los nombres en la foto.",
+				"standard": "Hippocamp es el punto débil dentro del círculo. Se descubrió en 2013 en fotos que el Hubble había tomado años antes. Los nombres están escritos en la imagen, y en el centro se colocó una vista en color de Neptuno."
+			},
+			"alt": "Dos paneles grises y granulados con un Neptuno azul entre ellos; hay puntos blancos y partes de anillos con etiquetas, y un punto débil dentro de un círculo, a la derecha, tiene la etiqueta Hippocamp."
+		},
+		"proteus-voyager": {
+			"title": "Proteo, una luna oscura e irregular",
+			"caption": {
+				"simple": "Proteo es una luna de Neptuno. No es redonda como una pelota. Es irregular y oscura.",
+				"standard": "La Voyager 2 hizo esta foto de Proteo durante su sobrevuelo. La luna no es una esfera: tiene forma de caja y una superficie muy golpeada."
+			},
+			"alt": "Una luna gris oscuro, rugosa y de forma algo cuadrada."
+		},
+		"triton-global": {
+			"title": "El casquete de hielo rosado de Tritón",
+			"caption": {
+				"simple": "Tritón es la luna más grande de Neptuno. Hace muchísimo frío allí. El hielo rosado tiene rayas oscuras, hechas por gas que salió disparado del suelo. Parte del color viene de una luz que nuestros ojos no pueden ver.",
+				"standard": "Un mosaico de la mayor luna de Neptuno. Su color se creó con fotos tomadas a través de filtros naranja, violeta y ultravioleta, así que no es exactamente lo que verían nuestros ojos. El hielo rosado de abajo es el casquete polar sur; se cree que sus rayas oscuras proceden de chorros parecidos a géiseres."
+			},
+			"alt": "Una luna con la parte de abajo rosada y marcada por rayas oscuras, y la parte de arriba de un verde azulado."
+		},
+		"triton-cantaloupe": {
+			"title": "El terreno «piel de melón»",
+			"caption": {
+				"simple": "El suelo con bultos del centro parece la piel de un melón. Esta vista está hecha con fotos extendidas en plano, como un mapa. Los colores se cambiaron para mostrar las diferencias.",
+				"standard": "Un mosaico en falso color de una franja de Tritón, extendida en plano como un mapa. La zona gris azulada del centro se llama terreno de melón cantalupo porque su textura con bultos parece la piel de ese melón."
+			},
+			"alt": "Una larga franja de terreno rosado y gris azulado con hoyos, grietas y rayas oscuras."
+		},
+		"triton-south-streaks": {
+			"title": "Rayas oscuras en el casquete sur",
+			"caption": {
+				"simple": "Sobre el hielo brillante de Tritón hay manchas oscuras alargadas. Los colores se cambiaron para verlas mejor.",
+				"standard": "Una vista cercana en falso color del hielo brillante del sur de Tritón, salpicado de rayas oscuras. Es una composición de fotos tomadas a través de tres filtros."
+			},
+			"alt": "Un terreno rosa violáceo con muchas rayas oscuras y cortas y un borde brillante ondulado."
+		},
+		"triton-flooded-basins": {
+			"title": "Cuencas inundadas en Tritón",
+			"caption": {
+				"simple": "Estos sitios planos de Tritón parecen lagos helados. Hace mucho tiempo, algo líquido subió desde dentro de la luna, llenó los huecos y se congeló hasta quedar duro.",
+				"standard": "Dos anchas depresiones de Tritón, quizá antiguas cuencas de impacto, se han inundado, derretido y vuelto a congelar varias veces. En esta vista, de unos 500 km de ancho, hay tan pocos cráteres que el terreno tuvo que renovarse desde dentro."
+			},
+			"alt": "Terreno gris visto desde arriba: en el centro, una gran cuenca lisa de borde ondulado, rodeada de tierra áspera y arrugada."
+		},
+		"triton-neptune-crescents": {
+			"title": "Dos medias lunas",
+			"caption": {
+				"simple": "La nave miró hacia atrás mientras se alejaba. La curva grande es Neptuno. La curva pequeñita de abajo es su luna Tritón.",
+				"standard": "Al marcharse, la Voyager 2 miró atrás hacia el fino creciente de Neptuno y, debajo, el pequeño creciente de Tritón."
+			},
+			"alt": "Un gran arco fino y brillante encima de un arco diminuto, sobre negro."
+		},
+		"nereid-voyager": {
+			"title": "Nereida, desde muy lejos",
+			"caption": {
+				"simple": "Nereida es una luna pequeña de Neptuno. La nave estaba muy lejos, y por eso la foto está borrosa.",
+				"standard": "La única vista de Nereida que tomó la Voyager 2, desde unos 4,7 millones de kilómetros. Está borrosa, pero muestra el tamaño de la luna y cuánta luz refleja."
+			},
+			"alt": "Una pequeña mancha brillante y borrosa sobre negro."
+		},
+		"ceres-color": {
+			"title": "Ceres con sus propios colores",
+			"caption": {
+				"simple": "Este es Ceres, un pequeño mundo redondo entre Marte y Júpiter. Es de color gris pardo y está cubierto de hoyos redondos llamados cráteres.",
+				"standard": "Ceres más o menos como lo verían tus ojos: un planeta enano gris pardo y lleno de cráteres, el objeto más grande entre Marte y Júpiter. La imagen combina fotos de Dawn tomadas con filtros rojo, verde y azul, con el color calculado por científicos."
+			},
+			"alt": "Una bola gris parda cubierta de cráteres, iluminada desde la derecha, sobre negro."
+		},
+		"ceres-occator": {
+			"title": "Las manchas brillantes de Occator",
+			"caption": {
+				"simple": "Dentro de este cráter hay manchas muy brillantes. Parecen nieve, pero son restos salados que quedaron en el suelo.",
+				"standard": "El cráter Occator guarda el suelo más brillante de Ceres. Este mosaico, hecho desde las órbitas más bajas de Dawn, muestra una cúpula dentro de una fosa de paredes lisas en el centro de la mancha brillante."
+			},
+			"alt": "Un gran cráter con manchas blancas relucientes en el centro, en un paisaje gris lleno de cráteres compuesto a partir de muchos fotogramas."
+		},
+		"ceres-ahuna-mons": {
+			"title": "Ahuna Mons, una montaña solitaria",
+			"caption": {
+				"simple": "Esta montaña está sola en Ceres. Una de sus laderas empinadas tiene rayas brillantes.",
+				"standard": "Ahuna Mons se alza solitario sobre el suelo lleno de cráteres de Ceres, con estrías brillantes que bajan por una ladera empinada. Es un mosaico de fotos tomadas por Dawn."
+			},
+			"alt": "Vista desde arriba, una montaña empinada con un lado brillante y estriado junto a un cráter redondo, sobre suelo gris."
+		},
+		"ceres-occator-and-ahuna": {
+			"title": "Manchas brillantes y una montaña",
+			"caption": {
+				"simple": "Aquí puedes ver a la vez dos lugares famosos de Ceres. Uno es un cráter con manchas brillantes. El otro es una montaña que sobresale en el borde.",
+				"standard": "El cráter Occator con sus manchas brillantes y la montaña Ahuna Mons, que se ve como un bulto en el borde de Ceres, aparecen en una misma vista. Ambos son formaciones jóvenes que apuntan a actividad reciente dentro del planeta enano."
+			},
+			"alt": "Parte de Ceres, llena de cráteres, con pequeñas manchas blancas cerca de la parte baja y un pequeño bulto en el borde derecho.",
+			"marks": {
+				"occator": "Occator",
+				"ahuna": "Ahuna Mons"
+			}
+		},
+		"pluto-enhanced-color": {
+			"title": "Plutón en color realzado",
+			"caption": {
+				"simple": "Este es Plutón, fotografiado por una nave que pasó junto a él. Los colores se han hecho más fuertes para que distingas los distintos tipos de suelo.",
+				"standard": "New Horizons vio Plutón de cerca por primera vez. Los colores están realzados para destacar las diferencias: los azules pálidos, los amarillos y los rojos intensos señalan distintos tipos de suelo."
+			},
+			"alt": "El globo de Plutón con una zona clara en forma de corazón, suelo rojo oscuro a la izquierda y suelo blanco azulado en la parte alta."
+		},
+		"pluto-heart": {
+			"title": "El corazón de Plutón",
+			"caption": {
+				"simple": "Plutón tiene una mancha clara gigante con forma de corazón. Una nave tomó esta foto justo antes de pasar a su lado.",
+				"standard": "Una enorme región pálida en forma de corazón mira hacia New Horizons el día antes de su máximo acercamiento. Fue la última y más nítida imagen enviada a casa antes del sobrevuelo."
+			},
+			"alt": "Un globo color canela con una gran mancha clara en forma de corazón en la mitad inferior."
+		},
+		"pluto-sputnik-planitia": {
+			"title": "Sputnik Planitia, una llanura de hielo",
+			"caption": {
+				"simple": "El lado izquierdo del corazón de Plutón es una llanura de hielo muy lisa. El suelo de alrededor está lleno de bultos.",
+				"standard": "La lisa mitad izquierda del corazón es Sputnik Planitia, una llanura helada rodeada de un terreno más accidentado y con cráteres. Aquí se han unido varias imágenes de New Horizons."
+			},
+			"alt": "Una vista cercana en blanco y negro de una llanura clara muy lisa, rodeada de colinas escarpadas y suelo lleno de hoyos."
+		},
+		"pluto-mountains": {
+			"title": "Montañas de hielo al atardecer",
+			"caption": {
+				"simple": "Plutón tiene altas montañas de hielo junto a una llanura helada y plana. Sobre ellas flotan finas capas de neblina.",
+				"standard": "Al mirar atrás hacia el Sol, New Horizons vio escarpadas montañas de hielo de hasta 3500 metros de altura junto a una llanura helada, con capas de neblina sobre el horizonte."
+			},
+			"alt": "Una vista en blanco y negro de montañas escarpadas y una llanura lisa que llegan hasta un horizonte curvo con finas bandas de neblina."
+		},
+		"pluto-shoreline-close": {
+			"title": "La orilla del corazón de Plutón",
+			"caption": {
+				"simple": "Esta foto larga y estrecha muestra el suelo de Plutón muy de cerca: tierra áspera, montañas y luego el borde de una llanura de hielo lisa. Los colores se han hecho más fuertes.",
+				"standard": "Una franja formada por algunas de las imágenes más nítidas de Plutón atraviesa terrenos muy accidentados y montañas, y llega al borde de la llanura helada. Este mosaico está en color realzado."
+			},
+			"alt": "Una franja de suelo larga y estrecha: terreno lleno de hoyos, montañas rojizas y dentadas y hielo liso y pálido dividido en celdas."
+		},
+		"pluto-blue-haze": {
+			"title": "El cielo azul de Plutón",
+			"caption": {
+				"simple": "El Sol se esconde detrás de Plutón. Su luz hace que el fino aire que rodea a Plutón brille en azul, como un anillo.",
+				"standard": "Con el Sol detrás de Plutón, su neblina brilla como un anillo azul. Un programa informático combinó imágenes en azul, rojo e infrarrojo para acercarse a lo que vería el ojo humano."
+			},
+			"alt": "Un disco negro rodeado de un fino anillo azul brillante."
+		},
+		"makemake-hubble": {
+			"title": "Makemake y su luna diminuta",
+			"caption": {
+				"simple": "Makemake es un mundo pequeño que está muy lejos del Sol. Incluso un telescopio espacial ve solo un punto brillante. La motita tenue de encima es su pequeña luna.",
+				"standard": "Makemake está tan lejos que hasta Hubble lo ve solo como un punto brillante con rayos. Justo encima está la tenue motita de su pequeña luna."
+			},
+			"alt": "Un punto blanco brillante con cuatro rayos sobre negro, con un puntito muy tenue justo encima.",
+			"marks": {
+				"moon": "La luna de Makemake"
+			}
+		},
+		"eris-hubble": {
+			"title": "Eris y su luna Disnomia",
+			"caption": {
+				"simple": "El punto grande y brillante es Eris, un mundo pequeño que está muy lejos. El puntito de al lado es su luna. El color rojo se añadió.",
+				"standard": "Eris es el punto brillante del centro, y su luna Disnomia es el puntito que está a su izquierda. Eris es más o menos tan grande como Plutón, pero está mucho más lejos del Sol. El rojo no es su color real."
+			},
+			"alt": "Un punto brillante con otro mucho más pequeño a su izquierda sobre un fondo rojo oscuro."
+		},
+		"bennu-whole": {
+			"title": "El asteroide Bennu",
+			"caption": {
+				"simple": "Este es Bennu, un asteroide pequeño. Una nave tomó muchas fotos y se unieron en una sola. Bennu está cubierto de rocas.",
+				"standard": "Doce imágenes de la nave OSIRIS-REx, unidas en una sola vista de Bennu desde 24 km de distancia. El pequeño asteroide está cubierto por completo de rocas y peñascos."
+			},
+			"alt": "Un asteroide gris, con forma parecida a un rombo, cubierto de peñascos, sobre el espacio negro."
+		},
+		"bennu-boulder-horizon": {
+			"title": "Peñascos en el borde de Bennu",
+			"caption": {
+				"simple": "Hay rocas grandes por todo Bennu. Detrás está el cielo negro. La foto muestra un trozo tan ancho como larga es una piscina.",
+				"standard": "Una vista cercana desde 3,4 km muestra la superficie de Bennu repleta de peñascos, con el espacio negro al fondo. La imagen abarca unos 50 metros de ancho."
+			},
+			"alt": "Una ladera cubierta de rocas y peñascos grises que termina en un borde irregular sobre el espacio negro."
+		},
+		"bennu-boulders-south": {
+			"title": "Una alfombra de peñascos",
+			"caption": {
+				"simple": "Bennu está hecho de muchas rocas unidas sin mucha fuerza. Aquí puedes ver rocas grandes y pequeñas.",
+				"standard": "Una vista a través de la mitad sur de Bennu y hacia el espacio, tomada desde unos 5 km. Muestra la cantidad de peñascos que hay, de todos los tamaños."
+			},
+			"alt": "Incontables rocas de color gris oscuro cubren la superficie curva del asteroide, con el espacio negro a dos lados."
+		},
+		"eros-six-views": {
+			"title": "Eros dando vueltas",
+			"caption": {
+				"simple": "Esta es la roca espacial Eros, vista seis veces mientras gira. Es alargada, llena de bultos y de color marrón claro por todas partes.",
+				"standard": "Seis vistas tomadas mientras NEAR Shoemaker se acercaba muestran lo extraña que es la forma de Eros desde distintos lados, y su color uniforme, parecido al del caramelo."
+			},
+			"alt": "Seis imágenes de un asteroide alargado de color marrón claro, cada una desde un lado distinto."
+		},
+		"eros-before-landing": {
+			"title": "Momentos antes de aterrizar",
+			"caption": {
+				"simple": "Una nave tomó esta foto justo antes de posarse en Eros. Puedes ver piedras y rocas grandes en el suelo.",
+				"standard": "NEAR Shoemaker tomó esta imagen desde 250 metros de altura mientras bajaba hacia Eros. La foto solo abarca 12 metros: se ve cada piedra y cada peñasco."
+			},
+			"alt": "Suelo gris y polvoriento sembrado de piedras y peñascos que hacen sombra."
+		},
+		"vesta-full": {
+			"title": "Vesta",
+			"caption": {
+				"simple": "Este es Vesta, una de las rocas más grandes entre Marte y Júpiter. ¿Puedes encontrar los tres cráteres que parecen un muñeco de nieve?",
+				"standard": "Un mosaico con las mejores vistas de Dawn del asteroide gigante Vesta. Cerca de la parte alta, a la izquierda, hay tres cráteres apilados como un muñeco de nieve."
+			},
+			"alt": "Un asteroide gris e irregular con muchos cráteres, tres de ellos en fila cerca de la parte alta, a la izquierda."
+		},
+		"vesta-south-pole-mountain": {
+			"title": "Una montaña gigante en el polo sur de Vesta",
+			"caption": {
+				"simple": "En la parte de abajo de Vesta hay una montaña gigante dentro de un cráter enorme. Es mucho más alta que la montaña más alta de la Tierra.",
+				"standard": "Recortada sobre el espacio negro, una montaña se eleva unos 15 kilómetros sobre el fondo de un enorme cráter en el polo sur de Vesta, mucho más alta que el monte Everest."
+			},
+			"alt": "La parte inferior de un asteroide, con surcos y cráteres, con un pico ancho que sobresale sobre el negro."
+		},
+		"vesta-snowman": {
+			"title": "Los cráteres del muñeco de nieve",
+			"caption": {
+				"simple": "Estos hoyos redondos los hicieron rocas del espacio al chocar con Vesta. Juntos parecen un muñeco de nieve.",
+				"standard": "La vista más cercana de Dawn de los cráteres que su equipo apodó «muñeco de nieve». La imagen tiene una pequeña barra de escala."
+			},
+			"alt": "Grandes cráteres superpuestos en un suelo gris claro y oscuro, con una pequeña barra de escala amarilla."
+		},
+		"arrokoth-closest": {
+			"title": "Arrokoth, dos mundos unidos",
+			"caption": {
+				"simple": "Arrokoth es un mundo pequeño y helado que está muy lejos. Parece dos bultos pegados, un poco como un muñeco de nieve.",
+				"standard": "New Horizons tomó esta imagen a 6700 km de Arrokoth, minutos antes de su máximo acercamiento. Son dos bultos redondeados pegados entre sí; la imagen se ha enfocado para destacar hoyos y colinas."
+			},
+			"alt": "Un objeto gris formado por dos lóbulos redondeados, uno más pequeño, unidos por un cuello brillante, con hoyos poco profundos."
+		},
+		"encke-trail": {
+			"title": "Encke y su rastro de migas",
+			"caption": {
+				"simple": "Esta imagen muestra el calor, que nuestros ojos no pueden ver. El cometa es la mancha brillante. La línea larga es un rastro de piedrecitas que dejó atrás. Algunas producen estrellas fugaces en la Tierra.",
+				"standard": "Una imagen infrarroja del telescopio espacial Spitzer: el cometa Encke avanza por el largo rastro de gravilla que ha dejado en su camino. La Tierra lo atraviesa cada año, y así se produce la lluvia de meteoros de las Táuridas."
+			},
+			"alt": "Un punto brillante de color blanco anaranjado con una larga y tenue raya diagonal que cruza un cielo rojo oscuro."
+		},
+		"67p-two-lobes": {
+			"title": "Un cometa con forma de pato",
+			"caption": {
+				"simple": "Este cometa tiene una parte grande y una pequeña, unidas como el cuerpo y la cabeza de un pato. De él salen soplos de gas y polvo.",
+				"standard": "El cometa 67P está formado por dos bloques unidos por un cuello estrecho. De él salen chorros de gas y polvo, que se han resaltado con procesado de imagen."
+			},
+			"alt": "El núcleo gris de un cometa, con dos bloques redondeados unidos por un cuello delgado y chorros tenues alrededor."
+		},
+		"67p-jet": {
+			"title": "Un chorro del cometa",
+			"caption": {
+				"simple": "El Sol calienta el hielo del cometa. El hielo se convierte en gas y sale disparado, llevándose polvo con él.",
+				"standard": "Un chorro brillante de gas y polvo sale disparado del cuello del cometa cuando el Sol calienta su hielo. Rosetta estaba a 124 kilómetros."
+			},
+			"alt": "Un cometa de dos lóbulos a lo lejos, con un abanico brillante de materia que sale hacia arriba desde su centro."
+		},
+		"67p-close-up": {
+			"title": "Acantilados y suelo liso",
+			"caption": {
+				"simple": "Visto de cerca, el cometa tiene acantilados, rocas y zonas lisas llenas de polvo.",
+				"standard": "Un mosaico de cuatro imágenes tomadas desde 28 kilómetros muestra acantilados rocosos, peñascos y zonas lisas y polvorientas del cometa."
+			},
+			"alt": "Una masa gris y escarpada con acantilados y zonas planas, en parte en sombra."
+		},
+		"67p-perihelion": {
+			"title": "Lo más cerca del Sol",
+			"caption": {
+				"simple": "Aquí el cometa está lo más cerca del Sol que llega a estar. Para ser un cometa hace mucho calor, así que salen muchísimo gas y polvo.",
+				"standard": "Tomada una hora antes del punto del cometa más cercano al Sol, cuando estaba muy activo. Rosetta estaba entonces a unos 327 kilómetros del cometa."
+			},
+			"alt": "El pequeño núcleo de un cometa a lo lejos, del que salen en abanico muchos chorros tenues."
+		},
+		"halebopp-over-city-lights": {
+			"title": "Hale-Bopp desde un transbordador",
+			"caption": {
+				"simple": "Unos astronautas tomaron esta foto desde el espacio. El cometa brilla sobre el borde de la Tierra. Las rayas naranjas son luces de ciudades de abajo.",
+				"standard": "Los astronautas del Columbia fotografiaron el cometa Hale-Bopp al atardecer. Como el obturador estuvo abierto un rato, se ven estrellas, y las luces de las ciudades de abajo aparecen alargadas en rayas."
+			},
+			"alt": "Un cometa con una cola ancha sobre el fino borde de colores de la Tierra de noche, con rayas de luz naranja debajo."
+		},
+		"halebopp-at-sunset": {
+			"title": "Un cometa al atardecer",
+			"caption": {
+				"simple": "El cometa brilla en la oscuridad sobre el borde resplandeciente de la Tierra. Así lo vieron los astronautas.",
+				"standard": "El cometa Hale-Bopp flota sobre el borde brillante de la Tierra mientras se pone el Sol, visto por la tripulación del Columbia con una larga exposición."
+			},
+			"alt": "Un cometa con una cola corta en abanico sobre una banda azul y verde muy brillante a lo largo del borde de la Tierra."
+		},
+		"neowise-and-space-station": {
+			"title": "Un cometa y la Estación Espacial",
+			"caption": {
+				"simple": "La cosa borrosa con cola es el cometa. La línea recta es una estación espacial con gente dentro, que pasa volando.",
+				"standard": "El cometa NEOWISE visto desde Virginia Occidental. La línea recta que hay encima es la Estación Espacial Internacional cruzando el cielo durante una exposición de 10 segundos."
+			},
+			"alt": "Un cometa con una larga cola en abanico en un cielo azul estrellado, con una raya fina y recta encima.",
+			"marks": {
+				"station": "Estación Espacial"
+			}
+		},
+		"neowise-over-washington": {
+			"title": "NEOWISE antes del amanecer",
+			"caption": {
+				"simple": "La gente podía ver este cometa desde el suelo sin telescopio. Así se veía una mañana temprano.",
+				"standard": "El cometa NEOWISE en el cielo de Washington antes del alba, visto a través del resplandor de una gran ciudad."
+			},
+			"alt": "Un cometa con una larga cola tenue que apunta hacia arriba en un cielo apagado de color gris pardo."
+		},
+		"neowise-from-space-station": {
+			"title": "NEOWISE desde la órbita",
+			"caption": {
+				"simple": "Los astronautas vieron el cometa desde su estación espacial. Debajo brilla el fino aire azul que rodea la Tierra.",
+				"standard": "Los astronautas de la Estación Espacial Internacional vieron el cometa sobre el borde azul de la atmósfera terrestre, sobre el mar Mediterráneo."
+			},
+			"alt": "Un pequeño cometa con cola en un cielo negro, sobre el borde azul brillante de la Tierra."
+		},
+		"charon-enhanced": {
+			"title": "Caronte en color realzado",
+			"caption": {
+				"simple": "Caronte es la luna más grande de Plutón. Su parte de arriba es rojiza. Valles largos y profundos cruzan su parte central.",
+				"standard": "La mayor luna de Plutón, con los colores estirados para mostrar las diferencias de su superficie. Un casquete rojizo cubre el polo norte y un cinturón de cañones cruza la parte central."
+			},
+			"alt": "Una luna gris y redonda con la parte de arriba de color marrón rojizo y largas grietas que cruzan el centro."
+		},
+		"charon-canyons": {
+			"title": "Cañones y llanuras",
+			"caption": {
+				"simple": "De cerca, Caronte tiene valles profundos arriba y tierra más lisa abajo. La bolita muestra qué parte estamos mirando.",
+				"standard": "Un mosaico de vistas cercanas de Caronte en color realzado: arriba, tierras altas con cráteres partidas por cañones; abajo, llanuras onduladas más lisas. Un pequeño globo muestra dónde está esta zona."
+			},
+			"alt": "Una franja alta de terreno pálido con cráteres y cañones, junto a una imagen pequeña de la luna entera."
+		},
+		"charon-young-terrain": {
+			"title": "Una cara joven",
+			"caption": {
+				"simple": "Largos acantilados cruzan Caronte. No hay muchos cráteres, así que el suelo cambió más tarde.",
+				"standard": "Una banda de acantilados y fosas atraviesa Caronte. Se ven pocos cráteres, lo que significa que la superficie se renovó hace menos tiempo de lo esperado."
+			},
+			"alt": "Una luna marrón claro con la parte de arriba oscura y una línea de acantilados que cruza el centro."
+		},
+		"charon-landslides": {
+			"title": "Desprendimientos en un cañón",
+			"caption": {
+				"simple": "Este es un valle enorme de Caronte. Hace tiempo, roca y hielo resbalaron por sus lados.",
+				"standard": "Serenity Chasma es un gran cañón de Caronte. Los científicos vieron aquí señales de largos desprendimientos, en los que roca y hielo se deslizaron muy lejos por el fondo."
+			},
+			"alt": "Terreno gris con paredes de cañón empinadas y marcas de derrumbes en forma de abanico."
+		},
+		"charon-plutoshine": {
+			"title": "Caronte a la luz de Plutón",
+			"caption": {
+				"simple": "En este lado de Caronte es de noche. La luz suave viene de Plutón, igual que la luz de la Luna llega hasta nosotros. La curva brillante de la derecha está al sol.",
+				"standard": "El lado nocturno de Caronte, iluminado solo por la débil luz del Sol que refleja Plutón. El creciente de la derecha recibe luz solar directa, demasiado intensa para esta foto. New Horizons ya había pasado Plutón."
+			},
+			"alt": "Una luna redonda y tenue con un creciente blanco y brillante en su lado derecho, delante de un cielo oscuro y granulado con estrellas blancas borrosas."
+		},
+		"styx-family": {
+			"title": "Las lunas pequeñas de Plutón, juntas",
+			"caption": {
+				"simple": "Aquí hay cuatro lunas pequeñas de Plutón. Estigia es una de las más pequeñas. La gran curva de abajo es Caronte.",
+				"standard": "Estigia, Nix, Cerbero e Hidra a la misma escala, con el borde de la gran luna Caronte debajo. Estigia está entre las más pequeñas."
+			},
+			"alt": "Cuatro lunas pequeñas e irregulares en fila con sus nombres, encima del borde curvo de una luna grande."
+		},
+		"nix-new-horizons": {
+			"title": "Nix y su mancha rojiza",
+			"caption": {
+				"simple": "Nix es una luna diminuta de Plutón, a la izquierda. Tiene una mancha rojiza. Hidra está a la derecha.",
+				"standard": "Nix está a la izquierda, en color realzado, con una zona rojiza que llamó la atención de los científicos. Hidra está a la derecha, en blanco y negro."
+			},
+			"alt": "Dos lunas pequeñas e irregulares sobre negro: un óvalo rosado y una forma gris irregular."
+		},
+		"kerberos-new-horizons": {
+			"title": "Cerbero, dos bultos en uno",
+			"caption": {
+				"simple": "Cerbero es una luna muy pequeña de Plutón. Parece dos bultos pegados.",
+				"standard": "Cuatro fotos de New Horizons combinadas y afinadas. El diminuto Cerbero parece estar formado por dos lóbulos unidos."
+			},
+			"alt": "Una forma borrosa compuesta por un lóbulo grande y brillante y otro más pequeño y tenue."
+		},
+		"hydra-new-horizons": {
+			"title": "Hidra, una lunita irregular",
+			"caption": {
+				"simple": "Hidra es una luna diminuta de Plutón, a la derecha. Tiene una forma llena de bultos.",
+				"standard": "Hidra, a la derecha, es pequeña y de forma irregular. Nix está a la izquierda, en color realzado."
+			},
+			"alt": "Dos lunas pequeñas e irregulares sobre negro: un óvalo rosado y una forma gris irregular."
+		},
+		"makemake-moon-hubble": {
+			"title": "Una luna escondida en el resplandor",
+			"caption": {
+				"simple": "El puntito que está encima del punto brillante es una luna. El brillante es el planeta enano Makemake.",
+				"standard": "El punto débil justo encima del planeta enano Makemake es su luna. Brilla más de mil veces menos que Makemake, así que costó encontrarla."
+			},
+			"alt": "Un punto muy brillante con largos rayos y un puntito débil justo encima."
+		},
+		"dysnomia-hubble": {
+			"title": "Eris y su luna",
+			"caption": {
+				"simple": "La mancha grande y brillante es el planeta enano Eris. El puntito de al lado es su luna. La luna ayudó a saber cuánto pesa Eris.",
+				"standard": "La foto del Hubble muestra el planeta enano Eris en el centro y su luna Disnomia como un puntito a la izquierda. Observar el recorrido de la luna ayudó a calcular la masa de Eris."
+			},
+			"alt": "Una mancha brillante de color rojo anaranjado con un puntito a su izquierda, sobre un fondo rojo oscuro."
+		},
+		"voyager1-launch": {
+			"title": "La Voyager 1 despega",
+			"caption": {
+				"simple": "Un gran cohete sube la Voyager 1 al espacio. Por debajo sale mucho fuego y humo.",
+				"standard": "Un cohete Titan/Centaur lleva la Voyager 1 al espacio desde Florida el 5 de septiembre de 1977."
+			},
+			"alt": "Una vista en blanco y negro de un cohete alto que sube sobre una llama brillante, por encima de nubes de humo y arbustos oscuros."
+		},
+		"voyager1-golden-record": {
+			"title": "El Disco de Oro de la Voyager 1",
+			"caption": {
+				"simple": "Este disco dorado viaja en la Voyager 1. Guarda sonidos e imágenes de la Tierra, para alguien de muy lejos que pueda encontrarlo.",
+				"standard": "Preparativos del Disco de Oro para la Voyager 1. Guarda sonidos e imágenes de la Tierra, por si alguien ahí fuera encuentra la nave algún día."
+			},
+			"alt": "Unas manos con guantes sostienen un disco reluciente sobre una mesa, junto a su tapa redonda. De la persona solo se ven el cuerpo y los brazos."
+		},
+		"voyager1-family-portrait": {
+			"title": "El retrato de familia",
+			"caption": {
+				"simple": "La Voyager 1 miró hacia atrás desde muy lejos e hizo muchas fotos. Juntas, muestran nuestra familia del Sol y los planetas. Cada planeta es solo un puntito.",
+				"standard": "El 14 de febrero de 1990, la Voyager 1 miró atrás y tomó 60 fotos del Sol y los planetas. Reunidas en este mosaico, formaron el primer retrato del sistema solar visto desde fuera."
+			},
+			"alt": "Una cadena curva de marcos de fotos grises sobre negro, con seis cuadraditos marcados con nombres de planetas."
+		},
+		"voyager2-before-launch": {
+			"title": "La Voyager 2 antes de su viaje",
+			"caption": {
+				"simple": "Esta es la Voyager 2 antes de ir al espacio. El gran plato blanco de arriba sirve para hablar con la Tierra. El cono que tiene encima la protegió durante la subida.",
+				"standard": "La Voyager 2 en el Centro Espacial Kennedy en agosto de 1977, con su ancho plato blanco en lo alto. El cono que cuelga encima se cerró a su alrededor y la protegió mientras atravesaba el aire al subir."
+			},
+			"alt": "Una nave con un ancho plato blanco está en una sala alta llena de andamios blancos; encima cuelga un enorme cono abierto, y delante hay un trabajador vestido de blanco, visto de espaldas."
+		},
+		"voyager2-launch": {
+			"title": "La Voyager 2 despega",
+			"caption": {
+				"simple": "Un gran cohete sube la Voyager 2 al espacio. Salió un poco antes que su gemela, la Voyager 1.",
+				"standard": "La Voyager 2 parte de Cabo Cañaveral en un cohete Titan/Centaur el 20 de agosto de 1977. Salió un poco antes que su gemela, la Voyager 1."
+			},
+			"alt": "Un cohete blanco con dos propulsores laterales sube junto a su torre de lanzamiento, sobre nubes de humo naranja."
+		},
+		"pioneer10-launch": {
+			"title": "La Pioneer 10 parte hacia Júpiter",
+			"caption": {
+				"simple": "De noche, un cohete sube la Pioneer 10 al espacio. Va hacia el planeta gigante Júpiter.",
+				"standard": "Un cohete Atlas-Centaur eleva la Pioneer 10 en el cielo nocturno el 2 de marzo de 1972, camino de Júpiter."
+			},
+			"alt": "Un cohete esbelto junto a una torre de lanzamiento de noche, iluminado por el fuego del despegue."
+		},
+		"pioneer11-launch": {
+			"title": "La Pioneer 11 despega",
+			"caption": {
+				"simple": "Un cohete sube la Pioneer 11 al cielo de la noche. Va a ver el planeta gigante Júpiter.",
+				"standard": "Un cohete Atlas-Centaur se lleva la Pioneer 11 el 5 de abril de 1973 para explorar Júpiter y el espacio que lo rodea."
+			},
+			"alt": "Un cohete que sube desde su plataforma de noche, con grandes nubes de humo iluminadas que se reflejan en el agua."
+		},
+		"newhorizons-clean-room": {
+			"title": "New Horizons antes del lanzamiento",
+			"caption": {
+				"simple": "Esta es New Horizons antes de ir al espacio. Es más o menos del tamaño de un piano. La envoltura dorada la ayuda a no enfriarse.",
+				"standard": "New Horizons, del tamaño de un piano más o menos y envuelta en un aislante dorado, sobre un soporte de trabajo en Florida antes de su viaje a Plutón."
+			},
+			"alt": "Una nave envuelta en dorado con un plato redondo arriba, sobre un soporte metálico en una sala blanca."
+		},
+		"newhorizons-launch": {
+			"title": "New Horizons despega",
+			"caption": {
+				"simple": "Un cohete sube New Horizons por un cielo azul. Va camino de Plutón.",
+				"standard": "Un cohete Atlas V lanza New Horizons desde Florida el 19 de enero de 2006, rumbo a Plutón."
+			},
+			"alt": "Un cohete que despega entre altos pararrayos bajo un cielo azul con nubes blancas."
+		},
+		"newhorizons-star-cluster": {
+			"title": "Probando la cámara con estrellas",
+			"caption": {
+				"simple": "New Horizons hizo esta foto de un grupo de estrellas en su largo camino a Plutón. Era una prueba. ¡La cámara seguía funcionando bien!",
+				"standard": "En su largo camino a Plutón, New Horizons apuntó su cámara con telescopio al cúmulo estelar M7. Al compararla con una foto de 2008, esta mostró que la cámara seguía funcionando tan bien como antes."
+			},
+			"alt": "Un cielo negro con unas pocas decenas de pequeñas estrellas blancas; una línea de texto en la parte de arriba indica la cámara, el cúmulo de estrellas y la fecha."
+		},
+		"cassini-assembly-room": {
+			"title": "Cassini antes de su viaje",
+			"caption": {
+				"simple": "Esta es la nave Cassini antes de ir al espacio. ¡Es tan alta como una casa de dos pisos! El plato blanco de arriba sirve para hablar con la Tierra. La cubierta redonda y dorada de su costado es una pequeña sonda que se posó en la luna Titán.",
+				"standard": "Cassini en una sala de montaje del Laboratorio de Propulsión a Chorro de la NASA, antes de su lanzamiento en 1997. Tiene la altura de dos pisos. El plato blanco de arriba es su antena; el disco dorado del costado es la sonda Huygens, que más tarde se posó en Titán, una luna de Saturno."
+			},
+			"alt": "Una nave alta envuelta en lámina dorada, sobre patas metálicas en una sala blanca, con un enorme plato blanco arriba y una cubierta redonda y dorada en su lado derecho."
+		},
+		"cassini-launch": {
+			"title": "Cassini parte hacia Saturno",
+			"caption": {
+				"simple": "Un gran cohete sube Cassini al cielo oscuro. El viaje a Saturno duró siete años.",
+				"standard": "Un cohete Titan IVB/Centaur despega con Cassini y su sonda Huygens en octubre de 1997, al comienzo de un viaje de siete años a Saturno."
+			},
+			"alt": "Un cohete alto con dos propulsores laterales despega de noche sobre una llama muy brillante."
+		},
+		"parker-clean-room": {
+			"title": "Parker Solar Probe en tierra",
+			"caption": {
+				"simple": "Esta es la sonda Parker Solar Probe antes de ir al espacio. Se construyó para volar más cerca del Sol que nada antes.",
+				"standard": "Parker Solar Probe en una sala limpia de Florida, durante una prueba de sus paneles solares. Se construyó para atravesar la atmósfera exterior del Sol."
+			},
+			"alt": "Una nave plateada y negra sobre una plataforma en una sala blanca."
+		},
+		"parker-launch": {
+			"title": "Parker despega hacia el Sol",
+			"caption": {
+				"simple": "De noche, un cohete muy potente sube la sonda Parker Solar Probe. Va camino del Sol.",
+				"standard": "Un cohete Delta IV Heavy lanza Parker Solar Probe antes del amanecer del 12 de agosto de 2018."
+			},
+			"alt": "Un cohete naranja y blanco sube de noche desde una nube de humo resplandeciente, junto a su torre de lanzamiento."
+		},
+		"jwst-mirror": {
+			"title": "El espejo dorado del Webb",
+			"caption": {
+				"simple": "Este es el gran espejo dorado del telescopio Webb. Está hecho de 18 piezas que encajan como baldosas.",
+				"standard": "El espejo completamente montado del telescopio espacial James Webb en una sala limpia. Sus 18 piezas recubiertas de oro funcionan juntas como un solo espejo."
+			},
+			"alt": "Un gran espejo dorado hecho de piezas de seis lados, con un espejo más pequeño sujeto delante con brazos finos."
+		},
+		"jwst-mirror-engineers": {
+			"title": "Revisando el espejo dorado",
+			"caption": {
+				"simple": "Dos personas con trajes blancos revisan el espejo dorado del telescopio Webb. Una está a la izquierda. La otra es solo un reflejo: ¡la ves en el espejo!",
+				"standard": "Los ingenieros midieron el espejo del Webb antes de las pruebas que imitaban las sacudidas y el ruido del lanzamiento de un cohete. Una de las personas está a la izquierda; a la otra se la ve reflejada en el oro."
+			},
+			"alt": "Un enorme espejo de piezas doradas de seis lados; una persona con traje blanco y mascarilla está de pie en una plataforma elevadora a la izquierda, y otra con una lámpara brillante se refleja en el oro."
+		},
+		"jwst-launch": {
+			"title": "El Webb deja la Tierra",
+			"caption": {
+				"simple": "Un cohete sube el telescopio Webb al espacio. Salió el día de Navidad.",
+				"standard": "Un cohete Ariane 5 lleva el telescopio Webb al espacio desde la Guayana Francesa el 25 de diciembre de 2021."
+			},
+			"alt": "Un cohete que sube entre nubes finas sobre una larga y brillante cola de fuego."
+		},
+		"jwst-deep-field": {
+			"title": "El primer campo profundo del Webb",
+			"caption": {
+				"simple": "Casi cada punto y cada manchita de aquí es una galaxia, una enorme familia de estrellas. Todas caben en un trocito diminuto del cielo.",
+				"standard": "Miles de galaxias en un trocito diminuto de cielo, vistas en luz infrarroja y mostradas en colores visibles. El cúmulo SMACS 0723, en el centro, curva la luz de galaxias que están muy por detrás."
+			},
+			"alt": "Un cielo negro abarrotado de galaxias de muchas formas y colores, algunas estiradas en arcos finos, y unas pocas estrellas brillantes con largas puntas."
+		},
+		"jwst-cosmic-cliffs": {
+			"title": "Los Acantilados Cósmicos",
+			"caption": {
+				"simple": "Parecen montañas, pero son enormes nubes de gas y polvo. Las estrellas jóvenes y brillantes de arriba han abierto a soplidos un hueco gigante en la nube.",
+				"standard": "Estas montañas son el borde de un hueco gigante en la nebulosa de Carina, a unos 7600 años luz, excavado en el gas y el polvo por estrellas jóvenes y calientes. Es luz infrarroja, mostrada en colores visibles."
+			},
+			"alt": "Nubes de color óxido con forma de montañas escarpadas bajo un cielo azul intenso lleno de estrellas brillantes con puntas."
+		},
+		"jwst-pillars": {
+			"title": "Los Pilares de la Creación",
+			"caption": {
+				"simple": "Estas torres gigantes son nubes de gas y polvo. Dentro de ellas están naciendo estrellas nuevas.",
+				"standard": "Torres de gas y polvo en la nebulosa del Águila, a 6500 años luz, donde se están formando estrellas nuevas. Es luz infrarroja, mostrada en colores visibles."
+			},
+			"alt": "Tres nubes altas, marrones y naranjas, que se alzan hacia un cielo azul lleno de estrellas."
+		},
+		"jwst-southern-ring": {
+			"title": "La nebulosa del Anillo del Sur",
+			"caption": {
+				"simple": "Una estrella vieja ha soplado grandes anillos de gas y polvo. Brillan a su alrededor como una burbuja.",
+				"standard": "Una estrella moribunda ha expulsado capas de gas y polvo, a unos 2500 años luz. Es luz infrarroja, mostrada en colores visibles."
+			},
+			"alt": "Un anillo ovalado y luminoso, azul pálido por dentro y naranja en el borde, con una estrella brillante en el centro, sobre negro."
+		},
+		"juno-clean-room": {
+			"title": "Juno en la báscula",
+			"caption": {
+				"simple": "Esta es la nave Juno antes de ir al espacio. Están comprobando cuánto pesa. Sus anchos paneles, que sacan energía de la luz del Sol, están plegados.",
+				"standard": "Juno, inclinada sobre un banco de pruebas en Florida para comprobar su peso y su equilibrio. Sus largos paneles solares están plegados para el lanzamiento."
+			},
+			"alt": "Una nave con paneles oscuros plegados y una antena de plato, inclinada sobre un soporte blanco, con personas con trajes blancos debajo."
+		},
+		"juno-launch": {
+			"title": "Juno despega",
+			"caption": {
+				"simple": "Un cohete sube la nave Juno al espacio. Tardó cinco años en llegar a Júpiter.",
+				"standard": "Un cohete Atlas V lanza Juno desde Cabo Cañaveral el 5 de agosto de 2011, en un viaje de cinco años a Júpiter."
+			},
+			"alt": "Un cohete que despega desde una plataforma entre cuatro altos mástiles, con tierra verde y el mar azul detrás."
+		},
+		"juno-solar-panels": {
+			"title": "Los enormes paneles solares de Juno",
+			"caption": {
+				"simple": "Unas personas con trajes blancos pliegan una de las largas alas de Juno. Las alas sacan energía de la luz del Sol.",
+				"standard": "Unos técnicos pliegan uno de los tres paneles solares de Juno para el lanzamiento. La luz del Sol es débil en Júpiter, así que los paneles tienen que ser muy grandes."
+			},
+			"alt": "Una fila muy larga de paneles solares oscuros, más altos que las personas con trajes blancos que trabajan a lo largo de ella."
+		},
+		"europaclipper-clean-room": {
+			"title": "Europa Clipper antes del lanzamiento",
+			"caption": {
+				"simple": "Esta es la nave Europa Clipper antes de ir al espacio. El disco plateado es su antena. Las fundas rojas protegen sus paneles plegados.",
+				"standard": "Europa Clipper en Florida, unas semanas antes del lanzamiento. El disco plateado es su antena principal, y unas fundas rojas protegen los paneles solares plegados."
+			},
+			"alt": "Una nave con un gran disco plateado y altas fundas rojas sobre un carro, con personas cerca vestidas con trajes de sala limpia azul oscuro."
+		},
+		"europaclipper-test-chamber": {
+			"title": "Pruebas para el espacio",
+			"caption": {
+				"simple": "Europa Clipper cuelga dentro de una sala de pruebas gigante. Se saca el aire para ver si está lista para ir al espacio.",
+				"standard": "Europa Clipper cuelga dentro de una enorme cámara de vacío, donde los ingenieros comprobaron que puede soportar el frío y el calor del espacio sin aire."
+			},
+			"alt": "Una nave que cuelga de soportes envueltos en dorado dentro de una cámara redonda, alta y oscura."
+		},
+		"europaclipper-launch": {
+			"title": "Europa Clipper despega",
+			"caption": {
+				"simple": "Un cohete sube la nave Europa Clipper al espacio. Va hacia Europa, una luna helada de Júpiter.",
+				"standard": "Un cohete Falcon Heavy lanza Europa Clipper desde Florida el 14 de octubre de 2024, camino de Europa, una luna de Júpiter."
+			},
+			"alt": "Un cohete que sube desde una nube de humo hacia un cielo despejado, sobre tierra verde."
+		},
+		"europaclipper-first-stars": {
+			"title": "Las primeras estrellas de Europa Clipper",
+			"caption": {
+				"simple": "Europa Clipper hizo esta foto en el espacio. Muestra estrellas como puntitos. La nave mira las estrellas para saber hacia dónde está mirando.",
+				"standard": "La primera imagen de Europa Clipper desde el espacio: un mosaico de tres tomas de estrellas hechas por las cámaras que usa para saber hacia dónde apunta."
+			},
+			"alt": "Un cuadrado gris oscuro salpicado de unos pocos puntitos de luz blanca."
+		}
+	},
+	"places": {
+		"caloris-planitia": "Cuenca Caloris",
+		"hokusai": "Cráter Hokusai",
+		"cairo": "El Cairo y el Nilo",
+		"madras-oregon": "Madras, Oregón",
+		"spruce-knob": "Spruce Knob",
+		"gale-crater": "Cráter Gale",
+		"olympus-mons": "Olympus Mons",
+		"utopia-planitia": "Utopia Planitia",
+		"jezero-crater": "Cráter Jezero",
+		"gusev-crater": "Cráter Gusev",
+		"apollo11-site": "Lugar de aterrizaje del Apolo 11",
+		"apollo17-site": "Lugar de aterrizaje del Apolo 17",
+		"tycho": "Cráter Tycho",
+		"stickney": "Cráter Stickney",
+		"loki-patera": "Loki Patera",
+		"tvashtar": "Tvashtar Paterae",
+		"zal-patera": "Zal Patera",
+		"conamara-chaos": "Conamara Chaos",
+		"thera-macula": "Thera Macula",
+		"uruk-sulcus": "Uruk Sulcus",
+		"valhalla": "Valhalla",
+		"herschel-crater": "Cráter Herschel",
+		"enceladus-south-pole": "Géiseres del polo sur",
+		"huygens-landing-site": "Lugar de aterrizaje de Huygens",
+		"verona-rupes": "Verona Rupes",
+		"occator": "Cráter Occator",
+		"ahuna-mons": "Ahuna Mons",
+		"sputnik-planitia": "Sputnik Planitia",
+		"tenzing-montes": "Tenzing Montes",
+		"al-idrisi-montes": "Al-Idrisi Montes",
+		"near-landing-site": "Lugar de aterrizaje de NEAR Shoemaker",
+		"rheasilvia": "Cráter Rheasilvia",
+		"marcia": "Cráter Marcia"
+	},
+	"makers": {
+		"sdo": "Observatorio de Dinámica Solar",
+		"nasa-photographer": "Fotógrafo de la NASA",
+		"solar-orbiter": "Solar Orbiter",
+		"messenger": "MESSENGER",
+		"mariner10": "Mariner 10",
+		"galileo": "Sonda Galileo",
+		"bepicolombo": "BepiColombo",
+		"apollo17": "Tripulación del Apollo 17",
+		"dscovr": "DSCOVR",
+		"iss": "Estación Espacial Internacional",
+		"iss-crew": "Tripulación de la Estación Espacial",
+		"hubble": "Telescopio espacial Hubble",
+		"viking1-orbiter": "Orbitador Viking 1",
+		"curiosity": "Rover Curiosity",
+		"perseverance": "Rover Perseverance",
+		"viking2-lander": "Módulo de aterrizaje Viking 2",
+		"spirit": "Rover Spirit",
+		"lro": "Lunar Reconnaissance Orbiter",
+		"clementine": "Nave Clementine",
+		"apollo8": "Tripulación del Apolo 8",
+		"apollo11": "Tripulación del Apolo 11",
+		"mro": "Mars Reconnaissance Orbiter",
+		"mars-global-surveyor": "Mars Global Surveyor",
+		"huygens": "Sonda Huygens",
+		"dawn": "Sonda Dawn",
+		"osiris-rex": "OSIRIS-REx",
+		"near-shoemaker": "NEAR Shoemaker",
+		"spitzer": "Telescopio espacial Spitzer",
+		"rosetta": "Sonda Rosetta",
+		"shuttle-crew": "Tripulación del transbordador espacial"
+	}
+}

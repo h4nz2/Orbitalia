@@ -14,9 +14,11 @@ import {
 } from "./catalog"
 import {
 	formatDateTimeUTC,
+	formatDateUTC,
 	formatNumber,
 	formatQuantity,
 	formatSignificant,
+	type DatePrecision,
 	type IntlUnit,
 } from "./format"
 import { formatMessage, lookupMessage, type MessageValues } from "./messages"
@@ -48,6 +50,8 @@ export interface I18n {
 	): string
 	/** `formatDateTimeUTC`: "Sep 24, 2026, 10:35 UTC". */
 	dateTimeUTC(date: Date): string
+	/** `formatDateUTC`: "April 15, 2015", "April 2015" or "1980", as precisely as it is known. */
+	dateUTC(date: Date, precision?: DatePrecision): string
 }
 
 export interface I18nOptions {
@@ -105,5 +109,6 @@ export function createI18n({
 		quantity: (value, unit, display) =>
 			formatQuantity(value, unit, formatLocale, display),
 		dateTimeUTC: (date) => formatDateTimeUTC(date, formatLocale),
+		dateUTC: (date, precision) => formatDateUTC(date, formatLocale, precision),
 	}
 }

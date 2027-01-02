@@ -1,12 +1,14 @@
 import { afterEach, describe, expect, it } from "vitest"
 
 import { J2000_JD } from "@/sim"
+import { usePhotosStore } from "@/store/photos"
 import { useScaleStore } from "@/store/scale"
 import { useSimStore } from "@/store/sim"
 import { simSearchSchema } from "@/store/simSearch"
 import { useSpacecraftStore } from "@/store/spacecraft"
 import { useTourStore } from "@/store/tour"
 
+import { loadTrajectories } from "../spacecraft/trajectories"
 import { nextStop, startTour, tourStatus } from "../tours/player"
 import { restoreStart } from "./restoreStart"
 
@@ -133,6 +135,41 @@ describe("restoreStart", () => {
 		expect(sim().view).toMatchObject({ kind: "craft", id: "voyager1" })
 		expect(craft().showSpacecraft).toBe(true)
 		expect(craft().selectedCraftId).toBe("voyager1")
+	})
+
+	it("shows the lesson's photograph on its spacecraft's card again (#82)", async () => {
+		await loadTrajectories()
+		const open = (link: object) => {
+			useSpacecraftStore.getState().selectCraft("cassini")
+			restoreStart(simSearchSchema.parse(link), true)
+			return [
+				useSpacecraftStore.getState().selectedCraftId,
+				usePhotosStore.getState().wanted,
+			]
+		}
+		const photo = "jupiter-pole-juno"
+		expect(open({ focus: "jupiter", craft: "juno", photo })).toEqual([
+			"juno",
+			photo,
+		])
+		expect(sim().view).toEqual({ kind: "body", id: "jupiter" })
+		// without a view of its own it is flown to, as on arrival, here without animation
+		expect(open({ craft: "juno", photo })).toEqual(["juno", photo])
+		expect(sim().view.kind).toBe("point")
+		expect(sim().transition?.durationMs).toBe(0)
+		// where the link puts the camera, over the overview and on a tour's stop
+		expect(open({ craft: "juno", photo, cam: "20_30_2" })).toEqual([
+			"juno",
+			photo,
+		])
+		expect(sim().view).toEqual({ kind: "overview" })
+		expect(
+			open({ craft: "juno", photo, tour: "grandTour", stop: "8" }),
+		).toEqual(["juno", photo])
+		expect(useTourStore.getState().index).toBe(7)
+		// on the world's card
+		expect(open({ focus: "jupiter", photo })).toEqual([null, photo])
+		usePhotosStore.setState(usePhotosStore.getInitialState(), true)
 	})
 
 	it("stops a running tour", () => {

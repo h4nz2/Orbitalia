@@ -63,6 +63,12 @@ describe("the sheet's heights (#60)", () => {
 		expect(nextHeight("full", heights)).toBe("small")
 		// no full of its own: from half back to small
 		expect(nextHeight("half", px({ ...list, natural: 200 }))).toBe("small")
+		// folded taller than half (a hunt's clue on a small phone): on up to full, then down
+		const clue = { small: 225, half: 197, full: 365 }
+		expect(nextHeight("half", clue)).toBe("full")
+		expect(nextHeight("full", clue)).toBe("small")
+		expect(stepHeight("half", 1, clue)).toBe("full")
+		expect(stepHeight("half", -1, clue)).toBe("small")
 	})
 
 	it("raises and lowers with the arrow keys, staying at the ends", () => {

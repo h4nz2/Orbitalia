@@ -6,7 +6,7 @@
  * interface hides and returns with one key or button outside presentation
  * mode; tools open one at a time; phones get the panels from the bottom.
  */
-import { expect, test, type Page } from "@playwright/test"
+import { expect, test, type Page } from "./support/test"
 
 import {
 	expandCard,
@@ -62,7 +62,7 @@ test("every control is two actions away, behind named entry points", async ({
 	await ready(page, "/solar_system?focus=earth&lang=en")
 
 	const layers = await openLayers(page)
-	await expect(layers.getByRole("switch")).toHaveCount(9)
+	await expect(layers.getByRole("switch")).toHaveCount(10)
 	await expect(layers.getByRole("switch", { name: "Always lit" })).toBeVisible()
 	// the spacecraft (#70) are a layer too, beside the small bodies
 	await expect(layers.getByRole("switch", { name: "Spacecraft" })).toBeVisible()

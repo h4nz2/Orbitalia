@@ -195,9 +195,13 @@ const stillChosen = (id: string): boolean =>
 /**
  * Selects the craft and flies the view to where it is now: a step of the
  * view history (#46). Chosen before the trajectories are in (the layer was
- * hidden, #73), it flies once they have arrived.
+ * hidden, #73), it flies once they have arrived. `instant`: it jumps.
  */
-export function showCraft(id: string, scale: ScaleSettings): void {
+export function showCraft(
+	id: string,
+	scale: ScaleSettings,
+	instant = false,
+): void {
 	const craft = spacecraftById.get(id)
 	if (craft === undefined) return
 	useSimStore.getState().markStep()
@@ -206,12 +210,13 @@ export function showCraft(id: string, scale: ScaleSettings): void {
 		if (!stillChosen(id)) return
 		const view = craftView(craft, useSimStore.getState().simTimeJD, scale)
 		if (view === null) return
-		useSimStore
-			.getState()
-			.goTo(
-				{ kind: "point", anchorId: view.anchorId, offsetKm: view.offsetKm },
-				{ shot: { distance: view.distance } },
-			)
+		useSimStore.getState().goTo(
+			{ kind: "point", anchorId: view.anchorId, offsetKm: view.offsetKm },
+			{
+				shot: { distance: view.distance },
+				durationMs: instant ? 0 : undefined,
+			},
+		)
 	})
 }
 

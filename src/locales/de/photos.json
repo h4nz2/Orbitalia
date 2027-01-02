@@ -1,0 +1,1985 @@
+{
+	"photos": {
+		"sun-sunspots": {
+			"title": "Die Sonne und ein Riesenfleck",
+			"caption": {
+				"simple": "Das ist die Sonne. Die dunklen Stellen sind Sonnenflecken. Dort ist es kühler als anderswo. Die größte Gruppe ist so breit wie 10 Erden.",
+				"standard": "Die Sonne im sichtbaren Licht, orange eingefärbt. Die große dunkle Gruppe unter der Mitte war ein Fleckengebiet von etwa zehn Erddurchmessern Breite, das größte in jenem 11-jährigen Sonnenzyklus."
+			},
+			"alt": "Eine orangefarbene Scheibe mit einer großen Gruppe dunkler Flecken knapp unter der Mitte und einigen kleinen Flecken anderswo."
+		},
+		"sun-ultraviolet-face": {
+			"title": "Die Sonne zieht ein Gesicht",
+			"caption": {
+				"simple": "Eine Kamera hat Licht gesehen, das unsere Augen nicht sehen. Dann wurde Farbe dazugegeben. Die hellen Stellen sind sehr unruhige, heiße Orte. Zusammen sehen sie aus wie ein Kürbisgesicht!",
+				"standard": "Extremes Ultraviolettlicht in Falschfarben zeigt die heiße äußere Gashülle der Sonne. Helle aktive Gebiete, in denen starker Magnetismus das Gas aufheizt, bildeten zufällig ein Gesicht wie bei einem Halloween-Kürbis."
+			},
+			"alt": "Eine dunkelorange Sonne mit hell leuchtenden Flecken, angeordnet wie Augen, Nase und grinsender Mund eines geschnitzten Kürbisses."
+		},
+		"sun-three-colours": {
+			"title": "Dreimal ultraviolett",
+			"caption": {
+				"simple": "Drei Streifen der Sonne, jeder mit einem anderen unsichtbaren Licht gesehen. Die Farben wurden dazugegeben. Der mittlere Streifen zeigt einen großen dunklen Fleck, der sich in den anderen versteckt.",
+				"standard": "Drei Ausschnitte der Sonne, jeder in einem anderen extremen Ultraviolettlicht und in Falschfarben. Der mittlere zeigt ein großes dunkles koronales Loch, das in den beiden anderen kaum zu erkennen ist."
+			},
+			"alt": "Die Sonne in drei senkrechte Streifen geteilt, rot, braun und golden gefärbt; der braune Streifen in der Mitte hat einen großen schwarzen Fleck."
+		},
+		"sun-prominence": {
+			"title": "Ein Bogen aus glühendem Gas",
+			"caption": {
+				"simple": "Ein riesiger Bogen aus glühendem Gas springt vom Rand der Sonne weg. Er ist viel größer als die Erde. Die Farbe zeigt Licht, das unsere Augen nicht sehen, und wurde dazugegeben.",
+				"standard": "Eine Protuberanz bricht vom Sonnenrand aus, gesehen in extremem Ultraviolettlicht und in Falschfarben. Der Bogen aus glühendem Gas wird von Magnetkräften gehalten und fortgeschleudert und ist weit größer als die Erde."
+			},
+			"alt": "Ein großer rot-oranger Gasbogen, der vom Rand der Sonne in den schwarzen Weltraum hinausragt."
+		},
+		"sun-corona-eclipse": {
+			"title": "Die Krone der Sonne",
+			"caption": {
+				"simple": "Hier steht der Mond genau vor der Sonne. Jetzt sieht man den sanften weißen Schein um die Sonne. Er heißt Korona. Schau nie ohne Schutzbrille in die Sonne.",
+				"standard": "Bei einer totalen Sonnenfinsternis verdeckt der Mond die helle Scheibe, und die schwach leuchtende äußere Gashülle der Sonne, die Korona, erscheint als weiße Krone. Aufgenommen in Madras, Oregon."
+			},
+			"alt": "Eine schwarze Scheibe, umgeben von einem leuchtend weißen Strahlenkranz mit zarten Ausläufern vor schwarzem Himmel."
+		},
+		"sun-south-pole": {
+			"title": "Der Südpol der Sonne",
+			"caption": {
+				"simple": "Von der Erde aus sehen wir die Unterseite der Sonne kaum. Eine Raumsonde ist so geflogen, dass sie dorthin schauen konnte. Die Linien und die Farbe wurden dazugegeben.",
+				"standard": "Solar Orbiter neigte seine Bahn, um auf eine Gegend der Sonne zu blicken, die von der Erde aus verborgen bleibt: den Südpol. Extremes Ultraviolettlicht in Falschfarben, mit von der ESA ergänzten Gitterlinien."
+			},
+			"alt": "Die untere Hälfte einer goldenen Sonne, überzogen von feinen Gitterlinien, mit einem kleinen markierten Quadrat am Südpol."
+		},
+		"sun-parker-streamer": {
+			"title": "In der äußeren Sonnenhülle",
+			"caption": {
+				"simple": "Eine Raumsonde flog nah an der Sonne und sah diesen hellen Strahl, der von ihr ausgeht. Der kleine helle Punkt ist der Planet Merkur.",
+				"standard": "Die Parker Solar Probe blickt am Sonnenrand vorbei auf einen Streamer, einen langen Strahl aus Materie in der dünnen äußeren Atmosphäre der Sonne. Der helle Punkt ist der Planet Merkur; die dunklen Flecken entstehen bei der Bildbearbeitung."
+			},
+			"alt": "Orangefarbenes Bild mit hellen Strahlen, die sich vom linken Rand ausbreiten, und einem hellen Punkt nahe der Mitte."
+		},
+		"mercury-globe": {
+			"title": "Merkur und seine hellen Strahlen",
+			"caption": {
+				"simple": "Das ist Merkur, der kleinste Planet. Die hellen Linien sind Staub und Gestein. Sie wurden herausgeschleudert, als Brocken aus dem Weltraum einschlugen.",
+				"standard": "MESSENGER blickte beim Wegfliegen auf den Merkur zurück. Lange helle Strahlen, herausgeschleudert beim Einschlag junger Krater, ziehen sich über große Teile des Planeten."
+			},
+			"alt": "Ein grauer Planet voller Krater, mit einem hellen Strahlenkrater nahe der Mitte und langen blassen Streifen quer darüber."
+		},
+		"mercury-caloris": {
+			"title": "Das Caloris-Becken",
+			"caption": {
+				"simple": "Vor langer Zeit schlug ein riesiger Brocken aus dem Weltraum auf dem Merkur ein. So entstand diese große runde Mulde. Dann füllte Lava sie. Später machten kleinere Brocken die kleinen Krater.",
+				"standard": "Ein Mosaik von Caloris, einer gewaltigen Schüssel, die ein riesiger Einschlag hinterließ. Später füllte Lava sie; ihr Boden ist rissig und mit jüngeren Kratern übersät. Sie ist etwa so groß wie Alaska."
+			},
+			"alt": "Grauer Boden von oben, mit einem sehr großen runden Becken, umringt von Bergen und bedeckt mit kleinen Kratern und Rissen."
+		},
+		"mercury-hokusai": {
+			"title": "Im Hokusai-Krater",
+			"caption": {
+				"simple": "Schau in einen großen Krater auf dem Merkur. Der Einschlag war so heftig, dass Gestein geschmolzen ist. Es wurde zu einem flachen Boden mit kleinen Bergen in der Mitte.",
+				"standard": "Ein Mosaik aus schräg aufgenommenen Blicken in den 114 km breiten Hokusai-Krater. Er hat Zentralberge, stufenförmige Wände und einen Boden aus Gestein, das beim Einschlag schmolz und dann erstarrte."
+			},
+			"alt": "Ein Kraterboden mit einer Berggruppe in der Mitte und gestuften Wänden, zusammengesetzt aus Bildern mit gezacktem Umriss."
+		},
+		"mercury-mariner10": {
+			"title": "Der Blick der ersten Sonde",
+			"caption": {
+				"simple": "Die erste Raumsonde, die den Merkur besucht hat, machte dieses Bild vor langer Zeit. Viele kleine Bilder wurden zu einem zusammengesetzt.",
+				"standard": "Mariner 10 war die erste Sonde, die den Merkur besuchte. Dieses Mosaik aus mehr als 140 Aufnahmen entstand beim Wegfliegen, etwa zwei Stunden nach der größten Annäherung."
+			},
+			"alt": "Ein halber grauer Kraterplanet, von rechts beleuchtet."
+		},
+		"mercury-lunar-eclipse": {
+			"title": "Eine Finsternis, vom Merkur gesehen",
+			"caption": {
+				"simple": "Eine Raumsonde beim Merkur hat nach Hause geschaut. Zuerst sah sie zwei Punkte: die Erde und den Mond. Dann wanderte der Mond in den Schatten der Erde und war scheinbar weg.",
+				"standard": "Von seiner Bahn um den Merkur aus sah MESSENGER Erde und Mond als zwei Punkte. Eine Stunde später war der Mond in den Erdschatten gewandert und verschwunden: eine Mondfinsternis."
+			},
+			"alt": "Zwei schwarze Quadrate nebeneinander. Das linke zeigt zwei kleine Punkte; das rechte, eine Stunde später, nur noch einen."
+		},
+		"venus-mariner10": {
+			"title": "Venus im Wolkenmantel",
+			"caption": {
+				"simple": "Die Venus ist von dicken Wolken bedeckt. Darum können wir den Boden nicht sehen. Hier siehst du dieselbe Ansicht zweimal. Die rechte wurde kräftiger gemacht, damit man die Wirbel sieht.",
+				"standard": "Zwei Fassungen einer neu bearbeiteten Aufnahme von Mariner 10: rechts ist der Kontrast erhöht, um die Muster zu zeigen. Dicke Wolken aus Schwefelsäure verbergen den Boden vollständig."
+			},
+			"alt": "Zwei Ansichten desselben cremeweißen Planeten nebeneinander; die rechte zeigt wirbelnde Bänder deutlicher."
+		},
+		"venus-violet-clouds": {
+			"title": "Wolkenmuster in violettem Licht",
+			"caption": {
+				"simple": "In violettem Licht zeigen die Wolken der Venus Streifen und Wirbel. Sehr starke Winde treiben sie um den Planeten. Die blaue Farbe wurde dazugegeben.",
+				"standard": "Galileo fotografierte die Venus durch einen Violettfilter, in dem die Wolkenzeichnung gut hervortritt. Das Bild ist blau eingefärbt und geschärft, um die von heftigen Winden geformten Bänder und Wirbel zu zeigen."
+			},
+			"alt": "Ein blauer Planet, teils im Schatten, bedeckt mit Streifen und wirbelnden weißen Wolken."
+		},
+		"venus-transit": {
+			"title": "Venus zieht vor der Sonne vorbei",
+			"caption": {
+				"simple": "Der kleine schwarze Punkt ist der Planet Venus. Er zieht vor der riesigen Sonne vorbei. Die anderen winzigen Flecken sind Sonnenflecken. Das passiert erst in sehr langer Zeit wieder.",
+				"standard": "Der kleine schwarze Kreis ist die Venus, die zwischen uns und der Sonne vorbeizieht, gesehen vom Solar Dynamics Observatory. Den nächsten solchen Durchgang gibt es erst 2117."
+			},
+			"alt": "Die orangefarbene Sonne mit einigen winzigen Sonnenflecken und einem runden schwarzen Punkt nahe am Rand, links der Mitte und weit im oberen Teil."
+		},
+		"venus-bepicolombo": {
+			"title": "Knapp an der Venus vorbei",
+			"caption": {
+				"simple": "Eine Raumsonde auf dem Weg zum Merkur flog nah an der Venus vorbei. Sie sah den hellen Planeten und ein Stück von sich selbst. Die Venus zog an ihr und half ihr, richtig abzubiegen.",
+				"standard": "Eine Überwachungskamera von BepiColombo, unterwegs zum Merkur, hielt die Venus aus 1573 km Entfernung fest, mit der Antenne der Sonde im Vordergrund. Die Anziehung des Planeten half beim Steuern."
+			},
+			"alt": "Ein Schwarz-Weiß-Bild: die riesige leuchtende Rundung eines Planeten hinter Teilen einer Raumsonde und einer Schüsselantenne."
+		},
+		"venus-parker-nightside": {
+			"title": "Die Nachtseite der Venus",
+			"caption": {
+				"simple": "Das ist die dunkle Seite der Venus. Der heiße Boden glüht ein wenig. So sieht man ein hohes Land als dunklen Fleck.",
+				"standard": "Die Parker Solar Probe sah die Nachtseite der Venus schwach glimmen. Der dunkle Fleck ist Aphrodite Terra, ein Hochland, das sich durch die Wolken abzeichnet; die Striche sind Staubkörnchen und Teilchen, und der dunkle Punkt weiter unten ist ein Kamerafehler."
+			},
+			"alt": "Schwarz-Weiß: ein Teil eines schwach leuchtenden Planeten mit hellem Rand und einem dunkleren Fleck, zwischen Sternen und feinen Strichen."
+		},
+		"earth-blue-marble": {
+			"title": "Die blaue Murmel",
+			"caption": {
+				"simple": "Astronauten haben das auf dem Weg zum Mond aufgenommen. Du siehst Afrika, das blaue Meer, weiße Wolken und unten das Eis.",
+				"standard": "Die Crew von Apollo 17 nahm dieses Bild auf dem Weg zum Mond auf. Es reicht vom Mittelmeer bis zum Eis der Antarktis, und fast die ganze Küste Afrikas ist zu sehen."
+			},
+			"alt": "Die ganze runde Erde: blaue Ozeane, braunes Afrika, wirbelnde weiße Wolken und unten eine weiße Eiskappe."
+		},
+		"earth-moon-crossing": {
+			"title": "Der Mond zieht an der Erde vorbei",
+			"caption": {
+				"simple": "Ein Satellit, der sehr weit weg ist, sah den Mond vor der Erde vorbeiziehen. Die Seite des Mondes, die du hier siehst, zeigt immer von uns auf der Erde weg.",
+				"standard": "Der Satellit DSCOVR beobachtete aus rund 1,6 Millionen km Entfernung, wie der Mond vor der Erde vorbeizog. Das ist die Seite des Mondes, die wir von zu Hause aus nie sehen."
+			},
+			"alt": "Eine blaue Erde mit Wolken, davor der runde, dunklere graue Mond."
+		},
+		"earth-pale-blue-dot": {
+			"title": "Der blassblaue Punkt",
+			"caption": {
+				"simple": "Der winzige Punkt ist die Erde! Voyager 1 hat das von sehr, sehr weit weg aufgenommen. Alle Menschen, die du kennst, leben auf diesem Punkt. Die Streifen sind Sonnenlicht, das in der Kamera gestreut wurde.",
+				"standard": "Voyager 1 blickte aus mehr als 6 Milliarden km zurück und sah die Erde nur als Lichtpunkt, zufällig mitten in einem Streifen Sonnenlicht, das in der Kamera gestreut wurde. Das Bild ist stark vergrößert und wirkt deshalb körnig."
+			},
+			"alt": "Ein körniges dunkelgraues Bild mit schrägen Bändern aus schwachem Licht; ein einzelner winziger blasser Punkt liegt im hellsten Band."
+		},
+		"earth-hurricane": {
+			"title": "Das Auge eines Hurrikans",
+			"caption": {
+				"simple": "Von der Raumstation aus sieht man einen riesigen Sturm. Er heißt Hurrikan. Die Wolken drehen sich um ein Loch in der Mitte. Es heißt Auge.",
+				"standard": "Kameras außen an der Raumstation blicken auf den Hurrikan Florence über dem Atlantik hinab. Die Wolken kreisen um ein klares Auge, mit Winden von etwa 210 km pro Stunde."
+			},
+			"alt": "Eine riesige weiße Wolkenspirale mit einem kleinen runden Loch in der Mitte, von oben gesehen, an Teilen der Raumstation vorbei."
+		},
+		"earth-aurora": {
+			"title": "Südlicht von oben",
+			"caption": {
+				"simple": "Diese grünen Lichter heißen Südlicht. Winzige Teilchen, die die Sonne wegschleudert, treffen hoch oben auf die Luft und bringen sie zum Leuchten.",
+				"standard": "Grüne Vorhänge der Aurora australis, des Südlichts, spannen sich über den Indischen Ozean, gesehen von der Raumstation. Teilchen von der Sonne bringen die hohe Luft zum Leuchten."
+			},
+			"alt": "Grünes, wogendes Licht über einem dunklen, bewölkten Ozean, davor Teile der Raumstation und ein angedocktes Raumschiff."
+		},
+		"earth-nile-night": {
+			"title": "Der Nil bei Nacht",
+			"caption": {
+				"simple": "Nachts zeigen die Lichter, wo Menschen wohnen. Hier folgen sie einem langen Fluss, dem Nil, bis zur großen Stadt Kairo in Ägypten.",
+				"standard": "Die Lichter der Städte zeichnen den Nil durch Ägypten nach, bis zur riesigen Stadt Kairo, wo das Delta des Flusses beginnt. Gesehen von der Raumstation nach ein Uhr nachts."
+			},
+			"alt": "Eine gewundene Linie aus goldenen und weißen Lichtern auf schwarzem Boden, die sich zu einer sehr hellen Stadt verbreitert."
+		},
+		"earth-sky-eclipse": {
+			"title": "Aus Tag wird Dämmerung",
+			"caption": {
+				"simple": "Der Mond verdeckt die Sonne, und für kurze Zeit wird es mitten am Tag dunkel. Die Menschen schauen zum weißen Ring am Himmel hinauf.",
+				"standard": "Menschen in Madras, Oregon, beobachten eine totale Sonnenfinsternis. Für ein paar Minuten verdunkelt sich der Himmel, rund um den Horizont liegt ein Schein wie bei Sonnenuntergang, und oben leuchtet die Korona der Sonne."
+			},
+			"alt": "Ein tiefblauer Himmel wie am Abend mit einem kleinen hellen Ring weit oben, über einer Menschenmenge auf einem Sportplatz und einem orangefarbenen Horizont."
+		},
+		"earth-sky-meteor": {
+			"title": "Der Nachthimmel vom Boden aus",
+			"caption": {
+				"simple": "Das ist der Nachthimmel, vom Boden aus gesehen. Der dünne helle Strich ist eine Sternschnuppe. Das wolkige Sternenband ist die Milchstraße, unsere Heimat im Weltall.",
+				"standard": "Ein Meteor zieht über dem Spruce Knob in West Virginia an der Milchstraße vorbei. Die Kamera sammelte 30 Sekunden lang Licht und zeigt deshalb mehr Sterne, als das Auge auf einmal erfassen würde."
+			},
+			"alt": "Eine Sternennacht über dunklen Kiefern, mit dem dunstigen Band der Milchstraße und einem kurzen hellen Strich."
+		},
+		"mars-hubble": {
+			"title": "Der Mars durchs Teleskop",
+			"caption": {
+				"simple": "Das ist der Mars, gesehen von einem Teleskop, das hoch über der Erde fliegt. Die weißen und hellblauen Stellen sind Wolken und Reif. Die orangefarbenen Stellen sind trockenes, staubiges Land.",
+				"standard": "So sah das Hubble-Weltraumteleskop den Mars aus etwa 80 Millionen Kilometern Entfernung. Wolken und Reif leuchten weiß und blassblau an seinen Rändern, und das orangefarbene Land in der Mitte gehört vielleicht zum ältesten des Planeten."
+			},
+			"alt": "Die ganze runde Scheibe des Mars vor Schwarz: orangefarbenes Land in der Mitte, darunter dunkelbraune Flecken und am Rand weiße und blassblaue Wolken."
+		},
+		"mars-valles-marineris": {
+			"title": "Die große Schlucht des Mars",
+			"caption": {
+				"simple": "Die lange Narbe in der Mitte ist eine riesige Schlucht, also ein sehr tiefes Tal. Sie ist länger als viele Länder. Die drei dunklen Punkte links sind Vulkane. Viele kleine Bilder wurden zu diesem großen zusammengesetzt, und die Farben wurden kräftiger gemacht.",
+				"standard": "Die lange Narbe in der Mitte sind die Valles Marineris, ein über 3000 km langes System von Schluchten. Die drei dunklen Punkte links sind Vulkane. Es ist ein Mosaik aus 102 Bildern mit verstärkten Farben."
+			},
+			"alt": "Eine Seite des Mars mit gezackten Rändern, wo die Bilder enden: braunes und orangefarbenes Land, eine lange dunkle Schlucht in der Mitte und links drei runde dunkle Flecken."
+		},
+		"mars-olympus-mons": {
+			"title": "Olympus Mons von oben",
+			"caption": {
+				"simple": "Das ist der größte Vulkan, den wir kennen, von hoch oben gesehen. Er ist so breit wie ein ganzes Land. Das kleine Loch in der Mitte ist die Spitze des Vulkans, und rund um seinen Fuß ziehen sich hohe Steilwände.",
+				"standard": "Olympus Mons ist der größte bekannte Vulkan im Sonnensystem, mehr als 600 km breit. Sein Gipfel ist zu einem Kessel eingesunken, und die Steilwände an seinem Fuß sind bis zu 6 km hoch. Es ist ein Mosaik aus mehreren Bildern."
+			},
+			"alt": "Ein riesiger runder Vulkan senkrecht von oben, dunkel und gerillt, mit einem Kessel in der Mitte und einem hellen Ring aus Steilwänden, auf einer glatten rosafarbenen Ebene."
+		},
+		"mars-blue-sunset": {
+			"title": "Blauer Sonnenuntergang auf dem Mars",
+			"caption": "Auf dem Mars ist der Himmel rund um die untergehende Sonne blau. Der feine Staub in der Luft lässt blaues Licht besser durch als rotes und gelbes.",
+			"alt": "Eine kleine weiße Sonne knapp über dunklen Hügeln, umgeben von einem blassblauen Schein an einem grauen Himmel."
+		},
+		"mars-earth-evening-star": {
+			"title": "Die Erde am Abendhimmel des Mars",
+			"caption": {
+				"simple": "Der winzige Punkt am Himmel ist die Erde, unser Zuhause. So sieht sie nach Sonnenuntergang vom Mars aus: wie ein heller Abendstern.",
+				"standard": "Etwa 80 Minuten nach Sonnenuntergang ist die Erde der hellste Punkt am Marshimmel. Knapp darunter steht der viel schwächere Mond."
+			},
+			"alt": "Ein dunkelgrauer Abendhimmel über einer schwarzen Hügellinie mit einem einzigen winzigen Lichtpunkt: der Erde."
+		},
+		"mars-curiosity-selfie": {
+			"title": "Selbstporträt eines Rovers",
+			"caption": {
+				"simple": "Der Rover Curiosity hat sich selbst fotografiert. Eine Kamera an seinem langen Arm hat viele kleine Bilder gemacht, und Menschen auf der Erde haben sie zusammengesetzt. Der Fels hinter dem Rover ist so hoch wie ein Haus.",
+				"standard": "Der Rover Curiosity vor dem Mont Mercou, einem etwa 6 Meter hohen Fels. Die Kamera am Ende seines Roboterarms machte 60 Aufnahmen, und 11 weitere von der Kamera auf seinem Mast vervollständigen das Mosaik."
+			},
+			"alt": "Ein staubbedeckter Rover mit sechs Rädern steht auf rissigem, hellem Gestein, dahinter Sandrippel, eine kleine Steilwand und Hügel unter einem gelbbraunen Himmel."
+		},
+		"mars-phobos-crossing-the-sun": {
+			"title": "Phobos zieht vor der Sonne vorbei",
+			"caption": {
+				"simple": "Die dunkle Form ist Phobos, ein kleiner Mond des Mars. Er zieht gerade vor der Sonne vorbei. Phobos ist zu klein, um die ganze Sonne zu verdecken. Deshalb wird es nie dunkel.",
+				"standard": "Phobos, der größere der beiden Marsmonde, zieht vor der Sonne vorbei. Er ist zu klein und zu unförmig, um sie zu bedecken, und nach weniger als einer Minute ist er wieder weg."
+			},
+			"alt": "Die Sonne als orangefarbene Scheibe vor Schwarz, teilweise verdeckt von der dunklen, unförmigen Gestalt eines Mondes."
+		},
+		"mars-frost": {
+			"title": "Reif auf dem Marsboden",
+			"caption": {
+				"simple": "Das Weiße auf dem Boden ist Reif, wie an einem kalten Wintermorgen. Er ist so dünn, dass man daraus keinen Schneemann bauen könnte. Unten sieht man ein Stück der Landesonde, die das Bild gemacht hat.",
+				"standard": "Eine sehr dünne Schicht Wassereis liegt auf den Steinen und dem Boden rund um den Lander Viking 2 in der Ebene Utopia Planitia. Sie blieb etwa 100 Tage liegen."
+			},
+			"alt": "Eine flache, rötliche Ebene voller Steine, dazwischen dünner weißer Reif, unter einem blassorangefarbenen Himmel; unten ein Teil der Landesonde."
+		},
+		"mars-gusev-sunset": {
+			"title": "Sonnenuntergang über dem Gusev-Krater",
+			"caption": {
+				"simple": "Die Sonne geht hinter dem Rand eines riesigen Kraters unter, eines großen runden Lochs von einem Einschlag. Der Mars ist weiter von der Sonne weg als wir. Darum sieht die Sonne dort kleiner aus.",
+				"standard": "Die Sonne versinkt hinter dem Rand des Gusev-Kraters, gesehen vom Rover Spirit an seinem 489. Marstag. Der Mars ist weiter von der Sonne entfernt als die Erde, deshalb wirkt die Sonne dort kleiner. Es ist ein Mosaik."
+			},
+			"alt": "Eine winzige weiße Sonne tief über einem dunklen Horizont, umgeben von einem weiten blauen Schein, der in einen bräunlich grauen Himmel übergeht."
+		},
+		"jupiter-cassini-portrait": {
+			"title": "Jupiter, der Riesenplanet",
+			"caption": {
+				"simple": "Das ist der größte Planet. Eine Raumsonde machte dieses Bild auf dem Weg zum Saturn. Die Streifen sind Wolken. Suche das große rote Oval. Es ist ein riesiger Sturm.",
+				"standard": "Cassinis detailreichstes Porträt des Jupiter, ein Mosaik in Echtfarben, aufgenommen auf dem Weg zum Saturn. Die Streifen sind Wolkenbänder, und der Große Rote Fleck liegt im unteren Teil."
+			},
+			"alt": "Jupiter mit cremefarbenen und braunen Wolkenstreifen und einem rötlichen Oval im Süden; sein rechter Rand geht in die Nacht über."
+		},
+		"jupiter-red-spot-voyager1": {
+			"title": "Der Große Rote Fleck",
+			"caption": {
+				"simple": "Der Große Rote Fleck ist ein Sturm. Er ist so groß, dass die Erde hineinpassen würde. Die welligen Wolken daneben zeigen, wie der Wind wirbelt.",
+				"standard": "Voyager 1 sah sich den Großen Roten Fleck aus der Nähe an, einen Sturm, der breiter ist als die Erde. Die welligen Wolken links davon zeigen, wie wild die Luft um ihn herum brodelt."
+			},
+			"alt": "Ein großer orangeroter, ovaler Sturm zwischen wirbelnden cremefarbenen, braunen und weißen Wolken."
+		},
+		"jupiter-io-voyager2": {
+			"title": "Ein Mond vor dem Jupiter",
+			"caption": {
+				"simple": "Die kleine Kugel ist Io, ein Mond des Jupiter. Io ist etwa so groß wie unser Mond. Sieh nur, wie klein er neben Jupiter aussieht!",
+				"standard": "Voyager 2 erwischte den Mond Io, als er vor den südlichen Wolken des Jupiter vorbeizog. Io ist etwa so groß wie unser Mond und wirkt hier doch winzig."
+			},
+			"alt": "Der kleine gelbe Mond Io vor den blassen Wolkenbändern der südlichen Hälfte des Jupiter."
+		},
+		"jupiter-pole-juno": {
+			"title": "Der Südpol des Jupiter",
+			"caption": {
+				"simple": "Eine Raumsonde namens Juno flog über die Unterseite des Jupiter. Hier gibt es keine Streifen. Dafür gibt es viele runde Stürme.",
+				"standard": "Juno flog über die Pole des Jupiter und sah, was wir von der Erde aus nicht sehen können: Hier gibt es keine Streifen, dafür viele wirbelnde Stürme."
+			},
+			"alt": "Der halbe Jupiter von unterhalb seines Südpols aus gesehen, gräulich und mit ovalen Stürmen gesprenkelt; die andere Hälfte liegt im Dunkeln."
+		},
+		"jupiter-webb-auroras": {
+			"title": "Ringe und Polarlichter in Infrarot",
+			"caption": {
+				"simple": "Dieses Teleskop sieht eine Art Wärmelicht, das unsere Augen nicht sehen. Die Farben wurden dazugegeben. Jupiter leuchtet oben und unten. Er hat auch ganz dünne Ringe!",
+				"standard": "Webbs Blick in Infrarot, ein Falschfarbenbild aus Aufnahmen durch zwei Filter: An beiden Polen leuchten Polarlichter, und die sehr schwachen Ringe des Jupiter sind zu sehen, dazu zwei winzige Monde. Die verschwommenen Flecken darunter sind wahrscheinlich ferne Galaxien."
+			},
+			"alt": "Jupiter mit leuchtenden Polen, einem hellen Großen Roten Fleck, der weiß aussieht, schwachen Ringen zu beiden Seiten und kleinen Lichtpunkten auf dunklem Hintergrund."
+		},
+		"jupiter-pioneer10": {
+			"title": "Pioneer 10 kommt an",
+			"caption": {
+				"simple": "Dieses Bild ist alt. Es stammt von der ersten Raumsonde, die je am Jupiter vorbeigeflogen ist. Der schwarze Punkt ist der Schatten eines Mondes.",
+				"standard": "Pioneer 10 war die erste Raumsonde, die am Jupiter vorbeiflog, und dies ist eines ihrer Bilder. Rechts der Mitte steht weit oben ein Mond, und der schwarze Punkt ist der Schatten eines Mondes."
+			},
+			"alt": "Jupiter mit rotbraunen Streifen, einem runden schwarzen Schatten auf seinen Wolken und, rechts der Mitte, weit oben, einem winzigen Mond."
+		},
+		"jupiter-clouds-new-horizons": {
+			"title": "Hohe Wolken am Jupiter",
+			"caption": {
+				"simple": "Eine Raumsonde machte dieses Bild auf dem Weg zum Pluto. Sie benutzte eine besondere Art von Licht. Die hellen Stellen sind die höchsten Wolken.",
+				"standard": "Auf dem Weg zum Pluto fotografierte New Horizons den Jupiter durch einen Filter für ein rotes Licht, das unsere Augen nicht sehen. Die hellen Stellen sind die höchsten Wolken."
+			},
+			"alt": "Ein Schwarz-Weiß-Bild des Jupiter mit Bändern aus hellen und dunklen Wolken; seine rechte Seite liegt im Dunkeln."
+		},
+		"jupiter-pioneer11": {
+			"title": "Jupiter, gesehen von Pioneer 11",
+			"caption": {
+				"simple": "Der Jupiter hat Streifen aus Wolken. Eine der ersten Raumsonden, die ihn besuchten, machte vor langer Zeit dieses Bild.",
+				"standard": "Ein weiches Farbbild der Wolkenbänder des Jupiter von Pioneer 11. Die Sonde flog im Dezember 1974 vorbei und war erst die zweite, die den Jupiter aus der Nähe sah."
+			},
+			"alt": "Eine leicht unscharfe Jupiterkugel mit gelben, braunen und grünlichen Bändern, nach unten hin dunkler."
+		},
+		"jupiter-ring-from-juno": {
+			"title": "Der Jupiterring von innen",
+			"caption": {
+				"simple": "Der Jupiter hat einen dünnen Ring. Juno hat ihn von innen angeschaut, nah beim Planeten. Hinter dem Ring siehst du Sterne.",
+				"standard": "Junos Sternenkamera blickte von einer Stelle zwischen Jupiter und seinem Ring nach außen: das erste Bild des Rings, das von innen aufgenommen wurde. Dahinter leuchten die Sterne des Orion."
+			},
+			"alt": "Ein schwarz-weißer Sternenhimmel, durchzogen von einem schmalen hellen Band, mit einem sehr hellen Stern knapp darüber.",
+			"marks": {
+				"betelgeuse": "Beteigeuze, ein Stern"
+			}
+		},
+		"saturn-cassini-portrait": {
+			"title": "Saturn und seine Ringe",
+			"caption": {
+				"simple": "Saturn hat breite, helle Ringe. Dieses Bild besteht aus vielen kleinen Bildern. Suche den dunklen Schatten, den Saturn auf seine Ringe wirft.",
+				"standard": "Ein Mosaik in natürlichen Farben aus 126 Bildern von Cassini. Der Planet wirft seinen Schatten auf die Ringe, und die Ringe werfen ihren auf den Planeten."
+			},
+			"alt": "Der blassgoldene Saturn mit seinen breiten, schräg gesehenen Ringen, die teils im Schatten des Planeten verschwinden."
+		},
+		"saturn-backlit-cassini": {
+			"title": "Im Schatten des Saturn",
+			"caption": {
+				"simple": "Die Sonne versteckt sich hinter dem Saturn. Jetzt leuchten sehr dünne, schwache Ringe. Sonst kann man sie kaum sehen.",
+				"standard": "Wenn die Sonne hinter dem Saturn verborgen ist, leuchten schwache Ringe auf, die sonst schwer zu sehen sind. Die Farben dieses Mosaiks wurden so angepasst, dass sie natürlich wirken."
+			},
+			"alt": "Saturn als dunkle Kugel mit einem Lichtsaum, umgeben von vielen hellen und sehr schwachen Ringen."
+		},
+		"saturn-equinox-cassini": {
+			"title": "Tagundnachtgleiche auf dem Saturn",
+			"caption": {
+				"simple": "Zweimal auf jeder Runde um die Sonne trifft das Sonnenlicht die Ringe von der Seite. Dann sehen die Ringe dunkel aus. Ihr Schatten wird zu einem dünnen Strich.",
+				"standard": "Bei der Tagundnachtgleiche scheint die Sonne genau auf die Kante der Ringe. Sie werden dunkel, und ihr Schatten auf dem Planeten schrumpft zu einer schmalen Linie. Cassini sah das als erste Sonde aus der Nähe, in diesem Mosaik."
+			},
+			"alt": "Ein halb beleuchteter Saturn mit ungewöhnlich dunklen Ringen und einer dünnen Schattenlinie quer über den Planeten."
+		},
+		"saturn-earth-smiled": {
+			"title": "Die Erde, vom Saturn gesehen",
+			"caption": {
+				"simple": "Cassini versteckte sich im Schatten des Saturn und schaute nach Hause. Der winzige blaue Punkt ist die Erde! Alle Menschen waren auf diesem Punkt.",
+				"standard": "Cassini schlüpfte in den Schatten des Saturn und blickte zurück in Richtung Sonne. In diesem Mosaik ist der winzige blaue Punkt unter den Ringen die Erde mit ihrem Mond und allen, die damals lebten."
+			},
+			"alt": "Der dunkle Saturn mit einem Lichtsaum, umkreist von leuchtenden Ringen; unter den Ringen strahlt rechts der Mitte ein winziger blauer Punkt."
+		},
+		"saturn-hexagon-cassini": {
+			"title": "Ein sechseckiges Sturmmuster",
+			"caption": {
+				"simple": "Ganz oben auf dem Saturn weht der Wind in einer Form mit sechs Seiten. In der Mitte tobt ein Sturm wie ein riesiger Hurrikan.",
+				"standard": "Ein Jetstream um den Nordpol des Saturn bildet ein Sechseck, mit einem hurrikanartigen Sturm in der Mitte. Natürliche Farben."
+			},
+			"alt": "Die Oberseite des Saturn mit einem sechseckigen Wolkenband um einen kleinen Wirbel am Pol."
+		},
+		"saturn-rings-cassini": {
+			"title": "Blick durch die Ringe",
+			"caption": {
+				"simple": "Die Ringe bestehen aus vielen Eisstücken. Manche sind winzig, manche riesig. Die Ringe sind sehr breit, aber sehr dünn.",
+				"standard": "Die Ringe bestehen hauptsächlich aus Stücken von Wassereis, von Körnchen bis zu berggroßen Brocken, und sind doch an den meisten Stellen nur etwa 10 Meter dick. Mosaik in natürlichen Farben."
+			},
+			"alt": "Gebogene Bänder aus hellbraunen und grauen Ringen mit dunklen Lücken, stellenweise so dünn, dass man hindurchsehen kann."
+		},
+		"saturn-voyager2": {
+			"title": "Saturn und vier Eismonde",
+			"caption": {
+				"simple": "Voyager 2 sah den Saturn mit vier seiner Eismonde. Die kleinen Punkte sind Monde. Manche Monde werfen kleine Schatten auf den Saturn.",
+				"standard": "Der Blick von Voyager 2 in annähernd natürlichen Farben: Tethys, Dione und Rhea vor dem Dunkel, Mimas vor den Wolken, dazu Mondschatten auf dem Saturn."
+			},
+			"alt": "Der schräg stehende Saturn mit seinen Ringen, daneben kleine Punkte von Monden und auf seinen Wolken dunkle Mondschatten."
+		},
+		"saturn-webb": {
+			"title": "Saturn in Infrarot",
+			"caption": {
+				"simple": "Dieses Teleskop sieht Licht, das unsere Augen nicht sehen. Die Farbe wurde dazugegeben. Saturn sieht dunkel aus, aber seine Eisringe strahlen hell.",
+				"standard": "Webb sieht in Infrarot, hier in Falschfarben dargestellt. Das Gas Methan verschluckt dieses Licht, darum wirkt der Planet dunkel, während die Eisringe hell bleiben. Links sind drei Monde."
+			},
+			"alt": "Ein schwach leuchtender orangebrauner Saturn mit strahlenden Ringen und links drei kleinen Monden."
+		},
+		"saturn-pioneer11": {
+			"title": "Der erste Besuch beim Saturn",
+			"caption": {
+				"simple": "Die erste Raumsonde, die den Saturn besucht hat, machte dieses Bild. Der kleine Punkt darunter ist Titan, sein größter Mond.",
+				"standard": "Pioneer 11 sah den Saturn, seine Ringe und seinen größten Mond Titan aus etwa 2,8 Millionen km Entfernung. Die unebenen Ränder der Ringe sind Fehler in den frühen Daten."
+			},
+			"alt": "Ein blasser Saturn mit schmalen braunen Ringen, die schräg um ihn liegen, und darunter ein kleiner rötlicher Punkt."
+		},
+		"uranus-voyager2": {
+			"title": "Uranus",
+			"caption": {
+				"simple": "Nur eine einzige Raumsonde ist je zum Uranus geflogen. Sie sah eine glatte, blass blaugrüne Kugel.",
+				"standard": "Voyager 2 ist die einzige Raumsonde, die den Uranus besucht hat. Für eine Kamera mit gewöhnlichem Licht sah er wie eine glatte, blass blaugrüne Kugel aus."
+			},
+			"alt": "Ein glatter, blass blaugrüner Planet vor Schwarz."
+		},
+		"uranus-webb-rings": {
+			"title": "Die Ringe des Uranus",
+			"caption": {
+				"simple": "Uranus hat auch Ringe! Er liegt auf der Seite gekippt, darum blicken wir auf eines seiner Enden. Die kleinen Punkte sind Monde. Die Farben wurden dazugegeben.",
+				"standard": "Webbs Infrarotblick in Falschfarben zeigt die Ringe, eine helle Kappe über dem Nordpol und neun der Monde als blaue Punkte. Uranus ist auf die Seite gekippt."
+			},
+			"alt": "Ein blauer Planet mit großer weißer Polkappe, umgeben von ineinanderliegenden Ringen und kleinen Lichtpunkten."
+		},
+		"uranus-hubble-aurora": {
+			"title": "Polarlichter auf dem Uranus",
+			"caption": {
+				"simple": "Die violetten Flecken sind Leuchterscheinungen, wie das Nordlicht auf der Erde. Die Farben wurden zum Teil dazugegeben, weil unsere Augen nicht all dieses Licht sehen.",
+				"standard": "Hubble kombinierte sichtbares und ultraviolettes Licht: Die violetten Flecken sind Polarlichter, ein Leuchten, das entsteht, wenn geladene Teilchen auf die obere Luft treffen. Ein schwacher Ring umgibt den Planeten."
+			},
+			"alt": "Ein blauer Planet mit weißer Kappe, verschwommenem violettem Leuchten an seinen Rändern und einem dünnen Ring."
+		},
+		"uranus-crescent-voyager2": {
+			"title": "Auf Wiedersehen, Uranus",
+			"caption": {
+				"simple": "Voyager 2 flog vorbei und schaute zurück. Sie sah nur einen dünnen Lichtbogen. Von der Erde aus kann man das nie sehen.",
+				"standard": "Nach dem Vorbeiflug am Uranus blickte Voyager 2 zurück und sah eine schmale Sichel. Von der Erde aus kann niemand den Planeten je so sehen."
+			},
+			"alt": "Eine schmale helle Planetensichel vor Schwarz."
+		},
+		"neptune-voyager2": {
+			"title": "Neptun und sein Großer Dunkler Fleck",
+			"caption": {
+				"simple": "Dieser blaue Planet ist Neptun. Das dunkle Oval war ein riesiger Sturm. Jetzt ist er weg. Für die Farben schaute die Kamera durch grünes und oranges Glas.",
+				"standard": "Der Blick von Voyager 2, farbig zusammengesetzt aus Aufnahmen durch Grün- und Orangefilter, zeigt den Großen Dunklen Fleck, einen gewaltigen Sturm, mit hellen Wolken daneben. Der Sturm ist inzwischen verschwunden."
+			},
+			"alt": "Ein tiefblauer Planet mit einem dunklen ovalen Sturm und Streifen aus weißen Wolken."
+		},
+		"neptune-clouds-voyager2": {
+			"title": "Wolken, die Schatten werfen",
+			"caption": {
+				"simple": "Diese langen weißen Wolken schweben sehr hoch. Sie sind so hoch, dass sie Schatten auf das Blau darunter werfen.",
+				"standard": "Zwei Stunden vor der größten Annäherung sah Voyager 2 lange helle Wolken hoch über der blauen Wolkendecke, hoch genug, um Schatten zu werfen."
+			},
+			"alt": "Lange weiße Wolkenstreifen über einem blauen Planeten, an einer Seite mit dunkleren Schatten."
+		},
+		"neptune-webb": {
+			"title": "Neptuns Ringe in Infrarot",
+			"caption": {
+				"simple": "Dieses Teleskop sieht Licht, das unsere Augen nicht sehen. Es zeigt die dünnen Ringe von Neptun. Der sehr helle Punkt mit Zacken ist ein Mond namens Triton.",
+				"standard": "Webbs Infrarotblick in Falschfarben zeigt Neptuns schmale Ringe deutlich. Der helle „Stern“ mit den Strahlen ist kein Stern, sondern sein größter Mond, Triton."
+			},
+			"alt": "Ein kleiner leuchtender Planet, umgeben von dünnen Ringen, darüber ein viel hellerer Lichtpunkt mit Strahlen."
+		},
+		"neptune-crescent-voyager2": {
+			"title": "Neptun und Triton als Sicheln",
+			"caption": {
+				"simple": "Voyager 2 schaute beim Wegfliegen zurück. Sie sah Neptun und seinen Mond Triton als zwei dünne Lichtbögen.",
+				"standard": "Etwa drei Tage nach der größten Annäherung blickte Voyager 2 zurück und sah Neptun und seinen Mond Triton beide als schmale Sicheln."
+			},
+			"alt": "Eine große schmale Neptunsichel und darunter eine kleine Tritonsichel vor Schwarz."
+		},
+		"moon-near-side": {
+			"title": "Die Vorderseite des Mondes",
+			"caption": {
+				"simple": "Das ist die Seite des Mondes, die wir immer sehen. Das Bild wurde aus vielen Bildern zusammengesetzt. Die dunklen Flecken sind alte Lava, die abgekühlt und hart geworden ist.",
+				"standard": "Die Seite des Mondes, die immer zur Erde zeigt, zusammengefügt aus etwa 1300 Bildern des Lunar Reconnaissance Orbiter. Die dunklen Flecken sind alte Ebenen aus erstarrter Lava."
+			},
+			"alt": "Der ganze runde Mond, grau, mit großen dunklen Ebenen und vielen Kratern, vor Schwarz."
+		},
+		"moon-far-side": {
+			"title": "Die Rückseite des Mondes",
+			"caption": {
+				"simple": "Diese Seite des Mondes sehen wir von der Erde aus nie. Sie ist voller runder Löcher, die man Krater nennt. Dunkle Flecken gibt es dort nur wenige. Viele Bilder wurden zusammengesetzt, um sie zu zeigen.",
+				"standard": "Die Seite, die wir von der Erde aus nie sehen, in einem Mosaik aus vielen Bildern der Raumsonde Clementine. Sie hat viele Krater und nur sehr wenige dunkle Lavaebenen."
+			},
+			"alt": "Die runde Rückseite des Mondes, grau und mit Kratern übersät, mit nur wenigen kleinen dunklen Flecken."
+		},
+		"moon-tycho-peak": {
+			"title": "Der Berg im Tycho-Krater",
+			"caption": {
+				"simple": "Die Sonne geht an einem Berg mitten in einem großen Krater auf. Der Berg ist höher als viele Wolkenkratzer übereinander.",
+				"standard": "Der Sonnenaufgang beleuchtet den Berg in der Mitte des Tycho-Kraters. Sein Gipfel ragt etwa 2 km über den Kraterboden auf."
+			},
+			"alt": "Ein zerklüfteter grauer Berg auf einem Kraterboden, der einen langen schwarzen Schatten wirft."
+		},
+		"moon-apollo11-site": {
+			"title": "Wo Apollo 11 gelandet ist",
+			"caption": {
+				"simple": "Hier sind zum ersten Mal Menschen auf dem Mond gelandet. Die Schrift im Bild zeigt die Stelle. Rund um einen großen Krater lagen Felsen. Darum flog der Pilot weiter und landete auf glattem Boden.",
+				"standard": "Der Lunar Reconnaissance Orbiter blickt von oben auf den ersten Landeplatz; die Beschriftung stammt von der NASA. Die Astronauten steuerten an dem felsigen Gelände um den West-Krater, rechts im Bild, vorbei."
+			},
+			"alt": "Eine graue Ansicht von oben mit einer Beschriftung an einem winzigen hellen Punkt, dem Landeplatz von Apollo 11, und rechts davon ein heller, felsiger Krater."
+		},
+		"moon-earthrise": {
+			"title": "Erdaufgang",
+			"caption": {
+				"simple": "Astronauten, die um den Mond flogen, sahen unsere Erde über ihm aufgehen. Die Erde sieht aus wie eine blau-weiße Kugel weit weg.",
+				"standard": "Die Astronauten von Apollo 8 umkreisten gerade den Mond, als sie die Erde über seinem Rand aufgehen sahen. Dieses Bild vom 24. Dezember 1968 wurde eines der berühmtesten aller Zeiten."
+			},
+			"alt": "Die halb beleuchtete blau-weiße Erde an einem schwarzen Himmel über dem grauen Horizont des Mondes."
+		},
+		"moon-apollo11-astronaut": {
+			"title": "Spaziergang auf dem Mond",
+			"caption": {
+				"simple": "Ein Astronaut geht auf dem Mond neben dem Landefahrzeug. Ein anderer Astronaut hat das Bild gemacht. Das goldene Visier schützt die Augen vor der Sonne.",
+				"standard": "Buzz Aldrin geht im Juli 1969 nahe einem Bein der Mondfähre Eagle. Neil Armstrong machte das Bild."
+			},
+			"alt": "Ein Astronaut im weißen Raumanzug mit goldenem Visier steht auf grauem, staubigem Boden unter einem schwarzen Himmel."
+		},
+		"moon-apollo11-bootprint": {
+			"title": "Ein Stiefelabdruck im Mondstaub",
+			"caption": {
+				"simple": "Das ist ein Fußabdruck auf dem Mond. Der Staub ist so fein wie Mehl. Es gibt dort weder Wind noch Regen. Darum kann der Abdruck sehr lange bleiben.",
+				"standard": "Der Stiefelabdruck eines Astronauten im feinen, pudrigen Boden, fotografiert beim ersten Mondspaziergang. Es gibt weder Wind noch Regen, die eine solche Spur verwischen könnten."
+			},
+			"alt": "Ein scharfer, geriffelter Stiefelabdruck, in grauen Staub gedrückt."
+		},
+		"moon-apollo17-rover": {
+			"title": "Autofahren auf dem Mond",
+			"caption": {
+				"simple": "Ein Astronaut fährt mit einem Auto auf dem Mond. Hinter dem Auto stehen das Landefahrzeug und ein großer Berg.",
+				"standard": "Eugene Cernan probiert während Apollo 17 das Mondauto aus, dahinter die Mondfähre und ein Berg."
+			},
+			"alt": "Ein Astronaut in einem offenen Fahrzeug mit Rädern auf grauem Boden, dahinter die goldfarben verkleidete Mondfähre und ein Berg unter einem schwarzen Himmel."
+		},
+		"phobos-global": {
+			"title": "Phobos, der größere Marsmond",
+			"caption": {
+				"simple": "Dieser kleine Mond des Mars hat die Form einer Kartoffel. Ein großes rundes Loch darauf heißt Stickney.",
+				"standard": "Ein kleiner, unförmiger Mond, gesehen vom Mars Reconnaissance Orbiter, in verstärkten Farben. Der größte Krater, Stickney, liegt rechts."
+			},
+			"alt": "Ein unförmiger bräunlicher Mond mit vielen Kratern und Rillen und einem großen Krater mit bläulichen Rändern auf seiner rechten Seite."
+		},
+		"phobos-stickney-wall": {
+			"title": "Im Stickney-Krater",
+			"caption": {
+				"simple": "Das ist die Innenwand eines großen Lochs auf Phobos. Lockerer Staub und Steine sind daran hinuntergerutscht und haben Streifen hinterlassen.",
+				"standard": "Eine Nahaufnahme der gegenüberliegenden Wand des größten Kraters auf Phobos. Streifen zeigen, wo loses Material bergab gerutscht ist, obwohl die Anziehungskraft dort winzig ist."
+			},
+			"alt": "Ein grauer Hang von oben gesehen, an dem helle und dunkle Streifen hinunterlaufen."
+		},
+		"phobos-eclipse": {
+			"title": "Phobos zieht vor der Sonne vorbei",
+			"caption": {
+				"simple": "Ein Roboterauto auf dem Mars hat gesehen, wie ein Mond vor der Sonne vorbeizog. Die dunkle Kartoffelform ist der Mond.",
+				"standard": "Der Rover Perseverance auf dem Mars filmte, wie Phobos vor der Sonne vorbeizog. Der Mond ist die unförmige schwarze Gestalt; die kleinen Punkte sind Sonnenflecken."
+			},
+			"alt": "Die Sonne als orangefarbene Scheibe, davor eine große, unförmige schwarze Gestalt und ein paar kleine dunkle Flecken."
+		},
+		"deimos-two-views": {
+			"title": "Deimos, der kleinere Marsmond",
+			"caption": {
+				"simple": "Hier sind zwei Bilder des kleinen Mondes vom Mars. Er sieht glatt aus, weil Staub und zerbrochenes Gestein ihn bedecken.",
+				"standard": "Zwei Ansichten von Deimos in verstärkten Farben. Eine Decke aus losem Gestein und Staub lässt ihn viel glatter wirken als Phobos."
+			},
+			"alt": "Zwei Ansichten eines kleinen, glatten, cremefarbenen, unförmigen Mondes vor Schwarz, mit ein paar Kratern und einem Maßstabsbalken."
+		},
+		"metis-closeup": {
+			"title": "Drei kleine Monde aus der Nähe",
+			"caption": {
+				"simple": "Hier sind drei kleine Monde von Jupiter. Von links nach rechts: Thebe, Amalthea und Metis. Der in der Mitte ist der größte.",
+				"standard": "Die schärfsten Galileo-Bilder von Thebe, Amalthea und Metis, von links nach rechts, im richtigen Größenverhältnis."
+			},
+			"alt": "Drei unregelmäßig geformte graue Monde nebeneinander vor Schwarz, der mittlere ist der größte."
+		},
+		"metis-family": {
+			"title": "Die kleinen inneren Monde",
+			"caption": {
+				"simple": "Vier kleine Monde, die ganz nah um Jupiter kreisen. Von links nach rechts: Metis, Adrastea, Amalthea und Thebe.",
+				"standard": "Ein Familienfoto, von links nach rechts: Metis, Adrastea, Amalthea und Thebe, im richtigen Größenverhältnis."
+			},
+			"alt": "Vier kleine, unregelmäßig geformte graue Monde verschiedener Größe in einer Reihe vor Schwarz."
+		},
+		"adrastea-family": {
+			"title": "Die kleinen inneren Monde",
+			"caption": {
+				"simple": "Vier kleine Monde, die ganz nah um Jupiter kreisen. Von links nach rechts: Metis, Adrastea, Amalthea und Thebe.",
+				"standard": "Ein Familienfoto, von links nach rechts: Metis, Adrastea, Amalthea und Thebe, im richtigen Größenverhältnis."
+			},
+			"alt": "Vier kleine, unregelmäßig geformte graue Monde verschiedener Größe in einer Reihe vor Schwarz."
+		},
+		"amalthea-craters": {
+			"title": "Krater und Grate auf Amalthea",
+			"caption": {
+				"simple": "Zwei Bilder eines unförmigen Mondes. Er hat große runde Löcher und einen hellen Streifen.",
+				"standard": "Zwei Galileo-Ansichten des unförmigen Mondes, mit einem großen Krater nahe dem rechten Rand und einem hellen Streifen nahe dem oberen Ende."
+			},
+			"alt": "Zwei Nahaufnahmen eines unregelmäßig geformten grauen Mondes mit großen Kratern und hellen Flecken."
+		},
+		"amalthea-closeup": {
+			"title": "Drei kleine Monde aus der Nähe",
+			"caption": {
+				"simple": "Hier sind drei kleine Monde von Jupiter. Von links nach rechts: Thebe, Amalthea und Metis. Der in der Mitte ist der größte.",
+				"standard": "Die schärfsten Galileo-Bilder von Thebe, Amalthea und Metis, von links nach rechts, im richtigen Größenverhältnis."
+			},
+			"alt": "Drei unregelmäßig geformte graue Monde nebeneinander vor Schwarz, der mittlere ist der größte."
+		},
+		"thebe-closeup": {
+			"title": "Drei kleine Monde aus der Nähe",
+			"caption": {
+				"simple": "Hier sind drei kleine Monde von Jupiter. Von links nach rechts: Thebe, Amalthea und Metis. Der in der Mitte ist der größte.",
+				"standard": "Die schärfsten Galileo-Bilder von Thebe, Amalthea und Metis, von links nach rechts, im richtigen Größenverhältnis."
+			},
+			"alt": "Drei unregelmäßig geformte graue Monde nebeneinander vor Schwarz, der mittlere ist der größte."
+		},
+		"thebe-two-sides": {
+			"title": "Zwei Seiten von Thebe",
+			"caption": {
+				"simple": "Zwei Bilder desselben kleinen Mondes. Für so eine kleine Welt hat er sehr große Löcher.",
+				"standard": "Derselbe kleine Mond aus zwei Richtungen, mit Kratern, die für seine Größe sehr groß sind."
+			},
+			"alt": "Zwei unscharfe graue Ansichten eines rundlichen kleinen Mondes mit Kratern."
+		},
+		"io-global": {
+			"title": "Io, Welt der Vulkane",
+			"caption": {
+				"simple": "Io ist ein Mond von Jupiter mit vielen Vulkanen. Er ist gelb und hat dunkle Flecken, wo Lava herauskommt.",
+				"standard": "Das Galileo-Mosaik von Io in Farben, die dem nahekommen, was deine Augen sehen würden. Die Gelbtöne stammen von Schwefel, die dunklen Flecken sind Vulkanzentren."
+			},
+			"alt": "Ein runder gelber Mond, gesprenkelt mit schwarzen, orangefarbenen und weißen Flecken."
+		},
+		"io-tvashtar-plume": {
+			"title": "Eine riesige Vulkanfontäne",
+			"caption": {
+				"simple": "Ein Vulkan auf Io schleudert Material sehr hoch in den Weltraum. Man sieht es oben als blasse Wolke.",
+				"standard": "New Horizons erwischte den Vulkan Tvashtar, oben im Bild, wie er eine etwa 330 km hohe Fontäne ausstößt. Die Tagseite ist absichtlich überbelichtet, damit man sie sieht."
+			},
+			"alt": "Eine schmale helle Sichel von Io, von deren oberem Rand eine große, zarte Fontäne aufsteigt."
+		},
+		"io-tvashtar-lava": {
+			"title": "Heiße Lava bei Tvashtar",
+			"caption": {
+				"simple": "Das ist ein Blick aus der Nähe auf Vulkane auf Io. Die leuchtend orangefarbenen Linien sind sehr heiße Lava. Die Farben wurden verändert, damit man die Hitze sehen kann.",
+				"standard": "Galileo blickt in eine Kette riesiger Vulkankrater. Die orangefarbenen und weißen Bereiche sind heiße oder abkühlende Lava, gezeigt in diesem Falschfarben-Mosaik."
+			},
+			"alt": "Eine gelbe Ebene mit dunklen Gruben und links ein glühendes orange-weißes Band aus Lava."
+		},
+		"io-loki-plume": {
+			"title": "Der Ausbruch, den Voyager sah",
+			"caption": {
+				"simple": "Eine Raumsonde sah, wie ein Vulkan auf Io eine Wolke in den Weltraum schoss. Der große Ring am Boden stammt von einem anderen Vulkan.",
+				"standard": "In diesem Mosaik sah Voyager 1, wie der Vulkan Loki eine Fontäne über den Rand von Io hinausschoss. Der herzförmige Ring in der Nähe ist Auswurf, der von einem anderen Vulkan, Pele, herabgefallen ist."
+			},
+			"alt": "Ein Teil des orange-weißen Mondes Io mit einer bläulichen Fontäne am linken Rand und einer großen ringförmigen Zeichnung auf der Oberfläche."
+		},
+		"io-zal-juno": {
+			"title": "Frische Lava im Jupiterlicht",
+			"caption": {
+				"simple": "Juno hat das Bild nachts auf Io gemacht. Licht, das von Jupiter scheint, hat alles beleuchtet. Man sieht Berge und neue Lava. Das Bild wird zweimal gezeigt, einmal davon gedreht.",
+				"standard": "Junos Sternkamera fotografierte die Nachtseite von Io im Licht von Jupiter: Berge und frische Lava bei Zal Patera. Dieselbe Ansicht wird zweimal gezeigt, so wie aufgenommen und neu gezeichnet mit Norden oben."
+			},
+			"alt": "Zwei Schwarz-Weiß-Felder, die dieselben Berge, eine dunkle, mit Lava gefüllte Senke und Ebenen von oben zeigen, mit der Beschriftung Juno SRU."
+		},
+		"europa-juno": {
+			"title": "Europa, der Eismond",
+			"caption": {
+				"simple": "Europa ist ein Mond, der mit Eis bedeckt ist. Überall verlaufen Linien und Risse. Die Farben wurden kräftiger gemacht.",
+				"standard": "Ein Mosaik aus Junos Bildern von Europa, Farben und Kontrast von Kevin M. Gill verstärkt. Lange Risse und Grate durchziehen seine Eiskruste."
+			},
+			"alt": "Ein blasser runder Eismond, durchzogen von vielen dünnen bräunlichen Linien."
+		},
+		"europa-ridges": {
+			"title": "Eine rissige Schale aus Eis",
+			"caption": {
+				"simple": "Das Eis auf Europa ist viele Male aufgebrochen und wieder gefroren. Die Linien sind lange Grate. Einige Lücken im Bild wurden mit passenden Farben gefüllt.",
+				"standard": "Ein Mosaik aus Galileo-Bildern in natürlich wirkenden Farben; Lücken darin wurden mit simulierten Farben gefüllt, nach ähnlichem Gelände in der Nähe. Grate und zerbrochene Blöcke zeigen, dass die Eiskruste aufgerissen und wieder gefroren ist."
+			},
+			"alt": "Ein Teil der gewölbten Oberfläche von Europa, weiß und hellbraun, kreuz und quer von rotbraunen Linien durchzogen."
+		},
+		"europa-thera-thrace": {
+			"title": "Zerbrochenes Eis: Thera und Thrace",
+			"caption": {
+				"simple": "Zwei braune Flecken zeigen, wo das Eis aufgebrochen ist. Vielleicht hat das Wasser unter dem Eis es geschmolzen. Die Farben wurden kräftiger gemacht.",
+				"standard": "Zwei rötliche Flecken aus durcheinandergewürfeltem Eis, links Thera und rechts Thrace, unterbrechen ältere Ebenen mit Graten. Eine Idee ist, dass ein Ozean darunter von unten durchgeschmolzen ist. Ein Mosaik mit verstärkten Farben."
+			},
+			"alt": "Eine blasse Eisebene mit dünnen Linien und zwei großen, rauen rotbraunen Flecken."
+		},
+		"europa-conamara-cliffs": {
+			"title": "Eisklippen im Conamara Chaos",
+			"caption": {
+				"simple": "Hier sind Klippen aus Eis. Unten haben sich abgebrochene Stücke angehäuft. Das ist nur ein ganz kleiner Teil von Europa.",
+				"standard": "Ein sehr naher Blick auf die Kanten angehobener Eisplatten, mit herabgefallenem Schutt an ihrem Fuß. Das Bild zeigt nur etwa 1,5 mal 4 km."
+			},
+			"alt": "Eine Schwarz-Weiß-Nahaufnahme von rauen Eisklippen, Graten und Geröll."
+		},
+		"ganymede-global": {
+			"title": "Ganymed, der größte Mond",
+			"caption": {
+				"simple": "Ganymed ist der größte Mond von allen. Die dunklen Teile sind alt. Die hellen Streifen sind jüngerer Boden.",
+				"standard": "Der Blick von Galileo in natürlichen Farben. Die dunklen Gebiete sind alt und voller Krater; die helleren Bänder sind jüngerer Boden, der gedehnt und zerbrochen wurde."
+			},
+			"alt": "Ein runder braun-grauer Mond mit dunklen Gebieten, hellen Bändern und leuchtenden Flecken."
+		},
+		"ganymede-juno": {
+			"title": "Juno fliegt an Ganymed vorbei",
+			"caption": {
+				"simple": "Juno ist nah an diesem Mond vorbeigeflogen. Die hellen Linien gehen wie Spritzer von neuen Kratern aus.",
+				"standard": "Juno machte dieses Bild durch einen Grünfilter, deshalb ist es schwarz-weiß. Von jungen Kratern gehen helle Strahlen aus."
+			},
+			"alt": "Ein grauer Mond, teilweise im Schatten, mit einem Krater, von dem lange helle Strahlen ausgehen."
+		},
+		"ganymede-uruk-sulcus": {
+			"title": "Die Furchen von Uruk Sulcus",
+			"caption": {
+				"simple": "Schau dir die langen Grate auf diesem Mond an. Das kleine Viereck ist ein Blick aus der Nähe. Der runde Mond zeigt, wo es liegt.",
+				"standard": "Ein Mosaik aus scharfen Galileo-Bildern von Graten und Rinnen, eingesetzt in weitere Ansichten von Voyager 2 und eine Ansicht des ganzen Mondes."
+			},
+			"alt": "Eine Nahaufnahme von grauem, gefurchtem Boden in einem Rahmen, mit Linien, die rechts zu einer Stelle auf dem ganzen Mond führen."
+		},
+		"callisto-global": {
+			"title": "Kallisto, übersät mit Kratern",
+			"caption": {
+				"simple": "Kallisto ist voller runder Löcher, die Gesteinsbrocken aus dem Weltraum geschlagen haben. Die hellen Flecken sind vor allem Eis.",
+				"standard": "Galileos einzige vollständige Farbansicht von Kallisto. Die hellen Flecken sind Narben von Einschlägen, wahrscheinlich vor allem sauberes Eis."
+			},
+			"alt": "Ein runder dunkelbrauner Mond, überall mit hellen Flecken gesprenkelt."
+		},
+		"callisto-valhalla": {
+			"title": "Valhalla, eine riesige Zielscheibe",
+			"caption": {
+				"simple": "Hier ist ein sehr großer Gesteinsbrocken aus dem Weltraum eingeschlagen und hat Ringe gemacht, wie bei einer Zielscheibe. Ein Bild zeigt den ganzen Mond. Das andere schaut näher hin.",
+				"standard": "Ein gewaltiger Einschlag hinterließ Ringe um eine helle Mitte, auf dem kleinen Bild am ganzen Mond zu sehen. Das größere graue Bild zeigt einen Teil davon aus der Nähe."
+			},
+			"alt": "Ein kleiner brauner Mond mit einem hellen runden Fleck, durch Linien mit einer größeren grauen Nahaufnahme von Boden voller Krater verbunden."
+		},
+		"callisto-crater-chain": {
+			"title": "Eine Kette von Kratern",
+			"caption": {
+				"simple": "Mehrere Krater liegen in einer Reihe. Wahrscheinlich ist ein Gesteinsbrocken erst in Stücke zerbrochen, und die Stücke sind nacheinander eingeschlagen.",
+				"standard": "Eine Reihe von Kratern, wahrscheinlich entstanden durch einen Körper, der vor dem Aufprall in Stücke zerbrach."
+			},
+			"alt": "Eine Schwarz-Weiß-Nahaufnahme mit einer Linie sich überlappender Krater quer über raues Gelände."
+		},
+		"himalia-cassini": {
+			"title": "Himalia, ein äußerer Mond",
+			"caption": {
+				"simple": "Eine Raumsonde hat diesen kleinen, fernen Mond von Jupiter gesehen. Der Pfeil zeigt auf ihn. Im Kasten ist er größer zu sehen. Er ist nur ein unscharfer Klecks. Die kleine gezeichnete Kugel gehört nicht zum Foto.",
+				"standard": "Cassinis Blick auf Himalia im nahen Infrarot, unterwegs am Jupiter vorbei. Die NASA hat den Pfeil und die Vergrößerung ergänzt; die kleine gezeichnete Kugel ist ein Schema zu Größe und Beleuchtung des Mondes und nicht Teil des Fotos. Zum ersten Mal war ein äußerer Mond von Jupiter mehr als nur ein einzelner Punkt."
+			},
+			"alt": "Ein schwarzes Sternenfeld mit einem Pfeil auf einen winzigen Punkt. Ein Kasten zeigt den Punkt vergrößert als unscharfen Fleck; die kleine gezeichnete Kugel in einem anderen Kasten ist ein Schema und nicht Teil des Fotos."
+		},
+		"pan-saucer": {
+			"title": "Ein Mond wie eine fliegende Untertasse",
+			"caption": {
+				"simple": "Pan sieht aus wie eine Ravioli! Rund um seine Mitte hat er einen dünnen Rand, wahrscheinlich aus Staub von den Saturnringen.",
+				"standard": "Zwei Ansichten von Pan. Der Grat um seine Mitte ist wahrscheinlich aus Ringmaterial gewachsen, das sich auf ihm abgesetzt hat, denn Pan zieht in einer Lücke der Ringe seine Bahn."
+			},
+			"alt": "Zwei Ansichten eines kleinen runden Mondes mit einem dünnen, flachen Rand um seine Mitte."
+		},
+		"daphnis-close": {
+			"title": "Der Wellenmacher",
+			"caption": {
+				"simple": "Der winzige Daphnis fliegt in einer Lücke in den Saturnringen. Er zieht am Ring und macht Wellen.",
+				"standard": "Daphnis, nur 8 Kilometer groß, zieht in einer schmalen Lücke der Ringe seine Bahn. Seine Anziehung wirft am Rand der Lücke Wellen auf."
+			},
+			"alt": "Ein winziger Mond in einer dunklen Lücke zwischen Ringbändern, daneben ein gewellter Rand."
+		},
+		"daphnis-waves": {
+			"title": "Wellen in den Ringen",
+			"caption": {
+				"simple": "Daphnis zieht in den Ringen Wellen hinter sich her, wie ein Boot auf dem Wasser.",
+				"standard": "Ein Mosaik zeigt drei Wellenkämme, die Daphnis in der Keeler-Lücke hinter sich herzieht, jeder kleiner und zerfaserter als der vorige."
+			},
+			"alt": "Eine lange dunkle Lücke in den Ringen mit Wellen an ihrem Rand hinter einem winzigen Mond."
+		},
+		"atlas-with-neighbours": {
+			"title": "Drei kleine Ringmonde",
+			"caption": {
+				"simple": "Drei kleine Monde nebeneinander. Atlas ist oben, der kleine Daphnis in der Mitte und Pan unten.",
+				"standard": "Eine Montage im selben Maßstab, mit verstärkten Farben: oben Atlas, in der Mitte der winzige Daphnis und unten Pan."
+			},
+			"alt": "Drei kleine blasse Monde übereinander; der mittlere ist viel kleiner."
+		},
+		"atlas-equator": {
+			"title": "Atlas und sein Wulst",
+			"caption": {
+				"simple": "Atlas ist ein winziger Mond mit einem glatten Rand rund um seine Mitte. Unten sind die Saturnringe.",
+				"standard": "Atlas, etwa 30 Kilometer breit, mit dem glatten Wulst um seinen Äquator. Darunter liegen die Ringe."
+			},
+			"alt": "Ein kleiner, abgeflachter Mond nahe dem linken Rand, unten entlang verlaufen Ringbänder."
+		},
+		"prometheus-potato": {
+			"title": "Der Kartoffelmond Prometheus",
+			"caption": {
+				"simple": "Prometheus hat die Form einer Kartoffel. Seine Anziehung hilft, einen der dünnen Saturnringe zu formen.",
+				"standard": "Ein Mosaik aus Nahaufnahmen von Prometheus, einem länglichen Mond, dessen Anziehung den schmalen F-Ring des Saturn mitformt."
+			},
+			"alt": "Ein langer, glatter, kartoffelförmiger Mond, der schräg liegt."
+		},
+		"prometheus-craters": {
+			"title": "Augen auf einer Kartoffel",
+			"caption": {
+				"simple": "In diesem schwachen Licht sehen die Krater auf Prometheus aus wie die Augen einer Kartoffel.",
+				"standard": "Auf der schwach beleuchteten Seite von Prometheus zeigen sich Krater, in einem der schärfsten Bilder, die Cassini von ihm gemacht hat."
+			},
+			"alt": "Ein dunkler, länglicher Mond mit einem dünnen hellen Rand und schwach sichtbaren Kratern."
+		},
+		"pandora-close": {
+			"title": "Pandora aus der Nähe",
+			"caption": {
+				"simple": "Pandora ist ein kleiner Mond. Er kreist um Saturn, gleich außerhalb eines dünnen Rings.",
+				"standard": "Eine der schärfsten Ansichten von Pandora, 84 Kilometer groß, die gleich außerhalb des schmalen F-Rings des Saturn kreist."
+			},
+			"alt": "Ein unregelmäßig geformter Mond mit einem großen runden Krater und tiefen Schatten."
+		},
+		"epimetheus-south": {
+			"title": "Epimetheus enthüllt",
+			"caption": {
+				"simple": "Dieser kleine Mond ist unten flach. Vielleicht kommt das von einem sehr großen Zusammenstoß vor langer Zeit. Die Farben wurden kräftiger gemacht.",
+				"standard": "Eine Ansicht des Südens von Epimetheus in verstärkten Farben. Ein riesiger alter Krater bedeckt vielleicht den Großteil dieser Seite und erklärt seine abgeflachte Form."
+			},
+			"alt": "Ein unförmiger Mond voller Krater mit grauen und leicht gelblichen Flecken."
+		},
+		"epimetheus-close": {
+			"title": "Ein zerschundener kleiner Mond",
+			"caption": {
+				"simple": "Das ist ein scharfes Bild vom kleinen Mond Epimetheus. Er ist voller großer und kleiner Krater.",
+				"standard": "Eine der schärfsten Ansichten, die Cassini von Epimetheus gemacht hat, 116 Kilometer groß und bedeckt mit Kratern vieler Größen."
+			},
+			"alt": "Ein unregelmäßig geformter Mond voller Krater, von rechts beleuchtet."
+		},
+		"janus-craters": {
+			"title": "Der knubbelige Janus",
+			"caption": {
+				"simple": "Janus ist ein kleiner, unförmiger Mond mit Kratern. Er kreist fast auf derselben Bahn um Saturn wie ein anderer Mond.",
+				"standard": "Janus zeigt helle und dunkle Krater. Er teilt sich fast dieselbe Bahn um Saturn mit seinem Nachbarn Epimetheus."
+			},
+			"alt": "Ein rundlicher, aber unförmiger grauer Mond mit Kratern."
+		},
+		"aegaeon-g-ring": {
+			"title": "Aegaeon, ein Pünktchen im Ring",
+			"caption": {
+				"simple": "Siehst du den kleinen hellen Strich auf dem gebogenen Ring? Das ist der winzige Mond Aegaeon. Er wurde in 10 Minuten 3 Mal gesehen, jedes Mal ein Stück weiter. Die anderen kleinen Striche sind Sterne.",
+				"standard": "Drei Bilder, die Cassini innerhalb von etwa zehn Minuten machte. Der kurze helle Strich, der sich auf dem schwachen G-Ring des Saturn bewegt, ist Aegaeon, ein Mond von weniger als einem Kilometer Breite; die anderen Striche sind Sterne."
+			},
+			"alt": "Drei dunkle Felder nebeneinander, jedes mit demselben schwachen gebogenen Ring; ein winziger heller Strich auf dem Ring sitzt in jedem Feld ein wenig höher, ringsum liegen kurze Sternspuren."
+		},
+		"mimas-herschel": {
+			"title": "Der Riesenkrater",
+			"caption": {
+				"simple": "Mimas hat einen riesigen Krater, ein Loch von einem Zusammenstoß. Er ist so groß, dass der Mond fast in Stücke zerbrochen wäre.",
+				"standard": "Ein Mosaik von Mimas mit dem riesigen, 130 Kilometer breiten Krater Herschel. Der Schlag, der ihn schuf, hätte den Mond beinahe zerbrochen."
+			},
+			"alt": "Eine graue Kugel voller Krater mit einem sehr großen runden Krater auf ihrer rechten Seite."
+		},
+		"mimas-herschel-colour": {
+			"title": "Herschel in Falschfarben",
+			"caption": {
+				"simple": "Die Farben hier sind nicht echt. Sie helfen uns zu sehen, dass der Boden im großen Krater anders ist als der Rest.",
+				"standard": "Ein Falschfarben-Mosaik hebt Unterschiede im Boden hervor: bläuliches Material im und um den Herschel-Krater, grünlicheres älteres Gelände anderswo."
+			},
+			"alt": "Nahansicht eines großen Kraters mit einem Zentralberg, blau getönt gegenüber der grünlichen Umgebung."
+		},
+		"mimas-blue-saturn": {
+			"title": "Ein winziger Mond vor dem blauen Saturn",
+			"caption": {
+				"simple": "Der kleine Mimas schwebt vor dem riesigen Saturn. Die dunklen Streifen sind Schatten der Saturnringe.",
+				"standard": "Mimas treibt vor den nördlichen Wolken des Saturn, die hier in echten Farben blau aussehen. Die dunklen Linien sind Schatten der Ringe."
+			},
+			"alt": "Ein kleiner grauer Mond tief vor einem blauen Planeten, den gebogene dunkle Schatten streifen."
+		},
+		"methone-egg": {
+			"title": "Ein Ei im Weltraum",
+			"caption": {
+				"simple": "Methone ist ein sehr kleiner Mond. Er ist glatt und geformt wie ein Ei.",
+				"standard": "Methone ist nur etwa 3 Kilometer groß, und die Oberfläche ist so glatt, dass der Mond wie ein Ei aussieht."
+			},
+			"alt": "Ein glatter, grauer, eiförmiger Mond."
+		},
+		"anthe-arc": {
+			"title": "Anthe und sein Bogen",
+			"caption": {
+				"simple": "Der helle Punkt ist der winzige Mond Anthe. Staub von ihm bildet eine dünne gebogene Linie. Die kleinen Striche sind Sterne.",
+				"standard": "Der helle Punkt ist Anthe, etwa 2 Kilometer breit. Von ihm abgeschlagener Staub bildet entlang seiner Bahn einen schwachen Bogen; die kurzen Striche sind Sterne."
+			},
+			"alt": "Ein körniges graues Bild mit einer schwachen gebogenen Linie, einem hellen Punkt darauf und vielen kurzen Sternspuren."
+		},
+		"enceladus-icy-face": {
+			"title": "Ein Mond aus Eis",
+			"caption": {
+				"simple": "Enceladus ist mit hellem Eis bedeckt. Oben hat er runde Löcher, die man Krater nennt. Unten ist er voller Risse.",
+				"standard": "Enceladus beim Anflug von Cassini: Altes Gelände voller Krater im Norden geht im Süden in junges, rissiges Eis über."
+			},
+			"alt": "Eine leuchtend weißgraue Kugel, oben mit Kratern, weiter unten von Rissen zerfurcht."
+		},
+		"enceladus-tiger-stripes": {
+			"title": "Die Tigerstreifen",
+			"caption": {
+				"simple": "Die langen blauen Linien nahe dem unteren Ende sind große Risse. Ihr Spitzname ist Tigerstreifen. Aus ihnen sprüht Wasser heraus. Die Farben wurden kräftiger gemacht.",
+				"standard": "Ein Mosaik vom Süden des Enceladus in verstärkten Farben. Aus den langen bläulichen Rissen mit dem Spitznamen Tigerstreifen sprüht Wasser ins Weltall."
+			},
+			"alt": "Ein halb beleuchteter blasser Mond mit langen blaugrünen Rissen im unteren Teil."
+		},
+		"enceladus-geysers": {
+			"title": "Fontänen aus Eis",
+			"caption": {
+				"simple": "Enceladus spritzt Wasser und Eis in den Weltraum. Es kommt aus einem Meer, das unter dem Eis versteckt ist.",
+				"standard": "Ein Mosaik aus zwei Bildern zeigt Strahlen aus Wasserdampf und Eis, die aus den Tigerstreifen ausbrechen. Sie stammen aus einem Ozean, der unter dem Eis verborgen ist."
+			},
+			"alt": "Mehrere helle Strahlen steigen vom schwach beleuchteten, gebogenen Rand eines Mondes in einen schwarzen Himmel auf."
+		},
+		"enceladus-backlit-plume": {
+			"title": "Von hinten beleuchtet",
+			"caption": {
+				"simple": "Die Sonne steht hier hinter Enceladus. Das sprühende Eis unter dem Mond leuchtet auf.",
+				"standard": "Die Sonne steht fast hinter Enceladus: Er erscheint als schmale Sichel, und die Eisfontäne unter seinem Südpol leuchtet."
+			},
+			"alt": "Ein schmaler heller Ring umreißt einen dunklen Mond, darunter ein schwach leuchtender Sprühnebel."
+		},
+		"enceladus-voyager": {
+			"title": "Enceladus vor Cassini",
+			"caption": {
+				"simple": "Eine Raumsonde namens Voyager 2 hat dieses Bild vor langer Zeit gemacht. Man konnte das helle Eis sehen. Dass Wasser heraussprüht, wusste man noch nicht.",
+				"standard": "Ein Farbmosaik von Voyager 2, die vor langer Zeit vorbeiflog. Es zeigte einen sehr hellen, teils glatten Mond, doch von den Wasserfontänen wusste damals noch niemand."
+			},
+			"alt": "Eine blasse Kugel mit Kratern im oberen Teil und glatterem, gefurchtem Boden darunter."
+		},
+		"telesto-smooth": {
+			"title": "Die glatte Telesto",
+			"caption": {
+				"simple": "Telesto ist ein winziger, glatter Mond. Er kreist auf derselben Bahn um Saturn wie der größere Mond Tethys.",
+				"standard": "Die winzige Telesto, die sich die Bahn mit dem größeren Mond Tethys teilt, sieht glatt aus, wahrscheinlich unter einer Decke aus feinem Eisstaub."
+			},
+			"alt": "Ein kleiner, glatter, ovaler Mond mit einigen dunklen Dellen."
+		},
+		"tethys-scarred": {
+			"title": "Der vernarbte Mond",
+			"caption": {
+				"simple": "Tethys hat oben einen riesigen Krater und unten ein sehr langes Tal.",
+				"standard": "Tethys mit ihren beiden großen Narben: oben der riesige Krater Odysseus und unten das lange Canyonsystem Ithaca Chasma."
+			},
+			"alt": "Eine helle Kugel mit einem sehr großen Krater oben und langen Furchen unten."
+		},
+		"tethys-ithaca-chasma": {
+			"title": "Ein Canyon um einen Mond",
+			"caption": {
+				"simple": "Ein riesiges Tal zieht sich fast um den ganzen Mond Tethys. Das tiefe Sonnenlicht macht es gut sichtbar.",
+				"standard": "Tief stehendes Sonnenlicht hebt Ithaca Chasma hervor, einen bis zu 100 Kilometer breiten Canyon, der fast drei Viertel des Weges um Tethys herumläuft."
+			},
+			"alt": "Ein halb beleuchteter Mond mit einem tiefen, breiten Graben nahe der Grenze zwischen Tag und Nacht."
+		},
+		"tethys-odysseus": {
+			"title": "Der Krater Odysseus",
+			"caption": {
+				"simple": "Der große runde Fleck ist ein Krater. Würde ein Krater so viel von der Erde bedecken, wäre er so groß wie Russland, das größte Land.",
+				"standard": "Odysseus, rechts im Bild, ist 450 Kilometer breit, auf einem Mond von nur 1062 Kilometern Durchmesser. Ein Krater, der einen ebenso großen Teil der Erde bedeckte, wäre so groß wie Russland."
+			},
+			"alt": "Eine graue Kugel voller Krater mit einem sehr breiten, glatt wirkenden runden Becken rechts."
+		},
+		"calypso-close": {
+			"title": "Calypso aus der Nähe",
+			"caption": {
+				"simple": "Calypso ist ein winziger Mond. Er folgt dem größeren Mond Tethys um Saturn.",
+				"standard": "Die unregelmäßig geformte Calypso folgt dem größeren Mond Tethys auf derselben Bahn um Saturn."
+			},
+			"alt": "Ein kleiner, länglicher, spitz zulaufender Mond mit Kratern."
+		},
+		"polydeuces-magnified": {
+			"title": "Der winzige Polydeuces",
+			"caption": {
+				"simple": "Dieser unscharfe Klecks ist ein winziger Mond namens Polydeuces. Die Raumsonde Cassini hat ihn entdeckt.",
+				"standard": "Eine vergrößerte Ansicht von Polydeuces, etwa 3 Kilometer groß. Cassini hat ihn entdeckt; er teilt sich die Bahn mit Dione."
+			},
+			"alt": "Ein kleines, verschwommenes weißes Oval vor Schwarz."
+		},
+		"dione-and-saturn": {
+			"title": "Dione aus der Nähe",
+			"caption": {
+				"simple": "Das ist der Mond Dione. Dahinter ist der Planet Saturn mit seinen Ringen. Diese Ansicht wurde aus 9 Bildern zusammengesetzt.",
+				"standard": "Ein Mosaik von Dione, dahinter Saturn und seine Ringe, kurz vor dem letzten nahen Vorbeiflug von Cassini. Tief im Bild liegt auf der rechten Seite das große Becken Evander."
+			},
+			"alt": "Ein großer grauer Mond voller Krater füllt das Bild, dahinter der blasse Saturn."
+		},
+		"dione-bright-cliffs": {
+			"title": "Klippen aus Eis",
+			"caption": {
+				"simple": "Die weißen Linien auf Dione sind hohe Klippen aus Eis.",
+				"standard": "Die hellen Streifen auf Dione sind hohe Eisklippen entlang von Rissen. Voyager sah sie nur als feine, verwaschene Zeichnungen."
+			},
+			"alt": "Ein grauer Mond, überzogen von einem Gewirr heller, dünner Linien."
+		},
+		"dione-before-saturn": {
+			"title": "Dione vor Saturn",
+			"caption": {
+				"simple": "Die weiße Dione fliegt vor dem gelb-blauen Saturn. Die Ringe sehen wie dünne Linien aus.",
+				"standard": "Die blasse Dione vor dem golden und blau gefärbten Saturn, in Farben, die dem nahekommen, was Augen sehen würden. Die Ringe erscheinen als dünne Streifen."
+			},
+			"alt": "Ein weißer Mond vor den sanften Farben des Saturn, darüber Ringschatten und darunter die Ringe."
+		},
+		"helene-close": {
+			"title": "Streifen auf Helene",
+			"caption": {
+				"simple": "Helene ist ein kleiner Mond. Er kreist um Saturn und fliegt dabei vor dem Mond Dione her. Er hat lange Streifen.",
+				"standard": "Helene zieht dem größeren Mond Dione voraus um den Saturn. Feines Material ist anscheinend bergab gerutscht und hat Streifen hinterlassen."
+			},
+			"alt": "Ein halb beleuchteter, unregelmäßig geformter Mond, bedeckt mit feinen, verzweigten Streifen."
+		},
+		"helene-flyby": {
+			"title": "Ein zerknautschter kleiner Mond",
+			"caption": {
+				"simple": "Hier ist eine andere Seite der kleinen Helene. Cassini hat sie beim Vorbeiflug gesehen.",
+				"standard": "Eine andere Seite von Helene, etwa 35 Kilometer groß, gesehen beim Vorbeiflug von Cassini."
+			},
+			"alt": "Ein kleiner, rauer Mond mit vielen Kanten."
+		},
+		"rhea-full-disc": {
+			"title": "Rhea, voller Krater",
+			"caption": {
+				"simple": "Rhea ist der zweitgrößte Mond von Saturn. Er ist voller runder Löcher, weil Gesteinsbrocken aus dem Weltraum auf ihn geprallt sind.",
+				"standard": "Ein Mosaik aus 21 Bildern zeigt Rhea, den zweitgrößten Mond des Saturn, übersät mit Kratern aus unzähligen alten Einschlägen."
+			},
+			"alt": "Eine ganze graue Scheibe, dicht an dicht voller Krater."
+		},
+		"rhea-bright-splat": {
+			"title": "Ein frischer Spritzer",
+			"caption": {
+				"simple": "Ein Gesteinsbrocken aus dem Weltraum ist auf Rhea geprallt. Dabei ist helles, sauberes Eis ringsum verspritzt worden.",
+				"standard": "Ein junger Krater auf Rhea hat helles Eis weit über die dunklere Oberfläche ringsum geschleudert."
+			},
+			"alt": "Ein grauer Mond mit einem hellen, sternförmigen Strahlenkranz nahe dem unteren Ende."
+		},
+		"titan-orange-globe": {
+			"title": "Der orangefarbene Mond",
+			"caption": {
+				"simple": "Das ist Titan, wie deine Augen ihn sehen würden. Dicke orangefarbene Luft versteckt den Boden.",
+				"standard": "Titan in natürlichen Farben. Ein dichter orangefarbener Dunst verbirgt die ganze Oberfläche, und über dem Südpol zeigt sich eine zarte blaue Schicht."
+			},
+			"alt": "Eine verschwommene orangefarbene Kugel mit einem dünnen bläulichen Rand an einem schwarzen Himmel."
+		},
+		"titan-haze-layers": {
+			"title": "Schichten am Himmel",
+			"caption": {
+				"simple": "Das ist der Rand von Titans Himmel. Dünne blaue Schichten schweben über dem dicken orangefarbenen Dunst.",
+				"standard": "Der Rand von Titan in natürlichen Farben. Hoch über dem orangefarbenen Smog liegen dünne bläuliche Dunstschichten, die entstehen, wenn Sonnenlicht das Gas Methan aufspaltet."
+			},
+			"alt": "Der gebogene Rand von Titan, unten orange, darüber gestapelte blaue und violette Dunstschichten vor Schwarz."
+		},
+		"titan-sea-glint": {
+			"title": "Sonnenlicht blitzt auf einem See",
+			"caption": {
+				"simple": "Das Sonnenlicht funkelt auf einem See auf Titan. Der See ist nicht aus Wasser. Darin ist etwas, das auf der Erde ein Gas wäre, so wie das Gas zum Kochen. Auf Titan ist es so kalt, dass es dort flüssig ist.",
+				"standard": "Im Infrarotlicht spiegelt sich die Sonne auf einem glatten See nahe dem Nordpol von Titan. Der See enthält flüssige Kohlenwasserstoffe wie Methan, kein Wasser."
+			},
+			"alt": "Eine dunkle Scheibe mit einem orangefarbenen Rand und einem hellen Fleck aus gespiegeltem Licht nahe dem oberen Ende."
+		},
+		"titan-infrared-surface": {
+			"title": "Durch den Dunst geschaut",
+			"caption": {
+				"simple": "Unsere Augen können nicht durch den Dunst von Titan schauen. Eine besondere Kamera kann das. Sie zeigt dunkle Ebenen aus Sand und helles Hochland. Die Farben sind nicht echt.",
+				"standard": "Ein Infrarot-Mosaik in Falschfarben blickt durch den Dunst bis zur Oberfläche von Titan, mit dunklen Dünenfeldern und hellem Hochland."
+			},
+			"alt": "Eine grünliche Kugel mit dunklen Flecken und hellen Gebieten, aus mehreren Streifen zusammengesetzt."
+		},
+		"titan-before-saturn": {
+			"title": "Titan vor Saturn",
+			"caption": {
+				"simple": "Titan schwebt vor dem Riesenplaneten Saturn und seinen Ringen. Titan ist ein Mond, der größer ist als der Planet Merkur.",
+				"standard": "Titan zieht vor Saturn und der dünnen Linie seiner Ringe vorbei, in echten Farben. Der Mond hat einen Durchmesser von etwa 5150 Kilometern."
+			},
+			"alt": "Ein orangefarbener Mond vor der dünnen Linie der Ringe, rechts ein Teil der blassgelben Kugel von Saturn."
+		},
+		"titan-ground-huygens": {
+			"title": "Der Boden auf Titan",
+			"caption": {
+				"simple": "Eine kleine Sonde ist auf Titan gelandet und hat dieses Bild gemacht. Die runden Steine sind wahrscheinlich aus Eis. Es ist so hart gefroren wie Fels.",
+				"standard": "Die Oberfläche von Titan, gesehen von der Sonde Huygens; die Farbe wurde anhand ihrer Messungen hinzugefügt. Die runden Kiesel bestehen wahrscheinlich aus Wassereis."
+			},
+			"alt": "Runde, blasse Steine auf flachem Boden unter einem dunstigen, orangefarbenen Himmel."
+		},
+		"hyperion-sponge": {
+			"title": "Der Schwamm-Mond",
+			"caption": {
+				"simple": "Hyperion sieht aus wie ein Schwamm. Er ist innen voller Löcher. Darum schlagen Gesteinsbrocken aus dem All tiefe Dellen in ihn.",
+				"standard": "Ein Mosaik von Hyperion, der wie ein Schwamm aussieht. Er ist so leicht und voller Hohlräume, dass Einschläge Dellen in ihn hineindrücken."
+			},
+			"alt": "Ein unregelmäßiger grauer Körper, bedeckt mit tiefen, scharfkantigen Gruben."
+		},
+		"hyperion-portrait": {
+			"title": "Eine knubbelige Welt, die taumelt",
+			"caption": {
+				"simple": "Hyperion ist nicht rund. Er überschlägt sich immer wieder, während er um Saturn kreist.",
+				"standard": "Hyperion ist nicht rund, und auf seiner Umlaufbahn taumelt er unvorhersehbar. Seine Gruben mit dunklem Boden treten hier deutlich hervor."
+			},
+			"alt": "Ein kartoffelförmiger Mond voller Gruben vor Schwarz."
+		},
+		"iapetus-bright-side": {
+			"title": "Der Mond mit den zwei Farben",
+			"caption": {
+				"simple": "Iapetus hat zwei Farben. Eine Seite ist hell wie Schnee. Die andere Seite ist dunkel. Die Farben wurden hier ein wenig verändert.",
+				"standard": "Ein Falschfarben-Mosaik von Iapetus: Eine Seite ist helles Eis, während dunkles Material die andere bedeckt und über den Rand herüberreicht."
+			},
+			"alt": "Eine helle Kugel voller Krater mit einem dunklen Fleck entlang der rechten Seite."
+		},
+		"iapetus-dark-side-ridge": {
+			"title": "Die dunkle Seite und ihr Bergrücken",
+			"caption": {
+				"simple": "Das ist die dunkle Seite von Iapetus. Eine lange Reihe von Bergen läuft um seine Mitte, wie die Naht an einem Ball.",
+				"standard": "Die dunkle Hälfte von Iapetus, Cassini Regio genannt, in einem Mosaik aus vier Bildern. Ein schmaler Gebirgskamm verläuft fast genau entlang des Äquators."
+			},
+			"alt": "Eine dunkle Kugel voller Krater, über die ein dünner, gerader Bergrücken läuft, links im unteren Teil."
+		},
+		"iapetus-ridge-profile": {
+			"title": "Berge am Rand",
+			"caption": {
+				"simple": "Hier sehen wir nur eine schmale Sichel von Iapetus. Der Buckel am Rand ist eine Reihe sehr hoher Berge.",
+				"standard": "Ein Falschfarben-Mosaik einer Sichel von Iapetus. Vor dem schwarzen Himmel hebt sich sein Bergrücken am Äquator als kleiner spitzer Buckel am äußeren Rand ab."
+			},
+			"alt": "Eine dünne, gebogene Sichel mit einem spitzen Buckel am äußeren Rand."
+		},
+		"phoebe-face": {
+			"title": "Der dunkle Außenseiter",
+			"caption": {
+				"simple": "Phoebe ist dunkel und voller Krater. Wo Gesteinsbrocken aus dem All eingeschlagen sind, kommt von unten helles Eis zum Vorschein.",
+				"standard": "Ein Mosaik von Phoebe, einem dunklen, zerschundenen Mond, der vielleicht ein von weit draußen eingefangener Körper ist. Frische Krater zeigen helleres Eis darunter."
+			},
+			"alt": "Ein knubbeliger dunkler Mond voller Krater, mit hellen Flecken an manchen Kraterwänden."
+		},
+		"phoebe-two-sides": {
+			"title": "Hinflug und Wegflug",
+			"caption": {
+				"simple": "Cassini ist an Phoebe vorbeigeflogen. Diese zwei Bilder zeigen den Mond davor und danach, von zwei Seiten.",
+				"standard": "Zwei Ansichten von Phoebe von Cassinis einzigem nahen Vorbeiflug: eine beim Anflug und eine beim Wegflug, die verschiedene Seiten zeigen."
+			},
+			"alt": "Nebeneinander zwei Ansichten eines knubbeligen Mondes voller Krater, jede von einer anderen Seite beleuchtet."
+		},
+		"cordelia-voyager2": {
+			"title": "Cordelia, eine Hirtin des Rings",
+			"caption": {
+				"simple": "Zwei winzige Monde fliegen neben einem hellen Ring von Uranus. Fachleute haben um jeden einen Kreis gezeichnet. Cordelia ist das Pünktchen im unteren Kreis. Der andere Mond ist Ophelia.",
+				"standard": "Voyager 2 entdeckte zwei kleine Monde, je einen auf jeder Seite des hellsten Rings von Uranus. Cordelia ist das Pünktchen im Kreis mit der Beschriftung 1986U7, ihrem ersten Namen; der andere ist Ophelia. Man nimmt an, dass solche Monde einen Ring schmal halten."
+			},
+			"alt": "Ein körniges graues Bild, durchquert von einem hellen, gebogenen Ring und mehreren dünnen; zu beiden Seiten des hellen Rings liegt ein Pünktchen in einem gezeichneten, beschrifteten Kreis."
+		},
+		"ophelia-webb": {
+			"title": "Ophelia, ein Punkt bei den Ringen",
+			"caption": {
+				"simple": "Ophelia ist der kleine verwischte Fleck unten an den Ringen. Das große runde Ding ist der Planet Uranus mit seinen Ringen. Fachleute haben die Namen der Monde auf das Bild geschrieben.",
+				"standard": "Webbs Infrarotblick auf Uranus, seine Ringe und 14 seiner Monde: Ophelia ist der kleine verwischte Fleck ganz unten am äußersten Ring. Die Forschenden haben die Namen ins Bild geschrieben und es aus drei Versionen der Daten zusammengesetzt."
+			},
+			"alt": "Uranus und seine Ringe in Blau und Weiß auf Schwarz, umgeben von Lichtpunkten, jeder mit einem Namen; ein kleiner verwischter Fleck ganz unten am äußersten Ring ist mit Ophelia beschriftet."
+		},
+		"cupid-webb": {
+			"title": "Cupid, ein Punkt bei den Ringen",
+			"caption": {
+				"simple": "Cupid ist der kleine Punkt links, unterhalb der Mitte. Das große runde Ding ist der Planet Uranus mit seinen Ringen. Fachleute haben die Namen der Monde auf das Bild geschrieben.",
+				"standard": "Webbs Infrarotblick auf Uranus, seine Ringe und 14 seiner Monde: Cupid ist der schwache Punkt links, unterhalb der Mitte. Die Forschenden haben die Namen ins Bild geschrieben und es aus drei Versionen der Daten zusammengesetzt."
+			},
+			"alt": "Uranus und seine Ringe in Blau und Weiß auf Schwarz, umgeben von Lichtpunkten, jeder mit einem Namen; ein schwacher Punkt links, unterhalb der Mitte, ist mit Cupid beschriftet."
+		},
+		"puck-voyager": {
+			"title": "Puck, gesehen von Voyager 2",
+			"caption": {
+				"simple": "Puck ist ein kleiner Mond von Uranus. Eine Raumsonde hat dieses Bild gemacht, als sie vorbeiflog.",
+				"standard": "Puck wurde auf den Bildern von Voyager 2 entdeckt, als sie sich Uranus näherte. Diese Ansicht zeigt ihn als kleine, rundliche Welt."
+			},
+			"alt": "Eine kleine, rundliche graue Form auf Schwarz."
+		},
+		"mab-hubble": {
+			"title": "Mab, ein Strich im eigenen Ring",
+			"caption": {
+				"simple": "Der winzige Mond Mab hat sich bewegt, während das Teleskop hinschaute. Darum sieht er wie ein kurzer Strich aus. Staub von Mab bildet einen schwachen Ring.",
+				"standard": "Hubbles lange Belichtungen haben den Mond Mab zu einem kurzen hellen Strich verwischt, oben auf einem schwachen äußeren Ring von Uranus. Vermutlich speist Staub, der von Mab abgeschlagen wird, diesen Ring."
+			},
+			"alt": "Uranus mit dünnen Ringen; ein kurzer heller Strich sitzt ganz oben auf einem sehr schwachen äußeren Ring."
+		},
+		"miranda-south-mosaic": {
+			"title": "Miranda, der Flickenmond",
+			"caption": {
+				"simple": "Miranda ist ein kleiner Mond von Uranus. Er sieht aus wie ein Flickenteppich. Glatte, holprige und gestreifte Stücke liegen nebeneinander.",
+				"standard": "Mehrere Bilder von Voyager 2, zu einer Ansicht von Mirandas Süden zusammengefügt. Alte Kraterlandschaft liegt neben seltsamen Feldern voller Rillen, als wäre der Mond zusammengenäht worden."
+			},
+			"alt": "Ein grauer runder Mond mit Kratern und großen Flächen aus gebogenen und abgeknickten Rillen."
+		},
+		"miranda-verona-rupes": {
+			"title": "Die große Steilwand Verona Rupes",
+			"caption": {
+				"simple": "Das ist eine riesige Steilwand auf einem Mond von Uranus. Sie ist höher als die Wände des Grand Canyon auf der Erde.",
+				"standard": "Bergrücken und Täler auf Miranda sind von Verwerfungen durchschnitten. Unterhalb und rechts der Mitte ragt eine gewaltige Steilwand auf, höher als die Wände des Grand Canyon."
+			},
+			"alt": "Zerklüfteter grauer Boden mit Bergrücken und, im unteren Teil auf der rechten Seite, eine helle Steilwand neben schwarzem Schatten."
+		},
+		"miranda-close-mosaic": {
+			"title": "Wo Mirandas Flicken aufeinandertreffen",
+			"caption": {
+				"simple": "Diese Bilder wurden aus der Nähe gemacht und zusammengesetzt. Hügelketten hören plötzlich auf, wo ein neues Stück Boden beginnt.",
+				"standard": "Ein Mosaik vom nahen Vorbeiflug von Voyager 2. Bergrücken und Täler des einen Gebiets enden abrupt, wo das nächste beginnt."
+			},
+			"alt": "Eine scharfe graue Ansicht eines Mondes mit Kratern, langen gebogenen Bergrücken und einem hellen, abgeknickten Fleck."
+		},
+		"miranda-terrains": {
+			"title": "Alter Boden und junger Boden",
+			"caption": {
+				"simple": "Alter Boden ist voller runder Löcher, die Krater heißen. Der gestreifte Boden hat weniger Löcher. Also ist er jünger.",
+				"standard": "Hier treffen mindestens drei Arten von Gelände verschiedenen Alters aufeinander: auf der einen Seite altes Land voller Krater, auf der anderen Bänder aus Bergrücken und Rillen."
+			},
+			"alt": "Der Rand eines Mondes mit Kraterlandschaft neben breiten, gebogenen Bändern aus Rillen."
+		},
+		"miranda-icy-face": {
+			"title": "Mirandas Gesicht aus Eis",
+			"caption": {
+				"simple": "Nur eine einzige Raumsonde war je bei Miranda: Voyager 2. Findest du den hellen, spitzen Fleck und die Streifen nahe am Rand?",
+				"standard": "Miranda, wie Voyager 2 den Mond am 24. Januar 1986 sah, beim einzigen Besuch, den je eine Raumsonde dort gemacht hat. Alter Boden mit kleinen Kratern liegt neben Bändern aus Rillen und einem hellen Fleck, der in einer scharfen Spitze endet."
+			},
+			"alt": "Ein runder grauer Mond, fast ganz beleuchtet, mit kleinen Kratern, Bändern aus Rillen nahe am Rand und einem hellen, spitzen Fleck."
+		},
+		"ariel-crescent": {
+			"title": "Ariels rissiges Gesicht",
+			"caption": {
+				"simple": "Ariel ist ein Mond von Uranus. Er hat viele Krater. Er hat auch lange Täler, wie große Risse.",
+				"standard": "In diesem Mosaik aus den schärfsten Bildern von Voyager 2 ist Ariel dicht mit Kratern übersät, und lange Täler und Steilwände durchziehen kreuz und quer die Oberfläche. Die Kruste wurde in der Vergangenheit auseinandergezogen."
+			},
+			"alt": "Ein teilweise beleuchteter grauer Mond mit kleinen Kratern und langen, verzweigten Tälern."
+		},
+		"ariel-colour": {
+			"title": "Täler auf Ariel in Farbe",
+			"caption": {
+				"simple": "Lange Täler ziehen sich über Ariel. Der Boden ist auseinandergebrochen, und manche Stücke sind abgesunken.",
+				"standard": "Eine Farbansicht von Kraterlandschaft, durchschnitten von Steilwänden und von Tälern mit flachem Boden, die entstanden, als Blöcke der Kruste absackten."
+			},
+			"alt": "Ein Teil eines bräunlich grauen Mondes mit hellen Punkten und langen dunklen Tälern."
+		},
+		"umbriel-closest": {
+			"title": "Der dunkle Umbriel",
+			"caption": {
+				"simple": "Umbriel ist der dunkelste große Mond von Uranus. Er ist mit Kratern bedeckt. Weit oben ist ein heller Ring.",
+				"standard": "Das detailreichste Bild, das Voyager 2 von Umbriel gemacht hat, dem dunkelsten der großen Uranusmonde: Es zeigt eine südliche Hälfte voller Krater und einen hellen Ring weit oben."
+			},
+			"alt": "Ein matter grauer Mond voller Krater mit einem kleinen hellen Ring ganz oben."
+		},
+		"titania-colour": {
+			"title": "Titania, der größte Uranusmond",
+			"caption": {
+				"simple": "Titania ist der größte Mond von Uranus. Nahe am Rand hat er einen langen, tiefen Graben.",
+				"standard": "Ein Farbbild aus Aufnahmen von Voyager 2. Nahe der Grenze zwischen Tag und Nacht ist eine lange, grabenartige Struktur zu sehen."
+			},
+			"alt": "Ein graubrauner runder Mond mit Kratern und einem langen Graben nahe dem rechten Rand."
+		},
+		"titania-highest": {
+			"title": "Bruchtäler auf Titania",
+			"caption": {
+				"simple": "Das ist das schärfste Bild von Titania. Es zeigt viele Krater und lange Risse.",
+				"standard": "Das schärfste Bild, das Voyager 2 von Titania gemacht hat. Krater in vielen Größen bedecken die alte Oberfläche, und lange Bruchtäler ziehen sich darüber."
+			},
+			"alt": "Ein teilweise beleuchteter grauer Mond mit vielen Kratern und Tälern mit hellen Rändern."
+		},
+		"oberon-closest": {
+			"title": "Oberons helle Krater",
+			"caption": {
+				"simple": "Oberon ist ein eisiger Mond von Uranus. Rund um seine großen Krater breiten sich helle Streifen aus.",
+				"standard": "Oberon ist der äußerste der großen Uranusmonde. Große Krater in seiner eisigen Oberfläche sind von hellen Strahlen aus ausgeworfenem Material umgeben."
+			},
+			"alt": "Ein runder gräulicher Mond mit hellen, sternförmigen Spritzern und dunklen Flecken."
+		},
+		"larissa-voyager": {
+			"title": "Zwei Blicke auf Larissa",
+			"caption": {
+				"simple": "Larissa ist ein kleiner, dunkler Mond von Neptun. Er ist knubbelig und hat einige Krater.",
+				"standard": "Die Bilder von Voyager 2 zeigen Larissa als unregelmäßig geformten, dunklen kleinen Mond, der anscheinend mehrere Krater hat."
+			},
+			"alt": "Nebeneinander zwei körnige Ansichten eines unregelmäßigen grauen Mondes."
+		},
+		"hippocamp-hubble": {
+			"title": "Hippocamp, in alten Bildern gefunden",
+			"caption": {
+				"simple": "Der winzige Mond Hippocamp ist der schwache Punkt im Kreis. Die blaue Kugel in der Mitte ist sein Planet Neptun. Fachleute haben die Namen auf das Bild geschrieben.",
+				"standard": "Hippocamp ist der schwache Punkt im Kreis. Er wurde 2013 auf Bildern entdeckt, die Hubble Jahre zuvor gemacht hatte. Die Namen sind ins Bild geschrieben, und in die Mitte wurde eine Farbansicht von Neptun gesetzt."
+			},
+			"alt": "Zwei körnige graue Felder mit einem blauen Neptun dazwischen; weiße Punkte und Teile von Ringen sind beschriftet, und ein schwacher Punkt in einem Kreis auf der rechten Seite ist mit Hippocamp beschriftet."
+		},
+		"proteus-voyager": {
+			"title": "Proteus, dunkel und knubbelig",
+			"caption": {
+				"simple": "Proteus ist ein Mond von Neptun. Er ist nicht rund wie ein Ball. Er ist knubbelig und dunkel.",
+				"standard": "Voyager 2 machte dieses Bild von Proteus beim Vorbeiflug. Der Mond ist keine Kugel: Er ist kastig geformt und hat eine zerschundene Oberfläche."
+			},
+			"alt": "Ein dunkelgrauer, rauer, etwas eckiger Mond."
+		},
+		"triton-global": {
+			"title": "Tritons rosa Eiskappe",
+			"caption": {
+				"simple": "Triton ist der größte Mond von Neptun. Dort ist es sehr, sehr kalt. Das rosa Eis hat dunkle Streifen. Sie stammen von Gas, das aus dem Boden geschossen ist. Ein Teil der Farbe kommt von Licht, das unsere Augen nicht sehen können.",
+				"standard": "Ein Mosaik des größten Neptunmondes. Seine Farbe entstand aus Aufnahmen durch orange, violette und ultraviolette Filter, deshalb sieht es nicht ganz so aus, wie Augen es sehen würden. Das rosige Eis unten ist die Südpolkappe; die dunklen Streifen darauf stammen vermutlich von Fontänen ähnlich wie bei Geysiren."
+			},
+			"alt": "Ein Mond mit einem rosafarbenen unteren Teil voller dunkler Streifen und einem bläulich grünen oberen Teil."
+		},
+		"triton-cantaloupe": {
+			"title": "Der „Melonenschalen“-Boden",
+			"caption": {
+				"simple": "Der holprige Boden in der Mitte sieht aus wie die Schale einer Melone. Diese Ansicht besteht aus Bildern, die flach wie eine Landkarte ausgelegt wurden. Die Farben wurden verändert, damit man Unterschiede sieht.",
+				"standard": "Ein Falschfarben-Mosaik eines Streifens von Triton, flach wie eine Landkarte ausgelegt. Das graublaue Gebiet in der Mitte heißt „Cantaloupe-Gelände“, weil seine holprige Struktur an die Schale einer Cantaloupe-Melone erinnert."
+			},
+			"alt": "Ein langer Streifen aus rosa und blaugrauem Boden mit Gruben, Rissen und dunklen Streifen."
+		},
+		"triton-south-streaks": {
+			"title": "Dunkle Streifen auf der Südkappe",
+			"caption": {
+				"simple": "Auf Tritons hellem Eis liegen dunkle Schmierflecken. Die Farben wurden verändert, damit man sie besser sieht.",
+				"standard": "Eine Nahansicht in Falschfarben von Tritons hellem Eis im Süden, übersät mit dunklen Streifen. Sie ist aus Aufnahmen durch drei Filter zusammengesetzt."
+			},
+			"alt": "Rosaviolettes Gelände mit vielen kurzen dunklen Streifen und einem welligen hellen Rand."
+		},
+		"triton-flooded-basins": {
+			"title": "Geflutete Becken auf Triton",
+			"caption": {
+				"simple": "Diese flachen Stellen auf Triton sehen aus wie zugefrorene Seen. Vor langer Zeit ist etwas Nasses aus dem Inneren des Mondes gekommen. Es hat die Mulden gefüllt und ist hart gefroren.",
+				"standard": "Zwei weite Mulden auf Triton, vielleicht alte Einschlagbecken, wurden mehrmals geflutet, aufgeschmolzen und wieder eingefroren. In diesem etwa 500 km breiten Ausschnitt gibt es so wenige Krater, dass der Boden von innen her erneuert worden sein muss."
+			},
+			"alt": "Grauer Boden von oben gesehen: in der Mitte ein großes, glattes Becken mit welligem Rand, ringsum raues, runzliges Land."
+		},
+		"triton-neptune-crescents": {
+			"title": "Zwei Sicheln",
+			"caption": {
+				"simple": "Die Raumsonde hat beim Wegfliegen zurückgeschaut. Der große Bogen ist Neptun. Der winzige Bogen darunter ist sein Mond Triton.",
+				"standard": "Beim Abschied blickte Voyager 2 zurück auf die schmale Sichel von Neptun und darunter auf die kleine Sichel von Triton."
+			},
+			"alt": "Eine große, dünne, helle Sichel über einer winzigen Sichel auf Schwarz."
+		},
+		"nereid-voyager": {
+			"title": "Nereid aus großer Ferne",
+			"caption": {
+				"simple": "Nereid ist ein kleiner Mond von Neptun. Die Raumsonde war sehr weit weg. Darum ist das Bild unscharf.",
+				"standard": "Der einzige Blick von Voyager 2 auf Nereid, aus etwa 4,7 Millionen Kilometern Entfernung. Er ist unscharf, zeigt aber die Größe des Mondes und wie viel Licht er zurückwirft."
+			},
+			"alt": "Ein kleiner, verschwommener heller Klecks auf Schwarz."
+		},
+		"ceres-color": {
+			"title": "Ceres in ihren eigenen Farben",
+			"caption": {
+				"simple": "Das ist Ceres, eine kleine runde Welt zwischen Mars und Jupiter. Sie ist graubraun und voller runder Löcher. Sie heißen Krater.",
+				"standard": "Ceres ungefähr so, wie deine Augen sie sehen würden: ein graubrauner Zwergplanet voller Krater, das größte Objekt zwischen Mars und Jupiter. Das Bild verbindet Aufnahmen von Dawn durch Rot-, Grün- und Blaufilter; die Farbe haben Forschende berechnet."
+			},
+			"alt": "Eine graubraune Kugel voller Krater, von rechts beleuchtet, vor Schwarz."
+		},
+		"ceres-occator": {
+			"title": "Die hellen Flecken im Occator-Krater",
+			"caption": {
+				"simple": "In diesem Krater liegen sehr helle Flecken. Sie sehen aus wie Schnee. Aber es sind salzige Reste, die auf dem Boden zurückgeblieben sind.",
+				"standard": "Im Occator-Krater liegt der hellste Boden auf Ceres. Dieses Mosaik aus Dawns niedrigsten Umlaufbahnen zeigt eine Kuppel in einer glattwandigen Grube in der Mitte des hellen Flecks."
+			},
+			"alt": "Ein großer Krater mit glänzend weißen Flecken in der Mitte, in einer grauen Kraterlandschaft, zusammengesetzt aus vielen Einzelbildern."
+		},
+		"ceres-ahuna-mons": {
+			"title": "Ahuna Mons, ein einsamer Berg",
+			"caption": {
+				"simple": "Dieser Berg steht ganz allein auf Ceres. Eine seiner steilen Seiten hat helle Streifen.",
+				"standard": "Ahuna Mons erhebt sich ganz für sich aus dem Kraterboden von Ceres, mit hellen Streifen an einer steilen Seite. Das ist ein Mosaik aus Aufnahmen von Dawn."
+			},
+			"alt": "Von oben gesehen: ein steiler Berg mit einer hell gestreiften Seite neben einem runden Krater, auf grauem Boden."
+		},
+		"ceres-occator-and-ahuna": {
+			"title": "Helle Flecken und ein Berg zugleich",
+			"caption": {
+				"simple": "Hier siehst du zwei berühmte Orte auf Ceres auf einmal. Der eine ist ein Krater mit hellen Flecken. Der andere ist ein Berg, der am Rand hervorsteht.",
+				"standard": "Der Occator-Krater mit seinen hellen Flecken und der Berg Ahuna Mons, der sich als Buckel am Rand von Ceres zeigt, sind in einem Bild zu sehen. Beide sind junge Gebilde, die auf Aktivität im Inneren des Zwergplaneten vor nicht allzu langer Zeit hindeuten."
+			},
+			"alt": "Ein Teil der kraterübersäten Ceres mit kleinen weißen Flecken im unteren Bereich und einem kleinen Buckel am rechten Rand.",
+			"marks": {
+				"occator": "Occator",
+				"ahuna": "Ahuna Mons"
+			}
+		},
+		"pluto-enhanced-color": {
+			"title": "Pluto in verstärkten Farben",
+			"caption": {
+				"simple": "Das ist Pluto, fotografiert von einer Raumsonde, die vorbeigeflogen ist. Die Farben wurden kräftiger gemacht. So kann man die verschiedenen Böden unterscheiden.",
+				"standard": "New Horizons sah Pluto zum ersten Mal aus der Nähe. Die Farben sind verstärkt, um Unterschiede hervorzuheben: Blasses Blau, Gelb und tiefes Rot kennzeichnen verschiedene Arten von Boden."
+			},
+			"alt": "Die Plutokugel mit einem blassen herzförmigen Gebiet, dunkelrotem Boden links und bläulich weißem Boden oben."
+		},
+		"pluto-heart": {
+			"title": "Das Herz von Pluto",
+			"caption": {
+				"simple": "Pluto hat einen riesigen hellen Fleck in Herzform. Eine Raumsonde machte dieses Bild kurz bevor sie vorbeiflog.",
+				"standard": "Am Tag vor der größten Annäherung wendet sich New Horizons ein riesiges, blasses, herzförmiges Gebiet zu. Es war das letzte und schärfste Bild, das vor dem Vorbeiflug nach Hause geschickt wurde."
+			},
+			"alt": "Eine hellbraune Kugel mit einem großen hellen, herzförmigen Fleck in der unteren Hälfte."
+		},
+		"pluto-sputnik-planitia": {
+			"title": "Sputnik Planitia, eine Eisebene",
+			"caption": {
+				"simple": "Die linke Seite von Plutos Herz ist eine sehr glatte Ebene aus Eis. Der Boden rundherum ist holprig.",
+				"standard": "Die glatte linke Hälfte des Herzens ist Sputnik Planitia, eine Eisebene, umgeben von raueren Gebieten voller Krater. Hier sind mehrere Bilder von New Horizons zusammengesetzt."
+			},
+			"alt": "Eine schwarz-weiße Nahaufnahme einer sehr glatten hellen Ebene, umgeben von rauen Hügeln und löchrigem Boden."
+		},
+		"pluto-mountains": {
+			"title": "Eisberge bei Sonnenuntergang",
+			"caption": {
+				"simple": "Pluto hat hohe Berge aus Eis neben einer flachen Eisebene. Über ihnen schweben dünne Dunstschichten am Himmel.",
+				"standard": "Beim Blick zurück Richtung Sonne sah New Horizons schroffe Berge aus Eis, bis zu 3500 Meter hoch, neben einer flachen Eisebene, und Dunstschichten über dem Horizont."
+			},
+			"alt": "Ein Schwarz-Weiß-Blick über raue Berge und eine glatte Ebene bis zu einem gekrümmten Horizont mit dünnen Dunststreifen."
+		},
+		"pluto-shoreline-close": {
+			"title": "Das Ufer von Plutos Herz",
+			"caption": {
+				"simple": "Dieses lange, schmale Bild zeigt Plutos Boden ganz aus der Nähe: raues Land, Berge und dann den Rand einer glatten Eisebene. Die Farben wurden kräftiger gemacht.",
+				"standard": "Ein Streifen aus einigen der schärfsten Bilder von Pluto führt über zerklüftetes Ödland und Berge bis zum Rand der Eisebene. Dieses Mosaik ist in verstärkten Farben."
+			},
+			"alt": "Ein langer schmaler Geländestreifen: löchriges Land, gezackte rötliche Berge und glattes blasses Eis, das in Zellen unterteilt ist."
+		},
+		"pluto-blue-haze": {
+			"title": "Plutos blauer Himmel",
+			"caption": {
+				"simple": "Die Sonne versteckt sich hinter Pluto. Ihr Licht lässt die dünne Luft um Pluto blau leuchten, wie einen Ring.",
+				"standard": "Steht die Sonne hinter Pluto, leuchtet sein Dunst als blauer Ring. Eine Software kombinierte Blau-, Rot- und Infrarotaufnahmen, um dem nahezukommen, was ein menschliches Auge sehen würde."
+			},
+			"alt": "Eine schwarze Scheibe, umgeben von einem dünnen, leuchtend blauen Ring."
+		},
+		"makemake-hubble": {
+			"title": "Makemake und sein winziger Mond",
+			"caption": {
+				"simple": "Makemake ist eine kleine Welt, sehr weit weg von der Sonne. Selbst ein Weltraumteleskop sieht nur einen hellen Punkt. Das schwache Pünktchen darüber ist sein kleiner Mond.",
+				"standard": "Makemake ist so weit entfernt, dass selbst Hubble ihn nur als hellen Punkt mit Strahlen sieht. Knapp darüber ist das schwache Pünktchen seines kleinen Mondes."
+			},
+			"alt": "Ein heller weißer Punkt mit vier Strahlen vor Schwarz, knapp darüber ein sehr schwacher Punkt.",
+			"marks": {
+				"moon": "Makemakes Mond"
+			}
+		},
+		"eris-hubble": {
+			"title": "Eris und ihr Mond Dysnomia",
+			"caption": {
+				"simple": "Der große helle Punkt ist Eris, eine kleine Welt, sehr weit weg. Der winzige Punkt daneben ist ihr Mond. Die rote Farbe wurde dazugegeben.",
+				"standard": "Eris ist der helle Punkt in der Mitte, und ihr Mond Dysnomia ist der kleine Punkt links davon. Eris ist etwa so groß wie Pluto, aber viel weiter von der Sonne entfernt. Das Rot ist nicht ihre echte Farbe."
+			},
+			"alt": "Ein heller Punkt mit einem viel kleineren Punkt links davon auf dunkelrotem Hintergrund."
+		},
+		"bennu-whole": {
+			"title": "Der Asteroid Bennu",
+			"caption": {
+				"simple": "Das ist Bennu, ein kleiner Asteroid. Eine Raumsonde machte viele Bilder, und sie wurden zu einem verbunden. Bennu ist voller Steine.",
+				"standard": "Zwölf Bilder der Raumsonde OSIRIS-REx, zu einer Ansicht von Bennu aus 24 km Entfernung zusammengesetzt. Der kleine Asteroid ist rundum mit Steinen und Felsbrocken bedeckt."
+			},
+			"alt": "Ein grauer, ungefähr rautenförmiger Asteroid voller Felsbrocken vor dem schwarzen Weltraum."
+		},
+		"bennu-boulder-horizon": {
+			"title": "Felsbrocken am Rand von Bennu",
+			"caption": {
+				"simple": "Überall auf Bennu liegen große Felsen. Dahinter ist der schwarze Himmel. Das Bild zeigt ein Stück, das etwa so breit ist wie ein Schwimmbecken lang.",
+				"standard": "Eine Nahansicht aus 3,4 km zeigt Bennus Oberfläche, übersät mit Felsbrocken, dahinter den schwarzen Weltraum. Das Bild ist etwa 50 Meter breit."
+			},
+			"alt": "Ein Hang voller grauer Steine und Felsbrocken, der mit gezacktem Rand vor dem schwarzen Weltraum endet."
+		},
+		"bennu-boulders-south": {
+			"title": "Ein Teppich aus Felsbrocken",
+			"caption": {
+				"simple": "Bennu besteht aus vielen Steinen, die nur locker zusammenhalten. Hier siehst du große und kleine.",
+				"standard": "Ein Blick über Bennus Südhälfte und hinaus ins All, aus etwa 5 km aufgenommen. Er zeigt, wie viele Felsbrocken in allen Größen es dort gibt."
+			},
+			"alt": "Unzählige dunkelgraue Felsen bedecken die gekrümmte Oberfläche des Asteroiden, mit schwarzem Weltraum an zwei Seiten."
+		},
+		"eros-six-views": {
+			"title": "Eros dreht sich",
+			"caption": {
+				"simple": "Das ist der Felsbrocken Eros im Weltraum, sechsmal gesehen, während er sich dreht. Er ist lang, knubbelig und überall hellbraun.",
+				"standard": "Sechs Ansichten, aufgenommen beim Anflug von NEAR Shoemaker, zeigen, wie seltsam Eros von verschiedenen Seiten geformt ist, und seine gleichmäßige, karamellartige Farbe."
+			},
+			"alt": "Sechs Bilder eines hellbraunen, länglichen Asteroiden, jedes von einer anderen Seite."
+		},
+		"eros-before-landing": {
+			"title": "Kurz vor der Landung",
+			"caption": {
+				"simple": "Eine Raumsonde machte dieses Bild, kurz bevor sie auf Eros landete. Du siehst Steine und große Felsen auf dem Boden.",
+				"standard": "NEAR Shoemaker nahm dies auf dem Weg hinunter zu Eros aus 250 Metern Höhe auf. Das Bild ist nur 12 Meter breit: Jeder Stein und jeder Felsbrocken ist zu erkennen."
+			},
+			"alt": "Grauer, staubiger Boden, übersät mit Steinen und Felsbrocken, die Schatten werfen."
+		},
+		"vesta-full": {
+			"title": "Vesta",
+			"caption": {
+				"simple": "Das ist Vesta, einer der größten Felsbrocken zwischen Mars und Jupiter. Findest du die drei Krater, die wie ein Schneemann aussehen?",
+				"standard": "Ein Mosaik aus Dawns besten Ansichten des Riesenasteroiden Vesta. Im oberen Bereich, auf der linken Seite, liegen drei Krater übereinander wie ein Schneemann."
+			},
+			"alt": "Ein knubbeliger grauer Asteroid mit vielen Kratern, drei davon in einer Reihe im oberen Bereich auf der linken Seite."
+		},
+		"vesta-south-pole-mountain": {
+			"title": "Ein Riesenberg an Vestas Südpol",
+			"caption": {
+				"simple": "Ganz unten auf Vesta steht ein riesiger Berg in einem gewaltigen Krater. Er ist viel höher als der höchste Berg der Erde.",
+				"standard": "Vor dem schwarzen Weltraum erhebt sich ein Berg etwa 15 Kilometer über den Boden eines riesigen Kraters an Vestas Südpol, weit höher als der Mount Everest."
+			},
+			"alt": "Der gefurchte, kraterreiche untere Teil eines Asteroiden mit einem breiten Gipfel, der vor Schwarz herausragt."
+		},
+		"vesta-snowman": {
+			"title": "Die Schneemann-Krater",
+			"caption": {
+				"simple": "Diese runden Löcher entstanden, als Brocken aus dem Weltraum auf Vesta einschlugen. Zusammen sehen sie aus wie ein Schneemann.",
+				"standard": "Dawns Nahansicht der Krater, denen das Team den Spitznamen Schneemann gab. Das Bild hat einen kleinen Maßstabsbalken."
+			},
+			"alt": "Große, sich überlappende Krater auf hellem und dunkelgrauem Boden, mit einem kleinen gelben Maßstabsbalken."
+		},
+		"arrokoth-closest": {
+			"title": "Arrokoth, zwei Welten vereint",
+			"caption": {
+				"simple": "Arrokoth ist eine kleine, eisige Welt, sehr weit weg. Sie sieht aus wie zwei zusammengeklebte Klumpen, ein bisschen wie ein Schneemann.",
+				"standard": "New Horizons nahm dies 6700 km von Arrokoth entfernt auf, Minuten vor der größten Annäherung. Zwei rundliche Klumpen haften aneinander; das Bild wurde geschärft, um Gruben und Hügel hervorzuheben."
+			},
+			"alt": "Ein graues Objekt aus zwei rundlichen Teilen, einer davon kleiner, an einem hellen Hals verbunden, mit flachen Gruben."
+		},
+		"encke-trail": {
+			"title": "Encke und seine Krümelspur",
+			"caption": {
+				"simple": "Dieses Bild zeigt Wärme, die unsere Augen nicht sehen können. Der Komet ist der helle Punkt. Die lange Linie ist eine Spur aus Steinchen, die er verloren hat. Manche davon werden auf der Erde zu Sternschnuppen.",
+				"standard": "Eine Infrarotaufnahme des Spitzer-Weltraumteleskops: Der Komet Encke zieht auf der langen Spur aus Gesteinsbröckchen dahin, die er auf seiner Bahn zurückgelassen hat. Die Erde durchquert sie jedes Jahr, und so entsteht der Meteorschauer der Tauriden."
+			},
+			"alt": "Ein orange-weiß leuchtender Punkt mit einem langen, schwachen, schrägen Streifen über einem dunkelroten Himmel."
+		},
+		"67p-two-lobes": {
+			"title": "Ein Komet in Form einer Ente",
+			"caption": {
+				"simple": "Dieser Komet hat einen großen und einen kleinen Teil. Sie hängen zusammen wie Körper und Kopf einer Ente. Gas und Staub puffen heraus.",
+				"standard": "Der Komet 67P besteht aus zwei Klumpen, die durch einen schmalen Hals verbunden sind. Strahlen aus Gas und Staub strömen von ihm weg, durch Bildbearbeitung sichtbar gemacht."
+			},
+			"alt": "Ein grauer Kometenkern aus zwei rundlichen Klumpen, verbunden durch einen dünnen Hals, mit schwachen Strahlen ringsum."
+		},
+		"67p-jet": {
+			"title": "Eine Fontäne aus dem Kometen",
+			"caption": {
+				"simple": "Die Sonne wärmt das Eis im Kometen. Das Eis wird zu Gas, pustet heraus und nimmt Staub mit.",
+				"standard": "Ein heller Strahl aus Gas und Staub schießt aus dem Hals des Kometen, während die Sonne sein Eis erwärmt. Rosetta war 124 Kilometer entfernt."
+			},
+			"alt": "Ein zweiteiliger Komet in der Ferne mit einem hellen Fächer aus Material, der aus seiner Mitte nach oben schießt."
+		},
+		"67p-close-up": {
+			"title": "Steilwände und glatter Boden",
+			"caption": {
+				"simple": "Aus der Nähe gesehen hat der Komet Steilwände, Felsen und glatte, staubige Stellen.",
+				"standard": "Ein Mosaik aus vier Bildern aus 28 Kilometern Entfernung zeigt felsige Steilwände, Felsbrocken und glatte, staubige Flächen auf dem Kometen."
+			},
+			"alt": "Eine zerklüftete graue Masse mit Steilwänden und flachen Stellen, halb im Schatten."
+		},
+		"67p-perihelion": {
+			"title": "Der Sonne am nächsten",
+			"caption": {
+				"simple": "Hier ist der Komet der Sonne so nah wie nie sonst. Für einen Kometen ist es sehr warm. Deshalb strömen viel Gas und Staub heraus.",
+				"standard": "Aufgenommen eine Stunde vor dem sonnennächsten Punkt des Kometen, als er sehr aktiv war. Rosetta war dabei etwa 327 Kilometer vom Kometen entfernt."
+			},
+			"alt": "Ein kleiner Kometenkern in der Ferne, von dem viele schwache Strahlen ausgehen."
+		},
+		"halebopp-over-city-lights": {
+			"title": "Hale-Bopp vom Space Shuttle aus",
+			"caption": {
+				"simple": "Astronauten haben das vom Weltraum aus aufgenommen. Der Komet leuchtet über dem Rand der Erde. Die orangefarbenen Streifen sind Lichter von Städten unten.",
+				"standard": "Astronauten an Bord der Columbia fotografierten den Kometen Hale-Bopp bei Sonnenuntergang. Weil der Verschluss eine Weile offen blieb, sind Sterne zu sehen, und die Lichter der Städte darunter sind zu Streifen verwischt."
+			},
+			"alt": "Ein Komet mit breitem Schweif über dem dünnen farbigen Rand der Erde bei Nacht, darunter orangefarbene Lichtstreifen."
+		},
+		"halebopp-at-sunset": {
+			"title": "Ein Komet bei Sonnenuntergang",
+			"caption": {
+				"simple": "Der Komet leuchtet im Dunkeln über dem glühenden Rand der Erde. So haben Astronauten ihn gesehen.",
+				"standard": "Der Komet Hale-Bopp hängt über dem hellen Saum der Erde, während die Sonne untergeht, von der Columbia-Crew mit langer Belichtung aufgenommen."
+			},
+			"alt": "Ein Komet mit kurzem, fächerförmigem Schweif über einem strahlend blauen und grünen Band am Rand der Erde."
+		},
+		"neowise-and-space-station": {
+			"title": "Ein Komet und die Raumstation",
+			"caption": {
+				"simple": "Das verschwommene Ding mit Schweif ist der Komet. Der gerade Strich ist eine Raumstation mit Menschen darin, die vorbeifliegt.",
+				"standard": "Der Komet NEOWISE, gesehen von West Virginia aus. Der gerade Strich darüber ist die Internationale Raumstation, die während einer 10-sekündigen Belichtung über den Himmel zog."
+			},
+			"alt": "Ein Komet mit langem, fächerförmigem Schweif an einem blauen Sternenhimmel, darüber ein dünner gerader Strich.",
+			"marks": {
+				"station": "Raumstation"
+			}
+		},
+		"neowise-over-washington": {
+			"title": "NEOWISE vor Sonnenaufgang",
+			"caption": {
+				"simple": "Diesen Kometen konnte man vom Boden aus ohne Teleskop sehen. So sah er an einem frühen Morgen aus.",
+				"standard": "Der Komet NEOWISE am Himmel über Washington vor der Morgendämmerung, gesehen durch den Lichtschein einer Großstadt."
+			},
+			"alt": "Ein Komet mit langem, schwachem, nach oben zeigendem Schweif an einem matten, bräunlich grauen Himmel."
+		},
+		"neowise-from-space-station": {
+			"title": "NEOWISE aus der Umlaufbahn",
+			"caption": {
+				"simple": "Astronauten sahen den Kometen von ihrer Raumstation aus. Darunter leuchtet die dünne blaue Luft rund um die Erde.",
+				"standard": "Astronauten auf der Internationalen Raumstation sahen den Kometen über dem blauen Rand der Erdatmosphäre, über dem Mittelmeer."
+			},
+			"alt": "Ein kleiner Komet mit Schweif am schwarzen Himmel über dem leuchtend blauen Rand der Erde."
+		},
+		"charon-enhanced": {
+			"title": "Charon in verstärkten Farben",
+			"caption": {
+				"simple": "Charon ist der größte Mond von Pluto. Oben ist er rötlich. Lange, tiefe Täler ziehen sich quer über seine Mitte.",
+				"standard": "Plutos größter Mond, mit verstärkten Farben, um Unterschiede auf der Oberfläche zu zeigen. Eine rötliche Kappe bedeckt den Nordpol, und ein Gürtel aus Canyons läuft quer über die Mitte."
+			},
+			"alt": "Ein grauer runder Mond mit rotbraunem oberem Teil und langen Rissen quer über die Mitte."
+		},
+		"charon-canyons": {
+			"title": "Canyons und Ebenen",
+			"caption": {
+				"simple": "Aus der Nähe hat Charon oben tiefe Täler und unten glatteres Land. Die kleine Kugel zeigt, wohin wir schauen.",
+				"standard": "Ein Mosaik aus Nahansichten von Charon in verstärkten Farben: Oben wird Hochland voller Krater von Canyons zerschnitten, darunter liegen glattere, wellige Ebenen. Ein kleiner Globus zeigt, wo das ist."
+			},
+			"alt": "Ein hoher Streifen aus blassem Boden mit Kratern und Canyons, daneben ein kleines Bild des ganzen Mondes."
+		},
+		"charon-young-terrain": {
+			"title": "Ein junges Gesicht",
+			"caption": {
+				"simple": "Lange Steilwände ziehen sich über Charon. Es gibt nicht viele Krater. Also wurde der Boden später noch verändert.",
+				"standard": "Ein Band aus Steilwänden und Senken zieht sich quer über Charon. Es sind nur wenige Krater zu sehen. Das heißt, die Oberfläche wurde vor kürzerer Zeit umgestaltet als erwartet."
+			},
+			"alt": "Ein blassbrauner Mond mit dunklem oberem Teil und einer Reihe von Steilwänden quer über die Mitte."
+		},
+		"charon-landslides": {
+			"title": "Erdrutsche in einem Canyon",
+			"caption": {
+				"simple": "Das ist ein riesiges Tal auf Charon. Fels und Eis sind einst an seinen Hängen hinabgerutscht.",
+				"standard": "Serenity Chasma ist ein großer Canyon auf Charon. Hier haben Forschende Spuren langer Erdrutsche entdeckt: Fels und Eis glitten weit über den Talboden."
+			},
+			"alt": "Grauer Boden mit steilen Canyonwänden und fächerförmigen Rutschspuren."
+		},
+		"charon-plutoshine": {
+			"title": "Charon im Licht von Pluto",
+			"caption": {
+				"simple": "Auf dieser Seite von Charon ist Nacht. Das sanfte Licht kommt von Pluto, so wie Mondlicht vom Mond zu uns kommt. Der helle Bogen rechts liegt in der Sonne.",
+				"standard": "Die Nachtseite von Charon, nur vom schwachen Sonnenlicht erhellt, das Pluto zurückwirft. Die Sichel rechts liegt im direkten Sonnenlicht, das für diese Aufnahme zu hell war. New Horizons war schon an Pluto vorbeigeflogen."
+			},
+			"alt": "Ein matt schimmernder runder Mond mit einer grellweißen Sichel auf der rechten Seite, vor einem körnigen dunklen Himmel mit verschwommenen weißen Sternen."
+		},
+		"styx-family": {
+			"title": "Plutos kleine Monde im Vergleich",
+			"caption": {
+				"simple": "Hier sind vier kleine Monde von Pluto. Styx ist einer der kleinsten. Der große Bogen darunter ist Charon.",
+				"standard": "Styx, Nix, Kerberos und Hydra im gleichen Maßstab, darunter der Rand des großen Mondes Charon. Styx gehört zu den kleinsten."
+			},
+			"alt": "Vier kleine, knubbelige Monde in einer Reihe mit ihren Namen, über dem gebogenen Rand eines großen Mondes."
+		},
+		"nix-new-horizons": {
+			"title": "Nix und sein rötlicher Fleck",
+			"caption": {
+				"simple": "Nix ist ein winziger Mond von Pluto, links im Bild. Er hat einen rötlichen Fleck. Hydra ist rechts.",
+				"standard": "Nix ist links, in verstärkten Farben, mit einem rötlichen Fleck, der den Forschenden auffiel. Hydra ist rechts in Schwarz-Weiß."
+			},
+			"alt": "Zwei kleine, knubbelige Monde auf Schwarz: ein rosafarbenes Oval und eine graue, unregelmäßige Form."
+		},
+		"kerberos-new-horizons": {
+			"title": "Kerberos, zwei Knubbel in einem",
+			"caption": {
+				"simple": "Kerberos ist ein sehr kleiner Mond von Pluto. Er sieht aus wie zwei Klumpen, die zusammenkleben.",
+				"standard": "Vier Bilder von New Horizons, kombiniert und geschärft. Der winzige Kerberos scheint aus zwei verbundenen Teilen zu bestehen."
+			},
+			"alt": "Eine verschwommene Form aus einem großen hellen und einem kleineren, matten Teil."
+		},
+		"hydra-new-horizons": {
+			"title": "Hydra, ein unförmiger kleiner Mond",
+			"caption": {
+				"simple": "Hydra ist ein winziger Mond von Pluto, rechts im Bild. Er hat eine knubbelige Form.",
+				"standard": "Hydra, rechts, ist klein und unregelmäßig geformt. Links ist Nix in verstärkten Farben."
+			},
+			"alt": "Zwei kleine, knubbelige Monde auf Schwarz: ein rosafarbenes Oval und eine graue, unregelmäßige Form."
+		},
+		"makemake-moon-hubble": {
+			"title": "Ein Mond, versteckt im Gleißen",
+			"caption": {
+				"simple": "Der winzige Punkt über dem hellen ist ein Mond. Der helle Punkt ist der Zwergplanet Makemake.",
+				"standard": "Der schwache Punkt knapp über dem Zwergplaneten Makemake ist sein Mond. Er ist mehr als tausendmal lichtschwächer als Makemake und war deshalb schwer zu finden."
+			},
+			"alt": "Ein sehr heller Punkt mit langen Strahlen und knapp darüber ein schwacher Punkt."
+		},
+		"dysnomia-hubble": {
+			"title": "Eris und ihr Mond",
+			"caption": {
+				"simple": "Der große helle Fleck ist der Zwergplanet Eris. Der kleine Punkt daneben ist ihr Mond. Der Mond hat geholfen herauszufinden, wie schwer Eris ist.",
+				"standard": "Hubbles Bild zeigt in der Mitte den Zwergplaneten Eris und links daneben als kleinen Punkt den Mond Dysnomia. Aus der Bahn des Mondes ließ sich Eris wiegen."
+			},
+			"alt": "Ein heller orangeroter Klecks mit einem kleinen Punkt links daneben auf dunkelrotem Hintergrund."
+		},
+		"voyager1-launch": {
+			"title": "Voyager 1 hebt ab",
+			"caption": {
+				"simple": "Eine große Rakete bringt Voyager 1 ins Weltall. Unten strömen Feuer und Rauch heraus.",
+				"standard": "Eine Titan/Centaur-Rakete trägt Voyager 1 am 5. September 1977 von Florida aus ins All."
+			},
+			"alt": "Eine Schwarz-Weiß-Ansicht einer hohen Rakete, die auf einer hellen Flamme aufsteigt, über Rauchwolken und dunklen Büschen."
+		},
+		"voyager1-golden-record": {
+			"title": "Die goldene Schallplatte",
+			"caption": {
+				"simple": "Diese goldene Scheibe fliegt auf Voyager 1 mit. Auf ihr sind Töne und Bilder von der Erde. Sie sind für jemanden weit weg, der sie vielleicht findet.",
+				"standard": "Die „Golden Record“ wird für Voyager 1 vorbereitet. Sie enthält Töne und Bilder von der Erde, falls dort draußen eines Tages jemand die Sonde findet."
+			},
+			"alt": "Hände in Handschuhen halten eine glänzende Schallplatte über einen Tisch, daneben liegt ihre runde Hülle. Von der Person sind nur Körper und Arme zu sehen."
+		},
+		"voyager1-family-portrait": {
+			"title": "Das Familienporträt",
+			"caption": {
+				"simple": "Voyager 1 hat von sehr weit weg zurückgeschaut und viele Bilder gemacht. Zusammengesetzt zeigen sie unsere Familie aus Sonne und Planeten. Jeder Planet ist nur ein winziger Punkt.",
+				"standard": "Am 14. Februar 1990 blickte Voyager 1 zurück und machte 60 Aufnahmen von Sonne und Planeten. Zu diesem Mosaik zusammengelegt, wurden sie zum ersten Porträt des Sonnensystems von außen."
+			},
+			"alt": "Eine gebogene Kette grauer Bildfelder auf Schwarz, dazu sechs kleine Quadrate, die mit den Namen von Planeten beschriftet sind."
+		},
+		"voyager2-before-launch": {
+			"title": "Voyager 2 vor der großen Reise",
+			"caption": {
+				"simple": "Das ist Voyager 2, bevor sie ins Weltall flog. Mit der großen weißen Schüssel oben spricht sie mit der Erde. Der Kegel darüber hat sie beim Start geschützt.",
+				"standard": "Voyager 2 im Kennedy Space Center im August 1977, obenauf ihre breite weiße Antennenschüssel. Der Kegel, der darüber hängt, umschloss sie und schützte sie auf dem Weg hinauf durch die Luft."
+			},
+			"alt": "Eine Raumsonde mit breiter weißer Schüssel steht in einer hohen Halle voller weißer Gerüste; über ihr hängt ein riesiger offener Kegel, und davor steht eine Person in Weiß, von hinten gesehen."
+		},
+		"voyager2-launch": {
+			"title": "Voyager 2 hebt ab",
+			"caption": {
+				"simple": "Eine große Rakete bringt Voyager 2 ins Weltall. Sie ist kurz vor ihrem Zwilling Voyager 1 gestartet.",
+				"standard": "Voyager 2 verlässt Cape Canaveral am 20. August 1977 auf einer Titan/Centaur-Rakete. Sie brach kurz vor ihrem Zwilling Voyager 1 auf."
+			},
+			"alt": "Eine weiße Rakete mit zwei seitlichen Boostern steigt neben ihrem Startturm auf, über orangefarbenen Rauchwolken."
+		},
+		"pioneer10-launch": {
+			"title": "Pioneer 10 bricht zu Jupiter auf",
+			"caption": {
+				"simple": "In der Nacht bringt eine Rakete Pioneer 10 ins Weltall. Die Sonde fliegt zum Riesenplaneten Jupiter.",
+				"standard": "Eine Atlas-Centaur-Rakete hebt Pioneer 10 am 2. März 1972 in den Nachthimmel, auf den Weg zu Jupiter."
+			},
+			"alt": "Eine schlanke Rakete neben einem Startturm bei Nacht, beleuchtet vom Feuer des Starts."
+		},
+		"pioneer11-launch": {
+			"title": "Pioneer 11 hebt ab",
+			"caption": {
+				"simple": "Eine Rakete bringt Pioneer 11 in den Nachthimmel. Die Sonde will den Riesenplaneten Jupiter besuchen.",
+				"standard": "Eine Atlas-Centaur-Rakete trägt Pioneer 11 am 5. April 1973 davon, um Jupiter und seine Umgebung zu erforschen."
+			},
+			"alt": "Eine Rakete steigt bei Nacht von der Startrampe auf, große beleuchtete Rauchwolken spiegeln sich im Wasser."
+		},
+		"newhorizons-clean-room": {
+			"title": "New Horizons vor dem Start",
+			"caption": {
+				"simple": "Das ist New Horizons, bevor die Sonde ins Weltall flog. Sie ist etwa so groß wie ein Klavier. Die goldene Hülle hält sie warm.",
+				"standard": "New Horizons, etwa so groß wie ein Klavier und in goldfarbene Isolierung gehüllt, steht vor der Reise zu Pluto auf einem Arbeitsgestell in Florida."
+			},
+			"alt": "Eine in Gold gehüllte Raumsonde mit einer runden Schüssel obenauf steht auf einem Metallgestell in einer weißen Halle."
+		},
+		"newhorizons-launch": {
+			"title": "New Horizons hebt ab",
+			"caption": {
+				"simple": "Eine Rakete bringt New Horizons in den blauen Himmel. Die Sonde ist auf dem Weg zu Pluto.",
+				"standard": "Eine Atlas-V-Rakete startet New Horizons am 19. Januar 2006 von Florida aus in Richtung Pluto."
+			},
+			"alt": "Eine Rakete hebt zwischen hohen Blitzschutzmasten ab, unter blauem Himmel mit weißen Wolken."
+		},
+		"newhorizons-star-cluster": {
+			"title": "Kameratest an Sternen",
+			"caption": {
+				"simple": "New Horizons hat dieses Bild von einer Gruppe Sterne auf dem langen Weg zu Pluto gemacht. Es war ein Test. Die Kamera hat noch gut funktioniert!",
+				"standard": "Auf dem langen Weg zu Pluto richtete New Horizons ihre Teleskopkamera auf den Sternhaufen M7. Der Vergleich mit einem Bild von 2008 zeigte, dass die Kamera noch so gut arbeitete wie zuvor."
+			},
+			"alt": "Ein schwarzer Himmel mit ein paar Dutzend kleinen weißen Sternen; eine Textzeile ganz oben nennt die Kamera, den Sternhaufen und das Datum."
+		},
+		"cassini-assembly-room": {
+			"title": "Cassini vor der großen Reise",
+			"caption": {
+				"simple": "Das ist Cassini, bevor die Sonde ins Weltall flog. Sie ist so hoch wie ein Haus mit zwei Stockwerken! Mit der weißen Schüssel oben spricht sie mit der Erde. Die runde goldene Schale an der Seite ist eine kleine Sonde. Sie ist auf dem Mond Titan gelandet.",
+				"standard": "Cassini steht vor dem Start 1997 in einer Montagehalle am Jet Propulsion Laboratory der NASA. Die Sonde ist zwei Stockwerke hoch. Die weiße Schüssel obenauf ist ihre Antenne; die goldene Scheibe an der Seite ist die Sonde Huygens, die später auf dem Saturnmond Titan landete."
+			},
+			"alt": "Eine hohe, in Goldfolie gehüllte Raumsonde steht auf Metallbeinen in einem weißen Raum, mit einer riesigen weißen Schüssel obenauf und einer runden goldenen Schale an der rechten Seite."
+		},
+		"cassini-launch": {
+			"title": "Cassini bricht zu Saturn auf",
+			"caption": {
+				"simple": "Eine große Rakete bringt Cassini in den dunklen Himmel. Die Reise zu Saturn hat sieben Jahre gedauert.",
+				"standard": "Eine Titan-IVB/Centaur-Rakete hebt im Oktober 1997 mit Cassini und der Sonde Huygens ab, am Beginn einer siebenjährigen Reise zu Saturn."
+			},
+			"alt": "Eine hohe Rakete mit zwei seitlichen Boostern hebt bei Nacht auf einer sehr hellen Flamme ab."
+		},
+		"parker-clean-room": {
+			"title": "Parker Solar Probe am Boden",
+			"caption": {
+				"simple": "Das ist Parker Solar Probe, bevor die Sonde ins Weltall flog. Sie wurde gebaut, um näher an die Sonne zu fliegen als alles zuvor.",
+				"standard": "Parker Solar Probe in einem Reinraum in Florida, bei einem Test ihrer Solarpaneele. Sie wurde gebaut, um durch die äußere Atmosphäre der Sonne zu fliegen."
+			},
+			"alt": "Eine silber-schwarze Raumsonde steht auf einer Plattform in einer weißen Halle."
+		},
+		"parker-launch": {
+			"title": "Parker startet zur Sonne",
+			"caption": {
+				"simple": "In der Nacht bringt eine sehr starke Rakete Parker Solar Probe nach oben. Die Sonde ist auf dem Weg zur Sonne.",
+				"standard": "Eine Delta-IV-Heavy-Rakete startet Parker Solar Probe am 12. August 2018 vor Tagesanbruch."
+			},
+			"alt": "Eine orange-weiße Rakete steigt bei Nacht aus einer Wolke von glühendem Rauch auf, neben ihrem Startturm."
+		},
+		"jwst-mirror": {
+			"title": "Webbs goldener Spiegel",
+			"caption": {
+				"simple": "Das ist der große goldene Spiegel des Webb-Teleskops. Er besteht aus 18 Teilen, die wie Fliesen zusammenpassen.",
+				"standard": "Der fertig zusammengebaute Spiegel des James-Webb-Weltraumteleskops in einem Reinraum. Seine 18 vergoldeten Teile arbeiten zusammen wie ein einziger Spiegel."
+			},
+			"alt": "Ein großer goldener Spiegel aus sechseckigen Kacheln, davor an dünnen Streben ein kleinerer Spiegel."
+		},
+		"jwst-mirror-engineers": {
+			"title": "Prüfung des goldenen Spiegels",
+			"caption": {
+				"simple": "Zwei Menschen in weißen Anzügen prüfen den goldenen Spiegel des Webb-Teleskops. Einer steht links. Den anderen sieht man nur als Spiegelbild: Er ist im Spiegel zu sehen!",
+				"standard": "Ingenieure vermaßen Webbs Spiegel vor den Tests, die das Rütteln und den Lärm eines Raketenstarts nachahmten. Eine Person steht links; eine zweite ist als Spiegelbild im Gold zu sehen."
+			},
+			"alt": "Ein riesiger Spiegel aus goldenen sechseckigen Kacheln; links steht eine Person mit weißem Anzug und Maske auf einer Hebebühne, und eine weitere mit einer hellen Lampe spiegelt sich im Gold."
+		},
+		"jwst-launch": {
+			"title": "Webb verlässt die Erde",
+			"caption": {
+				"simple": "Eine Rakete bringt das Webb-Teleskop ins Weltall. Es ist am ersten Weihnachtstag gestartet.",
+				"standard": "Eine Ariane-5-Rakete trägt das Webb-Teleskop am 25. Dezember 2021 von Französisch-Guayana aus ins All."
+			},
+			"alt": "Eine Rakete steigt auf einem langen, hellen Feuerschweif durch dünne Wolken."
+		},
+		"jwst-deep-field": {
+			"title": "Webbs erstes Deep Field",
+			"caption": {
+				"simple": "Fast jeder Punkt und Fleck hier ist eine Galaxie, eine riesige Familie von Sternen. Sie alle passen in ein winziges Stück des Himmels.",
+				"standard": "Tausende Galaxien in einem winzigen Fleck Himmel, in Infrarotlicht gesehen und in sichtbaren Farben dargestellt. Der Haufen SMACS 0723 in der Mitte verbiegt das Licht von Galaxien weit dahinter."
+			},
+			"alt": "Ein schwarzer Himmel dicht voller Galaxien in vielen Formen und Farben, manche zu dünnen Bögen gedehnt, dazu einige helle Sterne mit langen Strahlen."
+		},
+		"jwst-cosmic-cliffs": {
+			"title": "Die Kosmischen Klippen",
+			"caption": {
+				"simple": "Sie sehen aus wie Berge, aber es sind riesige Wolken aus Gas und Staub. Helle junge Sterne darüber haben eine gewaltige Höhle in die Wolke geblasen.",
+				"standard": "Diese Berge sind der Rand einer riesigen Höhlung im Carinanebel, etwa 7600 Lichtjahre entfernt, die heiße junge Sterne in Gas und Staub gegraben haben. Das ist Infrarotlicht, in sichtbaren Farben dargestellt."
+			},
+			"alt": "Rostfarbene Wolken in Form zerklüfteter Berge unter einem tiefblauen Himmel voller heller Sterne mit Strahlen."
+		},
+		"jwst-pillars": {
+			"title": "Die Säulen der Schöpfung",
+			"caption": {
+				"simple": "Diese riesigen Türme sind Wolken aus Gas und Staub. In ihnen werden neue Sterne geboren.",
+				"standard": "Türme aus Gas und Staub im Adlernebel, 6500 Lichtjahre entfernt, in denen neue Sterne entstehen. Das ist Infrarotlicht, in sichtbaren Farben dargestellt."
+			},
+			"alt": "Drei hohe braune und orangefarbene Wolken ragen in einen blauen Himmel voller Sterne."
+		},
+		"jwst-southern-ring": {
+			"title": "Der Südliche Ringnebel",
+			"caption": {
+				"simple": "Ein alter Stern hat große Ringe aus Gas und Staub ausgepustet. Sie leuchten um ihn herum wie eine Seifenblase.",
+				"standard": "Ein sterbender Stern hat Hüllen aus Gas und Staub abgestoßen, etwa 2500 Lichtjahre entfernt. Das ist Infrarotlicht, in sichtbaren Farben dargestellt."
+			},
+			"alt": "Ein leuchtender ovaler Ring, innen blassblau und am Rand orange, mit einem hellen Stern in der Mitte, auf Schwarz."
+		},
+		"juno-clean-room": {
+			"title": "Juno auf der Waage",
+			"caption": {
+				"simple": "Das ist Juno, bevor die Sonde ins Weltall flog. Menschen prüfen, wie schwer sie ist. Ihre breiten Flächen, die aus Sonnenlicht Strom machen, sind eingeklappt.",
+				"standard": "Juno wird auf einem Prüfstand in Florida gekippt, um Gewicht und Gleichgewicht zu prüfen. Ihre langen Solarpaneele sind für den Start eingeklappt."
+			},
+			"alt": "Eine Raumsonde mit eingeklappten dunklen Paneelen und einer Schüssel steht schräg auf einem weißen Gestell, darunter Menschen in weißen Anzügen."
+		},
+		"juno-launch": {
+			"title": "Juno hebt ab",
+			"caption": {
+				"simple": "Eine Rakete bringt Juno ins Weltall. Die Sonde hat fünf Jahre bis zu Jupiter gebraucht.",
+				"standard": "Eine Atlas-V-Rakete startet Juno am 5. August 2011 von Cape Canaveral auf eine fünfjährige Reise zu Jupiter."
+			},
+			"alt": "Eine Rakete hebt zwischen vier hohen Masten von der Startrampe ab, dahinter grünes Land und das blaue Meer."
+		},
+		"juno-solar-panels": {
+			"title": "Junos riesige Solarpaneele",
+			"caption": {
+				"simple": "Menschen in weißen Anzügen klappen einen der langen Flügel von Juno zusammen. Die Flügel machen aus Sonnenlicht Strom.",
+				"standard": "Fachleute falten einen der drei Solarflügel von Juno für den Start zusammen. Bei Jupiter ist das Sonnenlicht schwach, deshalb müssen die Paneele sehr groß sein."
+			},
+			"alt": "Eine sehr lange Reihe dunkler Solarpaneele, höher als die Menschen in weißen Anzügen, die daran arbeiten."
+		},
+		"europaclipper-clean-room": {
+			"title": "Europa Clipper vor dem Start",
+			"caption": {
+				"simple": "Das ist Europa Clipper, bevor die Sonde ins Weltall flog. Die silberne Scheibe ist ihre Antenne. Die roten Abdeckungen schützen ihre eingeklappten Flügel.",
+				"standard": "Europa Clipper in Florida, einige Wochen vor dem Start. Die silberne Scheibe ist die Hauptantenne, und rote Abdeckungen schützen die eingeklappten Solarpaneele."
+			},
+			"alt": "Eine Raumsonde mit großer silberner Scheibe und hohen roten Abdeckungen auf einem Transportwagen, in der Nähe Menschen in dunkelblauen Reinraumanzügen."
+		},
+		"europaclipper-test-chamber": {
+			"title": "Test für das Weltall",
+			"caption": {
+				"simple": "Europa Clipper hängt in einem riesigen Testraum. Die Luft wird herausgepumpt. So sieht man, ob die Sonde bereit für das Weltall ist.",
+				"standard": "Europa Clipper hängt in einer riesigen Vakuumkammer, in der Ingenieure geprüft haben, ob die Sonde die Kälte und Hitze des luftleeren Raums aushält."
+			},
+			"alt": "Eine Raumsonde hängt an goldumwickelten Streben in einer hohen, dunklen, runden Kammer."
+		},
+		"europaclipper-launch": {
+			"title": "Europa Clipper hebt ab",
+			"caption": {
+				"simple": "Eine Rakete bringt Europa Clipper ins Weltall. Die Sonde fliegt zu Europa, einem eisigen Mond von Jupiter.",
+				"standard": "Eine Falcon-Heavy-Rakete startet Europa Clipper am 14. Oktober 2024 von Florida aus, auf den Weg zum Jupitermond Europa."
+			},
+			"alt": "Eine Rakete steigt aus einer Rauchwolke in einen klaren Himmel, über grünem Land."
+		},
+		"europaclipper-first-stars": {
+			"title": "Die ersten Sterne für Europa Clipper",
+			"caption": {
+				"simple": "Europa Clipper hat dieses Bild im Weltall gemacht. Es zeigt Sterne als winzige Punkte. Die Sonde schaut auf Sterne, um zu wissen, in welche Richtung sie zeigt.",
+				"standard": "Das erste Bild von Europa Clipper aus dem All: ein Mosaik aus drei Sternaufnahmen der Kameras, mit denen die Sonde ihre Ausrichtung bestimmt."
+			},
+			"alt": "Ein dunkelgraues Quadrat, auf dem ein paar winzige weiße Lichtpunkte verstreut sind."
+		}
+	},
+	"places": {
+		"caloris-planitia": "Caloris-Becken",
+		"hokusai": "Hokusai-Krater",
+		"cairo": "Kairo und der Nil",
+		"madras-oregon": "Madras, Oregon",
+		"spruce-knob": "Spruce Knob",
+		"gale-crater": "Gale-Krater",
+		"olympus-mons": "Olympus Mons",
+		"utopia-planitia": "Utopia Planitia",
+		"jezero-crater": "Jezero-Krater",
+		"gusev-crater": "Gusev-Krater",
+		"apollo11-site": "Landeplatz von Apollo 11",
+		"apollo17-site": "Landeplatz von Apollo 17",
+		"tycho": "Tycho-Krater",
+		"stickney": "Stickney-Krater",
+		"loki-patera": "Loki Patera",
+		"tvashtar": "Tvashtar Paterae",
+		"zal-patera": "Zal Patera",
+		"conamara-chaos": "Conamara Chaos",
+		"thera-macula": "Thera Macula",
+		"uruk-sulcus": "Uruk Sulcus",
+		"valhalla": "Valhalla",
+		"herschel-crater": "Herschel-Krater",
+		"enceladus-south-pole": "Geysire am Südpol",
+		"huygens-landing-site": "Landeplatz von Huygens",
+		"verona-rupes": "Verona Rupes",
+		"occator": "Occator-Krater",
+		"ahuna-mons": "Ahuna Mons",
+		"sputnik-planitia": "Sputnik Planitia",
+		"tenzing-montes": "Tenzing Montes",
+		"al-idrisi-montes": "Al-Idrisi Montes",
+		"near-landing-site": "Landeplatz von NEAR Shoemaker",
+		"rheasilvia": "Rheasilvia-Krater",
+		"marcia": "Marcia-Krater"
+	},
+	"makers": {
+		"sdo": "Solar Dynamics Observatory",
+		"nasa-photographer": "NASA-Fotograf",
+		"solar-orbiter": "Solar Orbiter",
+		"messenger": "MESSENGER",
+		"mariner10": "Mariner 10",
+		"galileo": "Raumsonde Galileo",
+		"bepicolombo": "BepiColombo",
+		"apollo17": "Crew von Apollo 17",
+		"dscovr": "DSCOVR",
+		"iss": "Internationale Raumstation",
+		"iss-crew": "Crew der Raumstation",
+		"hubble": "Hubble-Weltraumteleskop",
+		"viking1-orbiter": "Viking-1-Orbiter",
+		"curiosity": "Rover Curiosity",
+		"perseverance": "Rover Perseverance",
+		"viking2-lander": "Viking-2-Lander",
+		"spirit": "Rover Spirit",
+		"lro": "Lunar Reconnaissance Orbiter",
+		"clementine": "Raumsonde Clementine",
+		"apollo8": "Crew von Apollo 8",
+		"apollo11": "Crew von Apollo 11",
+		"mro": "Mars Reconnaissance Orbiter",
+		"mars-global-surveyor": "Mars Global Surveyor",
+		"huygens": "Huygens-Sonde",
+		"dawn": "Raumsonde Dawn",
+		"osiris-rex": "OSIRIS-REx",
+		"near-shoemaker": "NEAR Shoemaker",
+		"spitzer": "Spitzer-Weltraumteleskop",
+		"rosetta": "Raumsonde Rosetta",
+		"shuttle-crew": "Space-Shuttle-Crew"
+	}
+}

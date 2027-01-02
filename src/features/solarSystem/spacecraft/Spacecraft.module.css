@@ -48,6 +48,17 @@ span.label {
 	font-weight: 600;
 }
 
+/* the photographs are open (#78): the sentence makes room for them, as on a world's card */
+.panel[data-card-section="photographs"] {
+	.tagline {
+		display: none;
+	}
+
+	.header {
+		align-items: center;
+	}
+}
+
 .facts {
 	margin: 0.5rem 0 0;
 	display: grid;
