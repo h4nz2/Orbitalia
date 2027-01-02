@@ -208,7 +208,7 @@ export const resolveSurfaces = (
  */
 export const creditsOf = (
 	catalogue: Pick<SurfaceCatalogue, "sources">,
-	usage: ReadonlyArray<{ bodyId: string; sourceId: string }>,
+	usage: readonly { bodyId: string; sourceId: string }[],
 ): ImageCredit[] => {
 	const bodiesBySource = new Map<string, string[]>()
 	for (const { bodyId, sourceId } of usage) {

@@ -101,7 +101,9 @@ export function parseProgress(raw: string | null): HuntProgress | null {
 		const value = JSON.parse(raw) as Partial<HuntProgress>
 		if (
 			typeof value.key !== "string" ||
+			typeof value.step !== "number" ||
 			!Number.isInteger(value.step) ||
+			typeof value.hints !== "number" ||
 			!Number.isInteger(value.hints) ||
 			(value.phase !== "asking" && value.phase !== "found") ||
 			!Array.isArray(value.found) ||
@@ -111,8 +113,8 @@ export function parseProgress(raw: string | null): HuntProgress | null {
 		}
 		return {
 			key: value.key,
-			step: Math.max(0, value.step!),
-			hints: Math.max(0, value.hints!),
+			step: Math.max(0, value.step),
+			hints: Math.max(0, value.hints),
 			phase: value.phase,
 			found: value.found,
 		}

@@ -25,7 +25,7 @@ describe("slug", () => {
 
 describe("normalizeName", () => {
 	it("makes accented French spellings equal to the English ones", () => {
-		const pairs: Array<[string, string]> = [
+		const pairs: [string, string][] = [
 			["Rhéa", "Rhea"],
 			["Téthys", "Tethys"],
 			["Dioné", "Dione"],

@@ -26,7 +26,9 @@ const report: FeedbackRequest = {
 	token: "token",
 }
 
-function setup(send: SendEmail["send"] = async () => ({ messageId: "1" })) {
+function setup(
+	send: SendEmail["send"] = () => Promise.resolve({ messageId: "1" }),
+) {
 	const env: FeedbackEnv = {
 		FEEDBACK_EMAIL: { send: vi.fn(send) },
 		FEEDBACK_TO: "inbox@example.org",
@@ -45,7 +47,7 @@ const post = (body: unknown) =>
 		body: typeof body === "string" ? body : JSON.stringify(body),
 	})
 
-const human = vi.fn(async () => true)
+const human = vi.fn(() => Promise.resolve(true))
 
 describe("handleFeedback", () => {
 	it("mails a valid report from a person to the inbox", async () => {
@@ -65,14 +67,16 @@ describe("handleFeedback", () => {
 
 	it("turns down what a bot sends", async () => {
 		const env = setup()
-		const response = await handleFeedback(post(report), env, async () => false)
+		const response = await handleFeedback(post(report), env, () =>
+			Promise.resolve(false),
+		)
 		expect(response.status).toBe(403)
 		expect(await response.json()).toEqual({ ok: false, error: "challenge" })
 		expect(env.FEEDBACK_EMAIL.send).not.toHaveBeenCalled()
 	})
 
 	it("turns down anything that is not a report, before asking Turnstile", async () => {
-		const verify = vi.fn(async () => true)
+		const verify = vi.fn(() => Promise.resolve(true))
 		for (const body of [
 			"not json",
 			{ ...report, message: "  " },
@@ -100,10 +104,10 @@ describe("handleFeedback", () => {
 	})
 
 	it("says so when the mail cannot be sent", async () => {
-		const quiet = vi.spyOn(console, "error").mockImplementation(() => {})
-		const env = setup(async () => {
-			throw new Error("E_SENDER_NOT_VERIFIED")
+		const quiet = vi.spyOn(console, "error").mockImplementation(() => {
+			// the Worker logs the failure, which is expected here
 		})
+		const env = setup(() => Promise.reject(new Error("E_SENDER_NOT_VERIFIED")))
 		const response = await handleFeedback(post(report), env, human)
 		expect(response.status).toBe(502)
 		expect(await response.json()).toEqual({ ok: false, error: "send" })

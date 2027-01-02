@@ -9,7 +9,6 @@ import {
 	resolveTextures,
 	surfaceKind,
 	type TextureCatalogue,
-	type TextureEntry,
 } from "./planetTextures"
 import { resolveSurfaces, surfacePath } from "./surfaces"
 
@@ -29,21 +28,20 @@ const source = (extra: Record<string, unknown> = {}) => ({
 	...extra,
 })
 
-const body = (id: string, kind: Body["kind"], base: string): Body =>
-	({
-		id,
-		name: id,
-		kind,
-		parentId: kind === "star" ? null : "sun",
-		radiusKm: 1,
-		radiusEstimated: false,
-		massKg: null,
-		orbit: null,
-		rotation: { periodHours: 1, axialTiltDeg: 0 },
-		textures: { base },
-		rings: null,
-		info: {},
-	}) as Body
+const body = (id: string, kind: Body["kind"], base: string): Body => ({
+	id,
+	name: id,
+	kind,
+	parentId: kind === "star" ? null : "sun",
+	radiusKm: 1,
+	radiusEstimated: false,
+	massKg: null,
+	orbit: null,
+	rotation: { periodHours: 1, axialTiltDeg: 0 },
+	textures: { base },
+	rings: null,
+	info: {},
+})
 
 const moonCatalogue = {
 	sources: { "orbitalia-painted": source({ licence: "MIT" }) },
@@ -121,11 +119,7 @@ describe("applyPlanetTextures", () => {
 		body("sun", "star", "/assets/textures/sun/sun.jpg"),
 		body("venus", "planet", "/assets/textures/venus/venus.jpg"),
 		body("saturn", "planet", "/assets/textures/saturn/saturn.jpg"),
-		body(
-			"ceres",
-			"dwarfPlanet" as Body["kind"],
-			"/assets/textures/asteroid.jpg",
-		),
+		body("ceres", "dwarfPlanet", "/assets/textures/asteroid.jpg"),
 	]
 
 	it("gives the Sun and the planets their surface and credits them first", () => {
@@ -181,7 +175,7 @@ describe("applyPlanetTextures", () => {
 
 describe("data/planet-textures.json", () => {
 	const resolved = resolveTextures(real, moons.catalogue.sources)
-	const entries = Object.entries(resolved.textures) as [string, TextureEntry][]
+	const entries = Object.entries(resolved.textures)
 	const sources = { ...moons.catalogue.sources, ...resolved.sources }
 
 	it("uses only redistributable licences and says where every map comes from", () => {

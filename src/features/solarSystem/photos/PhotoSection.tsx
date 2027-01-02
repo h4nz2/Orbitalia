@@ -80,7 +80,9 @@ const Shown = ({ subject, groups, photographs, photo }: ShownProps) => {
 	const [larger, setLarger] = useState(false)
 	// the tab pressed last: a photograph may be in two groups
 	const [chosen, setChosen] = useState<string | null>(null)
-	const group = groupOf(groups, photo.id, chosen)!
+	const group = groupOf(groups, photo.id, chosen)
+	if (group === undefined)
+		throw new Error(`photographs: "${photo.id}" is in no group`)
 	const name = photoSubjectName(subject, i18n)
 	const show = (next: Photo | undefined) => {
 		if (next !== undefined) usePhotosStore.getState().show(subject, next.id)

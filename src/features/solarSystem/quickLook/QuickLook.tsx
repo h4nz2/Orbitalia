@@ -52,8 +52,7 @@ export function QuickLookController() {
 	useLayoutEffect(() => watchQuickLook(), [])
 	useLayoutEffect(() => {
 		if (look === "play") startQuickLook()
-		// only the link the page opened with: the URL mirror drops it at once
-		// eslint-disable-next-line react-hooks/exhaustive-deps
+		// eslint-disable-next-line react-hooks/exhaustive-deps, @eslint-react/exhaustive-deps -- only the link the page opened with: the URL mirror drops it at once
 	}, [])
 	const spot = useQuickLookStore((state) => state.spot)
 	useEffect(() => {

@@ -196,16 +196,14 @@ export function bodyLimitKm(
 	phaseJD: number,
 ): number {
 	let limit = Infinity
-	for (let s = 0; s < sizeBodies.length; s++) {
-		const { index: i, near } = sizeBodies[s]
+	for (const { index: i, near } of sizeBodies) {
 		if (shown[i] !== 1) continue
 		limit = Math.min(
 			limit,
 			bodyAllowsKm(drawn.displayRadiiKm[i], radiiAway(craftKm, drawn, i), near),
 		)
 	}
-	for (let p = 0; p < passages.length; p++) {
-		const { body, trueJD } = passages[p]
+	for (const { body, trueJD } of passages) {
 		const passage = passageStrength((phaseJD - trueJD) * 24)
 		if (passage === 0 || shown[body] !== 1) continue
 		limit = Math.min(

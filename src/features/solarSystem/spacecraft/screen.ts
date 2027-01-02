@@ -6,7 +6,7 @@
  * and Juno do not bury the Earth's and Jupiter's dots in the overview. The
  * selected or pointed-at craft is always shown.
  */
-import { PerspectiveCamera, Vector3 } from "three"
+import { type PerspectiveCamera, Vector3 } from "three"
 
 import { degToRad, toUnits } from "@/sim"
 

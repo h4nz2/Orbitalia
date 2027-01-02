@@ -6,7 +6,7 @@ import {
 	type DefaultMantineColor,
 } from "@mantine/core"
 
-export type LoaderProps = {
+export interface LoaderProps {
 	color?: DefaultMantineColor
 }
 

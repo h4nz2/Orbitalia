@@ -154,7 +154,7 @@ describe("the flight between bodies", () => {
 				const h = new Harness(body("earth"), { preset, aspect })
 				const distances: number[] = []
 				let bothInView = false
-				h.fly("neptune", (h) => {
+				h.fly("neptune", () => {
 					distances.push(h.snapshot().distance)
 					if (inView(h.ndc("earth")) && inView(h.ndc("neptune"))) {
 						bothInView = true
@@ -193,7 +193,7 @@ describe("the flight between bodies", () => {
 	it("takes 2.5-5 s, most of it at the top, where the picture visibly moves", () => {
 		const h = new Harness(body("earth"))
 		const samples: { distance: number; x: number; y: number }[] = []
-		const frames = h.fly("jupiter", (h) => {
+		const frames = h.fly("jupiter", () => {
 			const p = h.ndc("earth")
 			samples.push({ distance: h.snapshot().distance, x: p.x, y: p.y })
 		})
@@ -212,7 +212,7 @@ describe("the flight between bodies", () => {
 	it("rises above the plane of the orbits on the way and comes back down to the chosen view", () => {
 		const h = new Harness(body("earth"), { elevationDeg: 5 })
 		let highest = -90
-		h.fly("mars", (h) => {
+		h.fly("mars", () => {
 			highest = Math.max(highest, h.snapshot().elevationDeg)
 		})
 		expect(highest).toBeCloseTo(LIFT_ELEVATION_DEG, 0)

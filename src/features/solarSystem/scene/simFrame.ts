@@ -11,7 +11,7 @@
  * renderer may use. `renderPosition()` subtracts the floating origin in
  * doubles and only then converts to float32-safe scene units.
  */
-import { createContext, useContext } from "react"
+import { createContext, use } from "react"
 import type { Vector3 } from "three"
 
 import type { Body } from "@/data"
@@ -66,11 +66,11 @@ export interface SimFrame {
 	/** Top-level body (the root's child it belongs to) of every body; the root for the root. */
 	readonly topIndex: Int32Array
 	/** `toUnits(displayKm[i] - originKm)` written into `out`. */
-	renderPosition(i: number, out: Vector3): Vector3
+	renderPosition: (i: number, out: Vector3) => Vector3
 	/** Same by id; throws for an unknown id. */
-	renderPositionOf(id: string, out: Vector3): Vector3
+	renderPositionOf: (id: string, out: Vector3) => Vector3
 	/** Drawn radius of body `i` in scene units: `toUnits(displayRadiiKm[i])`. */
-	renderRadius(i: number): number
+	renderRadius: (i: number) => number
 }
 
 /**
@@ -202,11 +202,11 @@ export function setSimFrameScale(frame: SimFrame, scale: ScaleSettings): void {
 
 export const SimFrameContext = createContext<SimFrame | null>(null)
 
-/** The Canvas's SimFrame; throws outside a `SimFrameContext.Provider`. */
+/** The Canvas's SimFrame; throws outside a `<SimFrameContext>`. */
 export const useSimFrame = (): SimFrame => {
-	const frame = useContext(SimFrameContext)
+	const frame = use(SimFrameContext)
 	if (frame === null) {
-		throw new Error("useSimFrame must be used below <SimFrameContext.Provider>")
+		throw new Error("useSimFrame must be used below <SimFrameContext>")
 	}
 	return frame
 }

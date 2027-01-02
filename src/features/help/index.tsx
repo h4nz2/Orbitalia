@@ -54,7 +54,6 @@ import {
 	queryWords,
 	searchEntries,
 	type HelpEntry,
-	type HelpGroupId,
 } from "./content"
 import CreditList from "./CreditList"
 import { CornerBar } from "./HelpButton"
@@ -379,7 +378,7 @@ const Help = () => {
 
 	const groups = helpFile.groups
 		.map((group) => ({
-			id: group as HelpGroupId,
+			id: group,
 			entries: helpFile.entries.filter(
 				(entry) => entry.group === group && matches.has(entry.id),
 			),

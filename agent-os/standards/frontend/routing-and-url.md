@@ -13,8 +13,9 @@ Explained in `docs/ARCHITECTURE.md`: "Stack", "Store", "Back", "Navigation", "St
 - A route with search params has a zod schema as `validateSearch`, and every field ends in
   `.optional().catch(undefined)` or an equivalent, so an invalid value falls back to the default instead of throwing.
 - A route's schema module (`search.ts`, `src/store/simSearch.ts`) imports only zod, types and other schema modules, no
-  store and no data: the route module is loaded eagerly.
-- A numeric param of `simSearchSchema` goes through `urlNumber`: a blank or non-numeric value is absent, never 0.
+  store and no data: the route module is loaded eagerly (enforced by `eslint.config.js`).
+- A numeric param of `simSearchSchema` goes through `urlNumber`: a blank or non-numeric value is absent, never 0
+  (enforced by `eslint.config.js`).
 - State that is part of the view is in the URL both ways: a field in `simSearchSchema`, written by `searchFromState`,
   compared in `sameSearch` and read on arrival (`src/store/urlSync.ts`).
 - A layer switch that is on by default is listed in `LAYER_PARAMS` and written only as `false`

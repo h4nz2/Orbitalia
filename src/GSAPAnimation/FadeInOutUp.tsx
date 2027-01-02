@@ -1,10 +1,11 @@
 import * as React from "react"
 
-import AnimateInOut, { AnimateInOutProps } from "./AnimateInOut"
+import AnimateInOut, { type AnimateInOutProps } from "./AnimateInOut"
 
-export type FadeInOutUpProps = {
+export interface FadeInOutUpProps {
 	children: React.ReactNode
-	y?: gsap.TweenValue
+	/** How far below its place it starts, px. */
+	y?: number
 	delay?: AnimateInOutProps["delay"]
 	durationIn?: AnimateInOutProps["durationIn"]
 	durationOut?: AnimateInOutProps["durationOut"]

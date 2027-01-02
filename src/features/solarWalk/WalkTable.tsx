@@ -17,7 +17,7 @@ const MAX_PRINTED_CIRCLE_MM = 30
 /** A speck below this still prints as a dot. */
 const MIN_PRINTED_CIRCLE_MM = 0.3
 
-export type WalkTableProps = {
+export interface WalkTableProps {
 	walk: SolarWalk
 	landmark: LandmarkId | null
 	/** The body a link opened the walk on (#48): its row is marked. */

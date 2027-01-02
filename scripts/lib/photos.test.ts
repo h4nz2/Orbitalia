@@ -202,10 +202,10 @@ describe("the record of one photograph", () => {
 	})
 
 	it("refuses a thumbnail or a largest size over its limit", () => {
-		const weighing = (size: "thumb" | "full", bytes: number) => {
+		const weighing = (which: "thumb" | "full", bytes: number) => {
 			const sizes = {
 				...photo.source.sizes,
-				[size]: { ...photo.source.sizes[size], bytes },
+				[which]: { ...photo.source.sizes[which], bytes },
 			}
 			return problemsOf({ ...photo, source: { ...photo.source, sizes } })
 		}

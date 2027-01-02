@@ -100,6 +100,9 @@ const FOLDS: readonly SheetKind[] = ["card", "tour", "hunt"]
 /** Kinds that a pull below `small` never closes: leaving them is their own ×. */
 const KEEPS: readonly SheetKind[] = ["tour", "quickLook"]
 
+const folds = (kind: SheetKind | null): boolean =>
+	kind !== null && FOLDS.includes(kind)
+
 const kindOf = (element: Element | null, inDock: boolean): SheetKind | null => {
 	if (element === null) return null
 	if (!inDock) return "card"
@@ -317,6 +320,7 @@ function hiddenBelow(
 		}
 	const box = foot.getBoundingClientRect()
 	const before = laidOutBefore(foot)
+	// eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- the foot was found inside `element`, so it has a parent
 	const gap = parseFloat(getComputedStyle(foot.parentElement!).rowGap) || 0
 	const under =
 		before !== null && before.getBoundingClientRect().bottom + gap > box.top + 1
@@ -367,8 +371,8 @@ interface Drag {
 	samples: { y: number; t: number }[]
 	/** A world's card under a finger (#62): a sideways move swipes it. */
 	swipe: HTMLElement | null
-	/** The finger is swiping the card sideways (it then never moves the sheet). */
-	swiping: boolean
+	/** The card the finger is swiping sideways (it then never moves the sheet), else null. */
+	swiping: HTMLElement | null
 	lastX: number
 	lastY: number
 }
@@ -441,18 +445,18 @@ export function Sheet({ content, bottom }: SheetProps) {
 				child.toggleAttribute("data-sheet-shown", child === top)
 			const element = top ?? info.firstElementChild
 			const inDock = top !== null
-			const kind = kindOf(element, inDock)
-			if (element !== seen || kind !== seenKind) {
+			const shownKind = kindOf(element, inDock)
+			if (element !== seen || shownKind !== seenKind) {
 				seen = element
-				seenKind = kind
+				seenKind = shownKind
 				useSheetStore.getState().setBandPending(true)
 			}
 			setShown((previous) =>
-				previous?.element === element && previous.kind === kind
+				previous?.element === element && previous.kind === shownKind
 					? previous
 					: element === null
 						? null
-						: { element, inDock, kind },
+						: { element, inDock, kind: shownKind },
 			)
 		}
 		update()
@@ -519,19 +523,16 @@ export function Sheet({ content, bottom }: SheetProps) {
 		const root = rootRef.current
 		const area = contentRef.current
 		const hud = root?.parentElement
-		const element = shown?.element
 		// a thing just taken out of the page: the observer brings the next one
 		if (
 			root == null ||
 			area == null ||
 			hud == null ||
-			element == null ||
-			!element.isConnected
+			!shown?.element.isConnected
 		)
 			return null
-		const container = shown!.inDock
-			? element.parentElement!
-			: (element.parentElement ?? element)
+		const { element } = shown
+		const container = element.parentElement ?? element
 		const natural = (container as HTMLElement).offsetHeight
 		let summary = Infinity
 		if (!(element as HTMLElement).hasAttribute("data-sheet-folds")) {
@@ -557,11 +558,11 @@ export function Sheet({ content, bottom }: SheetProps) {
 		const hudStyle = getComputedStyle(hud)
 		const gap = parseFloat(hudStyle.rowGap) || 0
 		// where the sheet rests: content too tall for it, not yet given its height, pushes it past that
-		const bottom = Math.min(
+		const restBottom = Math.min(
 			rootBox.bottom,
 			hudBox.bottom - (parseFloat(hudStyle.paddingBottom) || 0),
 		)
-		const room = bottom - hudBox.top - (topRowBottom(hud) + 2 * gap)
+		const room = restBottom - hudBox.top - (topRowBottom(hud) + 2 * gap)
 		const fullCap = room - fullChrome
 		// shown whole (#62, the Tools tiles, the hunt's chooser): its half is all of it, up to under the top row and the chip's room
 		const whole = (element as HTMLElement).hasAttribute("data-sheet-whole")
@@ -684,7 +685,7 @@ export function Sheet({ content, bottom }: SheetProps) {
 				half: contentPx("half", sizes),
 				full: contentPx("full", sizes),
 			}
-			if (height === "small" && FOLDS.includes(kindRef.current!))
+			if (height === "small" && folds(kindRef.current))
 				foldedPx.current = px.small
 			const element = shown?.element ?? null
 			if (height === "small") area.scrollTop = 0
@@ -868,7 +869,7 @@ export function Sheet({ content, bottom }: SheetProps) {
 		if (foldedPx.current !== null) return foldedPx.current
 		const element = shown?.element
 		const header = element?.querySelector<HTMLElement>(":scope > header")
-		if (element == null || header == null || !FOLDS.includes(kindRef.current!))
+		if (element == null || header == null || !folds(kindRef.current))
 			return levels.current.small
 		return header.offsetHeight + (stickyFoot(element)?.offsetHeight ?? 0)
 	}
@@ -927,7 +928,7 @@ export function Sheet({ content, bottom }: SheetProps) {
 			moving: false,
 			samples: [{ y, t: performance.now() }],
 			swipe: finger && zone !== "handle" ? swipeable(target) : null,
-			swiping: false,
+			swiping: null,
 			lastX: x,
 			lastY: y,
 		}
@@ -963,8 +964,8 @@ export function Sheet({ content, bottom }: SheetProps) {
 		const dy = y - current.startY
 		const dx = x - current.startX
 		// sideways on a world's card: a swipe to the next world (#62), never the sheet
-		if (current.swiping) {
-			follow(current.swipe!, dx)
+		if (current.swiping !== null) {
+			follow(current.swiping, dx)
 			return true
 		}
 		if (
@@ -973,7 +974,7 @@ export function Sheet({ content, bottom }: SheetProps) {
 			Math.abs(dx) >= DRAG_START_PX &&
 			Math.abs(dx) > Math.abs(dy)
 		) {
-			current.swiping = true
+			current.swiping = current.swipe
 			follow(current.swipe, dx)
 			return true
 		}
@@ -993,8 +994,7 @@ export function Sheet({ content, bottom }: SheetProps) {
 			// one of the gestures the hint shows (#62): it has done its job
 			dismissGestureHint()
 			// what folds itself opens as the sheet rises, so there is something to see
-			if (dy < 0 && FOLDS.includes(kindRef.current!))
-				setFolded(kindRef.current, false)
+			if (dy < 0 && folds(kindRef.current)) setFolded(kindRef.current, false)
 		}
 		const { full } = levels.current
 		const floor = closable() ? 0 : levels.current.small * 0.6
@@ -1009,10 +1009,10 @@ export function Sheet({ content, bottom }: SheetProps) {
 		const current = drag.current
 		drag.current = null
 		const area = contentRef.current
-		if (current?.swiping === true) {
+		if (current?.swiping != null) {
 			const dx = current.lastX - current.startX
 			const dy = current.lastY - current.startY
-			springBack(current.swipe!)
+			springBack(current.swiping)
 			// the click the finger leaves on a button of the card is no click
 			suppressClick.current = true
 			// to the left is the next world, outwards, like a carousel
@@ -1084,16 +1084,16 @@ export function Sheet({ content, bottom }: SheetProps) {
 		if (!active) return
 		const onMove = (event: PointerEvent) => {
 			const current = drag.current
-			if (current === null || current.pointerId !== event.pointerId) return
+			if (current?.pointerId !== event.pointerId) return
 			if (move(event.clientX, event.clientY)) event.preventDefault()
 		}
 		const onUp = (event: PointerEvent) => {
 			const current = drag.current
-			if (current === null || current.pointerId !== event.pointerId) return
+			if (current?.pointerId !== event.pointerId) return
 			if (
 				event.type === "pointercancel" &&
 				!current.moving &&
-				!current.swiping
+				current.swiping === null
 			) {
 				drag.current = null
 				return
@@ -1140,14 +1140,14 @@ export function Sheet({ content, bottom }: SheetProps) {
 		}
 		const onMove = (event: TouchEvent) => {
 			const current = drag.current
-			if (current === null || current.pointerId !== null) return
+			if (current?.pointerId !== null) return
 			const touch = event.touches[0]
 			if (touch !== undefined && move(touch.clientX, touch.clientY))
 				event.preventDefault()
 		}
 		const onEnd = () => {
 			const current = drag.current
-			if (current === null || current.pointerId !== null) return
+			if (current?.pointerId !== null) return
 			end()
 		}
 		area.addEventListener("touchstart", onStart, { passive: true })
@@ -1171,11 +1171,11 @@ export function Sheet({ content, bottom }: SheetProps) {
 		const small = contentPx("small", sizes)
 		const half = Math.max(contentPx("half", sizes), small + 2)
 		const full = Math.max(contentPx("full", sizes), half)
-		return FOLDS.includes(kindRef.current!) && height === "small"
+		return folds(kindRef.current) && height === "small"
 			? { small, half, full: full + 2 }
 			: {
 					// unfolded, `small` is what it folds to, not what it measures now
-					small: FOLDS.includes(kindRef.current!) ? foldedNow() : small,
+					small: folds(kindRef.current) ? foldedNow() : small,
 					half: contentPx("half", sizes),
 					full: contentPx("full", sizes),
 				}

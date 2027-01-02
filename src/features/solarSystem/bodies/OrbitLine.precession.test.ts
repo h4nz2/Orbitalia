@@ -12,7 +12,7 @@ import {
 
 const moon = getBody("moon")
 const orbit = moon.orbit
-if (orbit === null || orbit.precession === undefined) {
+if (orbit?.precession === undefined) {
 	throw new Error("the Moon's orbit precesses")
 }
 

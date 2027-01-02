@@ -4,7 +4,7 @@
  * values the meshes and markers are drawn from, so a label never detaches from
  * its body in any scale preset) and runs the placement (./layout.ts).
  */
-import { PerspectiveCamera, Vector3 } from "three"
+import { type PerspectiveCamera, Vector3 } from "three"
 
 import type { Body } from "@/data"
 import { degToRad, toUnits } from "@/sim"
@@ -65,12 +65,12 @@ export interface LabelFrameState extends LabelState {
  * that holds names shows none while `state.showLabels` is false.
  */
 export interface LabelExtension {
-	fill(
+	fill: (
 		layout: LabelLayout,
 		camera: PerspectiveCamera,
 		pxPerUnit: number,
 		state: LabelFrameState,
-	): void
+	) => void
 }
 
 /**
@@ -252,45 +252,46 @@ export function fillLabelLayout(
 		layout.count >= labelSlotCount(n)
 	const heliocentricFaded =
 		anchoredWeight(frame.frameBlend, frame.topIndex[0]) > 0.5
-	for (let i = 0; orbitNames && i < n; i++) {
-		const slot = orbitSlot(i, n)
-		const body = bodies[i]
-		eligible[slot] = 0
-		visible[slot] = 0
-		if (
-			body.orbit === null ||
-			// orbits around the Sun fade out in an anchored frame (#31)
-			(frame.topIndex[i] === i && heliocentricFaded) ||
-			!isBodyShown(body, state) ||
-			!isLabelCandidate(body, state, focusParentId) ||
-			(density.familyOrbitsOnly &&
-				focus !== undefined &&
-				!isOrbitFamily(body, focus)) ||
-			isMoonOrbitFaded(frame, i, camera, pxPerUnit) ||
-			!orbitAnchor(
-				orbitCache,
-				frame,
-				camera,
-				i,
-				{ width: widthPx, height: heightPx, margin: LABEL_EDGE_MARGIN_PX },
-				{ width: layout.width[slot], height: layout.height[slot] },
-				anchor,
-			)
-		) {
-			continue
+	if (orbitNames) {
+		for (let i = 0; i < n; i++) {
+			const slot = orbitSlot(i, n)
+			const body = bodies[i]
+			eligible[slot] = 0
+			visible[slot] = 0
+			if (
+				body.orbit === null ||
+				// orbits around the Sun fade out in an anchored frame (#31)
+				(frame.topIndex[i] === i && heliocentricFaded) ||
+				!isBodyShown(body, state) ||
+				!isLabelCandidate(body, state, focusParentId) ||
+				(density.familyOrbitsOnly &&
+					focus !== undefined &&
+					!isOrbitFamily(body, focus)) ||
+				isMoonOrbitFaded(frame, i, camera, pxPerUnit) ||
+				!orbitAnchor(
+					orbitCache,
+					frame,
+					camera,
+					i,
+					{ width: widthPx, height: heightPx, margin: LABEL_EDGE_MARGIN_PX },
+					{ width: layout.width[slot], height: layout.height[slot] },
+					anchor,
+				)
+			) {
+				continue
+			}
+			layout.cx[slot] = anchor.x
+			layout.cy[slot] = anchor.y
+			layout.depth[slot] = anchor.depth
+			layout.radius[slot] = 0
+			layout.centred[slot] = 1
+			layout.budgeted[slot] = body.kind === "moon" ? 1 : 0
+			eligible[slot] = 1
+			// after every body's own name
+			rank[slot] = n + staticRanks[i]
+			order[layout.orderLength++] = slot
 		}
-		layout.cx[slot] = anchor.x
-		layout.cy[slot] = anchor.y
-		layout.depth[slot] = anchor.depth
-		layout.radius[slot] = 0
-		layout.centred[slot] = 1
-		layout.budgeted[slot] = body.kind === "moon" ? 1 : 0
-		eligible[slot] = 1
-		// after every body's own name
-		rank[slot] = n + staticRanks[i]
-		order[layout.orderLength++] = slot
-	}
-	if (!orbitNames) {
+	} else {
 		const orbitEnd = Math.min(layout.count, labelSlotCount(n))
 		for (let slot = n; slot < orbitEnd; slot++) {
 			eligible[slot] = 0

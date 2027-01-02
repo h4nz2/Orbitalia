@@ -4,6 +4,7 @@ import { createFileRoute, redirect } from "@tanstack/react-router"
 // `/` keep their search, so `/?lang=de&reading=simple` lands in German, simple.
 export const Route = createFileRoute("/")({
 	beforeLoad: () => {
+		// eslint-disable-next-line @typescript-eslint/only-throw-error -- TanStack Router's way to redirect: it catches what redirect() makes
 		throw redirect({ to: "/solar_system", search: true, replace: true })
 	},
 })

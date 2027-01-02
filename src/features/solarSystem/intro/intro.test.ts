@@ -5,6 +5,7 @@ import { useScaleStore } from "@/store/scale"
 import { useSimStore } from "@/store/sim"
 import { useViewHistoryStore } from "@/store/viewHistory"
 
+import type * as tap from "../scene/tap"
 import {
 	INTRO_SEEN_KEY,
 	RESTORE_SCALE_MS,
@@ -27,7 +28,7 @@ import { SCALE_BEAT, SCALE_REVEAL_MS } from "./script"
 /** What the page's press tracker says of the click that just ended: a tap, or a drag. */
 let tapping = true
 vi.mock("../scene/tap", async (importOriginal) => ({
-	...(await importOriginal<typeof import("../scene/tap")>()),
+	...(await importOriginal<typeof tap>()),
 	isTapClick: () => tapping,
 }))
 
@@ -366,7 +367,9 @@ describe("at the viewer's own pace (#49)", () => {
 				preventDefault() {
 					event.prevented = true
 				},
-				stopImmediatePropagation() {},
+				stopImmediatePropagation() {
+					// called with preventDefault, which is what the tests look at
+				},
 			}
 			onIntroKey(event as unknown as KeyboardEvent)
 			return event

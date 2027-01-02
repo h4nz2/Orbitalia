@@ -31,7 +31,7 @@ import {
 	type CraftPhase,
 	type CraftState,
 } from "@/sim/spacecraft"
-import { type CameraShot } from "@/store/navigation"
+import type { CameraShot } from "@/store/navigation"
 import { useSimStore } from "@/store/sim"
 import { useSpacecraftStore } from "@/store/spacecraft"
 
@@ -123,6 +123,7 @@ export function craftFacts(
 	let nearest = planets[0]
 	let nearestKm = Infinity
 	for (const planet of planets) {
+		// eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- the index is built from the bodies the planets are picked from
 		const km = distanceKm(state.trueKm, at(index.get(planet.id)!))
 		if (km < nearestKm) {
 			nearest = planet
@@ -223,7 +224,7 @@ export function showCraft(
 /** The planet to watch an event from: the target planet, or a moon's planet. */
 const eventPlanet = (target: string | undefined): Body | null => {
 	const body = target === undefined ? undefined : bodyById.get(target)
-	if (body === undefined || body.parentId === null) return null
+	if (body?.parentId == null) return null
 	if (body.kind === "moon") return bodyById.get(body.parentId) ?? null
 	return body
 }
@@ -389,7 +390,8 @@ export function watchEvent(
 	const shot: Partial<CameraShot> = {
 		...(plan.encounter === null
 			? {}
-			: watchDirection(plan.encounter.flyby!.hyperbola)),
+			: // eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- `watchPlan` only names an encounter drawn as a hyperbola
+				watchDirection(plan.encounter.flyby!.hyperbola)),
 		distance: toUnits(km) / CRAFT_FRAMING_DISTANCE,
 	}
 	const instant = prefersReducedMotion()

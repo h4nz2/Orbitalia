@@ -128,6 +128,7 @@ test("pause freezes the clock where it is", async ({ page }) => {
 		.toBe(Math.floor(pinned / 60_000) * 60_000)
 	const frozen = await clock.innerText()
 	// two seconds would be two simulated days, and the page keeps drawing frames
+	// eslint-disable-next-line playwright/no-wait-for-timeout -- shows that nothing happens: the date stands still
 	await page.waitForTimeout(2000)
 	await nextFrames(page)
 	await expect(clock).toHaveText(frozen)

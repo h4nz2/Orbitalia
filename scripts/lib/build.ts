@@ -220,6 +220,8 @@ interface Context {
 }
 
 interface MoonRecord {
+	/** as the planet's list names it */
+	name: string
 	raw: Raw
 	fromSatellites: boolean
 }
@@ -757,7 +759,8 @@ const collectMoonGroups = (
 	ctx: Context,
 ): MoonRecord[][] => {
 	const groups = new Map<string, MoonRecord[]>()
-	const add = (key: string, record: MoonRecord): void => {
+	const add = (record: MoonRecord): void => {
+		const key = normalizeName(record.name)
 		const group = groups.get(key)
 		if (group === undefined) {
 			groups.set(key, [record])
@@ -765,7 +768,7 @@ const collectMoonGroups = (
 		}
 		if (record.fromSatellites && group.some((g) => g.fromSatellites)) {
 			ctx.warnings.push(
-				`${planet.name}: duplicate satellites entry "${str(record.raw.name)}", the first one wins`,
+				`${planet.name}: duplicate satellites entry "${record.name}", the first one wins`,
 			)
 		}
 		group.push(record)
@@ -778,7 +781,7 @@ const collectMoonGroups = (
 			ctx.warnings.push(`${planet.name}: skipping a moons entry without a name`)
 			continue
 		}
-		add(normalizeName(name), { raw, fromSatellites: false })
+		add({ name, raw, fromSatellites: false })
 	}
 	for (const raw of records(planetRaw.satellites)) {
 		const name = str(raw.name)
@@ -788,13 +791,13 @@ const collectMoonGroups = (
 			)
 			continue
 		}
-		add(normalizeName(name), { raw, fromSatellites: true })
+		add({ name, raw, fromSatellites: true })
 	}
 
 	for (const group of groups.values()) {
 		if (!group.some((g) => !g.fromSatellites)) {
 			ctx.warnings.push(
-				`${planet.name}: satellites entry "${str(group[0].raw.name)}" has no API partner in moons[], using its curated fields`,
+				`${planet.name}: satellites entry "${group[0].name}" has no API partner in moons[], using its curated fields`,
 			)
 		}
 	}
@@ -1033,17 +1036,17 @@ export const markFeatured = (bodies: Body[], source: unknown): void => {
 		for (const moonId of Object.keys(moons)) {
 			const i = index.get(moonId)
 			const moon = i === undefined ? undefined : bodies[i]
-			if (moon === undefined || moon.kind !== "moon") {
+			if (i === undefined || moon?.kind !== "moon") {
 				throw new BuildError(
 					`featured moon "${moonId}" is not a moon in the data`,
 				)
 			}
 			if (moon.parentId !== planetId) {
 				throw new BuildError(
-					`featured moon "${moonId}" orbits "${moon.parentId}", not "${planetId}"`,
+					`featured moon "${moonId}" orbits "${String(moon.parentId)}", not "${planetId}"`,
 				)
 			}
-			bodies[i as number] = { ...moon, featured: true }
+			bodies[i] = { ...moon, featured: true }
 		}
 	}
 }
@@ -1145,7 +1148,7 @@ export const applySurfaces = (
 		}
 		if (surface.planet !== body.parentId) {
 			throw new BuildError(
-				`data/moon-surfaces.json puts "${body.id}" under "${surface.planet}", but it orbits "${body.parentId}"`,
+				`data/moon-surfaces.json puts "${body.id}" under "${surface.planet}", but it orbits "${String(body.parentId)}"`,
 			)
 		}
 		const base = surfacePath(surface.planet, body.id)

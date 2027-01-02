@@ -25,7 +25,7 @@ import {
 import { isShownAlone, namesLicence } from "./licence"
 import { linkedPhotograph } from "./linkedPhotograph"
 
-vi.mock("@/data/photos.json", () => {
+vi.mock("@/data/photos.json", async (importOriginal) => {
 	const size = { url: "https://x.test/a.jpg", width: 4, height: 3, bytes: 1 }
 	const photo = (
 		id: string,
@@ -74,7 +74,10 @@ vi.mock("@/data/photos.json", () => {
 		places: [],
 		none: [{ subject: "adrastea", reason: "never-photographed" }],
 	}
-	return { default: file }
+	return {
+		...(await importOriginal<object>()),
+		default: file,
+	}
 })
 
 const i18n = createI18n({ locale: "en" })
@@ -187,10 +190,10 @@ describe("turning the photographs", () => {
 	it("moves along the row with the arrow keys and leaves the other keys alone", () => {
 		const all = allPhotographs(groups("mars"))
 		const at = (key: string) => keyTarget(key, all, "canyon")
-		expect((at("ArrowRight") as Photo).id).toBe("sunset")
-		expect((at("ArrowLeft") as Photo).id).toBe("disc")
-		expect((at("Home") as Photo).id).toBe("disc")
-		expect((at("End") as Photo).id).toBe("sunset")
+		expect(at("ArrowRight")!.id).toBe("sunset")
+		expect(at("ArrowLeft")!.id).toBe("disc")
+		expect(at("Home")!.id).toBe("disc")
+		expect(at("End")!.id).toBe("sunset")
 		expect(at("Escape")).toBeNull()
 		expect(at("h")).toBeNull()
 	})

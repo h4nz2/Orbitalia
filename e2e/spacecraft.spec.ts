@@ -103,9 +103,7 @@ test("Voyager 1: where it is, when it launched, how long its signal takes", asyn
 	await expect(info).toContainText("Sep 5, 1977")
 	// about 170 AU from the Sun in 2026, a signal takes about 23 hours
 	const au = Number(
-		(await info.locator("[data-fact=sun]").innerText()).match(
-			/([\d.]+) AU/,
-		)![1],
+		/([\d.]+) AU/.exec(await info.locator("[data-fact=sun]").innerText())![1],
 	)
 	expect(au).toBeGreaterThan(165)
 	expect(au).toBeLessThan(175)
@@ -236,6 +234,7 @@ test("hidden on a fresh visit; the Layers switch shows them, the link carries th
 	context,
 }) => {
 	await ready(page, `/solar_system?t=${T_2026}&paused=true&lang=en`)
+	// eslint-disable-next-line playwright/no-wait-for-timeout -- shows that nothing happens: no name fades in
 	await page.waitForTimeout(600)
 	await expect(namesShown(page)).toHaveCount(0)
 	const layers = await layerSwitch(page)

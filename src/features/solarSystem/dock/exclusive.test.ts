@@ -62,7 +62,9 @@ describe("keepOneOpen", () => {
 })
 
 describe("the solar system's dock", () => {
-	let stop = () => {}
+	let stop = () => {
+		// nothing to stop before a test starts the dock
+	}
 	afterEach(() => {
 		stop()
 		useHudStore.getState().setPanel(null)

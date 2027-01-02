@@ -16,7 +16,9 @@ const land = () => {
 }
 
 let said: string[] = []
-let stop = () => {}
+let stop = () => {
+	// nothing to stop before the first test
+}
 
 beforeEach(() => {
 	said = []

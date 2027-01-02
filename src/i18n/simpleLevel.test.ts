@@ -125,7 +125,7 @@ const NOT_PROSE: Readonly<Partial<Record<Resource, readonly string[]>>> = {
 // ------------------------------------------------------------ the texts
 
 const ARGUMENT_TYPES = new Set([1, 2, 3, 4, 5, 6])
-type AstNode = {
+interface AstNode {
 	type: number
 	value?: string
 	options?: Record<string, { value: AstNode[] }>
@@ -144,7 +144,7 @@ function literals(text: string, locale: string): string {
 			if (node.children) walk(node.children)
 		}
 	}
-	walk(compileMessage(text, locale).getAst() as unknown as AstNode[])
+	walk(compileMessage(text, locale).getAst())
 	return parts.join("\n")
 }
 
@@ -483,12 +483,13 @@ describe.each(LOCALES)("the simple level's numbers in %s (#51)", (locale) => {
 				if (distance) values.push(i18n.t(distance.key, distance.values))
 			}
 		}
+		// spread first: of an interface, Object.values only gives any[]
 		for (const belt of belts)
-			values.push(...Object.values(beltSentences(belt, i18n)))
+			values.push(...Object.values({ ...beltSentences(belt, i18n) }))
 		for (const comet of bodies.filter((body) => body.kind === "comet")) {
 			for (const at of [jd - 20_000, jd, jd + 3000]) {
 				const text = cometSentences(comet, at, i18n)
-				if (text) values.push(...Object.values(text))
+				if (text) values.push(...Object.values({ ...text }))
 			}
 		}
 		for (const beat of ["earth", "moon", "inner", "system", "scale"] as const) {

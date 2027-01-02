@@ -574,7 +574,7 @@ describe("buildBodies", () => {
 	})
 
 	it("passes a moon's curated tint and veil through as its appearance (#17)", () => {
-		const tinted = structuredClone(fixture) as typeof fixture
+		const tinted = structuredClone(fixture)
 		const raw = JSON.stringify(tinted).replace(
 			'"name":"Rhea"',
 			'"name":"Rhea","tint":"#D9A04E","veiled":true',
@@ -593,7 +593,7 @@ describe("buildBodies", () => {
 		expect(bad.bodies.find((body) => body.id === "rhea")?.appearance).toEqual({
 			veiled: true,
 		})
-		expect(bad.warnings.some((w) => /tint "orange"/.test(w))).toBe(true)
+		expect(bad.warnings.some((w) => w.includes('tint "orange"'))).toBe(true)
 	})
 
 	describe("moon surfaces (#37)", () => {

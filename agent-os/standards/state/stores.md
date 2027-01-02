@@ -8,24 +8,31 @@ Explained in `docs/ARCHITECTURE.md`: "Store", "State, URL and page metadata", "H
 
 ## Rules
 
-- React UI subscribes with a selector (`useSimStore((state) => state.paused)`), never with a bare `useSimStore()`.
-- React UI reads the clock only through `useThrottledSimTime()`, never with a selector on `simTimeJD`.
+- React UI subscribes with a selector (`useSimStore((state) => state.paused)`), never with a bare `useSimStore()`
+  (enforced by `eslint.config.js`).
+- React UI reads the clock only through `useThrottledSimTime()`, never with a selector on `simTimeJD`
+  (enforced by `eslint.config.js`).
 - `simTimeJD`, `timeWarp`, `paused` and `clock` change only through the store's actions (`setTimeWarp`, `setPaused`,
-  `togglePause`, `setSimTime`, `travelTo`, `setNow`), never through `setState`. `tick` is called by `SimClock` only.
+  `togglePause`, `setSimTime`, `travelTo`, `setNow`), never through `setState` (enforced by `eslint.config.js`).
+  `tick` is called by `SimClock` only.
 - A value that changes every frame stays in a ref or the `SimFrame`. When the UI needs one, it is rounded and written
   to a store only when the rounded value changes (as `publishCraftDrawn` in `spacecraft/drawnSize.ts` does).
 - A search param of `/solar_system` is declared in `src/store/simSearch.ts`, where an invalid or blank value becomes
   absent (`.optional().catch(undefined)`, numbers through `urlNumber`), never an error or 0.
-- `simSearch.ts` imports nothing but zod: it is loaded eagerly with the route tree.
+- `simSearch.ts` imports nothing but zod: it is loaded eagerly with the route tree (enforced by
+  `eslint.config.js`).
 - The view, the clock, the layers, the scale and the tour reach the URL only through `src/store/urlSync.ts`, which
-  leaves out a value equal to its default. Only the hunt writes a param of its own (`hunt`, in `hunt/Hunt.tsx`).
+  leaves out a value equal to its default. Only the hunt writes a param of its own (`hunt`, in `hunt/Hunt.tsx`;
+  enforced by `eslint.config.js`).
 - A change of view that Back can undo becomes a history entry through `markStep()`; every other URL write replaces the
   entry on screen.
 - The scale, the spin mode and "Always lit" are never kept in browser storage: every fresh visit opens with the
   defaults.
 - A storage key is an exported constant named `orbitalia.<name>`, and every access is guarded so the app works with
-  storage blocked (`readPreference` and `writePreference` in `src/i18n/storage.ts`, or a `try`/`catch`).
-- `orbitalia.locale` and `orbitalia.readingLevel` are written only by the language switcher.
+  storage blocked (`readPreference` and `writePreference` in `src/i18n/storage.ts`, or a `try`/`catch`; enforced by
+  `eslint.config.js`, which lets only the modules that guard it touch the storage).
+- `orbitalia.locale` and `orbitalia.readingLevel` are written only by the language switcher (enforced by
+  `eslint.config.js`).
 - Sound being on is kept in `sessionStorage` only, never across visits (enforced by `src/store/sound.test.ts`).
 - The sky-tonight place stays in memory and is never sent in a request; it never reaches the URL or browser storage
   (enforced by `e2e/skyTonight.spec.ts`).

@@ -388,7 +388,12 @@ function LightFront({ label }: { label: FrontLabelAnchor }) {
 		() =>
 			pulse === null
 				? []
-				: pulseTargetIds(pulse.emitterId).map((id) => frame.index.get(id)!),
+				: pulseTargetIds(pulse.emitterId).map((id) => {
+						const target = frame.index.get(id)
+						if (target === undefined)
+							throw new Error(`light front: unknown body "${id}"`)
+						return target
+					}),
 		[pulse, frame],
 	)
 

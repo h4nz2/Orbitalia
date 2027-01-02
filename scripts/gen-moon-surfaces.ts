@@ -23,6 +23,7 @@ import {
 import { dirname, extname, join, resolve } from "node:path"
 import { Readable } from "node:stream"
 import { pipeline } from "node:stream/promises"
+import type { ReadableStream } from "node:stream/web"
 import { fileURLToPath } from "node:url"
 import sharp from "sharp"
 
@@ -89,7 +90,7 @@ const download = async (url: string, file: string): Promise<void> => {
 		throw new Error(`${url}: HTTP ${response.status}`)
 	}
 	await pipeline(
-		Readable.fromWeb(response.body as import("node:stream/web").ReadableStream),
+		Readable.fromWeb(response.body as ReadableStream),
 		createWriteStream(`${file}.part`),
 	)
 	renameSync(`${file}.part`, file)
@@ -290,9 +291,10 @@ const main = async (): Promise<void> => {
 			`${surface.id}: ${rgb.width}x${rgb.height}, ${Math.round(bytes / 1024)} KB, ${Date.now() - started} ms`,
 		)
 	}
-	for (const id of Object.keys(built)) if (!byId.has(id)) delete built[id]
 	const sorted = Object.fromEntries(
-		Object.entries(built).sort(([a], [b]) => (a < b ? -1 : 1)),
+		Object.entries(built)
+			.filter(([id]) => byId.has(id))
+			.sort(([a], [b]) => (a < b ? -1 : 1)),
 	)
 	writeFileSync(paths.built, toJsonFile(sorted))
 	const total = Object.values(sorted).reduce(

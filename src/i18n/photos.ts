@@ -135,7 +135,11 @@ export function usePhotosReady(wanted = true): boolean {
 	const { chain } = useI18n()
 	const ready = useSyncExternalStore(subscribe, () => photosReady(chain))
 	useEffect(() => {
-		if (wanted && !ready) loadPhotos(chain).catch(() => {})
+		if (wanted && !ready) {
+			loadPhotos(chain).catch(() => {
+				// the network: the next component that asks tries again
+			})
+		}
 	}, [wanted, ready, chain])
 	return ready
 }

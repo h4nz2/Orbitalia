@@ -223,7 +223,7 @@ describe("Easy clues (#52)", () => {
 
 		it("give every clue simple-level hints (#52), Easy ones two before 'Show me'", () => {
 			for (const question of QUESTIONS) {
-				const hints = file.questions[question.id]!.hints
+				const hints = file.questions[question.id].hints
 				if (isEasy(question)) {
 					// written for the youngest, so one text serves every level
 					const simple = questionText(
@@ -280,7 +280,7 @@ describe("the clues' words (src/locales/<locale>/hunts.json)", () => {
 
 		it("mirrors the reference's reading levels and hint counts", () => {
 			for (const [id, entry] of Object.entries(file.questions)) {
-				const ref = reference.questions[id]!
+				const ref = reference.questions[id]
 				expect(levelsOf(entry.hints), id).toEqual(levelsOf(ref.hints))
 				for (const level of READING_LEVELS) {
 					const i18n = createI18n({ locale, readingLevel: level })

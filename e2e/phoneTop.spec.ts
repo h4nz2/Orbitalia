@@ -316,7 +316,7 @@ for (const phone of PHONES) {
 			await panel.getByRole("button", { name: "Link and QR code" }).tap()
 			const link = panel.getByRole("textbox", { name: "Link to this view" })
 			await expect(link).toHaveValue(/\/solar_system\?.*focus=jupiter/)
-			expect(await link.inputValue()).toBe(page.url())
+			await expect(link).toHaveValue(page.url())
 			await panel
 				.getByRole("button", { name: "Show the QR code to the class" })
 				.tap()

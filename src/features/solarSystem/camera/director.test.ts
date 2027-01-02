@@ -25,6 +25,7 @@ import {
 	updateSimFrame,
 	type SimFrame,
 } from "../scene/simFrame"
+import type * as tap from "../scene/tap"
 import { CameraDirector } from "./director"
 import {
 	CAMERA_FAR,
@@ -38,7 +39,7 @@ import {
 /** What the page's press tracker says of the press under way (#49): a drag or a pinch by now. */
 let grabbing = false
 vi.mock("../scene/tap", async (importOriginal) => ({
-	...(await importOriginal<typeof import("../scene/tap")>()),
+	...(await importOriginal<typeof tap>()),
 	isPressGrab: () => grabbing,
 }))
 

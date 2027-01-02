@@ -206,7 +206,7 @@ const BodyCard = ({ bodyId }: { bodyId: string }) => {
 	// measured again when the words change, and when the small picture comes or goes
 	const headerRef = useTaglinePlace(
 		upright,
-		`${text.name}|${text.tagline}|${photographs.portrait?.id}|${section === "photographs"}`,
+		`${text.name}|${text.tagline}|${photographs.portrait?.id ?? ""}|${String(section === "photographs")}`,
 	)
 	if (body === undefined) return null
 	const entry = dictionaryEntry(body.id)

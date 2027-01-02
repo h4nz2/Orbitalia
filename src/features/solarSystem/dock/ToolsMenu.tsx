@@ -144,7 +144,11 @@ const toolById = new Map(TOOLS.map((tool) => [tool.id, tool]))
 const TILES: readonly Tool[] = [
 	...PHONE_ORDER,
 	...TOOLS.map((tool) => tool.id).filter((id) => !PHONE_ORDER.includes(id)),
-].map((id) => toolById.get(id)!)
+].map((id) => {
+	const tool = toolById.get(id)
+	if (tool === undefined) throw new Error(`Tools menu: unknown tool "${id}"`)
+	return tool
+})
 
 /** Whether a tool's panel is on screen (the pages and the picture open no panel). */
 function useOpenTool(): ToolId | null {

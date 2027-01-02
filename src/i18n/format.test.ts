@@ -108,8 +108,8 @@ describe("formatDateTimeUTC", () => {
 
 describe("formatClockUTC", () => {
 	const date = new Date(Date.UTC(2026, 8, 24, 10, 35, 59))
-	const whole = ({ date, separator, time }: DateTimeParts) =>
-		date + separator + time
+	const whole = (parts: DateTimeParts) =>
+		parts.date + parts.separator + parts.time
 
 	it("splits before the hour, and the halves read as the whole", () => {
 		expect(formatClockUTC(date, "en")).toEqual({
@@ -145,7 +145,7 @@ describe("formatClockUTC", () => {
 })
 
 describe("clockWidths", () => {
-	const length = (text: string) => [...text].length
+	const length = (text: string) => Array.from(text).length
 
 	it("covers every month of the year in every language (#71)", () => {
 		for (const locale of [...LOCALES, "de-CH", "en-GB", "fr-CA", "es-MX"]) {

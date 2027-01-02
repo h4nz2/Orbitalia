@@ -7,7 +7,8 @@ it, and if it must change, change it in the same change set.
 
 ## Stack
 
-- Vite + React 19 + TypeScript (strict), pnpm, Node 22 (`.nvmrc`).
+- Vite + React 19 + TypeScript, pnpm, Node 22 (`.nvmrc`). The compiler runs with `strict`, `noImplicitOverride`,
+  `noImplicitReturns` and `noFallthroughCasesInSwitch`.
 - TanStack Router, file routes in `src/routes`. URLs stay `/solar_system`, `/solar_dictionary`, plus `/solar_walk` (#25), `/compare` (#24), `/help` (#43) and `/feedback`; `/` redirects to `/solar_system` with its search (#45, see "The way in and the way back"). Search params are
   zod-validated and invalid values fall back to defaults (`/solar_dictionary?entity=<0..8>&texture=<base|topo|specular|clouds>&section=<madeOf|weather|names>`).
 - 3D: `three`, `@react-three/fiber` 9, `@react-three/drei` 10, `@react-three/postprocessing` 3.
@@ -21,13 +22,27 @@ it, and if it must change, change it in the same change set.
   next run prints whom it waits for, and the lock of a run that was killed is taken over. A run starts its own server
   and fails when its port is taken. `E2E_NO_LOCK=1` switches the lock off and reuses a server on the port.
   `astronomy-engine` is the tests' reference ephemeris and, since #36, the observing astronomy of Sky tonight.
-- ESLint 10 flat config + typescript-eslint + react-hooks; Prettier (tabs, no semicolons).
+- ESLint 10 flat config: typescript-eslint's `strictTypeChecked` and `stylisticTypeChecked`, react-hooks, the rules
+  `eslint.config.js` adds and the project's own (`scripts/lint/projectRules.js`, see "Conventions"); Prettier (tabs, no
+  semicolons). One rule set in two tiers, and every rule is an error:
+  - `pnpm lint` is the whole truth: every rule, with type information, over the whole repository, without a cache. It
+    takes one minute on an idle machine, three on a busy one, and close to 6 GB (three threads), so it runs before a
+    pull request, not at every commit.
+  - `pnpm lint:fast` is what the hook runs: `eslint.config.fast.js`, which is `eslint.config.js` without the rules that
+    need type information, with a cache per file (`node_modules/.cache/`). So it holds only rules that look at one file
+    at a time. A rule is added to `eslint.config.js`, never to the fast file.
+  - The plugins, each with its recommended rules as errors and the exceptions `eslint.config.js` names:
+    `eslint-plugin-playwright` on `e2e/`, `@vitest/eslint-plugin` on the unit tests (`**/*.test.ts`, those under
+    `e2e/support/` too), `@eslint-react/eslint-plugin` and `eslint-plugin-jsx-a11y-x` (accessibility; the fork of
+    `eslint-plugin-jsx-a11y` that accepts ESLint 10) on `src/`, and `@eslint-community/eslint-plugin-eslint-comments`
+    everywhere. None of their rules in use needs type information, so the hook runs them all.
 - Hosting: static `dist/` on Cloudflare Workers at https://orbitalia.app (`wrangler.jsonc`: SPA fallback for deep
   links, custom domain route). The only server code is `worker/index.ts`, which runs for `/api/*` alone (the feedback
   form, see "Feedback"); every other request is a static asset. Deploy by hand: `pnpm build && npx wrangler deploy`
   (`wrangler` is a pinned devDependency). `VITE_BASE` sets Vite `base` for serving from a sub path.
-- No CI: the husky pre-commit hook runs `pnpm format:check && pnpm lint && pnpm typecheck`; run `pnpm test`,
-  `pnpm check:data` and `pnpm test:e2e` yourself before deploying.
+- No CI: the husky pre-commit hook runs `pnpm format:check && pnpm lint:fast && pnpm typecheck`. It does not see the
+  typed lint rules: run `pnpm lint` yourself before a pull request, and `pnpm test`, `pnpm check:data` and
+  `pnpm test:e2e` before deploying.
 - Known noise: fiber 9.8 logs a `THREE.Clock` deprecation once per `<Canvas>` mount. Do not pin `three` down for it.
 
 ## Directory layout
@@ -49,6 +64,8 @@ data/spacecraft-models.json  NASA's 3D models of the craft (#72): source, credit
                              read by src/data/spacecraftModels.ts
 scripts/gen-moon-surfaces.ts data/moon-surfaces.json -> public/assets/textures/<planet>/satellites/<id>.jpg (pnpm gen:surfaces)
 scripts/gen-planet-textures.ts  data/planet-textures.json -> public/assets/textures/<body>/*.jpg (run by pnpm gen:surfaces)
+scripts/lint/                projectRules.js: the project's own lint rules, and projectRules.test.ts, which shows that each fires;
+                             suppressions.test.ts guards the baseline, eslint-suppressions.json
 src/routes/                  file routes; src/routeTree.gen.ts is generated and committed
 worker/                      the Cloudflare Worker for /api/* (feedback.ts: POST /api/feedback, tested in feedback.test.ts)
 .github/ISSUE_TEMPLATE/      the GitHub issue forms (bug, idea) and the chooser's links (Discussions, the app's form)
@@ -105,6 +122,22 @@ agent-os/reviews/            /review-all's reports, one per branch (git-ignored)
   a screen corner.
 - Every toggle, and every choice that changes the scene and is not self-explanatory, has a hint: wrap it in
   `<Hint text={t("…hint.x")}>` (see Hints). No `title=` attributes and no Mantine `Tooltip` for this.
+- **The standards that a selector or an import ban can hold are lint rules** (`scripts/lint/projectRules.js`): who may
+  write the camera, the clock or the URL, what `src/sim` may import, no literal text in JSX, … Each message says what to
+  do instead and names its standard, and `scripts/lint/projectRules.test.ts` has a sample that every selector must report
+  and one that must pass. Every `no-restricted-…` entry goes there, because a second block in `eslint.config.js` would
+  replace the first for the files they share.
+- **A lint report is fixed, not silenced.** Only where the code is right and the rule is wrong for that line is the line
+  exempt, and it says why: `// eslint-disable-next-line <rule> -- <reason>`. Never a comment for a whole file, never one
+  without a reason (the lint checks both), never `@ts-expect-error`. An exception a standard itself makes (a folder, a
+  file) goes into the rule's `except` in `scripts/lint/projectRules.js`, or its block in `eslint.config.js`.
+- **The lint baseline only shrinks.** `eslint-suppressions.json` holds the reports that were there when
+  `strict-boolean-expressions`, `no-nested-ternary` and, in `e2e/`, `playwright/no-networkidle`,
+  `playwright/no-force-option` and `playwright/no-wait-for-timeout` came in, and the `title=`, the `Tooltip`s and the
+  missing `reason`s that wait for words in five locales; new code has none. After fixing one, run
+  `pnpm lint --prune-suppressions` and lower the number in `scripts/lint/suppressions.test.ts`, which guards the file.
+  A `waitForTimeout` that shows that nothing happens, or that paces a gesture, is not in the baseline: it is exempt on
+  its line, with a reason that says which of the two it is.
 - Nobody commits; the orchestrator commits at the end of each phase. The one exception is `/review-all`, which commits
   its own phases on the issue branch it reviews (see "Standards and the review before landing").
 - Done means `pnpm typecheck && pnpm lint && pnpm test && pnpm build` pass (plus `pnpm test:e2e` when the UI changed).
@@ -1415,7 +1448,7 @@ export const useSimFrame = (): SimFrame // throws outside the provider
   `<time dateTime="2026-09-24T10:35Z">`; warp labels come from the value (`ui/warp.ts` `warpParts`).
   Keys (ignored in fields and with modifiers): Space pause (the opening's own pause while it plays, #49), `+`/`-` next faster/slower preset (direction kept),
   ArrowLeft/Right cycle siblings (step the opening or a tour while one plays), M sound on/mute (#32); the presenter's keys (PageUp/Down, digits, letters) are #29's (see Presentation).
-- Page (`index.tsx`): `<UrlSync />`, then `scene/Scene.tsx` (Canvas + `SimFrameContext.Provider`, `ScaleSync`,
+- Page (`index.tsx`): `<UrlSync />`, then `scene/Scene.tsx` (Canvas + `SimFrameContext`, `ScaleSync`,
   `ScaleTransition`, `ReferenceFrameSync`, `SimClock`, `SpinClock`, `HoverCursor`, `Bodies`, `OrbitLines`, `Trails`, `Markers`, `Belts`, `CometTails`, `LightFront`, `Labels`, `BodyPicking`, `CameraRig`,
   `HighlightTracker`, `SceneCapture` (#33), `SoundProbe` (#32), later `Effects`; then the `LabelLayer` beside the Canvas), `ui/BodyHighlight`, and the HUD.
 

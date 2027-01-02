@@ -118,6 +118,7 @@ export let photoById: PhotoLookup["photoById"] = current.photoById
 export let photosAsOf = ""
 
 /** Fetches the catalogue, once. After a failure (the network) the next call tries again. */
+// eslint-disable-next-line @typescript-eslint/promise-function-async -- callers share the one promise (photos.test.ts)
 export function loadPhotoCatalogue(): Promise<void> {
 	loading ??= import("./photos.json").then(
 		(module) => {

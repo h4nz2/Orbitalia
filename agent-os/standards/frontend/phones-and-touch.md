@@ -26,7 +26,8 @@ Explained in `docs/ARCHITECTURE.md`: "Size classes, finger sizes and screen edge
 - A feature that gives a tap on the empty sky a job does that job instead of hiding the controls, and says so in
   `present/skyTap.ts` (`SkyTapContext`, `skyTapHides`).
 - A move with no button of its own is shown in the gesture hint (`sheet/GestureHint.tsx`) and named in its help entry.
-- Only the sheet (upright) and `dock/FreeArea.tsx` (on its side) write `useFreeAreaStore`.
+- Only the sheet (upright) and `dock/FreeArea.tsx` (on its side) write `useFreeAreaStore`
+  (enforced by `eslint.config.js`).
 - Padding at a screen edge is `max(<padding>, env(safe-area-inset-*))`.
 - A new overlap is fixed, not added to `e2e/overlap.allow.ts`; a fixed one leaves that list in the same change
   (enforced by `e2e/overlap.spec.ts`).

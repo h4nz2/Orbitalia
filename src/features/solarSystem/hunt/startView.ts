@@ -302,6 +302,7 @@ function labelRoom(id: string): LabelRoom {
 	const font =
 		label === null ? 16 : parseFloat(getComputedStyle(label).fontSize)
 	return {
+		// eslint-disable-next-line @typescript-eslint/prefer-nullish-coalescing -- 0 is a label that is not laid out (hidden): its width is guessed like a missing one's
 		width: (label?.offsetWidth || 4 * font) + 2.4 * font,
 		height: 1.6 * font,
 	}

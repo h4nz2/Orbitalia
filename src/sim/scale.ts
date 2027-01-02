@@ -290,7 +290,7 @@ export function anchorSpline(
 	anchors: readonly DistanceAnchor[],
 ): AnchorSpline {
 	const cached = splines.get(anchors)
-	if (cached !== undefined && cached.knee === knee) return cached.spline
+	if (cached?.knee === knee) return cached.spline
 	const n = anchors.length + 1
 	const u = new Float64Array(n)
 	const y = new Float64Array(n)
@@ -432,8 +432,8 @@ export function displayMoonRadiusKm(
 export const displayBodyLengthKm = (
 	lengthKm: number,
 	radiusKm: number,
-	displayRadiusKm: number,
-): number => lengthKm * (displayRadiusKm / radiusKm)
+	drawnRadiusKm: number,
+): number => lengthKm * (drawnRadiusKm / radiusKm)
 
 /** How many times larger than true a body is drawn, measured against the (true-size) root. */
 export const sizeExaggeration = (
@@ -575,7 +575,7 @@ const moonParentCache = new WeakMap<readonly ScalableBody[], Int32Array>()
  */
 function moonParents(bodies: readonly ScalableBody[]): Int32Array {
 	const cached = moonParentCache.get(bodies)
-	if (cached !== undefined && cached.length === bodies.length) return cached
+	if (cached?.length === bodies.length) return cached
 	const parents = new Int32Array(bodies.length).fill(-1)
 	const index = new Map<string, number>()
 	for (let i = 0; i < bodies.length; i++) {
@@ -692,8 +692,7 @@ const isValidCurve = (curve: DistanceCurve | undefined): boolean =>
 
 /** Every factor present, finite, exponents and gains positive, knees at least one parent radius, anchors ascending beyond the knee. */
 export const isValidScale = (scale: ScaleSettings | undefined): boolean =>
-	scale !== undefined &&
-	scale.bodySize !== undefined &&
+	scale?.bodySize !== undefined &&
 	isPositive(scale.bodySize.exponent) &&
 	(scale.moonSize === undefined || isPositive(scale.moonSize.exponent)) &&
 	isValidCurve(scale.orbitDistance) &&
@@ -706,8 +705,7 @@ const sameAnchors = (
 ): boolean =>
 	a === b ||
 	(a !== undefined &&
-		b !== undefined &&
-		a.length === b.length &&
+		a.length === b?.length &&
 		a.every((anchor, k) => anchor[0] === b[k][0] && anchor[1] === b[k][1]))
 
 const sameCurve = (a: DistanceCurve, b: DistanceCurve): boolean =>

@@ -352,11 +352,16 @@ describe("real elements from @/data against astronomy-engine", () => {
 		"%s (bodies.json elements) stays within 0.3 deg and 0.3 % of the ephemeris at J2000, +1000 d, -2000 d",
 		(id) => {
 			for (const days of [0, 1000, -2000]) {
-				const jd = J2000_JD + days
-				const positions = computePositions(realBodies, jd, undefined, index)
+				const instant = J2000_JD + days
+				const positions = computePositions(
+					realBodies,
+					instant,
+					undefined,
+					index,
+				)
 				const actual = parentCentricKm(positions, id)
 				const reference = eclipticToScene(
-					ephemerisEclipticKm(AE_PLANETS[id], jd),
+					ephemerisEclipticKm(AE_PLANETS[id], instant),
 				)
 				expect(
 					separationDeg(actual, reference),
@@ -372,9 +377,9 @@ describe("real elements from @/data against astronomy-engine", () => {
 
 	it("the Moon (mean J2000 elements) stays within 3 deg of the true Moon for months", () => {
 		for (const days of [0, 30, 100]) {
-			const jd = J2000_JD + days
-			const positions = computePositions(realBodies, jd, undefined, index)
-			const reference = referenceKm(GeoMoonState(MakeTime(jdToDate(jd))))
+			const instant = J2000_JD + days
+			const positions = computePositions(realBodies, instant, undefined, index)
+			const reference = referenceKm(GeoMoonState(MakeTime(jdToDate(instant))))
 			const actual = parentCentricKm(positions, "moon")
 			expect(separationDeg(actual, reference), `${days} d`).toBeLessThan(3)
 			const ratio =
@@ -387,9 +392,9 @@ describe("real elements from @/data against astronomy-engine", () => {
 
 	it("the Galilean moons stay within 1.5 deg of astronomy-engine for years", () => {
 		for (const days of [0, 100, 365, 1000]) {
-			const jd = J2000_JD + days
-			const positions = computePositions(realBodies, jd, undefined, index)
-			const jupiterMoons = JupiterMoons(MakeTime(jdToDate(jd)))
+			const instant = J2000_JD + days
+			const positions = computePositions(realBodies, instant, undefined, index)
+			const jupiterMoons = JupiterMoons(MakeTime(jdToDate(instant)))
 			for (const id of ["io", "europa", "ganymede", "callisto"] as const) {
 				const reference = referenceKm(jupiterMoons[id])
 				const actual = parentCentricKm(positions, id)

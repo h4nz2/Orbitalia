@@ -17,7 +17,7 @@ import {
 } from "./catalog"
 import { compileMessage, splitLevel } from "./messages"
 
-type AstNode = {
+interface AstNode {
 	type: number
 	value?: string
 	pluralType?: "cardinal" | "ordinal"
@@ -56,7 +56,7 @@ function shapeOf(text: string, locale: string): MessageShape {
 			if (node.type === TAG && node.children) walk(node.children)
 		}
 	}
-	walk(compileMessage(text, locale).getAst() as unknown as AstNode[])
+	walk(compileMessage(text, locale).getAst())
 	return shape
 }
 

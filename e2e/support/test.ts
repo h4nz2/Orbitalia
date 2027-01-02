@@ -10,7 +10,7 @@ import { answerPhotoHosts } from "./photos"
 export { expect } from "@playwright/test"
 export type { Browser, Locator, Page, TestInfo } from "@playwright/test"
 
-export const test = base.extend<object, { answeredPhotoHosts: void }>({
+export const test = base.extend<object, { answeredPhotoHosts: undefined }>({
 	answeredPhotoHosts: [
 		async ({ browser }, use) => {
 			// the built-in `context` and `page` come from here too
@@ -20,7 +20,7 @@ export const test = base.extend<object, { answeredPhotoHosts: void }>({
 				await answerPhotoHosts(context)
 				return context
 			}
-			await use()
+			await use(undefined)
 			browser.newContext = newContext
 		},
 		{ scope: "worker", auto: true },

@@ -58,7 +58,7 @@ const SCIENTIFIC: readonly (readonly [string, RegExp])[] = [
 ]
 
 const escape = (chars: string): string =>
-	[...chars]
+	Array.from(chars)
 		.map((char) => `\\u${char.charCodeAt(0).toString(16).padStart(4, "0")}`)
 		.join("")
 

@@ -7,7 +7,7 @@
  * other ways to take part (GitHub issues, Discussions, email) are listed below
  * the form for those who prefer them.
  */
-import { useState, type FormEvent, type ReactNode } from "react"
+import { useState, type ReactNode, type SubmitEvent } from "react"
 import {
 	Alert,
 	Anchor,
@@ -112,7 +112,7 @@ const Feedback = () => {
 		token !== null &&
 		status.kind !== "sending"
 
-	const send = async (event: FormEvent) => {
+	const send = async (event: SubmitEvent) => {
 		event.preventDefault()
 		if (!ready || token === null) return
 		const report: FeedbackRequest = {
@@ -191,7 +191,13 @@ const Feedback = () => {
 						</div>
 					</div>
 				) : (
-					<form className={classes.form} onSubmit={send} noValidate>
+					<form
+						className={classes.form}
+						onSubmit={(event) => {
+							void send(event)
+						}}
+						noValidate
+					>
 						<div className={classes.field}>
 							<Text
 								component="span"
@@ -203,7 +209,7 @@ const Feedback = () => {
 							<SegmentedControl
 								aria-labelledby="feedback-kind"
 								value={kind}
-								onChange={(value) => setKind(value as FeedbackKind)}
+								onChange={(value) => setKind(value)}
 								data={FEEDBACK_KINDS.map((value) => ({
 									value,
 									label: t(`feedback.kind.${value}`),

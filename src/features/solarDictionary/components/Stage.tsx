@@ -1,4 +1,4 @@
-import { FC, memo } from "react"
+import { type FC, memo } from "react"
 import { Box } from "@mantine/core"
 import Scene from "../THREE/Scene"
 import Sidebar from "../components/Sidebar"
@@ -8,7 +8,7 @@ import BodyDescription from "./BodyDescription"
 import WorldStories from "./WorldStories"
 import classes from "./Stage.module.css"
 
-export type StageProps = {
+export interface StageProps {
 	texture?: string
 	facts: SidebarFact[]
 	/** Body id (src/data/bodies.json) of the shown entry, for its written description. */

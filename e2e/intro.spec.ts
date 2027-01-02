@@ -479,6 +479,7 @@ test.describe("a first visit", () => {
 		await cameraAtRest(page)
 		// a few seconds on the overview without touching anything: the clock shows
 		// now, so the address carries neither a time nor anything else of a view
+		// eslint-disable-next-line playwright/no-wait-for-timeout -- shows that nothing happens: no time is written into the address
 		await page.waitForTimeout(3000)
 		const link = new URL(page.url())
 		expect(link.searchParams.has("t")).toBe(false)

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { DoubleSide, Texture, Vector3 } from "three"
+import { DoubleSide, Texture, type Vector2, Vector3 } from "three"
 
 import { bodies, getBody } from "@/data"
 import {
@@ -157,9 +157,8 @@ describe("ring materials", () => {
 		expect(material.uniforms.uAlwaysLit).toBe(uniforms.uAlwaysLit)
 		expect(material.uniforms.uRingColor.value).toBe(color)
 		expect(material.uniforms.uRingPeak.value).toBe(peak)
-		expect(material.uniforms.uRingRadiiKm.value.toArray()).toEqual([
-			74510, 140220,
-		])
+		const radiiKm = material.uniforms.uRingRadiiKm.value as Vector2
+		expect(radiiKm.toArray()).toEqual([74510, 140220])
 		expect(material.transparent).toBe(true)
 		expect(material.depthWrite).toBe(false)
 		expect(material.side).toBe(DoubleSide)

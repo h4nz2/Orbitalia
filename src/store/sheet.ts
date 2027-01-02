@@ -112,9 +112,13 @@ const REST_WAIT_MS = 2000
 export function whenSheetRests(run: () => void): () => void {
 	if (!useSheetStore.getState().active) {
 		run()
-		return () => {}
+		return () => {
+			// it has run: nothing to call off
+		}
 	}
-	let stop = () => {}
+	let stop = () => {
+		// not waiting for the band yet
+	}
 	const go = () => {
 		off()
 		run()

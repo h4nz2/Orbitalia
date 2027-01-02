@@ -4,7 +4,9 @@ import { useBodyText } from "@/i18n/bodies"
 
 import classes from "./BodyDescription.module.css"
 
-export type BodyDescriptionProps = { bodyId: string }
+export interface BodyDescriptionProps {
+	bodyId: string
+}
 
 /** The body's tagline and written description at the active language and reading level. */
 const BodyDescription: FC<BodyDescriptionProps> = ({ bodyId }) => {

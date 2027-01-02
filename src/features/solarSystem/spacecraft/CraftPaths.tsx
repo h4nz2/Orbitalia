@@ -440,8 +440,7 @@ function updatePassage(
 			? encounterAt(trajectory, jd)
 			: null
 	if (
-		encounter === null ||
-		encounter.flyby === null ||
+		encounter?.flyby == null ||
 		state.drawnPlanet !== encounter.planet ||
 		jd < encounter.hyperFrom ||
 		jd > encounter.hyperTo
@@ -452,8 +451,7 @@ function updatePassage(
 	}
 	let path = runtime.passagePath
 	if (
-		path === null ||
-		path.encounter !== encounter ||
+		path?.encounter !== encounter ||
 		path.scaleVersion !== frame.scaleVersion
 	) {
 		const times = passageTimes(trajectory, encounter, frame).slice(

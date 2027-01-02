@@ -310,7 +310,7 @@ describe("the spacecraft layer (#70)", () => {
 	})
 
 	it("a stop's layers can show them, carried forward; before that, they stay as the viewer has them", () => {
-		const tour: Tour = {
+		const probes: Tour = {
 			id: "probes",
 			order: 0,
 			stops: [
@@ -320,7 +320,7 @@ describe("the spacecraft layer (#70)", () => {
 				{ id: "home", view: "earth", layers: { spacecraft: false } },
 			],
 		}
-		startTour(tour)
+		startTour(probes)
 		expect(craft().showSpacecraft).toBe(false)
 		nextStop()
 		expect(craft().showSpacecraft).toBe(true)
@@ -331,7 +331,7 @@ describe("the spacecraft layer (#70)", () => {
 		expect(craft().showSpacecraft).toBe(false)
 		// a link opening on a later stop shows them as the tour has them there
 		exitTour()
-		startTour(tour, { startAt: 2, jump: true })
+		startTour(probes, { startAt: 2, jump: true })
 		expect(craft().showSpacecraft).toBe(true)
 		// back before the stop that showed them: a tour never hides them on its own
 		previousStop()
@@ -340,7 +340,7 @@ describe("the spacecraft layer (#70)", () => {
 		// nor craft the viewer chose to see before any stop said a word
 		exitTour()
 		craft().setShowSpacecraft(true)
-		startTour(tour)
+		startTour(probes)
 		expect(craft().showSpacecraft).toBe(true)
 	})
 

@@ -35,7 +35,8 @@ import { fileURLToPath } from "node:url"
 import vm from "node:vm"
 
 import {
-	Document,
+	type Accessor,
+	type Document,
 	Logger,
 	NodeIO,
 	Primitive,
@@ -95,6 +96,22 @@ const WEBP_QUALITY = 82
 const log = (line: string): void => {
 	process.stdout.write(`${line}\n`)
 }
+
+/**
+ * The library's own type for these also names Float16Array, which this project's ES2022 types do
+ * not have: TypeScript then reads the whole union as `any`.
+ */
+type AccessorArray =
+	| Float64Array
+	| Float32Array
+	| Uint32Array
+	| Uint16Array
+	| Uint8Array
+	| Int16Array
+	| Int8Array
+
+const arrayOf = (accessor: Accessor | null): AccessorArray | null =>
+	accessor === null ? null : (accessor.getArray() as AccessorArray | null)
 
 /**
  * The source's file in the cache, downloaded first if it is not there. Both the download (before it
@@ -232,7 +249,7 @@ const simplifyMeshes = (
 	// a normal may turn by about 15 degrees, texture coordinates move by 2 texels of 512
 	const normalWeight = error / 0.25
 	const uvWeight = error / 0.004
-	const exact = new Set(model.exact ?? [])
+	const exactNames = new Set(model.exact ?? [])
 	const flags: SimplifierFlags[] = model.permissive
 		? ["ErrorAbsolute", "Prune", "Permissive"]
 		: ["ErrorAbsolute", "Prune"]
@@ -244,8 +261,8 @@ const simplifyMeshes = (
 			(node.getMesh()?.listPrimitives() ?? []).map((prim) => ({
 				prim,
 				exact:
-					exact.has(node.getName()) ||
-					exact.has(prim.getMaterial()?.getName() ?? ""),
+					exactNames.has(node.getName()) ||
+					exactNames.has(prim.getMaterial()?.getName() ?? ""),
 			})),
 		)
 		.filter(
@@ -283,7 +300,7 @@ const simplifyMeshes = (
 			if (uv) for (const v of uv.getElement(i, element)) attributes[k++] = v
 		}
 		const [simplified] = MeshoptSimplifier.simplifyWithAttributes(
-			Uint32Array.from(indices.getArray() ?? []),
+			Uint32Array.from(arrayOf(indices) ?? []),
 			positions[p],
 			3,
 			attributes,
@@ -319,14 +336,14 @@ const creaseMeshes = (doc: Document, creaseDeg: number): void => {
 			const position = prim.getAttribute("POSITION")
 			if (indices === null || position === null) continue
 			const creased = creaseNormals(
-				Float32Array.from(position.getArray() ?? []),
-				Uint32Array.from(indices.getArray() ?? []),
+				Float32Array.from(arrayOf(position) ?? []),
+				Uint32Array.from(arrayOf(indices) ?? []),
 				creaseDeg,
 			)
 			for (const semantic of prim.listSemantics()) {
 				const accessor = prim.getAttribute(semantic)
-				const array = accessor?.getArray()
-				if (accessor === null || array === null || array === undefined) continue
+				const array = arrayOf(accessor)
+				if (accessor === null || array === null) continue
 				const size = accessor.getElementSize()
 				const out = new (array.constructor as Float32ArrayConstructor)(
 					creased.source.length * size,
@@ -404,7 +421,7 @@ const fitTexcoords = (doc: Document): void => {
 
 /** A primitive's first texture coordinates when they are floats. */
 const texcoords = (prim: Primitive): Float32Array | undefined => {
-	const array = prim.getAttribute("TEXCOORD_0")?.getArray()
+	const array = arrayOf(prim.getAttribute("TEXCOORD_0"))
 	return array instanceof Float32Array ? array : undefined
 }
 
@@ -463,7 +480,7 @@ const statsOf = (doc: Document): Stats => {
 		.listTextures()
 		.map((texture) => {
 			const size = texture.getSize()
-			return `${texture.getMimeType().replace("image/", "")} ${size?.[0]}x${size?.[1]}`
+			return `${texture.getMimeType().replace("image/", "")} ${size === null ? "of unknown size" : size.join("x")}`
 		})
 	return { triangles: Math.round(triangles), textures }
 }

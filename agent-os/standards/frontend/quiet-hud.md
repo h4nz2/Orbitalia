@@ -22,8 +22,9 @@ Explained in `docs/ARCHITECTURE.md`: "HUD layout", "Conventions", "Rendering and
 - The body card starts small (name, one sentence, Compare, unfold, close): new facts or actions go into the part that
   unfolds.
 - HUD components (`ui/`, `dock/` and the other panels outside the Canvas) subscribe to the stores with selectors. They
-  never read the `SimFrame` (`useSimFrame`).
-- HUD components read the running clock only through `useThrottledSimTime()`, not with a selector on `simTimeJD`.
+  never read the `SimFrame` (`useSimFrame`; enforced by `eslint.config.js`).
+- HUD components read the running clock only through `useThrottledSimTime()`, not with a selector on `simTimeJD`
+  (enforced by `eslint.config.js`).
 
 ## Example
 

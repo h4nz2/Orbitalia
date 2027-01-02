@@ -34,6 +34,7 @@ export const skipDrawing = () => {
 		for (const name of DRAWS)
 			if (typeof methods[name] === "function") methods[name] = () => undefined
 	}
+	// eslint-disable-next-line @typescript-eslint/unbound-method -- only called with a canvas as its `this`, below
 	const getContext = HTMLCanvasElement.prototype.getContext as (
 		this: HTMLCanvasElement,
 		kind: string,
@@ -53,6 +54,7 @@ export const skipDrawing = () => {
 	for (const context of [WebGLRenderingContext, WebGL2RenderingContext]) {
 		noDraws(context.prototype)
 		// an extension's draws are its own object's: stubbed as it is handed out
+		// eslint-disable-next-line @typescript-eslint/unbound-method -- only called with a context as its `this`, below
 		const getExtension = context.prototype.getExtension as (
 			this: WebGLRenderingContext,
 			name: string,

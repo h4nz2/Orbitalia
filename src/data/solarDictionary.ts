@@ -15,26 +15,29 @@ import ourDB from "../../data/ourDB.json"
 import type { OurDatabase, PlanetsEntity, SunsEntity } from "../../data/ourDB"
 
 // Same fields and nullability as the old generated/schema.graphql types.
-export type Mass = { massValue: number; massExponent: number }
+export interface Mass {
+	massValue: number
+	massExponent: number
+}
 
-export type MajorElementsEntity = {
+export interface MajorElementsEntity {
 	abbr: string
 	element: string
 	percentageOfComposition: number
 }
 
-export type Composition = {
-	majorElements: Array<MajorElementsEntity | null> | null
+export interface Composition {
+	majorElements: (MajorElementsEntity | null)[] | null
 }
 
-export type Textures = {
+export interface Textures {
 	base: string
 	topo: string | null
 	specular: string | null
 	clouds: string | null
 }
 
-export type SolarDictionaryItem = {
+export interface SolarDictionaryItem {
 	id: number
 	name: string
 	diameter: number
@@ -72,8 +75,10 @@ const field = (entity: SourceEntity, key: string): unknown =>
 const num = (value: unknown): number | null =>
 	typeof value === "number" && Number.isFinite(value) ? value : null
 
-const str = (value: unknown): string | null =>
-	value === undefined || value === null ? null : String(value)
+const str = (value: unknown): string | null => {
+	if (typeof value === "string") return value
+	return typeof value === "number" ? String(value) : null
+}
 
 const mass = (value: unknown): Mass | null => {
 	if (!value || typeof value !== "object") return null
@@ -150,7 +155,7 @@ export const solarDictionary: SolarDictionaryItem[] = [
 	...db.planets.map(project),
 ]
 
-export type SolarDictionaryArgs = {
+export interface SolarDictionaryArgs {
 	ids?: number[] | null
 	names?: string[] | null
 }
@@ -175,6 +180,7 @@ export const getSolarDictionaryItems = ({
 		/sun/i.test(name)
 			? [sun]
 			: planets.filter((planet) =>
+					// eslint-disable-next-line no-restricted-syntax -- a search by the dictionary's own names, nothing a reader sees
 					planet.name.toLowerCase().includes(name.toLowerCase()),
 				),
 	)

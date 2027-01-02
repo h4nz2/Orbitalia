@@ -427,8 +427,8 @@ function draftEncounter(
 		// arrival: into an orbit phase, or on the way in when the data ends
 		// (Europa Clipper at Jupiter, whose predicted insertion is in the data
 		// but is no orbit phase: drawn as a passage to the end)
-		const capture =
-			orbit !== undefined ? isoToJD(orbit.from) : captureSample(s, mu)
+		const insertion = orbit === undefined ? null : isoToJD(orbit.from)
+		const capture = insertion ?? captureSample(s, mu)
 		// the approach, from a day before the capture
 		const hyperbola = hyperbolaAt(
 			s,
@@ -439,9 +439,9 @@ function draftEncounter(
 		// it (the burn spans periapsis): from there on the craft is drawn as
 		// bound, in real time, so the drawn periapsis is at the true one
 		const anchor =
-			orbit === undefined || hyperbola === null
+			insertion === null || hyperbola === null
 				? s.to
-				: Math.min(capture!, Math.max(s.from, hyperbola.tp))
+				: Math.min(insertion, Math.max(s.from, hyperbola.tp))
 		return {
 			...base,
 			kind: hyperbola === null ? "orbit" : "arrival",
@@ -520,7 +520,7 @@ function buildEncounters(
 			flyby:
 				draft.hyperbola === null
 					? null
-					: flybyGeometry(draft, bodies, sunMass, from, to),
+					: flybyGeometry(draft, draft.hyperbola, bodies, sunMass, from, to),
 			cache: null,
 		})
 	}
@@ -615,14 +615,18 @@ function helioPeriodDays(
 
 function flybyGeometry(
 	draft: DraftEncounter,
+	hyperbola: Hyperbola,
 	bodies: readonly TrajectoryBody[],
 	sunMass: number | null,
 	fromJD: number,
 	toJD: number,
 ): FlybyGeometry {
-	const hyperbola = draft.hyperbola!
 	const { e, a, n, tp } = hyperbola
 	const body = bodies[draft.planet]
+	const { radiusKm, orbit } = body
+	if (radiusKm === undefined || orbit == null) {
+		throw new Error("spacecraft: a passage needs the planet's radius and orbit")
+	}
 	// within the window, and within `ORBIT_SHARE` of the craft's orbit around
 	// the Sun (Parker Solar Probe's windows span more than one: the
 	// planet-centred path curves right round, and a drawing out of step with it
@@ -639,7 +643,6 @@ function flybyGeometry(
 			ORBIT_SHARE *
 				helioPeriodDays(body, sunMass, draft.anchor, hyperbola, hyperbola.uOut),
 	)
-	const radiusKm = body.radiusKm!
 	const anchorF =
 		draft.kind === "flyby"
 			? 0
@@ -689,7 +692,7 @@ function flybyGeometry(
 		ramp,
 		edgeKm,
 	)
-	propagate(body.orbit!, draft.anchor, planetScratch)
+	propagate(orbit, draft.anchor, planetScratch)
 	const sunKm = Math.hypot(planetScratch.x, planetScratch.y, planetScratch.z)
 	const sunDirection = Float64Array.of(
 		planetScratch.x / sunKm,
@@ -773,13 +776,13 @@ export function drawnPhaseAt(
 ): number {
 	const encounter = encounterAt(trajectory, jd)
 	if (
-		encounter === null ||
-		encounter.flyby === null ||
+		encounter?.flyby == null ||
 		jd < encounter.hyperFrom ||
 		jd > encounter.hyperTo
 	) {
 		return jd
 	}
+	// eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- null only for an encounter without a flyby, and this one has one
 	const prepared = flybyScaleOf(trajectory, encounter, frame)!
 	if (prepared.identity) return jd
 	return trueTimeAt(
@@ -939,7 +942,8 @@ function placeCraft(
 		return
 	}
 	placeAroundSun(trajectory, frame, state.trueKm, centres, map, sunPlaced)
-	const geometry = encounter.flyby!
+	const geometry = encounter.flyby
+	// eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- null only for an encounter without a flyby, and this one has one
 	const prepared = flybyScaleOf(trajectory, encounter, frame)!
 	if (prepared.identity || jd <= prepared.farJD[0] || jd >= prepared.farJD[1]) {
 		// (past the hand-over, most of a long cruise: no need to find the phase)
@@ -1005,13 +1009,14 @@ export function craftStateAt(
 		)
 		if (helio === null) weight = 1
 	}
-	if (planet === null && helio === null) {
+	const other = helio ?? planet
+	if (other === null) {
 		state.available = false
 		return state
 	}
 	state.available = true
 	state.trueKm.fill(0)
-	const anchor = planet !== null && weight >= 0.5 ? planet : (helio ?? planet)!
+	const anchor = planet !== null && weight >= 0.5 ? planet : other
 	if (planet !== null && weight > 0) {
 		segmentState(planet, jd, rel)
 		centres(frame, planet.centerIndex)
@@ -1276,6 +1281,7 @@ export function fillTrack(
 	const body = frame.bodies[c]
 	const curve = childDistanceCurve(frame.scale, segment.root)
 	let written = 0
+	// eslint-disable-next-line @typescript-eslint/prefer-for-of -- an ArrayLike has an index and a length, no iterator for a for-of
 	for (let i = 0; i < times.length; i++) {
 		const t = times[i]
 		if (t < segment.from || t > segment.to) continue

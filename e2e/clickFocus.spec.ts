@@ -309,6 +309,7 @@ test("the click that brings the window to the front does nothing", async ({
 	})
 
 	// a moment later (FOCUS_CLICK_MS in scene/tap.ts), a click is a click again
+	// eslint-disable-next-line playwright/no-wait-for-timeout -- paces a gesture: two clicks further apart than FOCUS_CLICK_MS
 	await page.waitForTimeout(600)
 	await page.mouse.click(saturn.x + 4, saturn.y + 3)
 	await expect.poll(async () => (await state(page)).selectedId).toBe("saturn")

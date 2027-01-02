@@ -6,7 +6,9 @@ import GSAPTransitionProvider from "./GSAPTransition"
 import LayoutProvider from "./Layout"
 import StylesProvider from "./Styles"
 
-export type ProvidersProps = { children: React.ReactNode }
+export interface ProvidersProps {
+	children: React.ReactNode
+}
 
 const Providers: React.FC<ProvidersProps> = ({ children }) => {
 	return (

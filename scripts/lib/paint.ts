@@ -92,7 +92,7 @@ export const areaMean = (gray: Gray, mask?: Uint8Array): number => {
 		const w = rowWeight(y, height)
 		for (let x = 0; x < width; x++) {
 			const i = y * width + x
-			if (mask !== undefined && mask[i] === 0) continue
+			if (mask?.[i] === 0) continue
 			sum += data[i] * w
 			weight += w
 		}

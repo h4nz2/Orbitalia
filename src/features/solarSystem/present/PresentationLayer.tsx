@@ -27,7 +27,7 @@ export const CHROME_HINT_MS = 3000
 /** The keyboard shortcuts, grouped as in the dialog; keys are shown as written, names from the locale. */
 const SHORTCUTS: readonly {
 	group: MessageKey
-	rows: readonly { keys: readonly (string | MessageKey)[]; text: MessageKey }[]
+	rows: readonly { keys: readonly string[]; text: MessageKey }[]
 }[] = [
 	{
 		group: "solarSystem.present.help.groups.move",
@@ -155,18 +155,19 @@ function KeyHelp() {
 function ChromeRestore() {
 	const { t } = useI18n()
 	const touch = useTouch()
-	const hidden = usePresentationStore((state) => state.chromeHidden)
 	const [active, setActive] = useState(true)
 	const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
 
 	useEffect(() => {
-		if (!hidden) return
-		const wake = () => {
-			setActive(true)
+		const rest = () => {
 			clearTimeout(timer.current)
 			timer.current = setTimeout(() => setActive(false), CHROME_HINT_MS)
 		}
-		wake()
+		const wake = () => {
+			setActive(true)
+			rest()
+		}
+		rest()
 		window.addEventListener("pointermove", wake)
 		window.addEventListener("pointerdown", wake)
 		return () => {
@@ -174,16 +175,15 @@ function ChromeRestore() {
 			window.removeEventListener("pointerdown", wake)
 			clearTimeout(timer.current)
 		}
-	}, [hidden])
+	}, [])
 
 	useEffect(() => {
 		const root = document.documentElement
-		if (hidden && !active) root.setAttribute("data-idle", "")
+		if (!active) root.setAttribute("data-idle", "")
 		else root.removeAttribute("data-idle")
 		return () => root.removeAttribute("data-idle")
-	}, [hidden, active])
+	}, [active])
 
-	if (!hidden) return null
 	return (
 		<div className={classes.restore} data-active={active || undefined}>
 			<Text className={classes.restoreHint} size="sm">
@@ -250,6 +250,7 @@ function LiveRegion() {
  */
 export function PresentationLayer() {
 	const { t } = useI18n()
+	const chromeHidden = usePresentationStore((state) => state.chromeHidden)
 	usePresenterKeys()
 	usePresentationDocument()
 	// a tap on the sky hides the controls on a touch screen, the next tap brings them back (#59)
@@ -282,7 +283,7 @@ export function PresentationLayer() {
 	return (
 		<>
 			<LiveRegion />
-			<ChromeRestore />
+			{chromeHidden && <ChromeRestore />}
 			<KeyHelp />
 			{qrOpen && (
 				<Suspense fallback={null}>

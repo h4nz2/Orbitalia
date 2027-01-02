@@ -57,7 +57,9 @@ export const theme = createTheme({
 	},
 })
 
-export type StylesProviderProps = { children: React.ReactNode }
+export interface StylesProviderProps {
+	children: React.ReactNode
+}
 
 const StylesProvider: React.FC<StylesProviderProps> = ({ children }) => {
 	return (

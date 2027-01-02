@@ -13,7 +13,7 @@ export const nativeLocaleName = (locale: string): string =>
 const check = (active: boolean) =>
 	active ? <IconCheck size={14} aria-hidden /> : null
 
-export type LanguageMenuProps = {
+export interface LanguageMenuProps {
 	/** `corner`: fixed to the top-right of the viewport (pages without a HUD). */
 	placement?: "inline" | "corner"
 }

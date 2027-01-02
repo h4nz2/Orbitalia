@@ -303,19 +303,19 @@ const TimeMenu = () => {
 	const speed = useSimStore((state) => Math.abs(state.timeWarp))
 	const label = warpLabel(speed, i18n)
 	return (
-		<Popover
-			opened={opened}
-			onChange={setOpened}
-			position="top"
-			width="min(36rem, calc(100vw - 1rem))"
-			shadow="md"
-			radius="md"
-			trapFocus
-			returnFocus
-		>
-			<Popover.Target>
-				<span className={classes.dim} data-dim>
-					<Hint text={opened ? undefined : t("solarSystem.hud.timeHint")}>
+		<Hint text={opened ? undefined : t("solarSystem.hud.timeHint")}>
+			<Popover
+				opened={opened}
+				onChange={setOpened}
+				position="top"
+				width="min(36rem, calc(100vw - 1rem))"
+				shadow="md"
+				radius="md"
+				trapFocus
+				returnFocus
+			>
+				<Popover.Target>
+					<span className={classes.dim} data-dim>
 						<Button
 							variant={opened ? "light" : "subtle"}
 							color={opened ? "orange" : "gray"}
@@ -330,16 +330,16 @@ const TimeMenu = () => {
 						>
 							<span className={classes.speed}>{label}</span>
 						</Button>
-					</Hint>
-				</span>
-			</Popover.Target>
-			<Popover.Dropdown
-				aria-label={t("solarSystem.hud.time")}
-				data-testid="time-panel"
-			>
-				<TimeSettings title />
-			</Popover.Dropdown>
-		</Popover>
+					</span>
+				</Popover.Target>
+				<Popover.Dropdown
+					aria-label={t("solarSystem.hud.time")}
+					data-testid="time-panel"
+				>
+					<TimeSettings title />
+				</Popover.Dropdown>
+			</Popover>
+		</Hint>
 	)
 }
 

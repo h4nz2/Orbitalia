@@ -73,18 +73,18 @@ export function postcardText(
 	i18n: I18n,
 ): PostcardText {
 	const { subjectId, extra } = snapshot
-	const body = subjectId === null ? null : getBodyText(subjectId, i18n)
+	const words = subjectId === null ? null : getBodyText(subjectId, i18n)
 	const simDate = snapshot.hideDate
 		? null
 		: i18n.dateTimeUTC(jdToDate(snapshot.jd))
 	const day = snapshot.hideDate ? "" : isoDay(snapshot.jd)
 	return {
 		title:
-			extra?.title ?? body?.name ?? i18n.t("solarSystem.postcard.overview"),
+			extra?.title ?? words?.name ?? i18n.t("solarSystem.postcard.overview"),
 		date: extra?.date !== undefined ? extra.date : simDate,
 		caption:
 			extra?.caption ??
-			body?.tagline ??
+			words?.tagline ??
 			i18n.t("solarSystem.postcard.overviewCaption"),
 		scaleNote:
 			extra?.scaleNote !== undefined

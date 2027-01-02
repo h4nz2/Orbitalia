@@ -16,7 +16,9 @@ import { IntlMessageFormat } from "intl-messageformat"
 /** Separates a message key from its reading level: `key@simple`. */
 export const LEVEL_SEPARATOR = "@"
 
-export type MessageTree = { readonly [key: string]: string | MessageTree }
+export interface MessageTree {
+	readonly [key: string]: string | MessageTree
+}
 
 /** Flat `dotted.key[@level]` -> ICU text, per locale. */
 export type FlatMessages = ReadonlyMap<string, string>
@@ -30,7 +32,7 @@ export type MessageValues = Readonly<
 export function flattenMessages(
 	tree: MessageTree,
 	prefix = "",
-	out: Map<string, string> = new Map(),
+	out = new Map<string, string>(),
 ): Map<string, string> {
 	for (const [key, value] of Object.entries(tree)) {
 		const path = prefix === "" ? key : `${prefix}.${key}`
@@ -106,9 +108,7 @@ export function formatMessage(
 	values?: MessageValues,
 ): string | undefined {
 	try {
-		const result = compileMessage(text, formatLocale).format(
-			values as Record<string, string | number | boolean | Date>,
-		)
+		const result = compileMessage(text, formatLocale).format(values)
 		return Array.isArray(result) ? result.join("") : String(result)
 	} catch {
 		return undefined

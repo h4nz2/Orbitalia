@@ -1,19 +1,19 @@
 import * as React from "react"
 
 import gsap from "gsap"
-import { DefaultMantineColor, useMantineTheme } from "@mantine/core"
+import { type DefaultMantineColor, useMantineTheme } from "@mantine/core"
 
-type TransitionContext = {
+interface TransitionContext {
 	timeline: gsap.core.Timeline
 	setTimeline: React.Dispatch<React.SetStateAction<gsap.core.Timeline>>
 	background: DefaultMantineColor
 	setBackground: React.Dispatch<React.SetStateAction<DefaultMantineColor>>
 }
 
-const transitionContext = React.createContext<TransitionContext>(null!)
+const transitionContext = React.createContext<TransitionContext | null>(null)
 
 const { Provider } = transitionContext
-export type GSAPTransitionProviderProps = {
+export interface GSAPTransitionProviderProps {
 	children: React.ReactNode
 }
 
@@ -38,6 +38,12 @@ const GSAPTransitionProvider: React.FC<GSAPTransitionProviderProps> = ({
 
 	return <Provider value={context}>{children}</Provider>
 }
-export const useGSAPTransition = () => React.useContext(transitionContext)
+export const useGSAPTransition = (): TransitionContext => {
+	const context = React.use(transitionContext)
+	if (context === null) {
+		throw new Error("useGSAPTransition needs a GSAPTransitionProvider above it")
+	}
+	return context
+}
 
 export default GSAPTransitionProvider

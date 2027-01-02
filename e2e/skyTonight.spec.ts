@@ -37,7 +37,7 @@ async function setup(page: Page, answer: "grant" | "deny" = "grant") {
 				if (args.length === 0) super(RealDate.now() + offset)
 				else super(...(args as [string | number | Date]))
 			}
-			static now() {
+			static override now() {
 				return RealDate.now() + offset
 			}
 		}
@@ -114,7 +114,7 @@ test("asks first, then lists tonight's sky over Zurich with local times", async 
 
 	// the place never reaches the URL or storage
 	expect(page.url()).not.toContain("zurich")
-	const stored = await page.evaluate(() => JSON.stringify({ ...localStorage }))
+	const stored = await page.evaluate(() => JSON.stringify(localStorage))
 	expect(stored.toLowerCase()).not.toContain("zurich")
 	expect(await geoCalls(page)).toBe(0)
 })

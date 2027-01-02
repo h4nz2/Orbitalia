@@ -31,6 +31,7 @@ import {
 	type Locale,
 	type ReadingLevel,
 } from "@/i18n"
+// eslint-disable-next-line no-restricted-imports -- @/data would load every body's data with the help page
 import imageCreditData from "@/data/credits.json"
 import helpData from "@/data/help.json"
 
@@ -289,8 +290,7 @@ interface ImageCreditLike {
 	url: string
 	licence: string
 }
-export const IMAGE_CREDITS: readonly ImageCreditLike[] =
-	imageCreditData as ImageCreditLike[]
+export const IMAGE_CREDITS: readonly ImageCreditLike[] = imageCreditData
 
 /** Licence names of credits.json and the photographs -> `licences.<id>` in the help locales (a new licence needs a line here). */
 export const IMAGE_LICENCE_IDS: Readonly<Record<string, string>> = {

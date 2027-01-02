@@ -150,8 +150,8 @@ const InsetMap = ({
 				aria-label={label}
 				data-testid="frame-inset"
 			>
-				{inset.orbits.map((d, k) => (
-					<path key={k} d={d} className={classes.insetOrbit} />
+				{inset.orbits.map((d) => (
+					<path key={d} d={d} className={classes.insetOrbit} />
 				))}
 				<line
 					x1={inset.observer.x}
