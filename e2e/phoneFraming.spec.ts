@@ -12,7 +12,7 @@ import path from "node:path"
 
 import { expect, test, type Page } from "./support/test"
 
-import { expandCard, openLayers } from "./support/hud"
+import { bandSettled, expandCard, openLayers } from "./support/hud"
 import { cameraAtRest, labelsAtRest, nextFrames } from "./support/scene"
 import { stubSpeech } from "./support/speech"
 
@@ -46,6 +46,18 @@ const ready = async (page: Page, url: string) => {
 		timeout: 30_000,
 	})
 	await cameraAtRest(page)
+}
+
+/**
+ * `ready`, with the world's card on an upright phone as it stays. Its small
+ * photograph (#78) comes with the catalogue, a moment after the card: beside
+ * it Saturn's sentence needs a line of its own, so the sheet grows and the
+ * camera follows the smaller band.
+ */
+const readyWithCard = async (page: Page, url: string) => {
+	await ready(page, url)
+	await expect(page.getByTestId("card-photos")).toBeVisible()
+	await bandSettled(page)
 }
 
 interface Placement {
@@ -100,7 +112,7 @@ test.describe("on an upright phone", () => {
 	test("Earth with its card unfolded is whole above the card, and the pivot in the band", async ({
 		page,
 	}) => {
-		await ready(page, "/solar_system?focus=earth&lang=en")
+		await readyWithCard(page, "/solar_system?focus=earth&lang=en")
 		const unfolding = await freeBand(page)
 		await expandCard(page)
 		await expect(page.getByTestId("card-toggle")).toHaveAttribute(
@@ -142,7 +154,7 @@ test.describe("on an upright phone", () => {
 	test("Saturn and its rings fit the width, above the card", async ({
 		page,
 	}) => {
-		await ready(page, "/solar_system?focus=saturn&lang=en")
+		await readyWithCard(page, "/solar_system?focus=saturn&lang=en")
 		const saturn = (await screenOf(page, "saturn"))!
 		const rings = SATURN_RINGS * saturn.discPx
 		expect(saturn.x - rings).toBeGreaterThanOrEqual(0)
@@ -159,10 +171,10 @@ test.describe("on an upright phone", () => {
 		page,
 	}) => {
 		// a planet without rings: the size every planet is framed at, unless its rings must fit
-		await ready(page, "/solar_system?focus=earth&lang=en")
+		await readyWithCard(page, "/solar_system?focus=earth&lang=en")
 		const earth = (await screenOf(page, "earth"))!
 		for (const id of ["jupiter", "neptune"]) {
-			await ready(page, `/solar_system?focus=${id}&lang=en`)
+			await readyWithCard(page, `/solar_system?focus=${id}&lang=en`)
 			const planet = (await screenOf(page, id))!
 			expect(planet.discPx / earth.discPx, id).toBeGreaterThan(0.97)
 			expect(planet.discPx / earth.discPx, id).toBeLessThan(1.03)
@@ -174,7 +186,7 @@ test.describe("on an upright phone", () => {
 			await shot(page, id)
 		}
 		// Uranus's narrow rings are a teaching point: they still fit across
-		await ready(page, "/solar_system?focus=uranus&lang=en")
+		await readyWithCard(page, "/solar_system?focus=uranus&lang=en")
 		const uranus = (await screenOf(page, "uranus"))!
 		const rings = URANUS_RINGS * uranus.discPx
 		expect(uranus.x - rings).toBeGreaterThanOrEqual(0)
@@ -215,7 +227,7 @@ test.describe("on an upright phone", () => {
 		await laptop.close()
 
 		// a student's phone
-		await ready(page, `${link.pathname}${link.search}`)
+		await readyWithCard(page, `${link.pathname}${link.search}`)
 		expect(new URL(page.url()).searchParams.get("cam")).toBe("35_20_1")
 		const saturn = (await screenOf(page, "saturn"))!
 		const rings = SATURN_RINGS * saturn.discPx
@@ -427,7 +439,7 @@ test.describe("on a small phone", () => {
 	test("Saturn's rings fit the width and the system fits the band", async ({
 		page,
 	}) => {
-		await ready(page, "/solar_system?focus=saturn&lang=en")
+		await readyWithCard(page, "/solar_system?focus=saturn&lang=en")
 		const saturn = (await screenOf(page, "saturn"))!
 		const rings = SATURN_RINGS * saturn.discPx
 		expect(saturn.x - rings).toBeGreaterThanOrEqual(0)

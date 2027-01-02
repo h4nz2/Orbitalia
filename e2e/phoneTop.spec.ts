@@ -10,7 +10,7 @@
  */
 import { expect, test, type Page } from "./support/test"
 
-import { pageInPlace } from "./support/hud"
+import { bandSettled, pageInPlace } from "./support/hud"
 import { cameraAtRest, menuAtRest } from "./support/scene"
 import { smallControls } from "./support/touch"
 
@@ -431,8 +431,10 @@ test.describe("a tap on the sky, on a phone", () => {
 			const hide = i % 2 === 0
 			await expect.poll(() => hidden(page), `tap ${i + 1}`).toBe(hide)
 			await expect(page.getByTestId("hud")).toBeVisible({ visible: !hide })
-			// the controls go or come back at once; the camera follows the room it has (#61)
-			await cameraAtRest(page)
+			// the controls go or come back at once, and the camera follows the room it has (#61).
+			// Back, the sheet says what room that is once it rests (#60): until the picture has
+			// followed, Deimos may hang where the next tap goes, and a tap beside a moon hides nothing
+			await (hide ? cameraAtRest(page) : bandSettled(page))
 			expect(await state(page), `tap ${i + 1}`).toEqual({
 				...before,
 				paused: false,
@@ -470,7 +472,7 @@ test.describe("a tap on the sky, on a phone", () => {
 			if (at === null) continue
 			await page.touchscreen.tap(at.x, at.y)
 			await expect(html(page)).not.toHaveAttribute("data-chrome", "hidden")
-			await cameraAtRest(page)
+			await bandSettled(page)
 			expect(await state(page), id).toMatchObject({
 				view: { kind: "body", id: "mars" },
 				selectedId: "mars",

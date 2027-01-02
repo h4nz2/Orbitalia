@@ -78,6 +78,14 @@ const pictureStats = (page: Page) =>
 		}
 	})
 
+/**
+ * The preview is a new picture, no longer `src`. It asks for the address alone: reading the
+ * pixels (`pictureStats`) holds the page for seconds on a busy machine, and the browser encodes
+ * the new picture (`toBlob`) only when the page is idle.
+ */
+const repainted = (page: Page, src: string) =>
+	expect(page.getByTestId("postcard-image")).not.toHaveAttribute("src", src)
+
 test("one click takes the view, stamps it and saves it on the device", async ({
 	page,
 }) => {
@@ -106,18 +114,14 @@ test("one click takes the view, stamps it and saves it on the device", async ({
 	const caption = dialog(page).getByRole("textbox", { name: "Caption" })
 	await expect(caption).not.toHaveValue("")
 	await caption.fill("Our homework: count the moons")
-	await expect
-		.poll(async () => (await pictureStats(page)).src, { timeout: 10_000 })
-		.not.toBe(stats.src)
+	await repainted(page, stats.src)
 
 	// the names are painted onto the picture (labels are DOM, not WebGL)
 	const withNames = await pictureStats(page)
 	await dialog(page)
 		.getByRole("switch", { name: "Names on the picture" })
 		.click()
-	await expect
-		.poll(async () => (await pictureStats(page)).src, { timeout: 10_000 })
-		.not.toBe(withNames.src)
+	await repainted(page, withNames.src)
 	const withoutNames = await pictureStats(page)
 	expect(withoutNames.sum).toBeLessThan(withNames.sum)
 
