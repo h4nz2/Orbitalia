@@ -31,7 +31,7 @@ const before = {
 await loadPhotoCatalogue()
 
 const photo = (id: string, changes: Partial<Photo>): Photo => ({
-	...photos[0],
+	...photos.find(({ id }) => id === "mars-hubble")!,
 	id,
 	place: undefined,
 	...changes,

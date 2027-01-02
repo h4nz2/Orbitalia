@@ -1,5 +1,205 @@
 {
 	"photos": {
+		"sun-sunspots": {
+			"title": "Slunce a obří sluneční skvrna",
+			"caption": {
+				"simple": "Tohle je Slunce. Tmavá místa jsou sluneční skvrny. Jsou chladnější než okolí. Největší shluk skvrn je široký jako 10 Zemí.",
+				"standard": "Slunce ve viditelném světle, obarvené do oranžova. Velká tmavá skupina pod středem byla oblast slunečních skvrn široká asi jako deset Zemí, největší v tehdejším 11letém cyklu sluneční aktivity."
+			},
+			"alt": "Oranžový kotouč s velkým shlukem tmavých skvrn těsně pod středem a několika malými skvrnami jinde."
+		},
+		"sun-ultraviolet-face": {
+			"title": "Slunce se šklebí",
+			"caption": {
+				"simple": "Kamera zachytila světlo, které naše oči nevidí, a lidé k němu přidali barvu. Jasná místa jsou velmi rušná a horká. Dohromady vypadají jako obličej z dýně!",
+				"standard": "Extrémní ultrafialové světlo v nepravých barvách ukazuje horkou vnější atmosféru Slunce. Jasné aktivní oblasti, kde plyn zahřívá silný magnetismus, se náhodou poskládaly do obličeje jako z halloweenské dýně."
+			},
+			"alt": "Tmavě oranžové Slunce se zářivými skvrnami rozmístěnými jako oči, nos a rozšklebená ústa vyřezané dýně."
+		},
+		"sun-three-colours": {
+			"title": "Tři druhy ultrafialového světla",
+			"caption": {
+				"simple": "Tři pruhy Slunce, každý viděný v jiném neviditelném světle. Barvy jsou přidané. V prostředním pruhu je velká tmavá skvrna, která se v ostatních schovává.",
+				"standard": "Tři výseče Slunce, každá v jiném extrémním ultrafialovém světle a v nepravých barvách. Prostřední odhaluje velkou tmavou koronální díru, kterou na zbylých dvou skoro není vidět."
+			},
+			"alt": "Slunce rozdělené na tři svislé pruhy v červené, hnědé a zlaté barvě; na hnědém prostředním pruhu je velká černá skvrna."
+		},
+		"sun-prominence": {
+			"title": "Smyčka žhavého plynu",
+			"caption": {
+				"simple": "Z okraje Slunce vyskočila obrovská smyčka žhavého plynu. Je mnohem větší než Země. Světlo, které naše oči nevidí, dostalo barvu.",
+				"standard": "Z okraje Slunce tryská protuberance, viděná v extrémním ultrafialovém světle a v nepravých barvách. Oblouk žhavého plynu drží a vymršťuje magnetismus a je mnohem větší než Země."
+			},
+			"alt": "Velký červenooranžový oblouk plynu, který sahá z okraje Slunce do černého vesmíru."
+		},
+		"sun-corona-eclipse": {
+			"title": "Koruna Slunce",
+			"caption": {
+				"simple": "Tady je Měsíc přesně před Sluncem. Teď je vidět jemná bílá záře kolem Slunce, říká se jí koróna. Na Slunce se nikdy nedívej bez bezpečných brýlí.",
+				"standard": "Při úplném zatmění Slunce zakryje Měsíc jasný kotouč a slabá vnější atmosféra Slunce, koróna, se objeví jako bílá koruna. Vyfoceno ve městě Madras v Oregonu."
+			},
+			"alt": "Černý kotouč obklopený zářivě bílou svatozáří s jemnými paprsky na černé obloze."
+		},
+		"sun-south-pole": {
+			"title": "Jižní pól Slunce",
+			"caption": {
+				"simple": "Ze Země spodek Slunce skoro nevidíme. Vesmírná sonda doletěla na nové místo a podívala se. Čáry a barva jsou přidané.",
+				"standard": "Solar Orbiter naklonil svou dráhu, aby se podíval na část Slunce, která je z obvyklého pohledu od Země skrytá: na jižní pól. Extrémní ultrafialové světlo v nepravých barvách, čáry souřadnicové sítě přidala agentura ESA."
+			},
+			"alt": "Dolní polovina zlatého Slunce s tenkými čarami sítě a malým vyznačeným čtverečkem u jižního pólu."
+		},
+		"sun-parker-streamer": {
+			"title": "Uvnitř vnější atmosféry Slunce",
+			"caption": {
+				"simple": "Vesmírná sonda letěla blízko Slunce a uviděla tenhle jasný paprsek, který z něj vychází. Malá jasná tečka je planeta Merkur.",
+				"standard": "Parker Solar Probe se dívá kolem okraje Slunce na koronální paprsek, dlouhý pruh hmoty v řídké vnější atmosféře Slunce. Jasná tečka je planeta Merkur; tmavé skvrny vznikly při zpracování snímku."
+			},
+			"alt": "Oranžový obrázek s jasnými paprsky, které se rozbíhají od levého okraje, a jednou jasnou tečkou blízko středu."
+		},
+		"mercury-globe": {
+			"title": "Merkur a jeho jasné paprsky",
+			"caption": {
+				"simple": "Tohle je Merkur, nejmenší planeta. Jasné čáry jsou prach a kamení, které se rozlétly, když do něj narazily kameny z vesmíru.",
+				"standard": "MESSENGER se ohlédl, když od Merkuru odlétal. Dlouhé jasné paprsky, vymrštěné při vzniku mladých kráterů, se táhnou přes velkou část planety."
+			},
+			"alt": "Šedá planeta plná kráterů s jasným paprsčitým kráterem blízko středu a dlouhými světlými pruhy, které ji křižují."
+		},
+		"mercury-caloris": {
+			"title": "Pánev Caloris",
+			"caption": {
+				"simple": "Kdysi dávno narazil do Merkuru obří kámen z vesmíru a vyhloubil tuhle obrovskou kulatou prohlubeň. Potom ji zalila láva. Menší kameny později udělaly malé krátery.",
+				"standard": "Mozaika pánve Caloris, rozlehlé mísy po obřím dopadu. Později ji vyplnila láva a její dno je rozpraskané a poseté mladšími krátery; je velká asi jako Aljaška."
+			},
+			"alt": "Šedý povrch viděný shora s velmi velkou kulatou pánví obklopenou horami a pokrytou malými krátery a prasklinami."
+		},
+		"mercury-hokusai": {
+			"title": "Uvnitř kráteru Hokusai",
+			"caption": {
+				"simple": "Podívej se dovnitř velkého kráteru na Merkuru. Náraz byl tak silný, že se skála roztavila. Ztuhla do rovného dna s malými horami uprostřed.",
+				"standard": "Mozaika šikmých pohledů do kráteru Hokusai o průměru 114 km. Má středové vrcholky, stupňovité stěny a dno z horniny, kterou dopad roztavil a která pak ztuhla."
+			},
+			"alt": "Dno kráteru se skupinou vrcholků uprostřed a stupňovitými stěnami, poskládané ze snímků se zubatým okrajem."
+		},
+		"mercury-mariner10": {
+			"title": "Pohled první vesmírné sondy",
+			"caption": {
+				"simple": "Tohle vyfotila kdysi dávno první vesmírná sonda, která navštívila Merkur. Jeden obrázek je složený z mnoha malých.",
+				"standard": "Mariner 10 byl první sondou, která navštívila Merkur. Tato mozaika z více než 140 snímků vznikla, když se od planety rychle vzdaloval, asi dvě hodiny po největším přiblížení."
+			},
+			"alt": "Polovina šedé planety s krátery osvětlená zprava."
+		},
+		"mercury-lunar-eclipse": {
+			"title": "Zatmění viděné od Merkuru",
+			"caption": {
+				"simple": "Vesmírná sonda u Merkuru se podívala směrem k domovu. Nejdřív viděla dvě tečky, Zemi a Měsíc. Pak Měsíc vešel do stínu Země a jako by zmizel.",
+				"standard": "Ze své dráhy kolem Merkuru viděl MESSENGER Zemi a Měsíc jako dvě tečky. O hodinu později Měsíc vklouzl do stínu Země a zmizel: nastalo zatmění Měsíce."
+			},
+			"alt": "Dva černé čtverce vedle sebe. Na levém jsou dvě malé tečky; na pravém, o hodinu později, už jen jedna."
+		},
+		"venus-mariner10": {
+			"title": "Venuše zahalená v mracích",
+			"caption": {
+				"simple": "Venuši zakrývají husté mraky, takže na zem nevidíme. Tady je stejný pohled dvakrát. Ten vpravo je zvýrazněný, aby byly vidět víry.",
+				"standard": "Dvě verze jednoho pohledu sondy Mariner 10, nově zpracované: vpravo je zvýšený kontrast, aby vynikly vzory. Husté mraky z kyseliny sírové povrch úplně zakrývají."
+			},
+			"alt": "Dva pohledy na tutéž krémově bílou planetu vedle sebe; na pravém jsou vířící pásy vidět zřetelněji."
+		},
+		"venus-violet-clouds": {
+			"title": "Vzory v mracích ve fialovém světle",
+			"caption": {
+				"simple": "Ve fialovém světle jsou na mracích Venuše vidět pruhy a víry. Velmi silné větry je honí kolem planety. Modrá barva je přidaná.",
+				"standard": "Sonda Galileo vyfotografovala Venuši přes fialový filtr, ve kterém kresba mraků dobře vynikne. Snímek je obarvený do modra a zaostřený, aby byly vidět pásy a víry hnané prudkými větry."
+			},
+			"alt": "Modrá planeta, zčásti ve stínu, pokrytá šmouhami a vířícími bílými mraky."
+		},
+		"venus-transit": {
+			"title": "Venuše přechází přes Slunce",
+			"caption": {
+				"simple": "Malá černá tečka je planeta Venuše, jak prochází před obrovským Sluncem. Ostatní drobné tečky jsou sluneční skvrny. Znovu se to stane až za velmi dlouhou dobu.",
+				"standard": "Malý černý kroužek je Venuše procházející mezi námi a Sluncem, jak ji viděla observatoř Solar Dynamics Observatory. Další takový přechod nastane až v roce 2117."
+			},
+			"alt": "Oranžové Slunce s několika drobnými skvrnami a jednou kulatou černou tečkou u okraje, vysoko vlevo."
+		},
+		"venus-bepicolombo": {
+			"title": "Těsně kolem Venuše",
+			"caption": {
+				"simple": "Vesmírná sonda na cestě k Merkuru proletěla blízko Venuše. Uviděla jasnou planetu a kousek sebe samé. Venuše ji přitáhla a pomohla jí zatočit správným směrem.",
+				"standard": "Kontrolní kamera sondy BepiColombo, na cestě k Merkuru, zachytila Venuši ze vzdálenosti 1 573 km, s vlastní anténou sondy v popředí. Přitažlivost planety pomohla upravit dráhu."
+			},
+			"alt": "Černobílý pohled: obrovský zářivý oblouk planety za částmi vesmírné sondy a parabolickou anténou."
+		},
+		"venus-parker-nightside": {
+			"title": "Noční strana Venuše",
+			"caption": {
+				"simple": "Tohle je tmavá strana Venuše. Horká zem trochu svítí, takže vysoko položenou krajinu vidíme jako tmavou skvrnu.",
+				"standard": "Parker Solar Probe viděla, jak noční strana Venuše slabě září. Tmavá skvrna je Aphrodite Terra, vysočina prosvítající skrz mraky; šmouhy jsou smítka a částice a tmavá tečka nízko dole je vada kamery."
+			},
+			"alt": "Černobílý snímek: část slabě zářící planety s jasným lemem a tmavší skvrnou, mezi hvězdami a tenkými šmouhami."
+		},
+		"earth-blue-marble": {
+			"title": "Modrá skleněnka",
+			"caption": {
+				"simple": "Tohle vyfotili astronauti na cestě k Měsíci. Je vidět Afrika, modré moře, bílé mraky a dole led.",
+				"standard": "Posádka Apolla 17 pořídila tento snímek na cestě k Měsíci. Sahá od Středozemního moře až k ledu Antarktidy a je na něm vidět skoro celé pobřeží Afriky."
+			},
+			"alt": "Celá kulatá Země: modré oceány, hnědá Afrika, vířící bílé mraky a dole bílá čepička ledu."
+		},
+		"earth-moon-crossing": {
+			"title": "Měsíc míjí Zemi",
+			"caption": {
+				"simple": "Družice, která je velmi daleko, viděla, jak Měsíc prochází před Zemí. Strana Měsíce, kterou tu vidíš, je od nás na Zemi vždy odvrácená.",
+				"standard": "Družice DSCOVR, vzdálená asi 1,6 milionu km, sledovala, jak Měsíc přechází před Zemí. Je to strana Měsíce, kterou z domova nikdy nevidíme."
+			},
+			"alt": "Modrá Země s mraky a před ní tmavší šedý kulatý Měsíc."
+		},
+		"earth-pale-blue-dot": {
+			"title": "Bledě modrá tečka",
+			"caption": {
+				"simple": "Ta maličká tečka je Země! Voyager 1 ji vyfotil z velké, převeliké dálky. Každý, koho znáš, žije na té tečce. Pruhy jsou sluneční světlo rozptýlené v kameře.",
+				"standard": "Voyager 1 se ohlédl ze vzdálenosti přes 6 miliard km a uviděl Zemi jako pouhý bod světla, shodou okolností přímo v paprsku slunečního světla rozptýleného v kameře. Obrázek je silně zvětšený, proto je zrnitý."
+			},
+			"alt": "Zrnitý tmavošedý obrázek přeťatý šikmými pásy slabého světla; v nejjasnějším pásu je jediná drobná bledá tečka."
+		},
+		"earth-hurricane": {
+			"title": "Oko hurikánu",
+			"caption": {
+				"simple": "Z vesmírné stanice je vidět obří bouře, které se říká hurikán. Mraky se točí kolem díry uprostřed. Té se říká oko.",
+				"standard": "Kamery na vnější straně vesmírné stanice hledí na hurikán Florence nad Atlantikem. Mraky se stáčejí kolem zřetelného oka a vítr dosahuje asi 210 km za hodinu."
+			},
+			"alt": "Obrovská bílá spirála mraků s malou kulatou dírou uprostřed, viděná shora za částmi vesmírné stanice."
+		},
+		"earth-aurora": {
+			"title": "Jižní polární záře shora",
+			"caption": {
+				"simple": "Těmhle zeleným světlům se říká jižní polární záře. Drobné částečky ze Slunce narážejí vysoko do vzduchu a ten pak svítí.",
+				"standard": "Zelené závěsy jižní polární záře (aurora australis) se klenou nad Indickým oceánem, jak je vidět z vesmírné stanice. Vysoké vrstvy vzduchu rozzařují částice ze Slunce."
+			},
+			"alt": "Zelené zvlněné světlo nad tmavým zataženým oceánem, vpředu části vesmírné stanice a připojená kosmická loď."
+		},
+		"earth-nile-night": {
+			"title": "Nil v noci",
+			"caption": {
+				"simple": "V noci světla ukazují, kde žijí lidé. Tady vedou podél dlouhé řeky Nil až k velkému městu Káhiře v Egyptě.",
+				"standard": "Světla měst obkreslují řeku Nil napříč Egyptem až k obrovské Káhiře, kde začíná říční delta. Snímek z vesmírné stanice po jedné hodině v noci."
+			},
+			"alt": "Klikatá linie zlatých a bílých světel na černé zemi, která se rozšiřuje ve velmi jasné město."
+		},
+		"earth-sky-eclipse": {
+			"title": "Den se mění v soumrak",
+			"caption": {
+				"simple": "Měsíc zakryl Slunce a na chvíli se setmělo. Lidé se dívají nahoru na bílý prstenec na obloze.",
+				"standard": "Lidé ve městě Madras v Oregonu sledují úplné zatmění Slunce. Na pár minut se obloha setmí, kolem obzoru se rozlije záře jako při západu Slunce a nad hlavou svítí sluneční koróna."
+			},
+			"alt": "Tmavě modrá obloha jako navečer s malým jasným prstencem vysoko nahoře, pod ní dav na hřišti a oranžový obzor."
+		},
+		"earth-sky-meteor": {
+			"title": "Noční obloha ze země",
+			"caption": {
+				"simple": "Takhle vypadá noční obloha ze země. Tenká jasná čára je padající hvězda. Mlhavý pás hvězd je Mléčná dráha, náš domov ve vesmíru.",
+				"standard": "Meteor prolétá kolem Mléčné dráhy nad horou Spruce Knob v Západní Virginii. Kamera sbírala světlo 30 sekund, proto ukazuje víc hvězd, než by oko zachytilo najednou."
+			},
+			"alt": "Hvězdná noc nad tmavými borovicemi, s mlhavým pásem Mléčné dráhy a jednou krátkou jasnou čárou."
+		},
 		"mars-hubble": {
 			"title": "Mars dalekohledem",
 			"caption": {
@@ -68,21 +268,1718 @@
 				"standard": "Slunce mizí za okrajem kráteru Gusev, jak ho viděl rover Spirit v den číslo 489 své mise, počítáno ve dnech na Marsu. Mars je od Slunce dál než Země, proto tam Slunce vypadá menší. Je to mozaika."
 			},
 			"alt": "Maličké bílé Slunce nízko nad tmavým obzorem, kolem něj široká modrá záře, která přechází do hnědošedé oblohy."
+		},
+		"jupiter-cassini-portrait": {
+			"title": "Jupiter, obří planeta",
+			"caption": {
+				"simple": "Tohle je největší planeta. Vesmírná sonda ji vyfotila cestou k Saturnu. Pruhy jsou mraky. Najdi velký červený ovál. Je to obří bouře.",
+				"standard": "Nejpodrobnější portrét Jupiteru od sondy Cassini, mozaika v pravých barvách pořízená cestou k Saturnu. Pruhy jsou pásy mraků a Velká rudá skvrna leží blíž k dolní části."
+			},
+			"alt": "Jupiter s krémovými a hnědými pruhy mraků a načervenalým oválem na jihu; jeho pravý kraj se ztrácí v noci."
+		},
+		"jupiter-red-spot-voyager1": {
+			"title": "Velká rudá skvrna",
+			"caption": {
+				"simple": "Velká rudá skvrna je bouře. Je tak velká, že by se do ní vešla Země. Zvlněné mraky vedle ní ukazují, jak se vítr točí.",
+				"standard": "Voyager 1 se zblízka podíval na Velkou rudou skvrnu, bouři širší než Země. Zvlněné mraky nalevo od ní ukazují, jak divoce se kolem ní vzduch vaří."
+			},
+			"alt": "Velká oranžovočervená oválná bouře mezi vířícími krémovými, hnědými a bílými mraky."
+		},
+		"jupiter-io-voyager2": {
+			"title": "Měsíc před Jupiterem",
+			"caption": {
+				"simple": "Malá koule je Io, měsíc Jupiteru. Io je asi tak velký jako náš Měsíc. Podívej, jak maličký vypadá vedle Jupiteru!",
+				"standard": "Voyager 2 zachytil měsíc Io, jak přechází před jižními mraky Jupiteru. Io je asi tak velký jako náš Měsíc, a přece tu vypadá drobný."
+			},
+			"alt": "Malý žlutý měsíc Io před bledými pruhovanými mraky jižní poloviny Jupiteru."
+		},
+		"jupiter-pole-juno": {
+			"title": "Jižní pól Jupiteru",
+			"caption": {
+				"simple": "Vesmírná sonda Juno letěla nad spodkem Jupiteru. Tady nejsou žádné pruhy. Místo nich je tu spousta kulatých bouří.",
+				"standard": "Juno prolétla nad póly Jupiteru a uviděla, co ze Země vidět nemůžeme: žádné pruhy, ale mnoho vířících bouří."
+			},
+			"alt": "Polovina Jupiteru viděná zpod jižního pólu, šedavá a posetá oválnými bouřemi; druhá polovina je ve tmě."
+		},
+		"jupiter-webb-auroras": {
+			"title": "Prstence a polární záře v infračerveném světle",
+			"caption": {
+				"simple": "Tenhle dalekohled vidí světlo podobné teplu, které naše oči nevidí. Barvy jsou přidané. Jupiter nahoře a dole svítí. Má také velmi tenké prstence!",
+				"standard": "Webbův infračervený pohled, složený v nepravých barvách ze snímků přes dva filtry: na obou pólech září polární záře a jsou vidět velmi slabé prstence Jupiteru se dvěma drobnými měsíci. Rozmazané skvrny dole jsou nejspíš vzdálené galaxie."
+			},
+			"alt": "Jupiter se zářícími póly, jasnou Velkou rudou skvrnou, která tu vypadá bílá, slabými prstenci po obou stranách a drobnými body světla na tmavém pozadí."
+		},
+		"jupiter-pioneer10": {
+			"title": "Pioneer 10 přilétá",
+			"caption": {
+				"simple": "Tenhle obrázek je starý. Pochází od první vesmírné sondy, která kdy proletěla kolem Jupiteru. Černá tečka je stín měsíce.",
+				"standard": "Pioneer 10 byl první sondou, která proletěla kolem Jupiteru, a tohle je jeden z jeho snímků. Vysoko vpravo je vidět měsíc a černá tečka je stín měsíce."
+			},
+			"alt": "Jupiter s červenohnědými pruhy, kulatým černým stínem na mracích a drobným měsícem vysoko vpravo."
+		},
+		"jupiter-clouds-new-horizons": {
+			"title": "Vysoké mraky Jupiteru",
+			"caption": {
+				"simple": "Tenhle obrázek pořídila vesmírná sonda cestou k Plutu. Použila zvláštní druh světla. Jasná místa jsou nejvyšší mraky.",
+				"standard": "Cestou k Plutu vyfotografovala sonda New Horizons Jupiter přes filtr pro červené světlo, které naše oči nevidí. Jasná místa jsou nejvyšší mraky."
+			},
+			"alt": "Černobílý pohled na Jupiter s pásy jasných a tmavých mraků; jeho pravá strana je ve tmě."
+		},
+		"jupiter-pioneer11": {
+			"title": "Jupiter očima Pioneeru 11",
+			"caption": {
+				"simple": "Jupiter má pruhy z mraků. Tenhle obrázek kdysi dávno pořídila jedna z prvních sond, které ho navštívily.",
+				"standard": "Barevný snímek pásů mraků na Jupiteru s měkkou kresbou od sondy Pioneer 11, který kolem proletěl v prosinci 1974 jako teprve druhá sonda, jež viděla Jupiter zblízka."
+			},
+			"alt": "Lehce rozmazaná koule Jupiteru se žlutými, hnědými a nazelenalými pásy, dole tmavší."
+		},
+		"jupiter-ring-from-juno": {
+			"title": "Prstenec Jupiteru zevnitř",
+			"caption": {
+				"simple": "Jupiter má tenký prstenec. Juno se na něj podívala zevnitř, od planety. Za prstencem jsou vidět hvězdy.",
+				"standard": "Hvězdná kamera sondy Juno se dívala ven z místa mezi Jupiterem a jeho prstencem: je to první snímek prstence pořízený zevnitř. Za ním svítí hvězdy souhvězdí Orion."
+			},
+			"alt": "Černobílá hvězdná obloha, přes kterou vede tenký jasný pás, a těsně nad ním jedna velmi jasná hvězda.",
+			"marks": {
+				"betelgeuse": "Hvězda Betelgeuze"
+			}
+		},
+		"saturn-cassini-portrait": {
+			"title": "Saturn a jeho prstence",
+			"caption": {
+				"simple": "Saturn má široké jasné prstence. Tenhle obrázek je složený z mnoha malých. Najdi tmavý stín, který Saturn vrhá na své prstence.",
+				"standard": "Mozaika v přirozených barvách složená ze 126 snímků sondy Cassini. Planeta vrhá stín na prstence a prstence vrhají své stíny na planetu."
+			},
+			"alt": "Bledě zlatý Saturn se širokými prstenci viděnými šikmo, které se zčásti ztrácejí ve stínu planety."
+		},
+		"saturn-backlit-cassini": {
+			"title": "Ve stínu Saturnu",
+			"caption": {
+				"simple": "Slunce se schovává za Saturnem. Teď svítí i velmi tenké a slabé prstence. Jindy je skoro není vidět.",
+				"standard": "Když je Slunce schované za Saturnem, rozzáří se slabé prstence, které jinak není snadné spatřit. Barvy této mozaiky byly upraveny, aby vypadaly přirozeně."
+			},
+			"alt": "Saturn jako tmavá koule lemovaná světlem, obklopená mnoha jasnými i velmi slabými prstenci."
+		},
+		"saturn-equinox-cassini": {
+			"title": "Rovnodennost na Saturnu",
+			"caption": {
+				"simple": "Dvakrát během každého oběhu kolem Slunce dopadá sluneční světlo na prstence z boku. Pak vypadají prstence tmavé. Z jejich stínu zbude tenká čára.",
+				"standard": "Při rovnodennosti svítí Slunce na prstence přesně z boku, takže potemní a jejich stín na planetě se zúží na tenkou linku. Cassini to jako první viděla zblízka, v této mozaice."
+			},
+			"alt": "Napůl osvětlený Saturn s nezvykle tmavými prstenci a tenkou čárou stínu přes planetu."
+		},
+		"saturn-earth-smiled": {
+			"title": "Země viděná od Saturnu",
+			"caption": {
+				"simple": "Cassini se schovala do stínu Saturnu a ohlédla se k domovu. Ta maličká modrá tečka je Země! Na té tečce byli všichni lidé.",
+				"standard": "Cassini vklouzla do stínu Saturnu a ohlédla se směrem ke Slunci. Na této mozaice je drobná modrá tečka pod prstenci Země se svým Měsícem a s každým, kdo tehdy žil."
+			},
+			"alt": "Tmavý Saturn lemovaný světlem a obkroužený zářícími prstenci; pod prstenci vpravo svítí drobná modrá tečka."
+		},
+		"saturn-hexagon-cassini": {
+			"title": "Šestiúhelník s bouří",
+			"caption": {
+				"simple": "Nahoře na Saturnu vane vítr ve tvaru se šesti stranami. Uprostřed je bouře jako obří hurikán.",
+				"standard": "Tryskové proudění kolem severního pólu Saturnu vytváří šestiúhelník, uprostřed s bouří podobnou hurikánu. Přirozené barvy."
+			},
+			"alt": "Vrchol Saturnu se šestibokým pásem mraků kolem malého víru na pólu."
+		},
+		"saturn-rings-cassini": {
+			"title": "Pohled skrz prstence",
+			"caption": {
+				"simple": "Prstence tvoří spousta kusů ledu. Některé jsou drobné, jiné obrovské. Prstence jsou velmi široké, ale velmi tenké.",
+				"standard": "Prstence tvoří hlavně kusy vodního ledu, od zrnek po balvany velké jako hory, a přesto jsou většinou silné jen asi 10 metrů. Mozaika v přirozených barvách."
+			},
+			"alt": "Zakřivené pásy béžových a šedých prstenců s tmavými mezerami, místy tak tenké, že je skrz ně vidět."
+		},
+		"saturn-voyager2": {
+			"title": "Saturn a čtyři ledové měsíce",
+			"caption": {
+				"simple": "Voyager 2 viděl Saturn se čtyřmi jeho ledovými měsíci. Malé tečky jsou měsíce. Některé měsíce vrhají na Saturn malé stíny.",
+				"standard": "Pohled Voyageru 2 v přibližně přirozených barvách: Tethys, Dione a Rhea na tmavém pozadí, Mimas před mraky a stíny měsíců na Saturnu."
+			},
+			"alt": "Nakloněný Saturn s prstenci, vedle něj malé tečky měsíců a na jeho mracích tmavé stíny měsíců."
+		},
+		"saturn-webb": {
+			"title": "Saturn v infračerveném světle",
+			"caption": {
+				"simple": "Tenhle dalekohled vidí světlo, které naše oči nevidí. Barva je přidaná. Saturn vypadá tmavý, ale jeho ledové prstence jasně září.",
+				"standard": "Webb vidí v infračerveném světle, zde zobrazeném v nepravých barvách. Plynný metan toto světlo pohlcuje, takže planeta vypadá tmavá, zatímco ledové prstence zůstávají jasné. Vlevo jsou tři měsíce."
+			},
+			"alt": "Potemnělý oranžovohnědý Saturn s oslnivými prstenci a třemi malými měsíci nalevo."
+		},
+		"saturn-pioneer11": {
+			"title": "První návštěva u Saturnu",
+			"caption": {
+				"simple": "Tenhle obrázek pořídila první vesmírná sonda, která navštívila Saturn. Malá tečka dole je Titan, jeho největší měsíc.",
+				"standard": "Pioneer 11 viděl Saturn, jeho prstence a jeho největší měsíc Titan ze vzdálenosti asi 2,8 milionu km. Nerovné okraje prstenců jsou chyby v těchto raných datech."
+			},
+			"alt": "Bledý Saturn s tenkými hnědými prstenci nakloněnými přes něj a malá načervenalá tečka pod ním."
+		},
+		"uranus-voyager2": {
+			"title": "Uran",
+			"caption": {
+				"simple": "Uran zatím navštívila jen jedna vesmírná sonda. Uviděla hladkou bledou modrozelenou kouli.",
+				"standard": "Voyager 2 je jedinou sondou, která navštívila Uran. Kameře v obyčejném světle připadal jako hladká bledá modrozelená koule."
+			},
+			"alt": "Hladká bledá modrozelená planeta na černém pozadí."
+		},
+		"uranus-webb-rings": {
+			"title": "Prstence Uranu",
+			"caption": {
+				"simple": "Uran má také prstence! Leží převrácený na bok, takže se díváme na jeden jeho konec. Malé tečky jsou měsíce. Barvy jsou přidané.",
+				"standard": "Webbův infračervený pohled v nepravých barvách ukazuje prstence, jasnou čepičku nad severním pólem a devět měsíců jako modré tečky. Uran je převrácený na bok."
+			},
+			"alt": "Modrá planeta s velkou bílou polární čepičkou, obkroužená prstenci jeden v druhém, s drobnými body světla kolem."
+		},
+		"uranus-hubble-aurora": {
+			"title": "Polární záře na Uranu",
+			"caption": {
+				"simple": "Fialové skvrny jsou zářící světla, jako polární záře na Zemi. Barvy jsou zčásti přidané, protože všechno tohle světlo naše oči nevidí.",
+				"standard": "Hubble spojil viditelné a ultrafialové světlo: fialové skvrny jsou polární záře, které vznikají, když nabité částice narážejí do horních vrstev vzduchu. Planetu obkružuje slabý prstenec."
+			},
+			"alt": "Modrá planeta s bílou čepičkou, s rozmazanou fialovou září při okrajích a tenkým prstencem kolem."
+		},
+		"uranus-crescent-voyager2": {
+			"title": "Sbohem, Urane",
+			"caption": {
+				"simple": "Voyager 2 proletěl kolem a ohlédl se. Uviděl jen tenký srpek světla. Ze Země ho takhle vidět nikdy nemůžeme.",
+				"standard": "Po průletu kolem Uranu se Voyager 2 ohlédl a uviděl tenký srpek. Nikdo na Zemi nemůže planetu takto nikdy spatřit."
+			},
+			"alt": "Tenký jasný srpek planety na černém pozadí."
+		},
+		"neptune-voyager2": {
+			"title": "Neptun a Velká tmavá skvrna",
+			"caption": {
+				"simple": "Tahle modrá planeta je Neptun. Tmavý ovál byla obří bouře. Dnes už tam není. Aby vznikly barvy, dívala se kamera přes zelené a oranžové sklíčko.",
+				"standard": "Na pohledu Voyageru 2, jehož barva je složená ze snímků přes zelený a oranžový filtr, je vidět Velká tmavá skvrna, obrovská bouře, a vedle ní jasné mraky. Tato bouře už mezitím zanikla."
+			},
+			"alt": "Sytě modrá planeta s tmavou oválnou bouří a pruhy bílých mraků."
+		},
+		"neptune-clouds-voyager2": {
+			"title": "Mraky, které vrhají stíny",
+			"caption": {
+				"simple": "Tyhle dlouhé bílé mraky plují velmi vysoko. Tak vysoko, že vrhají stíny na modrou vrstvu pod sebou.",
+				"standard": "Dvě hodiny před největším přiblížením viděl Voyager 2 dlouhé jasné mraky vysoko nad modrou vrstvou, tak vysoko, že vrhaly stíny."
+			},
+			"alt": "Dlouhé bílé pruhy mraků přes modrou planetu, podél jedné strany s tmavšími stíny."
+		},
+		"neptune-webb": {
+			"title": "Prstence Neptunu v infračerveném světle",
+			"caption": {
+				"simple": "Tenhle dalekohled vidí světlo, které naše oči nevidí. Ukazuje tenké prstence Neptunu. Velmi jasná tečka s paprsky je měsíc jménem Triton.",
+				"standard": "Webbův infračervený pohled v nepravých barvách zřetelně ukazuje tenké prstence Neptunu. Jasná „hvězda“ s paprsky není hvězda, ale jeho největší měsíc Triton."
+			},
+			"alt": "Malá zářící planeta obkroužená tenkými prstenci a nad ní mnohem jasnější bod světla s paprsky."
+		},
+		"neptune-crescent-voyager2": {
+			"title": "Neptun a Triton jako srpky",
+			"caption": {
+				"simple": "Voyager 2 se při odletu ohlédl. Uviděl Neptun a jeho měsíc Triton jako dva tenké srpky světla.",
+				"standard": "Když se Voyager 2 asi tři dny po největším přiblížení ohlédl, viděl Neptun i jeho měsíc Triton jako tenké srpky."
+			},
+			"alt": "Velký tenký srpek Neptunu a pod ním malý srpek Tritonu na černém pozadí."
+		},
+		"moon-near-side": {
+			"title": "Přivrácená strana Měsíce",
+			"caption": {
+				"simple": "Tuhle stranu Měsíce vidíme pořád. Obrázek vznikl z mnoha snímků. Tmavé skvrny jsou stará láva, která vychladla a ztvrdla.",
+				"standard": "Tvář Měsíce, která je stále otočená k Zemi, poskládaná z přibližně 1300 snímků sondy Lunar Reconnaissance Orbiter. Tmavé skvrny jsou staré pláně ztuhlé lávy."
+			},
+			"alt": "Celý kulatý Měsíc, šedý, s velkými tmavými pláněmi a mnoha krátery, na černém pozadí."
+		},
+		"moon-far-side": {
+			"title": "Odvrácená strana Měsíce",
+			"caption": {
+				"simple": "Tuhle stranu Měsíce ze Země nikdy nevidíme. Je plná kulatých jam, kterým se říká krátery. Tmavých skvrn je na ní jen pár. Aby byla celá vidět, poskládali lidé dohromady mnoho snímků.",
+				"standard": "Strana, kterou ze Země nikdy nevidíme, na mozaice z mnoha snímků sondy Clementine. Má spoustu kráterů a jen velmi málo tmavých lávových plání."
+			},
+			"alt": "Kulatá odvrácená strana Měsíce, šedá a pokrytá krátery, jen s několika malými tmavými skvrnami."
+		},
+		"moon-tycho-peak": {
+			"title": "Hora uvnitř kráteru Tycho",
+			"caption": {
+				"simple": "Na horu uprostřed velkého kráteru svítí vycházející Slunce. Ta hora je vyšší než mnoho mrakodrapů postavených na sebe.",
+				"standard": "Východ Slunce osvětluje horu uprostřed kráteru Tycho. Její vrchol se zvedá asi 2 km nad dno kráteru."
+			},
+			"alt": "Rozeklaná šedá hora na dně kráteru, která vrhá dlouhý černý stín."
+		},
+		"moon-apollo11-site": {
+			"title": "Kde přistálo Apollo 11",
+			"caption": {
+				"simple": "Tady lidé poprvé přistáli na Měsíci. Nápisy na obrázku ukazují to místo. Kolem velkého kráteru ležely kameny, a tak pilot letěl dál, aby přistál na hladké zemi.",
+				"standard": "Sonda Lunar Reconnaissance Orbiter shlíží na místo prvního přistání; popisky přidala NASA. Astronauti se při přistávání vyhnuli kamenitému terénu kolem kráteru West, který je na snímku vpravo."
+			},
+			"alt": "Šedý pohled shora s popiskem u maličké jasné tečky, místa přistání Apolla 11, a s jasným kamenitým kráterem napravo od ní."
+		},
+		"moon-earthrise": {
+			"title": "Východ Země",
+			"caption": {
+				"simple": "Astronauti, kteří letěli kolem Měsíce, viděli, jak nad ním vychází naše Země. Z dálky vypadá jako modrobílý míč.",
+				"standard": "Astronauti Apolla 8 obíhali kolem Měsíce, když uviděli Zemi vycházet nad jeho obzorem. Tento snímek z 24. prosince 1968 patří k nejslavnějším fotografiím vůbec."
+			},
+			"alt": "Napůl osvětlená modrobílá Země na černé obloze nad šedým obzorem Měsíce."
+		},
+		"moon-apollo11-astronaut": {
+			"title": "Procházka po Měsíci",
+			"caption": {
+				"simple": "Astronaut jde po Měsíci vedle přistávací lodi. Vyfotil ho druhý astronaut. Zlaté hledí na přilbě chrání oči před Sluncem.",
+				"standard": "Buzz Aldrin kráčí u nohy lunárního modulu Eagle v červenci 1969. Snímek pořídil Neil Armstrong."
+			},
+			"alt": "Astronaut v bílém skafandru se zlatým hledím stojí na šedé prašné zemi pod černou oblohou."
+		},
+		"moon-apollo11-bootprint": {
+			"title": "Stopa boty v měsíčním prachu",
+			"caption": {
+				"simple": "Tohle je otisk boty na Měsíci. Prach je jemný jako mouka. Nefouká tam vítr ani neprší, a tak stopa vydrží velmi dlouho.",
+				"standard": "Otisk astronautovy boty v jemné, moučkovité půdě, vyfotografovaný při první procházce po Měsíci. Není tam vítr ani déšť, které by takovou stopu smazaly."
+			},
+			"alt": "Ostrý rýhovaný otisk boty vtlačený do šedého prachu."
+		},
+		"moon-apollo17-rover": {
+			"title": "Jízda po Měsíci",
+			"caption": {
+				"simple": "Astronaut řídí na Měsíci auto. Za autem je přistávací loď a velká hora.",
+				"standard": "Eugene Cernan zkouší lunární vozítko během mise Apollo 17, za ním je přistávací modul a hora."
+			},
+			"alt": "Astronaut v otevřeném vozítku s koly na šedé zemi, za ním přistávací modul zabalený ve zlaté fólii a hora pod černou oblohou."
+		},
+		"phobos-global": {
+			"title": "Phobos, větší měsíc Marsu",
+			"caption": {
+				"simple": "Tento malý měsíc Marsu má tvar jako brambora. Velké kulaté jámě na něm se říká Stickney.",
+				"standard": "Malý hrbolatý měsíc, jak ho viděla sonda Mars Reconnaissance Orbiter, se zvýrazněnými barvami. Největší kráter Stickney je vpravo."
+			},
+			"alt": "Hrbolatý nahnědlý měsíc s mnoha krátery a rýhami a s velkým kráterem s namodralými okraji na pravé straně."
+		},
+		"phobos-stickney-wall": {
+			"title": "Uvnitř kráteru Stickney",
+			"caption": {
+				"simple": "Tohle je vnitřní stěna velké jámy na Phobosu. Sypký prach a kameny po ní sjely dolů a zanechaly pruhy.",
+				"standard": "Detail protější stěny největšího kráteru na Phobosu. Pruhy ukazují, kudy sypký materiál sklouzl dolů, přestože je tamní přitažlivost nepatrná."
+			},
+			"alt": "Šedý svah viděný shora, po kterém stékají světlé a tmavé pruhy."
+		},
+		"phobos-eclipse": {
+			"title": "Phobos přechází přes Slunce",
+			"caption": {
+				"simple": "Robotické vozítko na Marsu vidělo, jak před Sluncem prochází měsíc. Ten tmavý tvar jako brambora je měsíc.",
+				"standard": "Vozítko Perseverance na Marsu natočilo, jak Phobos prochází před Sluncem. Měsíc je ten hrbolatý černý tvar, malé tečky jsou sluneční skvrny."
+			},
+			"alt": "Oranžový sluneční kotouč, před ním velký hrbolatý černý tvar a několik malých tmavých skvrn."
+		},
+		"deimos-two-views": {
+			"title": "Deimos, menší měsíc Marsu",
+			"caption": {
+				"simple": "Tady jsou dva snímky malého měsíce Marsu. Vypadá hladce, protože ho pokrývá prach a rozdrcené kamení.",
+				"standard": "Dva pohledy na Deimos se zvýrazněnými barvami. Díky pokrývce ze sypké horniny a prachu vypadá mnohem hladší než Phobos."
+			},
+			"alt": "Dva pohledy na malý, hladký, krémově zbarvený hrbolatý měsíc na černém pozadí, s několika krátery a měřítkem."
+		},
+		"metis-closeup": {
+			"title": "Tři malé měsíce zblízka",
+			"caption": {
+				"simple": "Tady jsou tři malé měsíce Jupiteru. Zleva doprava: Thebe, Amalthea a Metis. Ten uprostřed je největší.",
+				"standard": "Nejostřejší snímky měsíců Thebe, Amalthea a Metis ze sondy Galileo, zleva doprava, ve správném poměru velikostí."
+			},
+			"alt": "Tři nepravidelné šedé měsíce vedle sebe na černém pozadí, prostřední je největší."
+		},
+		"metis-family": {
+			"title": "Malé vnitřní měsíce",
+			"caption": {
+				"simple": "Čtyři malé měsíce, které obíhají blízko Jupiteru. Zleva doprava: Metis, Adrastea, Amalthea a Thebe.",
+				"standard": "Rodinný portrét, zleva doprava: Metis, Adrastea, Amalthea a Thebe, ve správném poměru velikostí."
+			},
+			"alt": "Čtyři malé nepravidelné šedé měsíce různé velikosti v řadě na černém pozadí."
+		},
+		"adrastea-family": {
+			"title": "Malé vnitřní měsíce",
+			"caption": {
+				"simple": "Čtyři malé měsíce, které obíhají blízko Jupiteru. Zleva doprava: Metis, Adrastea, Amalthea a Thebe.",
+				"standard": "Rodinný portrét, zleva doprava: Metis, Adrastea, Amalthea a Thebe, ve správném poměru velikostí."
+			},
+			"alt": "Čtyři malé nepravidelné šedé měsíce různé velikosti v řadě na černém pozadí."
+		},
+		"amalthea-craters": {
+			"title": "Krátery a hřbety Amalthey",
+			"caption": {
+				"simple": "Dva snímky hrbolatého měsíce. Má velké kulaté jámy a světlý pruh.",
+				"standard": "Dva pohledy sondy Galileo na hrbolatý měsíc, s velkým kráterem blízko pravého kraje a světlým pruhem nahoře."
+			},
+			"alt": "Dva blízké pohledy na nepravidelný šedý měsíc s velkými krátery a světlými skvrnami."
+		},
+		"amalthea-closeup": {
+			"title": "Tři malé měsíce zblízka",
+			"caption": {
+				"simple": "Tady jsou tři malé měsíce Jupiteru. Zleva doprava: Thebe, Amalthea a Metis. Ten uprostřed je největší.",
+				"standard": "Nejostřejší snímky měsíců Thebe, Amalthea a Metis ze sondy Galileo, zleva doprava, ve správném poměru velikostí."
+			},
+			"alt": "Tři nepravidelné šedé měsíce vedle sebe na černém pozadí, prostřední je největší."
+		},
+		"thebe-closeup": {
+			"title": "Tři malé měsíce zblízka",
+			"caption": {
+				"simple": "Tady jsou tři malé měsíce Jupiteru. Zleva doprava: Thebe, Amalthea a Metis. Ten uprostřed je největší.",
+				"standard": "Nejostřejší snímky měsíců Thebe, Amalthea a Metis ze sondy Galileo, zleva doprava, ve správném poměru velikostí."
+			},
+			"alt": "Tři nepravidelné šedé měsíce vedle sebe na černém pozadí, prostřední je největší."
+		},
+		"thebe-two-sides": {
+			"title": "Dvě strany měsíce Thebe",
+			"caption": {
+				"simple": "Dva snímky stejného malého měsíce. Na tak malý svět má hodně velké jámy.",
+				"standard": "Stejný malý měsíc ze dvou stran. Na svou velikost má velmi velké krátery."
+			},
+			"alt": "Dva rozmazané šedé pohledy na zhruba kulatý malý měsíc s krátery."
+		},
+		"io-global": {
+			"title": "Io, svět sopek",
+			"caption": {
+				"simple": "Io je měsíc Jupiteru s mnoha sopkami. Je žlutý a má tmavé skvrny, kde vytéká láva.",
+				"standard": "Mozaika měsíce Io ze sondy Galileo v barvách blízkých tomu, co by viděly vaše oči. Žlutou barvu způsobuje síra a tmavé skvrny jsou sopečná centra."
+			},
+			"alt": "Kulatý žlutý měsíc posetý černými, oranžovými a bílými skvrnami."
+		},
+		"io-tvashtar-plume": {
+			"title": "Obří sopečný chochol",
+			"caption": {
+				"simple": "Sopka na Io chrlí hmotu velmi vysoko do vesmíru. Nahoře ji vidíš jako bledý obláček.",
+				"standard": "Sonda New Horizons zachytila sopku Tvashtar, nahoře, jak chrlí chochol vysoký asi 330 km. Denní strana je záměrně přeexponovaná, aby byl chochol vidět."
+			},
+			"alt": "Tenký jasný srpek měsíce Io s velkým jemným vodotryskem, který nahoře stoupá z jeho okraje."
+		},
+		"io-tvashtar-lava": {
+			"title": "Žhavá láva u Tvashtaru",
+			"caption": {
+				"simple": "Tohle je pohled na sopky na Io zblízka. Jasné oranžové čáry jsou velmi horká láva. Barvy jsou upravené, aby bylo vidět teplo.",
+				"standard": "Sonda Galileo nahlíží do řetězce obrovských sopečných kráterů. Oranžová a bílá místa na této mozaice v nepravých barvách jsou horká nebo chladnoucí láva."
+			},
+			"alt": "Žlutá pláň s tmavými jámami a nalevo zářící oranžovobílá stuha lávy."
+		},
+		"io-loki-plume": {
+			"title": "Výbuch, který viděl Voyager",
+			"caption": {
+				"simple": "Vesmírná sonda viděla, jak sopka na Io chrlí oblak do vesmíru. Velký kruh na zemi tam napadal z jiné sopky.",
+				"standard": "Na této mozaice zachytil Voyager 1 sopku Loki, jak chrlí chochol nad okraj měsíce Io. Prstenec ve tvaru srdce poblíž je spad z jiné sopky, Pele."
+			},
+			"alt": "Část oranžovobílého měsíce Io s namodralým chocholem na okraji vlevo a velkým kruhovým útvarem na povrchu."
+		},
+		"io-zal-juno": {
+			"title": "Čerstvá láva ve světle Jupiteru",
+			"caption": {
+				"simple": "Sonda Juno to vyfotila v noci na Io, při světle, které tam svítí z Jupiteru. Jsou tu vidět hory a nová láva. Obrázek je tu dvakrát, jednou pootočený.",
+				"standard": "Hvězdná kamera sondy Juno vyfotografovala noční stranu Io osvětlenou světlem od Jupiteru: hory a čerstvou lávu v Zal Patera. Stejný záběr je tu dvakrát, jak byl pořízen a překreslený severem nahoru."
+			},
+			"alt": "Dva černobílé panely ukazující shora stejné hory, tmavou prohlubeň vyplněnou lávou a pláně, s popiskem Juno SRU."
+		},
+		"europa-juno": {
+			"title": "Europa, ledový měsíc",
+			"caption": {
+				"simple": "Europa je měsíc pokrytý ledem. Po celém povrchu má čáry a praskliny. Barvy jsou zesílené.",
+				"standard": "Mozaika snímků Europy ze sondy Juno, barvy a kontrast zvýraznil Kevin M. Gill. Její ledovou slupku křižují dlouhé praskliny a hřbety."
+			},
+			"alt": "Bledý kulatý ledový měsíc protkaný mnoha tenkými nahnědlými čarami."
+		},
+		"europa-ridges": {
+			"title": "Popraskaná ledová slupka",
+			"caption": {
+				"simple": "Led na Europě mnohokrát popraskal a znovu zamrzl. Čáry jsou dlouhé hřbety. Některé mezery na obrázku jsou doplněné barvami, které se k okolí hodí.",
+				"standard": "Mozaika snímků ze sondy Galileo v přirozeně vypadajících barvách; mezery v barevných datech byly doplněny simulovanou barvou podle podobného terénu v okolí. Hřbety a rozlámané bloky ukazují, že ledová kůra popraskala a znovu zamrzla."
+			},
+			"alt": "Část zakřiveného povrchu Europy, bílého a světle hnědého, protkaného červenohnědými čarami."
+		},
+		"europa-thera-thrace": {
+			"title": "Rozlámaný led: Thera a Thrace",
+			"caption": {
+				"simple": "Dvě hnědé skvrny ukazují, kde se led rozpadl. Možná ho roztavila voda pod ledem. Barvy jsou zesílené.",
+				"standard": "Dvě načervenalé skvrny neuspořádaného ledu, Thera vlevo a Thrace vpravo, přerušují starší pláně s hřbety. Podle jedné domněnky je zespodu protavil oceán. Mozaika se zvýrazněnými barvami."
+			},
+			"alt": "Bledá ledová pláň s tenkými čarami a dvěma velkými drsnými červenohnědými skvrnami."
+		},
+		"europa-conamara-cliffs": {
+			"title": "Ledové útesy v Conamara Chaos",
+			"caption": {
+				"simple": "Tohle jsou útesy z ledu. Dole se nahromadily ulámané kusy. Je to jen maličká část Europy.",
+				"standard": "Velmi blízký pohled na hrany vyzdvižených ledových desek s napadanou sutí u paty. Snímek zabírá jen asi 1,5 krát 4 km."
+			},
+			"alt": "Černobílý detail drsných ledových útesů, hřbetů a suti."
+		},
+		"ganymede-global": {
+			"title": "Ganymed, největší měsíc",
+			"caption": {
+				"simple": "Ganymed je největší měsíc ze všech. Tmavá místa jsou stará. Světlé pruhy jsou mladší povrch.",
+				"standard": "Pohled sondy Galileo v přirozených barvách. Tmavé oblasti jsou staré a plné kráterů; světlejší pásy jsou mladší povrch, který se roztahoval a lámal."
+			},
+			"alt": "Kulatý hnědošedý měsíc s tmavými oblastmi, světlými pásy a jasnými skvrnami."
+		},
+		"ganymede-juno": {
+			"title": "Juno prolétá kolem Ganymedu",
+			"caption": {
+				"simple": "Sonda Juno proletěla blízko tohoto měsíce. Světlé čáry se rozbíhají od nových kráterů jako cákance.",
+				"standard": "Juno pořídila tento snímek přes zelený filtr, proto je černobílý. Od mladých kráterů se rozbíhají jasné paprsky."
+			},
+			"alt": "Šedý měsíc zčásti ve stínu, s kráterem, od kterého vedou dlouhé jasné paprsky."
+		},
+		"ganymede-uruk-sulcus": {
+			"title": "Rýhy v Uruk Sulcus",
+			"caption": {
+				"simple": "Podívej se na dlouhé hřbety na tomto měsíci. Malý čtverec je pohled zblízka. Kulatý měsíc ukazuje, kde to je.",
+				"standard": "Mozaika ostrých snímků hřbetů a brázd ze sondy Galileo, zasazená do širších záběrů z Voyageru 2 a do pohledu na celý měsíc."
+			},
+			"alt": "Detail šedé zbrázděné krajiny v rámečku, od kterého vedou čáry k místu na celém měsíci napravo."
+		},
+		"callisto-global": {
+			"title": "Kallisto plná kráterů",
+			"caption": {
+				"simple": "Kallisto je pokrytá kulatými jámami po dopadech vesmírných kamenů. Světlé skvrny jsou hlavně led.",
+				"standard": "Jediný úplný barevný pohled na Kallisto ze sondy Galileo. Jasné skvrny jsou jizvy po dopadech, nejspíš převážně čistý led."
+			},
+			"alt": "Kulatý tmavě hnědý měsíc posetý jasnými skvrnami."
+		},
+		"callisto-valhalla": {
+			"title": "Valhalla, obří terč",
+			"caption": {
+				"simple": "Sem narazil obrovský vesmírný kámen a vytvořil kruhy jako na terči. Jeden obrázek ukazuje celý měsíc. Druhý se dívá zblízka.",
+				"standard": "Po mohutném dopadu zůstaly kruhy kolem jasného středu; na malém obrázku jsou vidět na celém měsíci. Větší šedý obrázek ukazuje jejich část zblízka."
+			},
+			"alt": "Malý hnědý měsíc s jasnou kulatou skvrnou, spojený čarami s větším šedým detailem krajiny s krátery."
+		},
+		"callisto-crater-chain": {
+			"title": "Řetězec kráterů",
+			"caption": {
+				"simple": "Několik kráterů sedí v řadě. Vesmírný kámen se nejspíš nejdřív rozpadl na kousky a ty dopadly jeden po druhém.",
+				"standard": "Řada kráterů, které nejspíš vytvořilo těleso rozpadlé na kusy ještě před dopadem."
+			},
+			"alt": "Černobílý detail s řadou překrývajících se kráterů napříč drsnou krajinou."
+		},
+		"himalia-cassini": {
+			"title": "Himalia, vnější měsíc",
+			"caption": {
+				"simple": "Vesmírná sonda uviděla tento malý vzdálený měsíc Jupiteru. Šipka na něj ukazuje. V okénku je zvětšený. Je to jen rozmazaná šmouha. Malý nakreslený glóbus do fotky nepatří.",
+				"standard": "Pohled sondy Cassini na Himalii v blízkém infračerveném světle při cestě kolem Jupiteru. Šipku a zvětšený výřez přidala NASA; malý nakreslený glóbus je schéma velikosti a osvětlení měsíce, není součástí fotografie. Poprvé se tak některý vnější měsíc Jupiteru ukázal jako víc než pouhý bod."
+			},
+			"alt": "Černé hvězdné pole se šipkou u maličké tečky. V jednom okénku je tečka zvětšená jako rozmazaná skvrna; malý nakreslený glóbus v druhém okénku je schéma, není součástí fotografie."
+		},
+		"pan-saucer": {
+			"title": "Měsíc jako létající talíř",
+			"caption": {
+				"simple": "Pan vypadá jako taštička ravioli! Kolem prostředku má tenký lem, nejspíš z prachu z prstenců Saturnu.",
+				"standard": "Dva pohledy na měsíc Pan. Hřbet kolem jeho prostředku zřejmě narostl z materiálu prstenců, který se na něm usadil, protože Pan obíhá v mezeře uvnitř prstenců."
+			},
+			"alt": "Dva pohledy na malý kulatý měsíc s tenkým plochým lemem kolem prostředku."
+		},
+		"daphnis-close": {
+			"title": "Tvůrce vln",
+			"caption": {
+				"simple": "Maličký Daphnis letí v mezeře v prstencích Saturnu. Přitahuje prstenec a dělá na něm vlny.",
+				"standard": "Daphnis, široký jen 8 kilometrů, obíhá v úzké mezeře v prstencích. Jeho přitažlivost zvedá vlny na okraji mezery."
+			},
+			"alt": "Maličký měsíc v tmavé mezeře mezi pásy prstenců, vedle něj zvlněný okraj."
+		},
+		"daphnis-waves": {
+			"title": "Vlny v prstencích",
+			"caption": {
+				"simple": "Daphnis za sebou v prstencích nechává vlny jako loďka na vodě.",
+				"standard": "Mozaika ukazuje tři hřebeny vln, které se táhnou za měsícem Daphnis v Keelerově mezeře; každý je menší a rozbitější než ten před ním."
+			},
+			"alt": "Dlouhá tmavá mezera v prstencích s vlnami na okraji za maličkým měsícem."
+		},
+		"atlas-with-neighbours": {
+			"title": "Tři měsíčky v prstencích",
+			"caption": {
+				"simple": "Tři malé měsíce vedle sebe. Nahoře je Atlas, uprostřed maličký Daphnis a dole Pan.",
+				"standard": "Montáž ve stejném měřítku se zvýrazněnými barvami: nahoře Atlas, uprostřed maličký Daphnis a dole Pan."
+			},
+			"alt": "Tři malé bledé měsíce nad sebou; prostřední je mnohem menší."
+		},
+		"atlas-equator": {
+			"title": "Atlas a jeho hřbet",
+			"caption": {
+				"simple": "Atlas je maličký měsíc s hladkým lemem kolem prostředku. Dole jsou prstence Saturnu.",
+				"standard": "Atlas, široký asi 30 kilometrů, s hladkým hřbetem kolem rovníku. Pod ním leží prstence."
+			},
+			"alt": "Malý zploštělý měsíc u levého kraje, dole pásy prstenců."
+		},
+		"prometheus-potato": {
+			"title": "Prometheus ve tvaru brambory",
+			"caption": {
+				"simple": "Prometheus má tvar jako brambora. Svou přitažlivostí pomáhá tvarovat jeden z tenkých prstenců Saturnu.",
+				"standard": "Detailní mozaika měsíce Prometheus, protáhlého měsíce, jehož přitažlivost pomáhá tvarovat tenký prstenec F Saturnu."
+			},
+			"alt": "Dlouhý hladký měsíc ve tvaru brambory ležící šikmo."
+		},
+		"prometheus-craters": {
+			"title": "Očka na bramboře",
+			"caption": {
+				"simple": "V tomto slabém světle vypadají krátery na měsíci Prometheus jako očka na bramboře.",
+				"standard": "Na slabě osvětlené tváři měsíce Prometheus vystupují krátery na jednom z nejostřejších snímků, jaké z tohoto měsíce pořídila sonda Cassini."
+			},
+			"alt": "Tmavý protáhlý měsíc s tenkým jasným okrajem a nevýraznými krátery."
+		},
+		"pandora-close": {
+			"title": "Pandora zblízka",
+			"caption": {
+				"simple": "Pandora je malý měsíc. Obíhá kolem Saturnu hned za jedním tenkým prstencem.",
+				"standard": "Jeden z nejostřejších pohledů na měsíc Pandora, široký 84 kilometrů, který obíhá těsně vně tenkého prstence F Saturnu."
+			},
+			"alt": "Nepravidelný měsíc s velkým kulatým kráterem a hlubokými stíny."
+		},
+		"epimetheus-south": {
+			"title": "Epimetheus odhalený",
+			"caption": {
+				"simple": "Tento malý měsíc je dole placatý. Mohla to způsobit obrovská srážka před dávnou dobou. Barvy jsou zesílené.",
+				"standard": "Pohled na jižní stranu měsíce Epimetheus se zvýrazněnými barvami. Většinu této strany možná zabírá obrovský starý kráter, což by vysvětlovalo zploštělý tvar."
+			},
+			"alt": "Hrbolatý měsíc s krátery, s šedými a lehce nažloutlými skvrnami."
+		},
+		"epimetheus-close": {
+			"title": "Otlučený měsíček",
+			"caption": {
+				"simple": "Tohle je ostrý snímek malého měsíce Epimetheus. Je pokrytý velkými i malými krátery.",
+				"standard": "Jeden z nejostřejších pohledů sondy Cassini na Epimetheus, široký 116 kilometrů a pokrytý krátery mnoha velikostí."
+			},
+			"alt": "Nepravidelný měsíc s krátery osvětlený zprava."
+		},
+		"janus-craters": {
+			"title": "Hrbolatý Janus",
+			"caption": {
+				"simple": "Janus je malý hrbolatý měsíc s krátery. Obíhá kolem Saturnu skoro po stejné dráze jako jiný měsíc.",
+				"standard": "Na měsíci Janus jsou vidět světlé i tmavé krátery. O téměř stejnou dráhu kolem Saturnu se dělí se sousedním měsícem Epimetheus."
+			},
+			"alt": "Zaoblený, ale hrbolatý šedý měsíc s krátery."
+		},
+		"aegaeon-g-ring": {
+			"title": "Aegaeon, smítko v prstenci",
+			"caption": {
+				"simple": "Vidíš tu malou světlou čárku na zahnutém prstenci? To je maličký měsíc Aegaeon. Byl zachycen 3krát během 10 minut, pokaždé o kousek dál. Ostatní čárky jsou hvězdy.",
+				"standard": "Tři snímky, které sonda Cassini pořídila během asi deseti minut. Krátká jasná čárka, která se posouvá po slabém prstenci G Saturnu, je Aegaeon, měsíc široký necelý kilometr; ostatní čárky jsou hvězdy."
+			},
+			"alt": "Tři tmavé panely vedle sebe, každý se stejným slabým zahnutým prstencem; maličká jasná čárka na prstenci je v každém dalším panelu o něco výš a kolem jsou krátké čárky hvězd."
+		},
+		"mimas-herschel": {
+			"title": "Obří kráter",
+			"caption": {
+				"simple": "Mimas má jeden obrovský kráter, jámu po srážce. Je tak velká, že se měsíc málem rozpadl na kusy.",
+				"standard": "Mozaika měsíce Mimas s obrovským kráterem Herschel, širokým 130 kilometrů. Náraz, který ho vytvořil, měsíc málem roztrhl."
+			},
+			"alt": "Šedá koule s krátery a s jedním velmi velkým kulatým kráterem na pravé straně."
+		},
+		"mimas-herschel-colour": {
+			"title": "Herschel v nepravých barvách",
+			"caption": {
+				"simple": "Barvy tady nejsou skutečné. Pomáhají nám vidět, že povrch ve velkém kráteru je jiný než jinde.",
+				"standard": "Mozaika v nepravých barvách zvýrazňuje rozdíly v povrchu: namodralý materiál v kráteru Herschel a kolem něj, zelenější starší terén jinde."
+			},
+			"alt": "Blízký pohled na velký kráter se středovou horou, zbarvený do modra na nazelenalém pozadí."
+		},
+		"mimas-blue-saturn": {
+			"title": "Maličký měsíc před modrým Saturnem",
+			"caption": {
+				"simple": "Malý Mimas se vznáší před obrovským Saturnem. Tmavé pruhy jsou stíny prstenců Saturnu.",
+				"standard": "Mimas pluje před severními mraky Saturnu, které tu v pravých barvách vypadají modře. Tmavé linie jsou stíny prstenců."
+			},
+			"alt": "Malý šedý měsíc dole před modrou planetou pruhovanou zahnutými tmavými stíny."
+		},
+		"methone-egg": {
+			"title": "Vejce ve vesmíru",
+			"caption": {
+				"simple": "Methone je velmi malý měsíc. Je hladký a má tvar vajíčka.",
+				"standard": "Methone má napříč jen asi 3 kilometry a povrch tak hladký, že vypadá jako vejce."
+			},
+			"alt": "Hladký šedý měsíc ve tvaru vejce."
+		},
+		"anthe-arc": {
+			"title": "Anthe a její oblouk",
+			"caption": {
+				"simple": "Jasná tečka je maličký měsíc Anthe. Prach z něj vytváří tenkou zahnutou čáru. Krátké čárky jsou hvězdy.",
+				"standard": "Jasný bod je Anthe, široká asi 2 kilometry. Prach vyražený z jejího povrchu tvoří slabý oblouk podél její dráhy; krátké čárky jsou hvězdy."
+			},
+			"alt": "Zrnitý šedý snímek se slabou zahnutou čárou, jedním jasným bodem na ní a mnoha krátkými čárkami hvězd."
+		},
+		"enceladus-icy-face": {
+			"title": "Měsíc z ledu",
+			"caption": {
+				"simple": "Enceladus je pokrytý jasným ledem. Nahoře má kulaté jámy, kterým se říká krátery. Dole je plný prasklin.",
+				"standard": "Enceladus při přibližování sondy Cassini: starý terén s krátery na severu přechází v mladý popraskaný led na jihu."
+			},
+			"alt": "Jasná bělošedá koule, nahoře s krátery a dole zvrásněná prasklinami."
+		},
+		"enceladus-tiger-stripes": {
+			"title": "Tygří pruhy",
+			"caption": {
+				"simple": "Dlouhé modré čáry dole jsou velké praskliny. Přezdívá se jim tygří pruhy. Tryská z nich voda. Barvy jsou zesílené.",
+				"standard": "Mozaika jižní části Enceladu se zvýrazněnými barvami. Dlouhé namodralé praskliny přezdívané tygří pruhy jsou místa, kde do vesmíru tryská voda."
+			},
+			"alt": "Napůl osvětlený bledý měsíc s dlouhými modrozelenými prasklinami v dolní části."
+		},
+		"enceladus-geysers": {
+			"title": "Ledové fontány",
+			"caption": {
+				"simple": "Enceladus stříká do vesmíru vodu a led. Berou se z moře schovaného pod ledem.",
+				"standard": "Mozaika ze dvou snímků ukazuje proudy vodní páry a ledu tryskající z tygřích pruhů. Pocházejí z oceánu ukrytého pod ledem."
+			},
+			"alt": "Několik jasných výtrysků stoupá ze slabě viditelného zaobleného okraje měsíce do černé oblohy."
+		},
+		"enceladus-backlit-plume": {
+			"title": "Osvětlený zezadu",
+			"caption": {
+				"simple": "Slunce je tady za Enceladem. Ledová sprška pod měsícem se rozzáří.",
+				"standard": "Slunce je téměř za Enceladem, takže z něj zbývá tenký srpek a ledový chochol pod jeho jižním pólem září."
+			},
+			"alt": "Tenký jasný kruh obkresluje tmavý měsíc, pod ním slabě září sprška."
+		},
+		"enceladus-voyager": {
+			"title": "Enceladus před sondou Cassini",
+			"caption": {
+				"simple": "Tento snímek kdysi dávno pořídila vesmírná sonda Voyager 2. Lidé viděli jasný led. Ještě nevěděli, že z něj tryská voda.",
+				"standard": "Barevná mozaika z Voyageru 2, který kolem proletěl už dávno. Ukázala velmi jasný, zčásti hladký měsíc, ale o výtryscích vody tehdy ještě nikdo nevěděl."
+			},
+			"alt": "Bledá koule s krátery v horní části a hladším rýhovaným povrchem dole."
+		},
+		"telesto-smooth": {
+			"title": "Hladká Telesto",
+			"caption": {
+				"simple": "Telesto je maličký hladký měsíc. Obíhá kolem Saturnu po stejné dráze jako větší měsíc Tethys.",
+				"standard": "Maličká Telesto, která se dělí o dráhu s větším měsícem Tethys, vypadá hladce, nejspíš díky pokrývce jemného ledového prachu."
+			},
+			"alt": "Malý hladký oválný měsíc s několika tmavými důlky."
+		},
+		"tethys-scarred": {
+			"title": "Zjizvený měsíc",
+			"caption": {
+				"simple": "Tethys má nahoře obrovský kráter a dole velmi dlouhé údolí.",
+				"standard": "Tethys se svými dvěma velkými jizvami: nahoře obrovský kráter Odysseus a dole dlouhá soustava kaňonů Ithaca Chasma."
+			},
+			"alt": "Jasná koule s velmi velkým kráterem nahoře a dlouhými rýhami dole."
+		},
+		"tethys-ithaca-chasma": {
+			"title": "Kaňon kolem měsíce",
+			"caption": {
+				"simple": "Obrovské údolí se táhne skoro kolem celé Tethys. Díky nízkému slunci je dobře vidět.",
+				"standard": "Nízké sluneční světlo zvýrazňuje Ithaca Chasma, kaňon široký až 100 kilometrů, který se táhne téměř přes tři čtvrtiny obvodu Tethys."
+			},
+			"alt": "Napůl osvětlený měsíc s hlubokým širokým příkopem blízko rozhraní dne a noci."
+		},
+		"tethys-odysseus": {
+			"title": "Kráter Odysseus",
+			"caption": {
+				"simple": "Ten velký kulatý útvar je kráter. Kdyby kráter zabíral na Zemi stejně velkou část, byl by velký jako Rusko, největší stát.",
+				"standard": "Odysseus, vpravo, je široký 450 kilometrů, a to na měsíci, který má napříč jen 1062 kilometrů. Kráter zabírající stejně velkou část Země by byl tak velký jako Rusko."
+			},
+			"alt": "Šedá koule s krátery a s velmi širokou, na pohled hladkou kulatou pánví vpravo."
+		},
+		"calypso-close": {
+			"title": "Calypso zblízka",
+			"caption": {
+				"simple": "Calypso je maličký měsíc. Letí kolem Saturnu za větším měsícem Tethys.",
+				"standard": "Nepravidelná Calypso následuje větší měsíc Tethys po stejné dráze kolem Saturnu."
+			},
+			"alt": "Malý protáhlý špičatý měsíc s krátery."
+		},
+		"polydeuces-magnified": {
+			"title": "Maličký Polydeuces",
+			"caption": {
+				"simple": "Tahle rozmazaná šmouha je maličký měsíc jménem Polydeuces. Objevila ho sonda Cassini.",
+				"standard": "Zvětšený pohled na Polydeuces, široký asi 3 kilometry. Objevila ho sonda Cassini; dělí se o dráhu s měsícem Dione."
+			},
+			"alt": "Malý rozmazaný bílý ovál na černém pozadí."
+		},
+		"dione-and-saturn": {
+			"title": "Dione zblízka",
+			"caption": {
+				"simple": "Tohle je měsíc Dione. Za ním je planeta Saturn se svými prstenci. Obrázek je složený z 9 snímků.",
+				"standard": "Mozaika měsíce Dione se Saturnem a jeho prstenci v pozadí, pořízená krátce před posledním blízkým průletem sondy Cassini. Níže a napravo od středu je velká pánev Evander."
+			},
+			"alt": "Velký šedý měsíc s krátery vyplňuje záběr, za ním bledý Saturn."
+		},
+		"dione-bright-cliffs": {
+			"title": "Ledové útesy",
+			"caption": {
+				"simple": "Bílé čáry na Dione jsou vysoké útesy z ledu.",
+				"standard": "Jasné pruhy napříč Dione jsou vysoké ledové útesy podél prasklin. Sondy Voyager je viděly jen jako jemné proužky."
+			},
+			"alt": "Šedý měsíc protkaný spletí jasných tenkých čar."
+		},
+		"dione-before-saturn": {
+			"title": "Dione před Saturnem",
+			"caption": {
+				"simple": "Bílá Dione letí před žlutým a modrým Saturnem. Prstence vypadají jako tenké čáry.",
+				"standard": "Bledá Dione před zlatavým a modrým Saturnem, v barvách blízkých tomu, co by viděly oči. Prstence vypadají jako tenké proužky."
+			},
+			"alt": "Bílý měsíc před jemnými barvami Saturnu, nahoře stíny prstenců a dole prstence."
+		},
+		"helene-close": {
+			"title": "Pruhy na měsíci Helene",
+			"caption": {
+				"simple": "Helene je malý měsíc, který obíhá kolem Saturnu před měsícem Dione. Má na sobě dlouhé pruhy.",
+				"standard": "Helene obíhá kolem Saturnu před větším měsícem Dione. Jemný materiál zřejmě sklouzával dolů a zanechal po sobě pruhy."
+			},
+			"alt": "Napůl osvětlený nepravidelný měsíc pokrytý jemnými rozvětvenými pruhy."
+		},
+		"helene-flyby": {
+			"title": "Pomačkaný měsíček",
+			"caption": {
+				"simple": "Tohle je jiná strana malé Helene, jak ji viděla sonda Cassini, když letěla kolem.",
+				"standard": "Jiná strana měsíce Helene, širokého asi 35 kilometrů, jak ji při průletu viděla sonda Cassini."
+			},
+			"alt": "Malý drsný hranatý měsíc."
+		},
+		"rhea-full-disc": {
+			"title": "Rhea plná kráterů",
+			"caption": {
+				"simple": "Rhea je druhý největší měsíc Saturnu. Je pokrytá kulatými jámami po vesmírných kamenech, které do ní narazily.",
+				"standard": "Mozaika z 21 snímků ukazuje Rheu, druhý největší měsíc Saturnu, pokrytou krátery po nesčetných dávných dopadech."
+			},
+			"alt": "Celý šedý kotouč hustě posetý krátery."
+		},
+		"rhea-bright-splat": {
+			"title": "Čerstvý cákanec",
+			"caption": {
+				"simple": "Do Rhey narazil vesmírný kámen. Rozstříkl kolem sebe jasný čistý led.",
+				"standard": "Mladý kráter na Rhee rozmetal jasný led daleko po tmavším povrchu v okolí."
+			},
+			"alt": "Šedý měsíc s jasným cákancem paprsků ve tvaru hvězdy v dolní části."
+		},
+		"titan-orange-globe": {
+			"title": "Oranžový měsíc",
+			"caption": {
+				"simple": "Takhle by Titan viděly tvoje oči. Hustý oranžový vzduch zakrývá povrch.",
+				"standard": "Titan v přirozených barvách. Hustý oranžový opar zakrývá celý povrch a nad jižním pólem je vidět slabá modrá vrstva."
+			},
+			"alt": "Neostrá oranžová koule s tenkým namodralým okrajem na černé obloze."
+		},
+		"titan-haze-layers": {
+			"title": "Vrstvy na obloze",
+			"caption": {
+				"simple": "Tohle je okraj oblohy na Titanu. Nad hustým oranžovým oparem se vznášejí tenké modré vrstvy.",
+				"standard": "Okraj Titanu v přirozených barvách. Vysoko nad oranžovým smogem leží tenké namodralé vrstvy oparu, které vznikají, když sluneční světlo rozkládá plyn metan."
+			},
+			"alt": "Zakřivený okraj Titanu, dole oranžový, s navrstvenými modrými a fialovými pásy oparu na černém pozadí."
+		},
+		"titan-sea-glint": {
+			"title": "Slunce se blýská na jezeře",
+			"caption": {
+				"simple": "Na jezeře na Titanu se třpytí sluneční světlo. V jezeře není voda. Je v něm látka, která by na Zemi byla plynem, jako plyn, na kterém se vaří. Na Titanu je taková zima, že je tam kapalná.",
+				"standard": "V infračerveném světle je vidět, jak se Slunce odráží od hladkého jezera blízko severního pólu Titanu. V jezeře není voda, ale kapalné uhlovodíky, například metan."
+			},
+			"alt": "Tmavý kotouč s oranžovým okrajem a jednou jasnou skvrnou odraženého světla nahoře."
+		},
+		"titan-infrared-surface": {
+			"title": "Pohled skrz opar",
+			"caption": {
+				"simple": "Naše oči přes opar Titanu nevidí. Zvláštní kamera ano. Ukazuje tmavé písčité pláně a světlou vysočinu. Barvy nejsou skutečné.",
+				"standard": "Infračervená mozaika v nepravých barvách vidí skrz opar až na povrch Titanu, na tmavá pole dun a světlé vysočiny."
+			},
+			"alt": "Nazelenalá koule s tmavými skvrnami a světlými oblastmi, poskládaná z několika pruhů."
+		},
+		"titan-before-saturn": {
+			"title": "Titan před Saturnem",
+			"caption": {
+				"simple": "Titan se vznáší před obří planetou Saturn a jejími prstenci. Titan je měsíc větší než planeta Merkur.",
+				"standard": "Titan prochází před Saturnem a tenkou linkou jeho prstenců, ve skutečných barvách. Měsíc měří napříč asi 5150 kilometrů."
+			},
+			"alt": "Oranžový měsíc před tenkou linkou prstenců, napravo část bledě žluté koule Saturnu."
+		},
+		"titan-ground-huygens": {
+			"title": "Půda na Titanu",
+			"caption": {
+				"simple": "Na Titanu přistála malá sonda a vyfotila tenhle snímek. Kulaté kameny jsou nejspíš z ledu, zmrzlého natvrdo jako skála.",
+				"standard": "Povrch Titanu, jak ho viděla sonda Huygens; barvy byly doplněny podle jejích měření. Oblé oblázky jsou pravděpodobně z vodního ledu."
+			},
+			"alt": "Oblé světlé kameny na rovné zemi pod zamženou oranžovou oblohou."
+		},
+		"hyperion-sponge": {
+			"title": "Měsíc jako houba",
+			"caption": {
+				"simple": "Hyperion vypadá jako mycí houba. Uvnitř je plný děr, a tak do něj kameny z vesmíru dělají hluboké důlky.",
+				"standard": "Mozaika Hyperionu, který vypadá jako mycí houba. Je tak lehký a děravý, že do něj nárazy vtlačují jámy."
+			},
+			"alt": "Šedé nepravidelné těleso pokryté hlubokými jámami s ostrými okraji."
+		},
+		"hyperion-portrait": {
+			"title": "Hrbolatý svět, který se převaluje",
+			"caption": {
+				"simple": "Hyperion není kulatý. Při obíhání Saturnu se pořád převaluje.",
+				"standard": "Hyperion není kulatý a na své dráze se nepředvídatelně převaluje. Dobře tu vyniknou jeho jámy s tmavým dnem."
+			},
+			"alt": "Důlkovaný měsíc ve tvaru brambory na černém pozadí."
+		},
+		"iapetus-bright-side": {
+			"title": "Dvoubarevný měsíc",
+			"caption": {
+				"simple": "Iapetus má dvě barvy. Jedna strana je světlá jako sníh. Druhá je tmavá. Barvy jsou tu trochu upravené.",
+				"standard": "Mozaika Iapeta v nepravých barvách: jedna strana je ze světlého ledu, druhou pokrývá tmavý materiál, který přetéká i přes okraj."
+			},
+			"alt": "Světlá koule s krátery a tmavou skvrnou podél pravé strany."
+		},
+		"iapetus-dark-side-ridge": {
+			"title": "Tmavá strana a její hřeben",
+			"caption": {
+				"simple": "Tohle je tmavá strana Iapeta. Kolem jeho středu se táhne dlouhý pás hor, jako šev na míči.",
+				"standard": "Tmavá polovina Iapeta, zvaná Cassini Regio, na mozaice ze čtyř snímků. Úzký horský hřeben běží téměř přesně po rovníku."
+			},
+			"alt": "Tmavá koule s krátery a přes ni tenký rovný hřeben, v dolní části nalevo."
+		},
+		"iapetus-ridge-profile": {
+			"title": "Hory na okraji",
+			"caption": {
+				"simple": "Z Iapeta tu vidíme jen tenký proužek. Hrbol na okraji je řada velmi vysokých hor.",
+				"standard": "Mozaika srpku Iapeta v nepravých barvách. Proti černé obloze vystupuje jeho rovníkový hřeben jako malý špičatý hrbol na vnějším okraji."
+			},
+			"alt": "Tenký zahnutý srpek se špičatým hrbolem na vnějším okraji."
+		},
+		"phoebe-face": {
+			"title": "Tmavý cizinec",
+			"caption": {
+				"simple": "Phoebe je tmavá a plná kráterů. Kam do ní narazily kameny z vesmíru, tam zespodu prosvítá světlý led.",
+				"standard": "Mozaika měsíce Phoebe, tmavého a otlučeného, který je možná tělesem zachyceným z velké dálky. V čerstvých kráterech se ukazuje světlejší led ze spodních vrstev."
+			},
+			"alt": "Hrbolatý tmavý měsíc plný kráterů, se světlými skvrnami na stěnách některých z nich."
+		},
+		"phoebe-two-sides": {
+			"title": "Tam a zase zpátky",
+			"caption": {
+				"simple": "Sonda Cassini proletěla kolem měsíce Phoebe. Tyhle dva snímky ho ukazují před průletem a po něm, ze dvou stran.",
+				"standard": "Dva pohledy na Phoebe z jediného blízkého průletu sondy Cassini: jeden při přibližování a druhý při odletu, takže ukazují různé strany."
+			},
+			"alt": "Dva pohledy vedle sebe na hrbolatý měsíc s krátery, pokaždé osvětlený z jiné strany."
+		},
+		"cordelia-voyager2": {
+			"title": "Cordelia, pastýřka prstence",
+			"caption": {
+				"simple": "Vedle jasného prstence Uranu letí dva maličké měsíce. Vědci kolem každého nakreslili kroužek. Cordelia je tečka v dolním kroužku. Ten druhý je Ophelia.",
+				"standard": "Voyager 2 objevil dva malé měsíce, po jednom na každé straně nejjasnějšího prstence Uranu. Cordelia je tečka v kroužku s popiskem 1986U7, což bylo její první označení; tím druhým je Ophelia. Předpokládá se, že takové měsíce udržují prstenec úzký."
+			},
+			"alt": "Zrnitý šedý snímek, který protíná jeden jasný zahnutý prstenec a několik tenkých; po obou stranách jasného prstence je tečka v nakresleném kroužku s popiskem."
+		},
+		"ophelia-webb": {
+			"title": "Ophelia, tečka u prstenců",
+			"caption": {
+				"simple": "Ophelia je malá šmouha na spodku prstenců. Ta velká kulatá věc je planeta Uran s prstenci. Vědci do obrázku napsali jména měsíců.",
+				"standard": "Infračervený pohled Webbova dalekohledu na Uran, jeho prstence a 14 měsíců: Ophelia je malá šmouha při kraji vnějšího prstence, dole. Vědci do snímku vepsali jména a sestavili ho ze tří verzí dat."
+			},
+			"alt": "Uran a jeho prstence v modré a bílé na černém pozadí, kolem nich světelné body, každý se jménem; malá šmouha při kraji vnějšího prstence, dole má popisek Ophelia."
+		},
+		"cupid-webb": {
+			"title": "Cupid, tečka u prstenců",
+			"caption": {
+				"simple": "Cupid je malá tečka vlevo, pod prostředkem. Ta velká kulatá věc je planeta Uran s prstenci. Vědci do obrázku napsali jména měsíců.",
+				"standard": "Infračervený pohled Webbova dalekohledu na Uran, jeho prstence a 14 měsíců: Cupid je slabá tečka vlevo, pod středem. Vědci do snímku vepsali jména a sestavili ho ze tří verzí dat."
+			},
+			"alt": "Uran a jeho prstence v modré a bílé na černém pozadí, kolem nich světelné body, každý se jménem; slabá tečka vlevo, pod středem, má popisek Cupid."
+		},
+		"puck-voyager": {
+			"title": "Puck očima Voyageru 2",
+			"caption": {
+				"simple": "Puck je malý měsíc Uranu. Tenhle snímek pořídila vesmírná sonda, když letěla kolem.",
+				"standard": "Puck byl objeven na snímcích Voyageru 2, když se sonda blížila k Uranu. Tento pohled ho ukazuje jako malý, zaoblený svět."
+			},
+			"alt": "Malý zaoblený šedý tvar na černém pozadí."
+		},
+		"mab-hubble": {
+			"title": "Mab, čárka ve vlastním prstenci",
+			"caption": {
+				"simple": "Maličký měsíc Mab se při focení pohyboval, a tak je z něj krátká čárka. Prach z měsíce Mab tvoří slabý prstenec.",
+				"standard": "Dlouhé expozice Hubbleova dalekohledu rozmazaly měsíc Mab do krátké jasné čárky na vrcholu slabého vnějšího prstence Uranu. Prach vyražený z měsíce tento prstenec nejspíš doplňuje."
+			},
+			"alt": "Uran s tenkými prstenci; na vrcholu velmi slabého vnějšího prstence je krátká jasná čárka."
+		},
+		"miranda-south-mosaic": {
+			"title": "Miranda, měsíc ze záplat",
+			"caption": {
+				"simple": "Miranda je malý měsíc Uranu. Vypadá jako sešitá ze záplat. Hladké, hrbolaté a pruhované kusy leží vedle sebe.",
+				"standard": "Několik snímků Voyageru 2 spojených do jednoho pohledu na jih Mirandy. Stará krajina s krátery leží vedle podivných rýhovaných skvrn, jako by měsíc někdo sešil z kusů."
+			},
+			"alt": "Šedý kulatý měsíc s krátery a velkými plochami zahnutých a zalomených rýh."
+		},
+		"miranda-verona-rupes": {
+			"title": "Obří sráz Verona Rupes",
+			"caption": {
+				"simple": "Tohle je obrovský sráz na měsíci Uranu. Je vyšší než stěny Grand Canyonu na Zemi.",
+				"standard": "Hřbety a údolí na Mirandě přetínají zlomy. Pod středem a vpravo od něj se tyčí obrovský sráz, vyšší než stěny Grand Canyonu."
+			},
+			"alt": "Drsná šedá krajina s hřbety a níže napravo jasný strmý sráz vedle černého stínu."
+		},
+		"miranda-close-mosaic": {
+			"title": "Kde se stýkají záplaty Mirandy",
+			"caption": {
+				"simple": "Tyhle snímky vznikly zblízka a pak je lidé spojili. Řady kopců náhle končí tam, kde začíná jiný kus krajiny.",
+				"standard": "Mozaika z blízkého průletu Voyageru 2. Hřbety a údolí jedné oblasti ostře končí tam, kde začíná oblast sousední."
+			},
+			"alt": "Ostrý šedý pohled na měsíc s krátery, dlouhými zahnutými hřbety a jasnou zalomenou skvrnou."
+		},
+		"miranda-terrains": {
+			"title": "Stará a nová krajina",
+			"caption": {
+				"simple": "Stará krajina je plná kulatých jam, kterým se říká krátery. Pruhovaná krajina jich má méně, a tak je mladší.",
+				"standard": "Stýkají se tu nejméně tři druhy krajiny různého stáří: na jedné straně stará, krátery posetá země a na druhé pásy hřbetů a rýh."
+			},
+			"alt": "Okraj měsíce s krajinou plnou kráterů vedle širokých zahnutých pásů rýh."
+		},
+		"miranda-icy-face": {
+			"title": "Ledová tvář Mirandy",
+			"caption": {
+				"simple": "U Mirandy byla jen jediná vesmírná sonda: Voyager 2. Najdeš světlou špičatou skvrnu a pruhy u okraje?",
+				"standard": "Miranda, jak ji 24. ledna 1986 viděl Voyager 2 při jediné návštěvě, jakou jí kdy nějaká sonda věnovala. Stará krajina s malými krátery sousedí s pásy rýh a se světlou skvrnou, která končí ostrou špičkou."
+			},
+			"alt": "Kulatý šedý měsíc, téměř celý osvětlený, s malými krátery, pásy rýh u okrajů a světlou špičatou skvrnou."
+		},
+		"ariel-crescent": {
+			"title": "Rozpraskaná tvář Arielu",
+			"caption": {
+				"simple": "Ariel je měsíc Uranu. Má mnoho kráterů. Má také dlouhá údolí, jako velké praskliny.",
+				"standard": "Na této mozaice nejostřejších snímků Voyageru 2 je Ariel hustě posetý krátery a jeho povrch křižují dlouhá údolí a srázy. Kůra se v minulosti roztrhala."
+			},
+			"alt": "Zčásti osvětlený šedý měsíc s malými krátery a dlouhými rozvětvenými údolími."
+		},
+		"ariel-colour": {
+			"title": "Údolí na Arielu v barvě",
+			"caption": {
+				"simple": "Přes Ariel vedou dlouhá údolí. Země se rozlámala a některé kusy klesly dolů.",
+				"standard": "Barevný pohled na krajinu s krátery, kterou přetínají srázy a údolí s plochým dnem, vzniklá poklesem bloků kůry."
+			},
+			"alt": "Část hnědošedého měsíce se světlými skvrnami a dlouhými tmavými údolími."
+		},
+		"umbriel-closest": {
+			"title": "Tmavý Umbriel",
+			"caption": {
+				"simple": "Umbriel je nejtmavší z velkých měsíců Uranu. Je pokrytý krátery. Nahoře má světlý kroužek.",
+				"standard": "Nejpodrobnější snímek Umbrielu, nejtmavšího z velkých měsíců Uranu, od Voyageru 2 ukazuje jižní polovinu plnou kráterů a jasný prstenec nahoře poblíž okraje."
+			},
+			"alt": "Matně šedý měsíc plný kráterů s malým světlým kroužkem nahoře u okraje."
+		},
+		"titania-colour": {
+			"title": "Titania, největší měsíc Uranu",
+			"caption": {
+				"simple": "Titania je největší měsíc Uranu. U jejího okraje je dlouhý hluboký příkop.",
+				"standard": "Barevný obrázek sestavený ze snímků Voyageru 2. Poblíž rozhraní dne a noci je vidět dlouhý útvar podobný příkopu."
+			},
+			"alt": "Šedohnědý kulatý měsíc s krátery a dlouhým příkopem u pravého okraje."
+		},
+		"titania-highest": {
+			"title": "Zlomová údolí na Titanii",
+			"caption": {
+				"simple": "Tohle je nejostřejší snímek Titanie. Ukazuje mnoho kráterů a dlouhých prasklin.",
+				"standard": "Nejostřejší snímek Titanie od Voyageru 2. Starý povrch pokrývají krátery různých velikostí a táhnou se přes něj dlouhá zlomová údolí."
+			},
+			"alt": "Zčásti osvětlený šedý měsíc s mnoha krátery a údolími se světlými okraji."
+		},
+		"oberon-closest": {
+			"title": "Jasné krátery na Oberonu",
+			"caption": {
+				"simple": "Oberon je ledový měsíc Uranu. Kolem jeho velkých kráterů se rozbíhají světlé pruhy.",
+				"standard": "Oberon je nejvzdálenější z velkých měsíců Uranu. Velké krátery v jeho ledovém povrchu obklopují světlé paprsky vyvrženého materiálu."
+			},
+			"alt": "Kulatý šedavý měsíc se světlými hvězdicovitými cákanci a tmavými skvrnami."
+		},
+		"larissa-voyager": {
+			"title": "Dva pohledy na Larissu",
+			"caption": {
+				"simple": "Larissa je malý tmavý měsíc Neptunu. Je hrbolatá a má pár kráterů.",
+				"standard": "Snímky Voyageru 2 ukazují Larissu jako nepravidelný tmavý měsíček, na kterém je zřejmě několik kráterů."
+			},
+			"alt": "Dva zrnité pohledy na nepravidelný šedý měsíc vedle sebe."
+		},
+		"hippocamp-hubble": {
+			"title": "Hippocamp, nalezený na starých snímcích",
+			"caption": {
+				"simple": "Maličký měsíc Hippocamp je slabá tečka v kroužku. Modrá koule uprostřed je jeho planeta Neptun. Vědci do obrázku napsali jména.",
+				"standard": "Hippocamp je slabá tečka v kroužku. Objevili ho v roce 2013 na snímcích, které Hubbleův dalekohled pořídil o řadu let dříve. Jména jsou vepsána do obrázku a doprostřed byl vložen barevný pohled na Neptun."
+			},
+			"alt": "Dvě zrnitá šedá pole a mezi nimi modrý Neptun; bílé tečky a části prstenců mají popisky a slabá tečka v kroužku vpravo je označena Hippocamp."
+		},
+		"proteus-voyager": {
+			"title": "Proteus, tmavý hrbolatý měsíc",
+			"caption": {
+				"simple": "Proteus je měsíc Neptunu. Není kulatý jako míč. Je hrbolatý a tmavý.",
+				"standard": "Tento snímek Protea pořídil Voyager 2 při průletu. Měsíc není koule: má hranatý tvar a otlučený povrch."
+			},
+			"alt": "Tmavě šedý, drsný, trochu hranatý měsíc."
+		},
+		"triton-global": {
+			"title": "Růžová ledová čepička Tritonu",
+			"caption": {
+				"simple": "Triton je největší měsíc Neptunu. Je na něm veliká zima. Na růžovém ledu jsou tmavé pruhy od plynu, který vystřelil ze země. Část barev pochází ze světla, které naše oči nevidí.",
+				"standard": "Mozaika největšího měsíce Neptunu. Barvy vznikly ze snímků přes oranžový, fialový a ultrafialový filtr, takže neodpovídají úplně tomu, co by viděly oči. Narůžovělý led dole je jižní polární čepička; tmavé pruhy na ní zřejmě pocházejí z výtrysků podobných gejzírům."
+			},
+			"alt": "Měsíc s narůžovělou spodní částí s tmavými pruhy a modrozelenou horní částí."
+		},
+		"triton-cantaloupe": {
+			"title": "Krajina jako slupka melounu",
+			"caption": {
+				"simple": "Hrbolatá krajina uprostřed vypadá jako slupka melounu. Tento pohled je složený ze snímků a rozložený do plochy jako mapa. Barvy jsou změněné, aby byly vidět rozdíly.",
+				"standard": "Mozaika pruhu Tritonu v nepravých barvách, rozložená do plochy jako mapa. Šedomodré oblasti uprostřed se říká kantalupový terén, protože její hrbolatý povrch připomíná slupku melounu cantaloupe."
+			},
+			"alt": "Dlouhý pruh růžové a modrošedé krajiny s jamami, prasklinami a tmavými pruhy."
+		},
+		"triton-south-streaks": {
+			"title": "Tmavé pruhy na jižní čepičce",
+			"caption": {
+				"simple": "Na světlém ledu Tritonu leží tmavé šmouhy. Barvy jsou změněné, aby byly lépe vidět.",
+				"standard": "Bližší pohled v nepravých barvách na světlý jižní led Tritonu, posetý tmavými pruhy. Je složený ze snímků přes tři filtry."
+			},
+			"alt": "Růžovofialová krajina s mnoha krátkými tmavými pruhy a zvlněným světlým okrajem."
+		},
+		"triton-flooded-basins": {
+			"title": "Zaplavené pánve na Tritonu",
+			"caption": {
+				"simple": "Tahle plochá místa na Tritonu vypadají jako zamrzlá jezera. Kdysi dávno vystoupilo z nitra měsíce něco tekutého, zaplnilo prohlubně a ztvrdlo mrazem.",
+				"standard": "Dvě široké prohlubně na Tritonu, možná staré impaktní pánve, byly několikrát zaplaveny, roztály a znovu zamrzly. V tomto záběru širokém asi 500 km je tak málo kráterů, že se povrch musel obnovit zevnitř."
+			},
+			"alt": "Šedá krajina viděná shora: uprostřed velká hladká pánev se zvlněným okrajem a kolem ní drsná svraštělá země."
+		},
+		"triton-neptune-crescents": {
+			"title": "Dva srpky",
+			"caption": {
+				"simple": "Sonda se při odletu ohlédla. Velký oblouk je Neptun. Maličký oblouk pod ním je jeho měsíc Triton.",
+				"standard": "Voyager 2 se při odletu ohlédl na tenký srpek Neptunu a pod ním na malý srpek Tritonu."
+			},
+			"alt": "Velký tenký jasný srpek nad maličkým srpkem na černém pozadí."
+		},
+		"nereid-voyager": {
+			"title": "Nereida z velké dálky",
+			"caption": {
+				"simple": "Nereida je malý měsíc Neptunu. Sonda byla velmi daleko, a tak je snímek rozmazaný.",
+				"standard": "Jediný pohled Voyageru 2 na Nereidu, ze vzdálenosti asi 4,7 milionu kilometrů. Je rozmazaný, ale prozrazuje velikost měsíce a kolik světla odráží."
+			},
+			"alt": "Malá rozmazaná světlá skvrna na černém pozadí."
+		},
+		"ceres-color": {
+			"title": "Ceres ve svých barvách",
+			"caption": {
+				"simple": "Tohle je Ceres, malý kulatý svět mezi Marsem a Jupiterem. Je šedohnědý a pokrytý kulatými jámami, kterým se říká krátery.",
+				"standard": "Ceres zhruba tak, jak by ho viděly tvé oči: šedohnědá trpasličí planeta plná kráterů, největší těleso mezi Marsem a Jupiterem. Obrázek skládá snímky sondy Dawn přes červený, zelený a modrý filtr a barvu spočítali vědci."
+			},
+			"alt": "Šedohnědá koule pokrytá krátery, osvětlená zprava, na černém pozadí."
+		},
+		"ceres-occator": {
+			"title": "Jasné skvrny v kráteru Occator",
+			"caption": {
+				"simple": "Uvnitř tohoto kráteru jsou velmi jasná místa. Vypadají jako sníh, ale jsou to slané látky, které zůstaly na zemi.",
+				"standard": "V kráteru Occator leží nejjasnější povrch na Ceresu. Tato mozaika z nejnižších oběžných drah sondy Dawn ukazuje kupoli v jámě s hladkými stěnami uprostřed jasné skvrny."
+			},
+			"alt": "Velký kráter se zářivě bílými skvrnami uprostřed v šedé krajině plné kráterů, poskládaný z mnoha snímků."
+		},
+		"ceres-ahuna-mons": {
+			"title": "Ahuna Mons, osamělá hora",
+			"caption": {
+				"simple": "Tahle hora stojí na Ceresu úplně sama. Na jednom jejím prudkém svahu jsou jasné pruhy.",
+				"standard": "Ahuna Mons se sama tyčí z povrchu Ceresu plného kráterů a po jednom jejím prudkém svahu sbíhají jasné pruhy. Je to mozaika snímků pořízených sondou Dawn."
+			},
+			"alt": "Pohled shora na strmou horu s jedním jasně pruhovaným svahem vedle kulatého kráteru na šedém povrchu."
+		},
+		"ceres-occator-and-ahuna": {
+			"title": "Jasné skvrny a hora pohromadě",
+			"caption": {
+				"simple": "Tady vidíš najednou dvě slavná místa na Ceresu. Jedno je kráter s jasnými skvrnami. Druhé je hora, která vyčnívá na okraji.",
+				"standard": "Kráter Occator s jasnými skvrnami a hora Ahuna Mons, která se rýsuje jako hrbol na okraji Ceresu, jsou vidět na jednom snímku. Oba útvary jsou mladé a napovídají, že se uvnitř trpasličí planety nedávno něco dělo."
+			},
+			"alt": "Část Ceresu s krátery, s malými bílými skvrnami blízko spodku a malým hrbolkem na pravém kraji.",
+			"marks": {
+				"occator": "Occator",
+				"ahuna": "Ahuna Mons"
+			}
+		},
+		"pluto-enhanced-color": {
+			"title": "Pluto se zesílenými barvami",
+			"caption": {
+				"simple": "Tohle je Pluto. Vyfotila ho vesmírná sonda, která kolem něj proletěla. Barvy jsou zesílené, aby šly rozeznat různé druhy povrchu.",
+				"standard": "New Horizons poprvé uviděla Pluto zblízka. Barvy jsou zesílené, aby vynikly rozdíly: bledě modré, žluté a sytě červené odstíny označují různé druhy povrchu."
+			},
+			"alt": "Koule Pluta se světlou oblastí ve tvaru srdce, tmavě červeným povrchem vlevo a modrobílým povrchem nahoře."
+		},
+		"pluto-heart": {
+			"title": "Srdce na Plutu",
+			"caption": {
+				"simple": "Pluto má obrovskou světlou skvrnu ve tvaru srdce. Vesmírná sonda ji vyfotila těsně předtím, než proletěla kolem.",
+				"standard": "Obrovská bledá oblast ve tvaru srdce hledí vstříc sondě New Horizons den před největším přiblížením. Byl to poslední a nejostřejší snímek poslaný domů před průletem."
+			},
+			"alt": "Béžová koule s velkou světlou skvrnou ve tvaru srdce v dolní polovině."
+		},
+		"pluto-sputnik-planitia": {
+			"title": "Sputnik Planitia, ledová pláň",
+			"caption": {
+				"simple": "Levá strana srdce na Plutu je velmi hladká pláň z ledu. Zem kolem ní je hrbolatá.",
+				"standard": "Hladká levá polovina srdce je Sputnik Planitia, ledová pláň obklopená drsnějším terénem s krátery. Je tu složeno několik snímků sondy New Horizons."
+			},
+			"alt": "Černobílý pohled zblízka na velmi hladkou světlou pláň obklopenou drsnými kopci a povrchem plným jamek."
+		},
+		"pluto-mountains": {
+			"title": "Ledové hory při západu Slunce",
+			"caption": {
+				"simple": "Pluto má vysoké hory z ledu hned vedle rovné ledové pláně. Na obloze nad nimi se vznášejí tenké vrstvy oparu.",
+				"standard": "Při pohledu zpět směrem ke Slunci uviděla sonda New Horizons rozeklané ledové hory vysoké až 3 500 metrů vedle rovné ledové pláně a vrstvy oparu nad obzorem."
+			},
+			"alt": "Černobílý pohled přes drsné hory a hladkou pláň k zakřivenému obzoru s tenkými pásy oparu."
+		},
+		"pluto-shoreline-close": {
+			"title": "Pobřeží srdce na Plutu",
+			"caption": {
+				"simple": "Tenhle dlouhý úzký obrázek ukazuje povrch Pluta velmi zblízka: drsnou krajinu, hory a pak okraj hladké ledové pláně. Barvy jsou zesílené.",
+				"standard": "Pruh složený z několika nejostřejších snímků Pluta vede přes rozbrázděný terén a hory až k okraji ledové pláně. Mozaika má zesílené barvy."
+			},
+			"alt": "Dlouhý úzký pruh krajiny: povrch plný jamek, zubaté načervenalé hory a hladký světlý led rozdělený na políčka."
+		},
+		"pluto-blue-haze": {
+			"title": "Modrá obloha Pluta",
+			"caption": {
+				"simple": "Slunce se schovává za Plutem. Jeho světlo rozzařuje řídký vzduch kolem Pluta do modra, jako prstenec.",
+				"standard": "Když je Slunce za Plutem, jeho opar září jako modrý prstenec. Počítačový program spojil modré, červené a infračervené snímky tak, aby se výsledek blížil tomu, co by vidělo lidské oko."
+			},
+			"alt": "Černý kotouč obklopený tenkým zářícím modrým prstencem."
+		},
+		"makemake-hubble": {
+			"title": "Makemake a jeho drobný měsíc",
+			"caption": {
+				"simple": "Makemake je malý svět velmi daleko od Slunce. I vesmírný dalekohled vidí jen jasnou tečku. Slabé smítko nad ní je jeho malý měsíc.",
+				"standard": "Makemake je tak daleko, že ho i Hubble vidí jen jako jasný bod s paprsky. Těsně nad ním je slabé smítko jeho malého měsíce."
+			},
+			"alt": "Jasný bílý bod se čtyřmi paprsky na černém pozadí a těsně nad ním velmi slabá tečka.",
+			"marks": {
+				"moon": "Měsíc Makemake"
+			}
+		},
+		"eris-hubble": {
+			"title": "Eris a její měsíc Dysnomia",
+			"caption": {
+				"simple": "Velká jasná tečka je Eris, malý svět velmi daleko. Maličká tečka vedle ní je její měsíc. Červená barva je přidaná.",
+				"standard": "Eris je jasný bod uprostřed a její měsíc Dysnomia je malá tečka nalevo od ní. Eris je asi tak velká jako Pluto, ale mnohem dál od Slunce. Červená není její skutečná barva."
+			},
+			"alt": "Jasná tečka s mnohem menší tečkou nalevo na tmavě červeném pozadí."
+		},
+		"bennu-whole": {
+			"title": "Planetka Bennu",
+			"caption": {
+				"simple": "Tohle je Bennu, malá planetka. Vesmírná sonda pořídila mnoho snímků a ty se spojily do jednoho. Bennu je pokrytá kameny.",
+				"standard": "Dvanáct snímků sondy OSIRIS-REx spojených do jednoho pohledu na Bennu ze vzdálenosti 24 km. Malá planetka je celá pokrytá kameny a balvany."
+			},
+			"alt": "Šedá planetka zhruba kosočtverečného tvaru pokrytá balvany na pozadí černého vesmíru."
+		},
+		"bennu-boulder-horizon": {
+			"title": "Balvany na okraji Bennu",
+			"caption": {
+				"simple": "Po celé Bennu leží velké kameny. Za nimi je černé nebe. Obrázek ukazuje kousek široký asi jako délka plaveckého bazénu.",
+				"standard": "Pohled zblízka ze 3,4 km ukazuje povrch Bennu zavalený balvany a za ním černý vesmír. Záběr je široký asi 50 metrů."
+			},
+			"alt": "Svah posetý šedými kameny a balvany, který končí zubatým okrajem proti černému vesmíru."
+		},
+		"bennu-boulders-south": {
+			"title": "Koberec z balvanů",
+			"caption": {
+				"simple": "Bennu tvoří spousta kamenů, které drží pohromadě jen volně. Tady vidíš velké i malé.",
+				"standard": "Pohled přes jižní polovinu Bennu do vesmíru, pořízený zhruba z 5 km. Ukazuje, kolik je tu balvanů všech velikostí."
+			},
+			"alt": "Nespočet tmavošedých kamenů pokrývá zakřivený povrch planetky, na dvou stranách je černý vesmír."
+		},
+		"eros-six-views": {
+			"title": "Eros se otáčí",
+			"caption": {
+				"simple": "Tohle je vesmírná skála Eros, viděná šestkrát, jak se otáčí. Je dlouhá, hrbolatá a celá světle hnědá.",
+				"standard": "Šest pohledů pořízených, když se sonda NEAR Shoemaker blížila, ukazuje, jak zvláštní tvar má Eros z různých stran, i jeho rovnoměrnou karamelovou barvu."
+			},
+			"alt": "Šest obrázků světle hnědé protáhlé planetky, každý z jiné strany."
+		},
+		"eros-before-landing": {
+			"title": "Chvíli před přistáním",
+			"caption": {
+				"simple": "Tohle vyfotila vesmírná sonda těsně před tím, než přistála na Erosu. Na zemi vidíš kamínky i velké kameny.",
+				"standard": "NEAR Shoemaker pořídila tento snímek z výšky 250 metrů cestou dolů na Eros. Záběr je široký jen 12 metrů: je vidět každý kámen a balvan."
+			},
+			"alt": "Šedý prašný povrch posetý kameny a balvany, které vrhají stíny."
+		},
+		"vesta-full": {
+			"title": "Vesta",
+			"caption": {
+				"simple": "Tohle je Vesta, jedna z největších skal mezi Marsem a Jupiterem. Najdeš tři krátery, které vypadají jako sněhulák?",
+				"standard": "Mozaika z nejlepších pohledů sondy Dawn na obří planetku Vestu. Blízko vrcholu, na levé straně, jsou tři krátery nad sebou jako sněhulák."
+			},
+			"alt": "Hrbolatá šedá planetka s mnoha krátery, z nichž tři jsou v řadě blízko vrcholu, na levé straně."
+		},
+		"vesta-south-pole-mountain": {
+			"title": "Obří hora na jižním pólu Vesty",
+			"caption": {
+				"simple": "Na spodku Vesty stojí uvnitř obrovského kráteru obří hora. Je mnohem vyšší než nejvyšší hora na Zemi.",
+				"standard": "Proti černému vesmíru je vidět horu, která se zvedá asi 15 kilometrů nade dno obrovského kráteru na jižním pólu Vesty, mnohem výš než Mount Everest."
+			},
+			"alt": "Rýhovaná dolní část planetky s krátery a širokým vrcholem, který vyčnívá proti černému pozadí."
+		},
+		"vesta-snowman": {
+			"title": "Krátery Sněhulák",
+			"caption": {
+				"simple": "Tyhle kulaté jámy vznikly, když do Vesty narazily kameny z vesmíru. Dohromady vypadají jako sněhulák.",
+				"standard": "Bližší pohled sondy Dawn na krátery, kterým její tým přezdíval Sněhulák. Na snímku je malé měřítko."
+			},
+			"alt": "Velké překrývající se krátery na světlém a tmavošedém povrchu s malým žlutým měřítkem."
+		},
+		"arrokoth-closest": {
+			"title": "Arrokoth, dva světy spojené v jeden",
+			"caption": {
+				"simple": "Arrokoth je malý ledový svět velmi daleko. Vypadá jako dvě slepené hroudy, trochu jako sněhulák.",
+				"standard": "New Horizons pořídila tento snímek 6 700 km od Arrokothu, několik minut před největším přiblížením. Dvě zaoblené části jsou slepené k sobě; snímek byl zaostřen, aby vynikly jamky a kopce."
+			},
+			"alt": "Šedý objekt ze dvou zaoblených laloků, z nichž jeden je menší, spojených jasným krčkem, s mělkými jamkami."
+		},
+		"encke-trail": {
+			"title": "Kometa Encke a stopa drobků",
+			"caption": {
+				"simple": "Tenhle obrázek ukazuje teplo, které naše oči nevidí. Kometa je ta jasná skvrna. Dlouhá čára je stopa kamínků, které po ní zůstaly. Některé z nich dělají na Zemi padající hvězdy.",
+				"standard": "Infračervený snímek ze Spitzerova vesmírného dalekohledu: kometa Encke se pohybuje podél dlouhé stopy štěrku, kterou zanechala na své dráze. Země jí každý rok prochází, a díky tomu máme meteorický roj Tauridy."
+			},
+			"alt": "Zářivá oranžovobílá tečka s dlouhou slabou šikmou čárou na tmavě červené obloze."
+		},
+		"67p-two-lobes": {
+			"title": "Kometa ve tvaru kachny",
+			"caption": {
+				"simple": "Tahle kometa má velkou a malou část, spojené jako tělo a hlava kachny. Vylétá z ní plyn a prach.",
+				"standard": "Kometa 67P se skládá ze dvou hrud spojených úzkým krkem. Proudí z ní výtrysky plynu a prachu, zvýrazněné zpracováním obrazu."
+			},
+			"alt": "Šedé jádro komety ze dvou zaoblených hrud spojených tenkým krkem, kolem něj slabé výtrysky."
+		},
+		"67p-jet": {
+			"title": "Výtrysk z komety",
+			"caption": {
+				"simple": "Slunce zahřívá led v kometě. Led se mění v plyn, tryská ven a nese s sebou prach.",
+				"standard": "Jak Slunce zahřívá led komety, z jejího krku vyráží jasný výtrysk plynu a prachu. Rosetta byla vzdálená 124 kilometrů."
+			},
+			"alt": "Dvoulaločná kometa v dálce s jasným vějířem hmoty tryskajícím z jejího středu vzhůru."
+		},
+		"67p-close-up": {
+			"title": "Útesy a hladká místa",
+			"caption": {
+				"simple": "Zblízka má kometa útesy, balvany a hladká prašná místa.",
+				"standard": "Mozaika čtyř snímků ze vzdálenosti 28 kilometrů ukazuje na kometě skalní útesy, balvany a hladké prašné plochy."
+			},
+			"alt": "Rozeklaná šedá hmota s útesy a rovnými plochami, napůl ve stínu."
+		},
+		"67p-perihelion": {
+			"title": "Nejblíž ke Slunci",
+			"caption": {
+				"simple": "Tady je kometa tak blízko Slunci, jak jen se dostane. Na kometu je jí hodně teplo, proto z ní proudí spousta plynu a prachu.",
+				"standard": "Snímek pořízený hodinu před tím, než byla kometa nejblíže Slunci a byla velmi aktivní. Rosetta byla tehdy od komety asi 327 kilometrů."
+			},
+			"alt": "Malé jádro komety v dálce, z něhož se vějířovitě rozbíhá mnoho slabých výtrysků."
+		},
+		"halebopp-over-city-lights": {
+			"title": "Hale-Bopp z raketoplánu",
+			"caption": {
+				"simple": "Tohle vyfotili astronauti z vesmíru. Kometa svítí nad okrajem Země. Oranžové čáry jsou světla měst dole.",
+				"standard": "Astronauti na palubě raketoplánu Columbia vyfotografovali kometu Hale-Bopp při západu Slunce. Protože závěrka zůstala chvíli otevřená, jsou vidět hvězdy a světla měst dole se rozmazala do čar."
+			},
+			"alt": "Kometa se širokým ohonem nad tenkým barevným okrajem noční Země, dole oranžové čáry světel."
+		},
+		"halebopp-at-sunset": {
+			"title": "Kometa při západu Slunce",
+			"caption": {
+				"simple": "Kometa svítí ve tmě nad zářícím okrajem Země. Takhle ji viděli astronauti.",
+				"standard": "Kometa Hale-Bopp visí nad jasným lemem Země při západu Slunce, jak ji s dlouhou expozicí zachytila posádka Columbie."
+			},
+			"alt": "Kometa s krátkým vějířovitým ohonem nad zářivým modrým a zeleným pásem podél okraje Země."
+		},
+		"neowise-and-space-station": {
+			"title": "Kometa a vesmírná stanice",
+			"caption": {
+				"simple": "Ta rozmazaná věc s ohonem je kometa. Rovná čára je vesmírná stanice s lidmi uvnitř, která letí kolem.",
+				"standard": "Kometa NEOWISE viděná ze Západní Virginie. Rovná čára nad ní je Mezinárodní vesmírná stanice, která během 10sekundové expozice přelétala po obloze."
+			},
+			"alt": "Kometa s dlouhým vějířovitým ohonem na modré hvězdné obloze a nad ní tenká rovná čára.",
+			"marks": {
+				"station": "Vesmírná stanice"
+			}
+		},
+		"neowise-over-washington": {
+			"title": "NEOWISE před východem Slunce",
+			"caption": {
+				"simple": "Tuhle kometu mohli lidé vidět ze země bez dalekohledu. Takhle vypadala jednou brzy ráno.",
+				"standard": "Kometa NEOWISE na obloze nad Washingtonem před svítáním, viděná přes záři velkého města."
+			},
+			"alt": "Kometa s dlouhým slabým ohonem mířícím vzhůru na matné hnědošedé obloze."
+		},
+		"neowise-from-space-station": {
+			"title": "NEOWISE z oběžné dráhy",
+			"caption": {
+				"simple": "Astronauti viděli kometu ze své vesmírné stanice. Pod ní září tenká vrstva modrého vzduchu kolem Země.",
+				"standard": "Astronauti na Mezinárodní vesmírné stanici viděli kometu nad modrým okrajem zemské atmosféry, nad Středozemním mořem."
+			},
+			"alt": "Malá kometa s ohonem na černé obloze nad zářivě modrým lemem Země."
+		},
+		"charon-enhanced": {
+			"title": "Charon ve zvýrazněných barvách",
+			"caption": {
+				"simple": "Charon je největší měsíc Pluta. Nahoře je načervenalý. Přes jeho prostředek vedou dlouhá hluboká údolí.",
+				"standard": "Největší měsíc Pluta v zesílených barvách, které ukazují rozdíly na povrchu. Severní pól pokrývá načervenalá čepička a středem se táhne pás kaňonů."
+			},
+			"alt": "Šedý kulatý měsíc s červenohnědým vrškem a dlouhými prasklinami přes prostředek."
+		},
+		"charon-canyons": {
+			"title": "Kaňony a pláně",
+			"caption": {
+				"simple": "Zblízka má Charon nahoře hluboká údolí a dole hladší krajinu. Malá koule ukazuje, kam se díváme.",
+				"standard": "Mozaika blízkých pohledů na Charon ve zvýrazněných barvách: nahoře kaňony rozlámaná vysočina s krátery, dole hladší zvlněné pláně. Malý glóbus ukazuje, kde to je."
+			},
+			"alt": "Vysoký pruh světlé krajiny s krátery a kaňony vedle malého obrázku celého měsíce."
+		},
+		"charon-young-terrain": {
+			"title": "Mladá tvář",
+			"caption": {
+				"simple": "Přes Charon vedou dlouhé srázy. Kráterů tu moc není, takže se krajina změnila až později.",
+				"standard": "Přes Charon se táhne pás srázů a příkopů. Kráterů je málo, což znamená, že se povrch přetvářel v době mnohem nedávnější, než se čekalo."
+			},
+			"alt": "Bledě hnědý měsíc s tmavým vrškem a řadou srázů přes prostředek."
+		},
+		"charon-landslides": {
+			"title": "Sesuvy v kaňonu",
+			"caption": {
+				"simple": "Tohle je obrovské údolí na Charonu. Po jeho stěnách kdysi sjely skály a led.",
+				"standard": "Serenity Chasma je velký kaňon na Charonu. Vědci tu objevili stopy dlouhých sesuvů, při nichž hornina a led doklouzaly daleko po dně."
+			},
+			"alt": "Šedá krajina se strmými stěnami kaňonu a vějířovitými stopami po sesuvech."
+		},
+		"charon-plutoshine": {
+			"title": "Charon ve svitu Pluta",
+			"caption": {
+				"simple": "Na téhle straně Charonu je noc. Jemné světlo přichází od Pluta, tak jako k nám v noci svítí Měsíc. Jasný oblouk vpravo je na slunci.",
+				"standard": "Noční strana Charonu osvětlená jen slabým slunečním světlem, které odráží Pluto. Srpek vpravo je na přímém slunci, které bylo pro tento snímek příliš jasné. New Horizons už měla Pluto za sebou."
+			},
+			"alt": "Matný kulatý měsíc s jasným bílým srpkem na pravé straně, před zrnitou tmavou oblohou s rozmazanými bílými hvězdami."
+		},
+		"styx-family": {
+			"title": "Malé měsíce Pluta vedle sebe",
+			"caption": {
+				"simple": "Tady jsou čtyři měsíčky Pluta. Styx patří k nejmenším. Velký oblouk dole je Charon.",
+				"standard": "Styx, Nix, Kerberos a Hydra ve stejném měřítku, dole okraj velkého měsíce Charon. Styx patří k nejmenším."
+			},
+			"alt": "Čtyři malé hrbolaté měsíce v řadě se jmény nad zahnutým okrajem velkého měsíce."
+		},
+		"nix-new-horizons": {
+			"title": "Nix a její načervenalá skvrna",
+			"caption": {
+				"simple": "Nix je maličký měsíc Pluta, vlevo. Má načervenalou skvrnu. Vpravo je Hydra.",
+				"standard": "Nix je vlevo, ve zvýrazněných barvách, s načervenalou skvrnou, která upoutala vědce. Hydra vpravo je černobílá."
+			},
+			"alt": "Dva malé hrbolaté měsíce na černém pozadí: narůžovělý ovál a šedý nepravidelný tvar."
+		},
+		"kerberos-new-horizons": {
+			"title": "Kerberos, dvě boule v jedné",
+			"caption": {
+				"simple": "Kerberos je velmi malý měsíc Pluta. Vypadá jako dvě boule slepené dohromady.",
+				"standard": "Čtyři snímky sondy New Horizons složené a doostřené. Zdá se, že drobný Kerberos tvoří dva spojené laloky."
+			},
+			"alt": "Rozmazaný tvar z velkého jasného laloku a menšího matného."
+		},
+		"hydra-new-horizons": {
+			"title": "Hydra, nepravidelný měsíček",
+			"caption": {
+				"simple": "Hydra je maličký měsíc Pluta, vpravo. Má hrbolatý tvar.",
+				"standard": "Hydra vpravo je malá a má nepravidelný tvar. Vlevo je Nix ve zvýrazněných barvách."
+			},
+			"alt": "Dva malé hrbolaté měsíce na černém pozadí: narůžovělý ovál a šedý nepravidelný tvar."
+		},
+		"makemake-moon-hubble": {
+			"title": "Měsíc skrytý v záři",
+			"caption": {
+				"simple": "Maličká tečka nad tou jasnou je měsíc. Ta jasná je trpasličí planeta Makemake.",
+				"standard": "Slabá tečka těsně nad trpasličí planetou Makemake je její měsíc. Je víc než tisíckrát slabší než Makemake, a tak se hledal těžko."
+			},
+			"alt": "Velmi jasný bod s dlouhými paprsky a těsně nad ním slabá tečka."
+		},
+		"dysnomia-hubble": {
+			"title": "Eris a její měsíc",
+			"caption": {
+				"simple": "Velká jasná skvrna je trpasličí planeta Eris. Tečka vedle ní je její měsíc. Měsíc pomohl zjistit, jak je Eris těžká.",
+				"standard": "Snímek z Hubbleova dalekohledu ukazuje trpasličí planetu Eris uprostřed a její měsíc Dysnomia jako tečku vlevo. Sledování dráhy měsíce pomohlo Eris zvážit."
+			},
+			"alt": "Jasná oranžovočervená skvrna s malou tečkou vlevo na tmavě červeném pozadí."
+		},
+		"voyager1-launch": {
+			"title": "Voyager 1 startuje",
+			"caption": {
+				"simple": "Velká raketa vynáší Voyager 1 do vesmíru. Pod ní šlehá oheň a valí se kouř.",
+				"standard": "Raketa Titan/Centaur vynáší 5. září 1977 Voyager 1 z Floridy do vesmíru."
+			},
+			"alt": "Černobílý pohled na vysokou raketu stoupající na jasném plameni nad mraky kouře a tmavými keři."
+		},
+		"voyager1-golden-record": {
+			"title": "Zlatá deska Voyageru 1",
+			"caption": {
+				"simple": "Tahle zlatá deska letí na Voyageru 1. Jsou na ní zvuky a obrázky ze Země pro někoho dalekého, kdo by ji mohl najít.",
+				"standard": "Zlatá deska se připravuje pro Voyager 1. Obsahuje zvuky a obrázky ze Země pro případ, že by sondu tam venku někdo jednou našel."
+			},
+			"alt": "Ruce v rukavicích drží nad stolem lesklou desku vedle jejího kulatého krytu. Z člověka je vidět jen tělo a paže."
+		},
+		"voyager1-family-portrait": {
+			"title": "Rodinný portrét",
+			"caption": {
+				"simple": "Voyager 1 se z velké dálky ohlédl a pořídil spoustu snímků. Dohromady ukazují naši rodinu: Slunce a planety. Každá planeta je jen maličká tečka.",
+				"standard": "14. února 1990 se Voyager 1 ohlédl a pořídil 60 snímků Slunce a planet. Složené do této mozaiky vytvořily první portrét sluneční soustavy viděné zvenčí."
+			},
+			"alt": "Zahnutý řetěz šedých rámečků na černém pozadí a šest malých čtverečků označených jmény planet."
+		},
+		"voyager2-before-launch": {
+			"title": "Voyager 2 před cestou",
+			"caption": {
+				"simple": "Tohle je Voyager 2 před odletem do vesmíru. Velká bílá mísa nahoře slouží k dorozumívání se Zemí. Kužel nad ní sondu chránil při cestě vzhůru.",
+				"standard": "Voyager 2 v Kennedyho vesmírném středisku v srpnu 1977, nahoře se širokou bílou parabolou. Kužel zavěšený nad sondou se kolem ní zavřel a chránil ji při cestě vzhůru vzduchem."
+			},
+			"alt": "Sonda se širokou bílou mísou stojí ve vysoké hale plné bílého lešení; nad ní visí obrovský otevřený kužel a vpředu stojí pracovník v bílém, viděný zezadu."
+		},
+		"voyager2-launch": {
+			"title": "Voyager 2 startuje",
+			"caption": {
+				"simple": "Velká raketa vynáší Voyager 2 do vesmíru. Odletěl o něco dřív než jeho dvojče Voyager 1.",
+				"standard": "Voyager 2 opouští 20. srpna 1977 mys Canaveral na raketě Titan/Centaur. Vydal se na cestu o něco dřív než jeho dvojče Voyager 1."
+			},
+			"alt": "Bílá raketa se dvěma pomocnými motory po stranách stoupá vedle své startovací věže nad oranžovými mraky kouře."
+		},
+		"pioneer10-launch": {
+			"title": "Pioneer 10 vyráží k Jupiteru",
+			"caption": {
+				"simple": "V noci vynáší raketa Pioneer 10 do vesmíru. Míří k obří planetě Jupiter.",
+				"standard": "Raketa Atlas-Centaur vynáší 2. března 1972 Pioneer 10 na noční oblohu, na cestu k Jupiteru."
+			},
+			"alt": "Štíhlá raketa vedle startovací věže v noci, osvětlená ohněm při startu."
+		},
+		"pioneer11-launch": {
+			"title": "Pioneer 11 startuje",
+			"caption": {
+				"simple": "Raketa vynáší Pioneer 11 na noční oblohu. Letí se podívat na obří planetu Jupiter.",
+				"standard": "Raketa Atlas-Centaur odnáší 5. dubna 1973 Pioneer 11, aby prozkoumal Jupiter a prostor kolem něj."
+			},
+			"alt": "Raketa stoupá v noci z rampy, velké osvětlené mraky kouře se odrážejí ve vodě."
+		},
+		"newhorizons-clean-room": {
+			"title": "New Horizons před startem",
+			"caption": {
+				"simple": "Tohle je New Horizons před odletem do vesmíru. Je velká asi jako piano. Zlatý obal ji pomáhá udržet v teple.",
+				"standard": "New Horizons, velká asi jako piano a zabalená do zlatavé izolace, stojí na Floridě na montážním stojanu před cestou k Plutu."
+			},
+			"alt": "Sonda ve zlatém obalu s kulatou mísou nahoře stojí na kovovém stojanu v bílé hale."
+		},
+		"newhorizons-launch": {
+			"title": "New Horizons startuje",
+			"caption": {
+				"simple": "Raketa vynáší New Horizons na modrou oblohu. Je na cestě k Plutu.",
+				"standard": "Raketa Atlas V vypouští 19. ledna 2006 z Floridy sondu New Horizons směrem k Plutu."
+			},
+			"alt": "Raketa startuje mezi vysokými hromosvodnými stožáry pod modrou oblohou s bílými mraky."
+		},
+		"newhorizons-star-cluster": {
+			"title": "Zkouška kamery na hvězdách",
+			"caption": {
+				"simple": "New Horizons vyfotila tuhle skupinu hvězd na své dlouhé cestě k Plutu. Byla to zkouška. Kamera pořád fungovala dobře!",
+				"standard": "Na dlouhé cestě k Plutu namířila New Horizons svou teleskopickou kameru na hvězdokupu M7. Porovnání se snímkem z roku 2008 ukázalo, že kamera funguje stejně dobře jako dřív."
+			},
+			"alt": "Černá obloha s několika desítkami malých bílých hvězd; řádek textu nahoře uvádí kameru, hvězdokupu a datum."
+		},
+		"cassini-assembly-room": {
+			"title": "Cassini před cestou",
+			"caption": {
+				"simple": "Tohle je Cassini před odletem do vesmíru. Je vysoká jako dům se dvěma patry! Bílá mísa nahoře slouží k dorozumívání se Zemí. Kulatá zlatá skořápka na boku je malá sonda, která přistála na měsíci Titanu.",
+				"standard": "Cassini stojí v montážní hale Laboratoře tryskového pohonu NASA před startem v roce 1997. Je vysoká jako dvě patra. Bílá mísa nahoře je anténa; zlatý disk na boku je sonda Huygens, která později přistála na Saturnově měsíci Titanu."
+			},
+			"alt": "Vysoká sonda zabalená do zlaté fólie stojí na kovových nohách v bílé místnosti, nahoře má obrovskou bílou mísu a na pravém boku kulatou zlatou skořápku."
+		},
+		"cassini-launch": {
+			"title": "Cassini vyráží k Saturnu",
+			"caption": {
+				"simple": "Velká raketa vynáší Cassini na tmavou oblohu. Cesta k Saturnu trvala sedm let.",
+				"standard": "Raketa Titan IVB/Centaur startuje v říjnu 1997 se sondou Cassini a jejím modulem Huygens na sedmiletou cestu k Saturnu."
+			},
+			"alt": "Vysoká raketa se dvěma pomocnými motory po stranách startuje v noci na velmi jasném plameni."
+		},
+		"parker-clean-room": {
+			"title": "Parker Solar Probe na Zemi",
+			"caption": {
+				"simple": "Tohle je Parker Solar Probe před odletem do vesmíru. Byla postavena, aby letěla blíž ke Slunci než cokoli před ní.",
+				"standard": "Parker Solar Probe v čisté místnosti na Floridě při zkoušce solárních panelů. Byla postavena, aby prolétala vnější atmosférou Slunce."
+			},
+			"alt": "Stříbrno-černá sonda stojí na plošině v bílé hale."
+		},
+		"parker-launch": {
+			"title": "Parker startuje ke Slunci",
+			"caption": {
+				"simple": "V noci vynáší velmi silná raketa Parker Solar Probe vzhůru. Je na cestě ke Slunci.",
+				"standard": "Raketa Delta IV Heavy vypouští 12. srpna 2018 před svítáním sondu Parker Solar Probe."
+			},
+			"alt": "Oranžovobílá raketa stoupá v noci z mraku zářícího kouře vedle startovací věže."
+		},
+		"jwst-mirror": {
+			"title": "Zlaté zrcadlo Webbova dalekohledu",
+			"caption": {
+				"simple": "Tohle je velké zlaté zrcadlo Webbova dalekohledu. Je z 18 dílů, které do sebe zapadají jako dlaždice.",
+				"standard": "Kompletně sestavené zrcadlo vesmírného dalekohledu Jamese Webba v čisté místnosti. Jeho 18 pozlacených dílů pracuje společně jako jedno zrcadlo."
+			},
+			"alt": "Velké zlaté zrcadlo ze šestiúhelníkových dlaždic a před ním na tenkých ramenech menší zrcadlo."
+		},
+		"jwst-mirror-engineers": {
+			"title": "Kontrola zlatého zrcadla",
+			"caption": {
+				"simple": "Dva lidé v bílých oblecích kontrolují zlaté zrcadlo Webbova dalekohledu. Jeden stojí vlevo. Druhý je jen odraz: vidíš ho v zrcadle!",
+				"standard": "Technici proměřili Webbovo zrcadlo před zkouškami, které napodobovaly otřesy a hluk při startu rakety. Jeden z nich stojí vlevo; druhý je vidět jako odraz ve zlatě."
+			},
+			"alt": "Obrovské zrcadlo ze zlatých šestiúhelníkových dlaždic; vlevo stojí na plošině člověk v bílém obleku a roušce a druhý s jasnou lampou se odráží ve zlatě."
+		},
+		"jwst-launch": {
+			"title": "Webb opouští Zemi",
+			"caption": {
+				"simple": "Raketa vynáší Webbův dalekohled do vesmíru. Odletěl na první svátek vánoční.",
+				"standard": "Raketa Ariane 5 vynáší 25. prosince 2021 Webbův dalekohled do vesmíru z Francouzské Guyany."
+			},
+			"alt": "Raketa stoupá tenkými mraky na dlouhém jasném ohnivém chvostu."
+		},
+		"jwst-deep-field": {
+			"title": "První hluboké pole Webbova dalekohledu",
+			"caption": {
+				"simple": "Skoro každá tečka a šmouha je tu galaxie, obrovská rodina hvězd. Všechny se vejdou do maličkého kousku oblohy.",
+				"standard": "Tisíce galaxií v jediném drobném kousku oblohy, viděné v infračerveném světle a zobrazené ve viditelných barvách. Kupa SMACS 0723 uprostřed ohýbá světlo galaxií daleko za ní."
+			},
+			"alt": "Černá obloha zaplněná galaxiemi mnoha tvarů a barev, některé jsou protažené do tenkých oblouků, a několik jasných hvězd s dlouhými paprsky."
+		},
+		"jwst-cosmic-cliffs": {
+			"title": "Kosmické útesy",
+			"caption": {
+				"simple": "Vypadají jako hory, ale jsou to obrovská mračna plynu a prachu. Jasné mladé hvězdy nad nimi v mračnu vyfoukaly obří dutinu.",
+				"standard": "Tyto hory jsou okrajem obří dutiny v mlhovině Carina, vzdálené asi 7600 světelných let, kterou v plynu a prachu vyhloubily horké mladé hvězdy. Je to infračervené světlo zobrazené ve viditelných barvách."
+			},
+			"alt": "Rezavá mračna ve tvaru rozeklaných hor pod tmavě modrou oblohou plnou jasných hvězd s paprsky."
+		},
+		"jwst-pillars": {
+			"title": "Sloupy stvoření",
+			"caption": {
+				"simple": "Tyhle obří věže jsou mračna plynu a prachu. Uvnitř se rodí nové hvězdy.",
+				"standard": "Věže z plynu a prachu v Orlí mlhovině, vzdálené 6500 světelných let, kde vznikají nové hvězdy. Je to infračervené světlo zobrazené ve viditelných barvách."
+			},
+			"alt": "Tři vysoká hnědá a oranžová mračna sahající vzhůru do modré oblohy plné hvězd."
+		},
+		"jwst-southern-ring": {
+			"title": "Mlhovina Jižní prstenec",
+			"caption": {
+				"simple": "Stará hvězda vyfoukla velké prstence plynu a prachu. Září kolem ní jako bublina.",
+				"standard": "Umírající hvězda odhodila obálky plynu a prachu, asi 2500 světelných let daleko. Je to infračervené světlo zobrazené ve viditelných barvách."
+			},
+			"alt": "Zářící oválný prstenec, uvnitř bledě modrý a na okraji oranžový, s jasnou hvězdou uprostřed, na černém pozadí."
+		},
+		"juno-clean-room": {
+			"title": "Juno na váze",
+			"caption": {
+				"simple": "Tohle je Juno před odletem do vesmíru. Lidé zjišťují, jak je těžká. Její široké panely, které vyrábějí elektřinu ze slunečního světla, jsou složené.",
+				"standard": "Juno je nakloněná na zkušebním stojanu na Floridě, kde se ověřuje její hmotnost a vyvážení. Dlouhé solární panely jsou složené pro start."
+			},
+			"alt": "Sonda se složenými tmavými panely a mísovou anténou, nakloněná na bílém stojanu, pod ní lidé v bílých oblecích."
+		},
+		"juno-launch": {
+			"title": "Juno startuje",
+			"caption": {
+				"simple": "Raketa vynáší Juno do vesmíru. Cesta k Jupiteru trvala pět let.",
+				"standard": "Raketa Atlas V vypouští 5. srpna 2011 z mysu Canaveral sondu Juno na pětiletou cestu k Jupiteru."
+			},
+			"alt": "Raketa startuje z rampy mezi čtyřmi vysokými stožáry, za ní zelená krajina a modré moře."
+		},
+		"juno-solar-panels": {
+			"title": "Obrovské solární panely Juno",
+			"caption": {
+				"simple": "Lidé v bílých oblecích skládají jedno z dlouhých křídel sondy Juno. Křídla vyrábějí elektřinu ze slunečního světla.",
+				"standard": "Technici skládají pro start jedno ze tří solárních polí sondy Juno. Sluneční světlo je u Jupiteru slabé, a tak musejí být panely velmi velké."
+			},
+			"alt": "Velmi dlouhá řada tmavých solárních panelů, vyšších než lidé v bílých oblecích, kteří podél ní pracují."
+		},
+		"europaclipper-clean-room": {
+			"title": "Europa Clipper před startem",
+			"caption": {
+				"simple": "Tohle je Europa Clipper před odletem do vesmíru. Stříbrný kotouč je jeho anténa. Červené kryty chrání jeho složené panely.",
+				"standard": "Europa Clipper na Floridě několik týdnů před startem. Stříbrný disk je jeho hlavní anténa a červené kryty chrání složené solární panely."
+			},
+			"alt": "Sonda s velkým stříbrným diskem a vysokými červenými kryty na vozíku, poblíž lidé v tmavě modrých ochranných oblecích."
+		},
+		"europaclipper-test-chamber": {
+			"title": "Zkouška na vesmír",
+			"caption": {
+				"simple": "Europa Clipper visí uvnitř obrovské zkušební místnosti. Vzduch se z ní odčerpá, aby se ukázalo, jestli je na vesmír připravený.",
+				"standard": "Europa Clipper visí v obrovské vakuové komoře, kde technici ověřovali, že vydrží zimu i žár bezvzduchého prostoru."
+			},
+			"alt": "Sonda zavěšená na vzpěrách ve zlatém obalu uvnitř vysoké tmavé kulaté komory."
+		},
+		"europaclipper-launch": {
+			"title": "Europa Clipper startuje",
+			"caption": {
+				"simple": "Raketa vynáší Europa Clipper do vesmíru. Letí k Europě, ledovému měsíci Jupiteru.",
+				"standard": "Raketa Falcon Heavy vypouští 14. října 2024 z Floridy sondu Europa Clipper na cestu k Jupiterovu měsíci Europa."
+			},
+			"alt": "Raketa stoupá z mraku kouře na jasnou oblohu nad zelenou krajinou."
+		},
+		"europaclipper-first-stars": {
+			"title": "První hvězdy sondy Europa Clipper",
+			"caption": {
+				"simple": "Tohle Europa Clipper vyfotil ve vesmíru. Hvězdy jsou tu jako maličké tečky. Sonda se dívá na hvězdy, aby věděla, kam je otočená.",
+				"standard": "První snímek sondy Europa Clipper z vesmíru: mozaika tří záběrů hvězd z kamer, podle kterých sonda zjišťuje, kam míří."
+			},
+			"alt": "Tmavě šedý čtverec posetý několika drobnými bílými světelnými body."
 		}
 	},
 	"places": {
+		"caloris-planitia": "Pánev Caloris",
+		"hokusai": "Kráter Hokusai",
+		"cairo": "Káhira a Nil",
+		"madras-oregon": "Madras v Oregonu",
+		"spruce-knob": "Spruce Knob",
 		"gale-crater": "Kráter Gale",
 		"olympus-mons": "Olympus Mons",
 		"utopia-planitia": "Utopia Planitia",
 		"jezero-crater": "Kráter Jezero",
-		"gusev-crater": "Kráter Gusev"
+		"gusev-crater": "Kráter Gusev",
+		"apollo11-site": "Místo přistání Apolla 11",
+		"apollo17-site": "Místo přistání Apolla 17",
+		"tycho": "Kráter Tycho",
+		"stickney": "Kráter Stickney",
+		"loki-patera": "Loki Patera",
+		"tvashtar": "Tvashtar Paterae",
+		"zal-patera": "Zal Patera",
+		"conamara-chaos": "Conamara Chaos",
+		"thera-macula": "Thera Macula",
+		"uruk-sulcus": "Uruk Sulcus",
+		"valhalla": "Valhalla",
+		"herschel-crater": "Kráter Herschel",
+		"enceladus-south-pole": "Gejzíry na jižním pólu",
+		"huygens-landing-site": "Místo přistání sondy Huygens",
+		"verona-rupes": "Verona Rupes",
+		"occator": "Kráter Occator",
+		"ahuna-mons": "Ahuna Mons",
+		"sputnik-planitia": "Sputnik Planitia",
+		"tenzing-montes": "Tenzing Montes",
+		"al-idrisi-montes": "Al-Idrisi Montes",
+		"near-landing-site": "Místo přistání sondy NEAR Shoemaker",
+		"rheasilvia": "Kráter Rheasilvia",
+		"marcia": "Kráter Marcia"
 	},
 	"makers": {
+		"sdo": "Solar Dynamics Observatory",
+		"nasa-photographer": "Fotograf NASA",
+		"solar-orbiter": "Solar Orbiter",
+		"messenger": "MESSENGER",
+		"mariner10": "Mariner 10",
+		"galileo": "Sonda Galileo",
+		"bepicolombo": "BepiColombo",
+		"apollo17": "Posádka Apolla 17",
+		"dscovr": "DSCOVR",
+		"iss": "Mezinárodní vesmírná stanice",
+		"iss-crew": "Posádka vesmírné stanice",
 		"hubble": "Hubbleův vesmírný dalekohled",
 		"viking1-orbiter": "Orbitální sonda Viking 1",
 		"curiosity": "Vozítko Curiosity",
 		"perseverance": "Vozítko Perseverance",
 		"viking2-lander": "Přistávací modul Viking 2",
-		"spirit": "Vozítko Spirit"
+		"spirit": "Vozítko Spirit",
+		"lro": "Sonda Lunar Reconnaissance Orbiter",
+		"clementine": "Sonda Clementine",
+		"apollo8": "Posádka Apolla 8",
+		"apollo11": "Posádka Apolla 11",
+		"mro": "Sonda Mars Reconnaissance Orbiter",
+		"mars-global-surveyor": "Sonda Mars Global Surveyor",
+		"huygens": "Sonda Huygens",
+		"dawn": "Sonda Dawn",
+		"osiris-rex": "OSIRIS-REx",
+		"near-shoemaker": "NEAR Shoemaker",
+		"spitzer": "Spitzerův vesmírný dalekohled",
+		"rosetta": "Sonda Rosetta",
+		"shuttle-crew": "Posádka raketoplánu"
 	}
 }
